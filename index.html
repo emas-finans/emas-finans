@@ -736,15 +736,23 @@
               </div>
 
               <div class="p-4 rounded-xl bg-slate-950 border border-emerald-500/35 space-y-2.5">
-                <div class="font-bold text-emerald-300">💾 Bilgisayara / Telefona Dosya Yedeği Al &amp; Geri Yükle</div>
-                <p class="text-[11px] text-slate-400">Tüm verilerinizi istediğiniz an `.json` dosyası olarak cihazınıza indirebilir veya geri yükleyebilirsiniz.</p>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="font-bold text-emerald-300">💾 Klasör Seçerek Yedek Al &amp; Geri Yükle</div>
+                  <span id="stgSelectedFolderBadge" class="px-2 py-0.5 rounded-full bg-slate-900 border border-slate-700 text-[10px] text-amber-300 font-semibold">📁 Klasör Seçme Penceresi Aktif</span>
+                </div>
+                <p class="text-[11px] text-slate-400"><strong>💾 Yedek Al</strong> veya <strong>📊 Excel İndir</strong> dediğinizde İndirilenler yerine istediğiniz klasörü seçebilirsiniz; dilerseniz sabit bir yedek klasörü de tanımlayabilirsiniz.</p>
                 <div class="flex flex-wrap gap-2">
                   <button id="btnBackupJson" type="button" class="px-4 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/35 text-emerald-300 border border-emerald-500/40 text-xs font-bold transition">💾 Yedek Al</button>
+                  <button id="btnPickBackupFolder" type="button" class="px-3.5 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 text-amber-300 border border-amber-500/40 text-xs font-bold transition" title="Yedeklerin ve Excel raporlarının kaydedileceği varsayılan klasörü belirle">📁 Yedek Klasörü Seç</button>
                   <label class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-bold transition cursor-pointer">
                     📂 Yükle
                     <input type="file" id="inputRestoreJson" accept=".json" class="hidden">
                   </label>
                 </div>
+                <label class="flex items-center gap-2 pt-1 text-[11px] text-slate-300 cursor-pointer">
+                  <input type="checkbox" id="stgAskFolderOnSave" checked class="rounded accent-emerald-500 w-3.5 h-3.5">
+                  <span>Yedek ve Excel kaydederken her seferinde klasör seçme (Farklı Kaydet) penceresini aç</span>
+                </label>
               </div>
             </div>
 
@@ -3824,15 +3832,20 @@
     <section id="tab-commissions" class="tab-panel hidden space-y-6">
       <div class="bg-slate-900 border border-pink-500/30 rounded-2xl p-5 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 class="text-base font-bold text-pink-300">🛵 Banka POS, Yemek Kartı &amp; Online Platform (Yemeksepeti, GetirYemek, Uber Eats, Trendyol) Merkezi</h2>
-          <p class="text-xs text-slate-400">Brüt satış tutarını girin; kanal komisyonu P&amp;L 6. Gider kalemine, brüt satış P&amp;L Ciroya, kalan net tutar ise Şirket Bankasına otomatik yansısın.</p>
+          <h2 class="text-base font-bold text-pink-300">🛵 POS, Online Platform Komisyonları &amp; Manuel Banka Masrafları (EFT / KMH Faizi / BSMV)</h2>
+          <p class="text-xs text-slate-400">POS ve platform satış hakedişlerinin yanı sıra bankaların kestiği EFT ücretlerini, KMH faizlerini, çek yaprak bedellerini ve BSMV giderlerini buradan pratikçe işleyin.</p>
         </div>
-        <button type="button" id="btnExportCommissionsXlsx" class="px-3.5 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 text-xs font-bold transition">
-          📥 POS &amp; Platform Raporu (.xlsx)
-        </button>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="btnJumpToKmhFromComm" class="px-3.5 py-2 rounded-xl bg-teal-500/20 hover:bg-teal-500/35 text-teal-200 border border-teal-500/40 text-xs font-bold transition">
+            🏦 -KMH Limit &amp; Gün Takibine Git →
+          </button>
+          <button type="button" id="btnExportCommissionsXlsx" class="px-3.5 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 text-xs font-bold transition">
+            📥 POS &amp; Platform Raporu (.xlsx)
+          </button>
+        </div>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 text-xs">
         <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
           <div class="text-slate-400">💰 Toplam Brüt Platform / POS Cirosu</div>
           <div id="commGrossTotal" class="text-xl font-bold text-white mt-1">0,00 ₺</div>
@@ -3852,6 +3865,11 @@
           <div class="text-sky-300 font-semibold">🧾 Komisyon Faturalarından KDV İndirimi</div>
           <div id="commVatCreditTotal" class="text-xl font-bold text-sky-400 mt-1">0,00 ₺</div>
           <div class="text-[11px] text-slate-400 mt-1">Platform faturalarından kazanılan KDV</div>
+        </div>
+        <div class="bg-slate-900 border border-amber-500/35 rounded-2xl p-4">
+          <div class="text-amber-300 font-semibold">💸 Manuel Banka Masrafları</div>
+          <div id="commBankFeesTotal" class="text-xl font-bold text-amber-400 mt-1">0,00 ₺</div>
+          <div id="commBankFeesSub" class="text-[11px] text-slate-400 mt-1">EFT, KMH Faizi, Yaprak &amp; BSMV</div>
         </div>
       </div>
 
@@ -3924,6 +3942,67 @@
             </div>
           </div>
 
+          <!-- Pencere 2: Manuel Banka Masrafı / EFT Ücreti / KMH Faizi / BSMV İşle -->
+          <div class="fold-window bg-slate-900 border border-amber-500/40 rounded-2xl overflow-hidden shadow-lg" data-fold-card="fold-bank-fee">
+            <div class="p-4 flex items-center justify-between gap-2 cursor-pointer hover:bg-slate-800/60 transition select-none" data-fold-btn="fold-bank-fee">
+              <div>
+                <h3 class="text-sm font-bold text-amber-300">💸 Manuel Banka Masrafı / EFT / Faiz İşle</h3>
+                <p class="text-[11px] text-slate-400 mt-0.5">EFT ücreti, KMH faizi, çek yaprak bedeli ve BSMV kesintilerini girin</p>
+              </div>
+              <span data-fold-badge="fold-bank-fee" class="px-3 py-1.5 rounded-xl bg-amber-500/20 text-amber-300 border border-amber-500/35 text-xs font-bold whitespace-nowrap">Pencereyi Aç ▾</span>
+            </div>
+            <div id="fold-bank-fee" class="fold-body hidden p-5 border-t border-slate-800">
+              <form id="bankFeeForm" class="space-y-3 text-xs">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div>
+                    <label class="block text-slate-300 font-semibold mb-1">Tarih</label>
+                    <input type="date" id="bfDate" required class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-white">
+                  </div>
+                  <div>
+                    <label class="block text-amber-300 font-semibold mb-1">Hangi Banka?</label>
+                    <input type="text" list="bankSuggestionsList" id="bfBankName" required value="VakıfBank" placeholder="Örn: VakıfBank" class="w-full bg-slate-950 border border-amber-500/40 rounded-lg px-2.5 py-2 text-white font-semibold">
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div>
+                    <label class="block text-rose-300 font-semibold mb-1">Masraf / Kesinti Türü</label>
+                    <select id="bfFeeType" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-white font-semibold">
+                      <option value="EFT_HAVALE">💸 EFT / Havale / FAST Masrafı</option>
+                      <option value="KMH_FAIZ">📉 KMH (Eksi Hesap) Faizi &amp; BSMV</option>
+                      <option value="CEK_YAPRAK">📒 Çek Karnesi / Yaprak Bedeli</option>
+                      <option value="POS_AIDAT">💳 POS Bakım / Aidat / Hizmet Ücreti</option>
+                      <option value="BSMV_KOMISYON">🏛️ BSMV / Hesap İşletim / Diğer Kesinti</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-white font-semibold mb-1">Kesilen Tutar (₺)</label>
+                    <input type="number" step="0.01" min="0.01" id="bfAmount" required placeholder="Örn: 6.50 veya 1450" class="w-full bg-slate-950 border border-rose-500/40 rounded-lg px-2.5 py-2 text-white font-bold">
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div>
+                    <label class="block text-emerald-300 font-semibold mb-1">Hesaplara Yansıması</label>
+                    <select id="bfImpact" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-white">
+                      <option value="BANK_AND_PNL">🏦 Şirket Banka Kasasından Düş + P&amp;L Giderine İşle</option>
+                      <option value="PNL_ONLY">📑 Sadece P&amp;L Giderine İşle (Kasayı Etkileme)</option>
+                      <option value="INFO_ONLY">ℹ️ Sadece Bu Listede Göster (Kasa &amp; P&amp;L Etkileme)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-slate-300 mb-1">Açıklama / Detay (Manuel)</label>
+                    <input type="text" id="bfDesc" placeholder="Örn: Doğrama EFT masrafı / Kasım KMH faizi..." class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-white">
+                  </div>
+                </div>
+
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition">
+                  💸 Banka Masrafını Kaydet
+                </button>
+              </form>
+            </div>
+          </div>
+
           <div class="fold-window bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-lg" data-fold-card="fold-comm-channel">
             <div class="p-4 flex items-center justify-between gap-2 cursor-pointer hover:bg-slate-800/60 transition select-none" data-fold-btn="fold-comm-channel">
               <div>
@@ -3963,6 +4042,37 @@
                   </tr>
                 </thead>
                 <tbody id="commissionEntriesBody" class="divide-y divide-slate-800/60"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Kayıtlı Manuel Banka Masrafları (EFT, KMH Faizi, Çek Yaprak, BSMV) Ekstresi -->
+          <div class="bg-slate-900 border border-amber-500/30 rounded-2xl overflow-hidden">
+            <div class="p-4 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-sm font-bold text-amber-300">💸 Manuel Banka Masrafları Ekstresi (EFT Ücreti, KMH Faizi, Çek Yaprak &amp; BSMV)</h3>
+                <p class="text-[11px] text-slate-400">Bankalardan kesilen ekstra işlem ücretleri, KMH dönem faizleri ve değerli kağıt bedelleri burada listelenir.</p>
+              </div>
+              <div class="flex items-center gap-2 no-print">
+                <select id="bfFilterBank" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white font-semibold">
+                  <option value="ALL">Tüm Bankalar</option>
+                </select>
+              </div>
+            </div>
+            <div class="overflow-x-auto max-h-[55vh] custom-scrollbar">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-slate-950 text-slate-400 border-b border-slate-800 uppercase text-[11px]">
+                    <th class="py-2.5 px-3">Tarih</th>
+                    <th class="py-2.5 px-3">Banka</th>
+                    <th class="py-2.5 px-3">Masraf / Kesinti Türü</th>
+                    <th class="py-2.5 px-3">Açıklama</th>
+                    <th class="py-2.5 px-3 text-center">Yansıma</th>
+                    <th class="py-2.5 px-3 text-right">Tutar</th>
+                    <th class="py-2.5 px-3 text-center no-print">Sil</th>
+                  </tr>
+                </thead>
+                <tbody id="bankFeeEntriesBody" class="divide-y divide-slate-800/60"></tbody>
               </table>
             </div>
           </div>
@@ -4159,6 +4269,166 @@
                     </tr>
                   </thead>
                   <tbody id="companyCardLedgerBody" class="divide-y divide-slate-800/60"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bilgi Amaçlı Kayıtlı Banka -KMH Limit & Kullanım (Kaç Gün / Kaç Para) Takip Bölümü -->
+      <div id="kmhTrackingSectionBox" class="space-y-4 pt-4 border-t border-slate-800">
+        <div class="bg-slate-900 border border-teal-500/35 rounded-2xl p-5 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 class="text-base font-bold text-teal-300">🏦 Kayıtlı Banka -KMH (Ek Hesap) Limitleri &amp; Kullanım Gün/Tutar Takibi</h2>
+              <span class="px-2.5 py-0.5 rounded-full bg-teal-500/15 text-teal-300 border border-teal-500/30 text-[11px] font-bold">ℹ️ Bilgi Amaçlıdır — Kasa &amp; P&amp;L Hesaplarını Etkilemez</span>
+            </div>
+            <p class="text-xs text-slate-400 mt-1">Banka hesaplarınıza tanımlı -KMH limitini kaydedin ve hangi tarihte kaç gün, ne kadar KMH kullandığınızı hesap bakiyelerini karıştırmadan ayrı takip edin.</p>
+          </div>
+          <button type="button" id="btnExportKmhXlsx" class="px-3.5 py-2 rounded-xl bg-teal-500/20 hover:bg-teal-500/35 text-teal-200 border border-teal-500/40 text-xs font-bold transition">
+            📥 KMH Kullanım Dökümü (.xlsx)
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Sol: KMH Hesap Tanımlama & Kullanım Girişi (Tıklayınca Açılır) -->
+          <div class="lg:col-span-3 space-y-3 h-fit transition-all" data-fold-sidebar="lg:col-span-3" data-fold-expanded="lg:col-span-12">
+            <!-- Pencere 1: Hesaba -KMH Limiti Tanımla / Güncelle -->
+            <div class="fold-window bg-slate-900 border border-teal-500/35 rounded-2xl overflow-hidden shadow-lg text-xs" data-fold-card="fold-kmh-acc">
+              <div class="p-4 flex items-center justify-between gap-2 cursor-pointer hover:bg-slate-800/60 transition select-none" data-fold-btn="fold-kmh-acc">
+                <div>
+                  <h3 id="kmhAccFormHeading" class="text-sm font-bold text-teal-300">🏦 Hesaba -KMH Limiti Tanımla</h3>
+                  <p class="text-[11px] text-slate-400 mt-0.5">Banka hesabınıza KMH limiti eklemek veya güncellemek için tıklayın</p>
+                </div>
+                <span data-fold-badge="fold-kmh-acc" class="px-3 py-1.5 rounded-xl bg-teal-500/20 text-teal-300 border border-teal-500/35 text-xs font-bold whitespace-nowrap">Pencereyi Aç ▾</span>
+              </div>
+              <div id="fold-kmh-acc" class="fold-body hidden p-5 border-t border-slate-800">
+                <form id="kmhAccountForm" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-end">
+                  <input type="hidden" id="kmhEditId" value="">
+                  <div>
+                    <label class="block text-teal-300 font-semibold mb-1">Banka / Hesap Adı *</label>
+                    <input type="text" list="bankSuggestionsList" id="kmhBankName" required value="VakıfBank Ticari Hesap" placeholder="Örn: VakıfBank Ticari" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white font-semibold">
+                  </div>
+                  <div>
+                    <label class="block text-amber-300 font-semibold mb-1">Tanımlı -KMH Limiti (₺) *</label>
+                    <input type="number" step="0.01" min="0" id="kmhLimitInput" required placeholder="Örn: 500000" class="w-full bg-slate-950 border border-amber-500/40 rounded-lg px-3 py-2 text-white font-bold">
+                  </div>
+                  <div>
+                    <label class="block text-slate-300 mb-1">Şube / IBAN / Not (Opsiyonel)</label>
+                    <input type="text" id="kmhNoteInput" placeholder="Örn: Tema World Şb." class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white">
+                  </div>
+                  <div class="flex gap-2">
+                    <button type="submit" id="btnSubmitKmhAcc" class="flex-1 py-2 px-3 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold">💾 KMH Hesabını Kaydet</button>
+                    <button type="button" id="btnCancelKmhEdit" class="hidden py-2 px-3 rounded-xl bg-slate-800 text-slate-300 font-semibold">İptal</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <!-- Pencere 2: KMH Kullanımı Gir (Kaç Gün / Kaç Para) -->
+            <div class="fold-window bg-slate-900 border border-amber-500/35 rounded-2xl overflow-hidden shadow-lg text-xs" data-fold-card="fold-kmh-usage">
+              <div class="p-4 flex items-center justify-between gap-2 cursor-pointer hover:bg-slate-800/60 transition select-none" data-fold-btn="fold-kmh-usage">
+                <div>
+                  <h3 class="text-sm font-bold text-amber-300">⏱️ KMH Kullanımı Gir (Gün &amp; Tutar)</h3>
+                  <p class="text-[11px] text-slate-400 mt-0.5">Kaç gün ve ne kadar KMH kullandığınızı bilgi amaçlı kaydedin</p>
+                </div>
+                <span data-fold-badge="fold-kmh-usage" class="px-3 py-1.5 rounded-xl bg-amber-500/20 text-amber-300 border border-amber-500/35 text-xs font-bold whitespace-nowrap">Pencereyi Aç ▾</span>
+              </div>
+              <div id="fold-kmh-usage" class="fold-body hidden p-5 border-t border-slate-800">
+                <form id="kmhUsageForm" class="space-y-3">
+                  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                    <div>
+                      <label class="block text-teal-300 font-semibold mb-1">KMH Hesabı Seçin</label>
+                      <select id="kuAccountId" required class="w-full bg-slate-950 border border-teal-500/40 rounded-lg px-2.5 py-2 text-white font-semibold"></select>
+                    </div>
+                    <div>
+                      <label class="block text-white font-semibold mb-1">Kullanılan KMH Tutarı (₺) *</label>
+                      <input type="number" step="0.01" min="0.01" id="kuAmount" required placeholder="Örn: 120000" class="w-full bg-slate-950 border border-amber-500/40 rounded-lg px-2.5 py-2 text-white font-bold">
+                    </div>
+                    <div>
+                      <label class="block text-slate-300 mb-1">Kullanım Başlangıç Tarihi</label>
+                      <input type="date" id="kuStartDate" required class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-white">
+                    </div>
+                    <div>
+                      <label class="block text-slate-300 mb-1">Kapanış Tarihi (Kapatıldıysa)</label>
+                      <input type="date" id="kuEndDate" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-white">
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-4 gap-3 items-end">
+                    <div>
+                      <label class="block text-amber-300 font-semibold mb-1">Kullanılan Gün Sayısı</label>
+                      <input type="number" min="1" max="3650" id="kuDays" value="1" required class="w-full bg-slate-950 border border-amber-500/40 rounded-lg px-2.5 py-2 text-amber-300 font-bold">
+                    </div>
+                    <div>
+                      <label class="block text-emerald-300 font-semibold mb-1">Durumu</label>
+                      <select id="kuStatus" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-white font-semibold">
+                        <option value="KAPANDI">✅ Kullanıldı &amp; Kapatıldı</option>
+                        <option value="AKTIF">⏳ Halen Eksi Bakiyede (Açık)</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label class="block text-slate-300 mb-1">Not / Ne İçin Kullanıldı?</label>
+                      <input type="text" id="kuNote" placeholder="Örn: Çek takası için 4 gün kullanıldı" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-white">
+                    </div>
+                    <div>
+                      <button type="submit" class="w-full py-2.5 px-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold">⏱️ KMH Kullanımını Kaydet</button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sağ: Tanımlı -KMH Hesapları ve Seçili Hesabın "Kaç Gün / Kaç Para" Dökümü -->
+          <div class="lg:col-span-9 space-y-4" data-fold-peer="lg:col-span-9" data-fold-peer-expanded="lg:col-span-12">
+            <!-- 1. Kayıtlı -KMH Hesapları ve Limit Durumu -->
+            <div class="bg-slate-900 border border-teal-500/30 rounded-2xl overflow-hidden">
+              <div class="p-4 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                <h3 class="text-sm font-bold text-white">🏦 Tanımlı -KMH Hesapları &amp; Toplam Kullanım Özeti</h3>
+                <span class="text-[11px] text-slate-400">Detayını görmek istediğiniz hesabın <strong>🔍 Detay</strong> tuşuna tıklayın</span>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr class="bg-slate-950 text-slate-400 border-b border-slate-800 uppercase text-[11px]">
+                      <th class="py-2.5 px-3">Banka / Hesap Adı</th>
+                      <th class="py-2.5 px-3 text-right">Tanımlı -KMH Limiti</th>
+                      <th class="py-2.5 px-3 text-right">Aktif Kullanılan</th>
+                      <th class="py-2.5 px-3 text-right">Kalan Boş KMH</th>
+                      <th class="py-2.5 px-3 text-center">Toplam Kullanım Özeti</th>
+                      <th class="py-2.5 px-3 text-center no-print">İşlem</th>
+                    </tr>
+                  </thead>
+                  <tbody id="kmhAccountsTableBody" class="divide-y divide-slate-800/60"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- 2. Hesap Detayı: Kaç Gün • Kaç Para KMH Kullanıldı Listesi -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
+              <div class="p-4 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 id="kmhDetailHeading" class="text-sm font-bold text-amber-300">📋 KMH Kullanım Detayı (Kaç Gün • Kaç Para Kullanıldı)</h3>
+                  <p id="kmhDetailSummaryLine" class="text-[11px] text-slate-400">Tüm KMH hesaplarının gün ve tutar bazlı kullanım geçmişi</p>
+                </div>
+                <button type="button" id="btnShowAllKmhLogs" class="hidden px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-teal-300 text-xs font-semibold">Tüm KMH Hesaplarını Göster</button>
+              </div>
+              <div class="overflow-x-auto max-h-[50vh] custom-scrollbar">
+                <table class="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr class="bg-slate-950 text-slate-400 border-b border-slate-800 uppercase text-[11px]">
+                      <th class="py-2.5 px-3">Banka / KMH Hesabı</th>
+                      <th class="py-2.5 px-3">Tarih Aralığı</th>
+                      <th class="py-2.5 px-3 text-center">Kaç Gün Kullanıldı?</th>
+                      <th class="py-2.5 px-3 text-right">Kullanılan Tutar</th>
+                      <th class="py-2.5 px-3">Açıklama / Not</th>
+                      <th class="py-2.5 px-3 text-center">Durum</th>
+                      <th class="py-2.5 px-3 text-center no-print">İşlem</th>
+                    </tr>
+                  </thead>
+                  <tbody id="kmhUsageLogsTableBody" class="divide-y divide-slate-800/60"></tbody>
                 </table>
               </div>
             </div>
@@ -4611,7 +4881,8 @@
       defaultEditUnlock: 'LOCKED',
       alertsEnabled: true,
       alertCheckDays: 5,
-      alertTaxCardDays: 3
+      alertTaxCardDays: 3,
+      askFolderOnSave: true
     };
 
     const DEFAULT_COMPANY_CARDS = [
@@ -4653,8 +4924,145 @@
     }
 
     // =========================================================================
-    // GERÇEK EXCEL (.XLSX) DIŞA AKTARMA MOTORU (SheetJS + CSV Yedekli)
+    // KLASÖR SEÇEREK KAYDETME (FARKLI KAYDET / DİZİN HAFIZASI) + EXCEL MOTORU
     // =========================================================================
+    const FS_HANDLE_DB_NAME = 'emas_finans_folder_handles_v1';
+    let cachedBackupDirHandle = null;
+
+    function openFsHandleDb() {
+      return new Promise((resolve, reject) => {
+        if (typeof indexedDB === 'undefined') return reject(new Error('No IDB'));
+        const req = indexedDB.open(FS_HANDLE_DB_NAME, 1);
+        req.onupgradeneeded = (ev) => {
+          const db = ev.target.result;
+          if (!db.objectStoreNames.contains('handles')) db.createObjectStore('handles');
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function loadSavedBackupDirHandle() {
+      if (cachedBackupDirHandle) return cachedBackupDirHandle;
+      try {
+        const db = await openFsHandleDb();
+        return await new Promise((resolve) => {
+          const tx = db.transaction('handles', 'readonly');
+          const g = tx.objectStore('handles').get('backup_dir');
+          g.onsuccess = () => {
+            cachedBackupDirHandle = g.result || null;
+            resolve(cachedBackupDirHandle);
+          };
+          g.onerror = () => resolve(null);
+        });
+      } catch (e) {
+        return null;
+      }
+    }
+
+    async function saveBackupDirHandle(dirHandle) {
+      cachedBackupDirHandle = dirHandle;
+      try {
+        const db = await openFsHandleDb();
+        await new Promise((resolve) => {
+          const tx = db.transaction('handles', 'readwrite');
+          tx.objectStore('handles').put(dirHandle, 'backup_dir');
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(false);
+        });
+      } catch (e) {}
+      refreshPinnedFolderBadgeUI();
+    }
+
+    async function refreshPinnedFolderBadgeUI() {
+      const badge = document.getElementById('stgSelectedFolderBadge');
+      if (!badge) return;
+      const h = await loadSavedBackupDirHandle();
+      const askEveryTime = state.settings?.askFolderOnSave !== false;
+      if (h && h.name) {
+        badge.textContent = askEveryTime
+          ? `📁 Başlangıç Klasörü: ${h.name} (Sorarak Kaydeder)`
+          : `⚡ Sabit Klasör: ${h.name} (Doğrudan Kaydeder)`;
+      } else {
+        badge.textContent = askEveryTime
+          ? '📁 Klasör Seçme (Farklı Kaydet) Penceresi Aktif'
+          : '📥 Varsayılan Tarayıcı İndirme Klasörü';
+      }
+    }
+    window.refreshPinnedFolderBadgeUI = refreshPinnedFolderBadgeUI;
+
+    function triggerFallbackDownload(blob, fileName, successPrefix) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+      showToast(`${successPrefix} (${fileName}) indirildi.`);
+    }
+
+    async function saveBlobToChosenFolder(blob, fileName, pickerConfig) {
+      const askDialog = state.settings?.askFolderOnSave !== false;
+      const dirHandle = await loadSavedBackupDirHandle();
+
+      // 1. Eğer kullanıcı sabit klasör seçtiyse ve "Her seferinde sor" kutusunu kapattıysa doğrudan o klasöre yaz!
+      if (!askDialog && dirHandle && typeof dirHandle.getFileHandle === 'function') {
+        try {
+          if (typeof dirHandle.queryPermission === 'function') {
+            let perm = await dirHandle.queryPermission({ mode: 'readwrite' });
+            if (perm !== 'granted' && typeof dirHandle.requestPermission === 'function') {
+              perm = await dirHandle.requestPermission({ mode: 'readwrite' });
+            }
+            if (perm === 'granted') {
+              const fh = await dirHandle.getFileHandle(fileName, { create: true });
+              const writable = await fh.createWritable();
+              await writable.write(blob);
+              await writable.close();
+              showToast(`✅ "${fileName}" doğrudan "${dirHandle.name}" klasörüne kaydedildi!`);
+              return;
+            }
+          }
+        } catch (err) {
+          if (err && err.name === 'AbortError') {
+            showToast('Kaydetme işlemi iptal edildi.');
+            return;
+          }
+        }
+      }
+
+      // 2. Masaüstü Chrome / Edge "Farklı Kaydet" (Klasör Seçme) Penceresi
+      if (askDialog && typeof window.showSaveFilePicker === 'function') {
+        try {
+          const opts = {
+            id: 'emas_finans_export_folder',
+            suggestedName: fileName,
+            types: pickerConfig.types
+          };
+          if (dirHandle) opts.startIn = dirHandle;
+          else opts.startIn = 'desktop';
+
+          const fileHandle = await window.showSaveFilePicker(opts);
+          const writable = await fileHandle.createWritable();
+          await writable.write(blob);
+          await writable.close();
+          showToast(`✅ "${fileHandle.name || fileName}" seçtiğiniz klasöre kaydedildi!`);
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') {
+            showToast('Klasör seçimi iptal edildi, dosya kaydedilmedi.');
+            return;
+          }
+          // SecurityError (örn. önizleme penceresi) veya desteklenmeyen ortam -> standart indirmeye düş
+        }
+      }
+
+      // 3. Mobil / Safari veya klasik indirme yedeği
+      triggerFallbackDownload(blob, fileName, pickerConfig.label || '💾 Dosya');
+    }
+    window.saveBlobToChosenFolder = saveBlobToChosenFolder;
+
     function exportSheetsToXlsx(fileBaseName, sheetsSpec) {
       const dateStr = new Date().toISOString().slice(0, 10);
       if (typeof XLSX !== 'undefined' && XLSX.utils) {
@@ -4674,8 +5082,16 @@
           ws['!cols'] = colWidths;
           XLSX.utils.book_append_sheet(wb, ws, safeName);
         });
-        XLSX.writeFile(wb, `${fileBaseName}_${dateStr}.xlsx`);
-        showToast(`📊 ${fileBaseName}_${dateStr}.xlsx başarıyla indirildi.`);
+        const fullXlsxName = `${fileBaseName}_${dateStr}.xlsx`;
+        const wbArray = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
+        const xlsxBlob = new Blob([wbArray], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+        saveBlobToChosenFolder(xlsxBlob, fullXlsxName, {
+          label: '📊 Excel Raporu',
+          types: [{
+            description: 'Microsoft Excel Çalışma Kitabı (.xlsx)',
+            accept: { 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': ['.xlsx'] }
+          }]
+        });
         return;
       }
       // Çevrimdışı CSV yedeği
@@ -4683,16 +5099,15 @@
       const allRows = [first.headers, ...(first.rows || [])];
       const csv = '\uFEFF' + allRows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(';')).join('\n');
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `${fileBaseName}_${dateStr}.csv`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('Tablo dışa aktarıldı.');
+      const fullCsvName = `${fileBaseName}_${dateStr}.csv`;
+      saveBlobToChosenFolder(blob, fullCsvName, {
+        label: '📊 CSV Raporu',
+        types: [{
+          description: 'CSV Tablo Dosyası (.csv)',
+          accept: { 'text/csv': ['.csv'] }
+        }]
+      });
     }
-
-    // =========================================================================
     // KREDİ KARTI PDF EKSTRE ARŞİV MOTORU (IndexedDB + PDF.js Metin Okuma)
     // =========================================================================
     const PDF_IDB_NAME = 'emas_finans_card_pdfs_v1';
@@ -4824,6 +5239,12 @@
       companyCards: JSON.parse(JSON.stringify(DEFAULT_COMPANY_CARDS)),
       cardTransactions: [],
       bankLoans: [],
+      bankFeeEntries: [],
+      kmhAccounts: [
+        { id: 'KMH_MAIN_1', bankName: 'VakıfBank Ticari Hesap', limit: 0, note: 'Ana Şirket Hesabı -KMH Limiti' }
+      ],
+      kmhUsageLogs: [],
+      activeKmhFilterId: 'ALL',
       settings: JSON.parse(JSON.stringify(DEFAULT_SETTINGS)),
       undoHistory: []
     };
@@ -4905,6 +5326,12 @@
       p.companyCards.forEach(cc => { if (!Array.isArray(cc.statements)) cc.statements = []; });
       if (!Array.isArray(p.cardTransactions)) p.cardTransactions = [];
       if (!Array.isArray(p.bankLoans)) p.bankLoans = [];
+      if (!Array.isArray(p.bankFeeEntries)) p.bankFeeEntries = [];
+      if (!Array.isArray(p.kmhAccounts) || p.kmhAccounts.length === 0) {
+        p.kmhAccounts = [{ id: 'KMH_MAIN_1', bankName: 'VakıfBank Ticari Hesap', limit: 0, note: 'Ana Şirket Hesabı -KMH Limiti' }];
+      }
+      if (!Array.isArray(p.kmhUsageLogs)) p.kmhUsageLogs = [];
+      if (!p.activeKmhFilterId) p.activeKmhFilterId = 'ALL';
       p.settings = { ...JSON.parse(JSON.stringify(DEFAULT_SETTINGS)), ...(p.settings || {}) };
       if (!Array.isArray(p.settings.tabOrder) || p.settings.tabOrder.length === 0) {
         p.settings.tabOrder = [...ALL_MAIN_TAB_KEYS];
@@ -7358,6 +7785,9 @@
     }
 
     function renderCommissionsSection() {
+      if (typeof window.renderBankFeesSubSection === 'function') {
+        window.renderBankFeesSubSection();
+      }
       const tbody = document.getElementById('commissionEntriesBody');
       const chGrid = document.getElementById('channelSummaryGrid');
       if (!tbody || !chGrid) return;
@@ -7524,6 +7954,10 @@
             <td class="py-2 px-3 text-right font-semibold text-emerald-400">${r.pay > 0 ? '-' + fmt(r.pay) : '-'}</td>
           </tr>
         `).join('');
+      }
+
+      if (typeof window.renderKmhSubSection === 'function') {
+        window.renderKmhSubSection();
       }
 
       // Banka Kredileri ve Taksit Ödeme Planları
@@ -10833,8 +11267,52 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
           rows: st.txs.map(t => [t.date, t.txType, t.desc || '', t.source || '', Number(t.amount) || 0])
         }]);
       });
-      document.getElementById('btnExportCommissionsXlsx').addEventListener('click', () => exportSheetsToXlsx('EMAS_POS_ve_Platform_Komisyon', [buildCommissionsSheet()]));
-      document.getElementById('btnExportCardsLoansXlsx').addEventListener('click', () => exportSheetsToXlsx('EMAS_Sirket_Kartlari_ve_Krediler', [buildCompanyCardsListSheet(), buildCardsAndLoansSheet()]));
+      function buildBankFeesSheet() {
+        const typeNames = {
+          EFT_HAVALE: 'EFT / Havale / FAST Masrafı',
+          KMH_FAIZ: 'KMH (Eksi Hesap) Faizi & BSMV',
+          CEK_YAPRAK: 'Çek Karnesi / Yaprak Bedeli',
+          POS_AIDAT: 'POS Bakım / Hizmet / Aidat',
+          BSMV_KOMISYON: 'BSMV / Hesap İşletim / Diğer'
+        };
+        return {
+          name: 'Manuel_Banka_Masraflari',
+          headers: ['Tarih', 'Banka Adı', 'Masraf / Kesinti Türü', 'Açıklama', 'Yansıma Şekli', 'Tutar (TL)'],
+          rows: (state.bankFeeEntries || []).map(bf => [
+            bf.date,
+            bf.bankName || '',
+            typeNames[bf.feeType] || bf.feeType || '',
+            bf.desc || '',
+            bf.impact === 'BANK_AND_PNL' ? 'Banka Kasası + P&L' : (bf.impact === 'PNL_ONLY' ? 'Sadece P&L' : 'Sadece Bilgi'),
+            Number(bf.amount) || 0
+          ])
+        };
+      }
+
+      function buildKmhSheets() {
+        const accSheet = {
+          name: 'KMH_Hesap_Limitleri_Bilgi',
+          headers: ['Banka / KMH Hesap Adı', 'Tanımlı -KMH Limiti (TL)', 'Şu An Aktif Kullanılan (TL)', 'Kalan Boş KMH (TL)', 'Toplam Kullanım Kaydı', 'Toplam KMH Kullanılan Gün', 'Not'],
+          rows: (state.kmhAccounts || []).map(acc => {
+            const st = window.getKmhAccountStats ? window.getKmhAccountStats(acc) : { activeUsed: 0, remaining: Number(acc.limit) || 0, logCount: 0, totalDays: 0 };
+            return [acc.bankName, Number(acc.limit) || 0, st.activeUsed, st.remaining, st.logCount, st.totalDays, acc.note || ''];
+          })
+        };
+        const logSheet = {
+          name: 'KMH_Gun_ve_Tutar_Dokumu',
+          headers: ['Banka / KMH Hesabı', 'Başlangıç Tarihi', 'Kapanış Tarihi', 'Kullanılan Gün Sayısı', 'Kullanılan KMH Tutarı (TL)', 'Durum', 'Not / Açıklama'],
+          rows: (state.kmhUsageLogs || []).map(lg => {
+            const acc = (state.kmhAccounts || []).find(a => a.id === lg.accountId);
+            const effDays = window.computeEffectiveKmhDays ? window.computeEffectiveKmhDays(lg) : (Number(lg.days) || 1);
+            return [acc ? acc.bankName : lg.accountId, lg.startDate || '', lg.endDate || (lg.status === 'AKTIF' ? 'Halen Açık' : ''), effDays, Number(lg.amount) || 0, lg.status === 'AKTIF' ? 'Açık (Kullanımda)' : 'Kapandı', lg.note || ''];
+          })
+        };
+        return [accSheet, logSheet];
+      }
+
+      document.getElementById('btnExportCommissionsXlsx').addEventListener('click', () => exportSheetsToXlsx('EMAS_POS_ve_Banka_Masraflari', [buildCommissionsSheet(), buildBankFeesSheet()]));
+      document.getElementById('btnExportCardsLoansXlsx').addEventListener('click', () => exportSheetsToXlsx('EMAS_Kartlar_KMH_ve_Krediler', [buildCompanyCardsListSheet(), ...buildKmhSheets(), buildCardsAndLoansSheet()]));
+      document.getElementById('btnExportKmhXlsx')?.addEventListener('click', () => exportSheetsToXlsx('EMAS_KMH_Kullanim_Dokumu', buildKmhSheets()));
 
       // Üst Menü Ana Excel İndir Butonu (Tüm Modülleri Tek Çok-Sayfalı .XLSX Kitabında İndirir!)
       document.getElementById('btnExportCsv').addEventListener('click', () => {
@@ -10856,21 +11334,50 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
           buildTaxesSheet(),
           ...buildPersonnelSheets(),
           buildCommissionsSheet(),
+          buildBankFeesSheet(),
           buildCompanyCardsListSheet(),
+          ...buildKmhSheets(),
           buildCardsAndLoansSheet()
         ]);
       });
 
-      // JSON Yedek Al & Yükle
-      document.getElementById('btnBackupJson').addEventListener('click', () => {
+      // JSON Yedek Al (Klasör Seçerek Farklı Kaydet) & Sabit Yedek Klasörü Seçimi
+      document.getElementById('btnBackupJson').addEventListener('click', async () => {
+        const fileName = `EMAS_TemaWorld_Yedek_${new Date().toISOString().slice(0,10)}.json`;
         const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `EMAS_TemaWorld_Yedek_${new Date().toISOString().slice(0,10)}.json`;
-        a.click();
-        URL.revokeObjectURL(url);
-        showToast('Yedek dosyası indirildi.');
+        await saveBlobToChosenFolder(blob, fileName, {
+          label: '💾 JSON Yedek Dosyası',
+          types: [{
+            description: 'EMAS Finans JSON Yedek Dosyası (.json)',
+            accept: { 'application/json': ['.json'] }
+          }]
+        });
+      });
+
+      document.getElementById('btnPickBackupFolder')?.addEventListener('click', async () => {
+        if (typeof window.showDirectoryPicker !== 'function') {
+          showToast('ℹ️ Bu tarayıcı sabit klasör seçmeyi desteklemiyor; Yedek Al tuşu doğrudan dosya kaydetme penceresiyle çalışır.');
+          return;
+        }
+        try {
+          const dirHandle = await window.showDirectoryPicker({
+            id: 'emas_finans_export_folder',
+            mode: 'readwrite',
+            startIn: 'desktop'
+          });
+          await saveBackupDirHandle(dirHandle);
+          showToast(`📁 Varsayılan yedekleme klasörü "${dirHandle.name}" olarak belirlendi!`);
+        } catch (err) {
+          if (err && err.name !== 'AbortError') {
+            showToast('ℹ️ Klasör seçme penceresi yalnız gerçek masaüstü tarayıcı sekmesinde (GitHub adresinizde) açılır.');
+          }
+        }
+      });
+
+      document.getElementById('stgAskFolderOnSave')?.addEventListener('change', (e) => {
+        if (!state.settings) state.settings = JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
+        state.settings.askFolderOnSave = e.target.checked;
+        refreshPinnedFolderBadgeUI();
       });
 
       document.getElementById('inputRestoreJson').addEventListener('change', (e) => {
@@ -10901,7 +11408,7 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
         'kasaEntries', 'invoices', 'onurChecks', 'companyChecks', 'partnerAdjustments',
         'pnlEntries', 'obligations', 'expenseCodes', 'expenseEntries', 'taxEntries',
         'employees', 'employeeTransactions', 'salesChannels', 'commissionEntries',
-        'companyCards', 'cardTransactions', 'bankLoans'
+        'companyCards', 'cardTransactions', 'bankLoans', 'bankFeeEntries', 'kmhAccounts', 'kmhUsageLogs'
       ];
 
       function recordUndoSnapshot(label) {
@@ -11501,6 +12008,9 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
 
         // Panel 7: Vade Uyarıları & Geri Alma
         document.getElementById('stgAlertsEnabled').checked = stg.alertsEnabled !== false;
+        const askFldEl = document.getElementById('stgAskFolderOnSave');
+        if (askFldEl) askFldEl.checked = stg.askFolderOnSave !== false;
+        if (typeof window.refreshPinnedFolderBadgeUI === 'function') window.refreshPinnedFolderBadgeUI();
         document.getElementById('stgAlertCheckDays').value = stg.alertCheckDays ?? 5;
         document.getElementById('stgAlertTaxCardDays').value = stg.alertTaxCardDays ?? 3;
         renderSettingsUndoList();
@@ -11590,6 +12100,9 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
 
         // Panel 7
         stg.alertsEnabled = document.getElementById('stgAlertsEnabled').checked;
+        if (document.getElementById('stgAskFolderOnSave')) {
+          stg.askFolderOnSave = document.getElementById('stgAskFolderOnSave').checked;
+        }
         stg.alertCheckDays = Math.max(0, parseInt(document.getElementById('stgAlertCheckDays').value, 10) || 0);
         stg.alertTaxCardDays = Math.max(0, parseInt(document.getElementById('stgAlertTaxCardDays').value, 10) || 0);
 
@@ -12072,6 +12585,477 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
 
       syncOneOffVendorFields();
       populateOpenInvoiceDropdowns();
+
+      // =======================================================================
+      // v10 MANUEL BANKA MASRAFLARI (POS SEKMESİ) & BİLGİ AMAÇLI -KMH TAKİBİ
+      // =======================================================================
+      const BANK_FEE_TYPE_LABELS = {
+        'EFT_HAVALE': '💸 EFT / Havale / FAST Ücreti',
+        'KMH_FAIZ': '📉 KMH Faizi & BSMV',
+        'CEK_YAPRAK': '📒 Çek Karnesi / Yaprak Bedeli',
+        'POS_AIDAT': '💳 POS Bakım / Aidat / Hizmet',
+        'BSMV_KOMISYON': '🏛️ BSMV / Hesap İşletim / Kesinti'
+      };
+
+      const todayIsoV10 = document.getElementById('kdDate')?.value || new Date().toISOString().slice(0, 10);
+      if (document.getElementById('bfDate')) document.getElementById('bfDate').value = todayIsoV10;
+      if (document.getElementById('kuStartDate')) document.getElementById('kuStartDate').value = todayIsoV10;
+
+      function renderBankFeesSubSection() {
+        const tbody = document.getElementById('bankFeeEntriesBody');
+        const filterSel = document.getElementById('bfFilterBank');
+        const kpiVal = document.getElementById('commBankFeesTotal');
+        const kpiSub = document.getElementById('commBankFeesSub');
+        if (!tbody) return;
+
+        const allPeriodFees = (state.bankFeeEntries || []).filter(bf => matchPeriod(bf.date));
+        const totalPeriodAmt = allPeriodFees.reduce((s, x) => s + (Number(x.amount) || 0), 0);
+        if (kpiVal) kpiVal.textContent = fmt(totalPeriodAmt);
+        if (kpiSub) kpiSub.textContent = `${allPeriodFees.length} Adet EFT/Faiz/BSMV Kaydı`;
+
+        if (filterSel) {
+          const prevBank = filterSel.value || 'ALL';
+          const uniqueBanks = Array.from(new Set((state.bankFeeEntries || []).map(x => x.bankName).filter(Boolean)));
+          filterSel.innerHTML = `<option value="ALL">Tüm Bankalar (${allPeriodFees.length})</option>` +
+            uniqueBanks.map(b => `<option value="${b.replace(/"/g, '&quot;')}">🏦 ${b}</option>`).join('');
+          if (prevBank === 'ALL' || uniqueBanks.includes(prevBank)) filterSel.value = prevBank;
+        }
+
+        const selBank = filterSel ? filterSel.value : 'ALL';
+        const filtered = allPeriodFees
+          .filter(bf => selBank === 'ALL' || bf.bankName === selBank)
+          .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+
+        if (filtered.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="7" class="py-6 text-center text-slate-400">Henüz kayıtlı manuel banka masrafı (EFT ücreti, KMH faizi, çek yaprak bedeli, BSMV) bulunmuyor (<strong>0,00 ₺</strong>). Soldaki <strong>💸 Manuel Banka Masrafı İşle</strong> penceresinden ekleyebilirsiniz.</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = filtered.map(bf => {
+          const impBadge = bf.impact === 'BANK_AND_PNL'
+            ? '<span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 text-[10px] font-semibold">🏦 Banka + P&amp;L</span>'
+            : bf.impact === 'PNL_ONLY'
+              ? '<span class="px-2 py-0.5 rounded bg-sky-500/15 text-sky-300 text-[10px] font-semibold">📑 Sadece P&amp;L</span>'
+              : '<span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[10px] font-semibold">ℹ️ Bilgi Amaçlı</span>';
+          return `
+            <tr class="hover:bg-slate-800/40">
+              <td class="py-2.5 px-3 text-slate-300 whitespace-nowrap">${bf.date}</td>
+              <td class="py-2.5 px-3 font-bold text-amber-300">${bf.bankName || '-'}</td>
+              <td class="py-2.5 px-3 font-semibold text-rose-300">${BANK_FEE_TYPE_LABELS[bf.feeType] || bf.feeType}</td>
+              <td class="py-2.5 px-3 text-slate-200">${bf.desc || '-'}</td>
+              <td class="py-2.5 px-3 text-center">${impBadge}</td>
+              <td class="py-2.5 px-3 text-right font-bold text-rose-400">-${fmt(bf.amount)}</td>
+              <td class="py-2.5 px-3 text-center no-print">
+                <button type="button" data-del-bankfee="${bf.id}" class="${state.editUnlocked ? 'text-rose-400 hover:text-rose-300' : 'text-slate-600'} px-1.5">✕</button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+      window.renderBankFeesSubSection = renderBankFeesSubSection;
+
+      document.getElementById('bfFilterBank')?.addEventListener('change', renderBankFeesSubSection);
+
+      document.getElementById('bankFeeForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const date = document.getElementById('bfDate').value;
+        const bankName = document.getElementById('bfBankName').value.trim() || 'VakıfBank';
+        const feeType = document.getElementById('bfFeeType').value;
+        const amount = parseFloat(document.getElementById('bfAmount').value) || 0;
+        const impact = document.getElementById('bfImpact').value;
+        const rawDesc = document.getElementById('bfDesc').value.trim();
+        const typeLabel = (BANK_FEE_TYPE_LABELS[feeType] || 'Banka Masrafı').replace(/^[^\s]+\s/, '');
+        const finalDesc = rawDesc || `${bankName} — ${typeLabel}`;
+
+        let linkedPnlId = '';
+        let linkedKasaId = '';
+
+        if (impact === 'BANK_AND_PNL' || impact === 'PNL_ONLY') {
+          linkedPnlId = 'PT_BFEE_' + Date.now();
+          state.pnlEntries.push({
+            id: linkedPnlId,
+            type: 'EXPENSE',
+            date,
+            group: 'COMMISSIONS',
+            amount,
+            vatRate: 0,
+            desc: `[${bankName} • ${typeLabel}] ${rawDesc || ''}`.trim()
+          });
+        }
+
+        if (impact === 'BANK_AND_PNL') {
+          linkedKasaId = recordUnifiedPayment({
+            date,
+            direction: 'OUT',
+            source: 'COMPANY_BANK',
+            amount,
+            contractorId: '',
+            taxStatus: 'KDVLI',
+            desc: `[${bankName} • ${typeLabel}] ${rawDesc || ''}`.trim()
+          });
+        }
+
+        state.bankFeeEntries.push({
+          id: 'BFEE_' + Date.now(),
+          date,
+          bankName,
+          feeType,
+          amount,
+          impact,
+          desc: finalDesc,
+          linkedPnlId,
+          linkedKasaId
+        });
+
+        document.getElementById('bfAmount').value = '';
+        document.getElementById('bfDesc').value = '';
+        saveState();
+        renderAll();
+        showToast(`💸 ${bankName} — ${typeLabel} (${fmt(amount)}) kaydedildi.`);
+      });
+
+      document.getElementById('btnJumpToKmhFromComm')?.addEventListener('click', () => {
+        switchTab('cardsloans');
+        document.getElementById('kmhTrackingSectionBox')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      // =======================================================================
+      // BİLGİ AMAÇLI -KMH LİMİT TANIMLAMA & GÜN / TUTAR KULLANIM TAKİBİ
+      // =======================================================================
+      function computeEffectiveKmhDays(logItem) {
+        if (logItem.startDate && logItem.endDate) {
+          const sMs = new Date(logItem.startDate + 'T00:00:00').getTime();
+          const eMs = new Date(logItem.endDate + 'T00:00:00').getTime();
+          if (eMs >= sMs) {
+            return Math.max(1, Math.round((eMs - sMs) / 86400000));
+          }
+        }
+        if (logItem.status === 'AKTIF' && logItem.startDate && !logItem.endDate) {
+          const sMs = new Date(logItem.startDate + 'T00:00:00').getTime();
+          const now = new Date();
+          const todayMs = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+          if (todayMs >= sMs) {
+            return Math.max(Number(logItem.days) || 1, Math.round((todayMs - sMs) / 86400000) || 1);
+          }
+        }
+        return Math.max(1, parseInt(logItem.days, 10) || 1);
+      }
+      window.computeEffectiveKmhDays = computeEffectiveKmhDays;
+
+      function getKmhAccountStats(acc) {
+        const lim = Number(acc.limit) || 0;
+        const logs = (state.kmhUsageLogs || []).filter(l => l.accountId === acc.id);
+        let activeUsed = 0;
+        let totalDays = 0;
+        let maxUsed = 0;
+        logs.forEach(l => {
+          const amt = Number(l.amount) || 0;
+          const d = computeEffectiveKmhDays(l);
+          totalDays += d;
+          if (amt > maxUsed) maxUsed = amt;
+          if (l.status === 'AKTIF') activeUsed += amt;
+        });
+        return {
+          limit: lim,
+          activeUsed,
+          remaining: lim > 0 ? Math.max(0, lim - activeUsed) : 0,
+          logCount: logs.length,
+          totalDays,
+          maxUsed,
+          logs
+        };
+      }
+      window.getKmhAccountStats = getKmhAccountStats;
+
+      function syncKmhUsageAccountSelect() {
+        const sel = document.getElementById('kuAccountId');
+        if (!sel) return;
+        const prev = sel.value;
+        const accs = state.kmhAccounts || [];
+        sel.innerHTML = accs.map(a =>
+          `<option value="${a.id}">🏦 ${a.bankName} (Limit: ${fmt(a.limit || 0)})</option>`
+        ).join('');
+        if (prev && accs.some(a => a.id === prev)) sel.value = prev;
+      }
+
+      function autoCalcKmhFormDays() {
+        const sVal = document.getElementById('kuStartDate')?.value;
+        const eVal = document.getElementById('kuEndDate')?.value;
+        const dInp = document.getElementById('kuDays');
+        const stSel = document.getElementById('kuStatus');
+        if (sVal && eVal && dInp) {
+          const sMs = new Date(sVal + 'T00:00:00').getTime();
+          const eMs = new Date(eVal + 'T00:00:00').getTime();
+          if (eMs >= sMs) {
+            dInp.value = Math.max(1, Math.round((eMs - sMs) / 86400000));
+            if (stSel) stSel.value = 'KAPANDI';
+          }
+        }
+      }
+      document.getElementById('kuStartDate')?.addEventListener('change', autoCalcKmhFormDays);
+      document.getElementById('kuEndDate')?.addEventListener('change', autoCalcKmhFormDays);
+
+      function renderKmhSubSection() {
+        syncKmhUsageAccountSelect();
+        const accBody = document.getElementById('kmhAccountsTableBody');
+        const logBody = document.getElementById('kmhUsageLogsTableBody');
+        const detHead = document.getElementById('kmhDetailHeading');
+        const detSub = document.getElementById('kmhDetailSummaryLine');
+        const showAllBtn = document.getElementById('btnShowAllKmhLogs');
+        if (!accBody || !logBody) return;
+
+        const accs = state.kmhAccounts || [];
+        const activeFilter = state.activeKmhFilterId || 'ALL';
+
+        accBody.innerHTML = accs.map(acc => {
+          const st = getKmhAccountStats(acc);
+          const isSelected = activeFilter === acc.id;
+          return `
+            <tr class="${isSelected ? 'bg-teal-950/25' : 'hover:bg-slate-800/40'}">
+              <td class="py-3 px-3">
+                <div class="font-bold text-white">🏦 ${acc.bankName}</div>
+                ${acc.note ? `<div class="text-[10px] text-slate-400">${acc.note}</div>` : ''}
+              </td>
+              <td class="py-3 px-3 text-right font-bold text-teal-300">${st.limit > 0 ? fmt(st.limit) : '<span class="text-slate-500 font-normal">Limit Tanımlanmadı</span>'}</td>
+              <td class="py-3 px-3 text-right font-bold ${st.activeUsed > 0 ? 'text-rose-400' : 'text-slate-400'}">${st.activeUsed > 0 ? '-' + fmt(st.activeUsed) : '0,00 ₺'}</td>
+              <td class="py-3 px-3 text-right font-semibold ${st.limit > 0 ? 'text-emerald-300' : 'text-slate-500'}">${st.limit > 0 ? fmt(st.remaining) : '-'}</td>
+              <td class="py-3 px-3 text-center">
+                <span class="px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 font-bold text-[11px]">${st.totalDays} Gün • ${st.logCount} Kullanım</span>
+              </td>
+              <td class="py-3 px-3 text-center no-print whitespace-nowrap space-x-1">
+                <button type="button" data-filter-kmh-acc="${acc.id}" class="px-2.5 py-1 rounded-lg ${isSelected ? 'bg-teal-500 text-slate-950' : 'bg-teal-500/20 hover:bg-teal-500/35 text-teal-200 border border-teal-500/35'} font-bold text-[11px]">🔍 Detay</button>
+                <button type="button" data-edit-kmh-acc="${acc.id}" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 font-semibold text-[11px]">✏️ Limit Düzenle</button>
+                ${accs.length > 1 ? `<button type="button" data-del-kmh-acc="${acc.id}" class="${state.editUnlocked && st.logCount === 0 ? 'text-rose-400 hover:text-rose-300' : 'text-slate-600'} px-1.5">✕</button>` : ''}
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        const selAcc = activeFilter !== 'ALL' ? accs.find(a => a.id === activeFilter) : null;
+        if (showAllBtn) showAllBtn.classList.toggle('hidden', !selAcc);
+        const logs = (state.kmhUsageLogs || [])
+          .filter(l => !selAcc || l.accountId === selAcc.id)
+          .sort((a, b) => (b.startDate || '').localeCompare(a.startDate || ''));
+
+        const sumDays = logs.reduce((s, l) => s + computeEffectiveKmhDays(l), 0);
+        const maxAmt = logs.reduce((m, l) => Math.max(m, Number(l.amount) || 0), 0);
+
+        if (detHead) {
+          detHead.textContent = selAcc
+            ? `📋 ${selAcc.bankName} — KMH Gün & Tutar Kullanım Detayı`
+            : '📋 Tüm KMH Hesapları — Gün & Tutar Kullanım Detayı';
+        }
+        if (detSub) {
+          detSub.textContent = logs.length > 0
+            ? `Toplam ${logs.length} kez KMH kullanıldı • Toplam KMH'de Kalınan Süre: ${sumDays} Gün • En Yüksek Kullanım: ${fmt(maxAmt)}`
+            : 'Henüz kayıtlı KMH kullanım detayı yok (Bilgi amaçlıdır, kasa bakiyesini etkilemez).';
+        }
+
+        if (logs.length === 0) {
+          logBody.innerHTML = `<tr><td colspan="7" class="py-6 text-center text-slate-400">Bu görünümde henüz KMH kullanım kaydı girilmedi. Soldaki <strong>⏱️ KMH Kullanımı Gir (Gün &amp; Tutar)</strong> penceresinden kaç gün ve kaç para kullandığınızı not edebilirsiniz.</td></tr>`;
+          return;
+        }
+
+        logBody.innerHTML = logs.map(lg => {
+          const acc = accs.find(a => a.id === lg.accountId);
+          const effDays = computeEffectiveKmhDays(lg);
+          const dateRange = lg.endDate
+            ? `${lg.startDate} → ${lg.endDate}`
+            : `${lg.startDate} → <span class="text-amber-300">Devam Ediyor</span>`;
+          return `
+            <tr class="hover:bg-slate-800/40">
+              <td class="py-2.5 px-3 font-semibold text-teal-300">${acc ? acc.bankName : '-'}</td>
+              <td class="py-2.5 px-3 text-slate-300 whitespace-nowrap">${dateRange}</td>
+              <td class="py-2.5 px-3 text-center">
+                <span class="px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-bold">${effDays} Gün</span>
+              </td>
+              <td class="py-2.5 px-3 text-right font-bold text-white">${fmt(lg.amount)}</td>
+              <td class="py-2.5 px-3 text-slate-300">${lg.note || '-'}</td>
+              <td class="py-2.5 px-3 text-center">
+                ${lg.status === 'AKTIF'
+                  ? `<button type="button" data-close-kmh-log="${lg.id}" class="px-2.5 py-1 rounded bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-[10px]" title="KMH kullanımını bugün itibarıyla kapandı işaretle">⏳ Açık (Kapat)</button>`
+                  : '<span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 text-[10px] font-bold">✅ Kapandı</span>'}
+              </td>
+              <td class="py-2.5 px-3 text-center no-print">
+                <button type="button" data-del-kmh-log="${lg.id}" class="${state.editUnlocked ? 'text-rose-400 hover:text-rose-300' : 'text-slate-600'} px-1.5">✕</button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+      window.renderKmhSubSection = renderKmhSubSection;
+
+      function resetKmhAccForm() {
+        document.getElementById('kmhEditId').value = '';
+        document.getElementById('kmhBankName').value = '';
+        document.getElementById('kmhLimitInput').value = '';
+        document.getElementById('kmhNoteInput').value = '';
+        document.getElementById('kmhAccFormHeading').textContent = '🏦 Hesaba -KMH Limiti Tanımla';
+        document.getElementById('btnSubmitKmhAcc').textContent = '💾 KMH Hesabını Kaydet';
+        document.getElementById('btnCancelKmhEdit').classList.add('hidden');
+      }
+      document.getElementById('btnCancelKmhEdit')?.addEventListener('click', resetKmhAccForm);
+
+      document.getElementById('kmhAccountForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const editId = document.getElementById('kmhEditId').value;
+        const bankName = document.getElementById('kmhBankName').value.trim();
+        const limit = Math.max(0, parseFloat(document.getElementById('kmhLimitInput').value) || 0);
+        const note = document.getElementById('kmhNoteInput').value.trim();
+        if (!bankName) return;
+
+        if (editId) {
+          const existing = (state.kmhAccounts || []).find(a => a.id === editId);
+          if (existing) {
+            existing.bankName = bankName;
+            existing.limit = limit;
+            existing.note = note;
+          }
+          resetKmhAccForm();
+          saveState();
+          renderAll();
+          showToast(`🏦 ${bankName} -KMH limiti (${fmt(limit)}) güncellendi.`);
+        } else {
+          const newId = 'KMH_' + Date.now();
+          state.kmhAccounts.push({ id: newId, bankName, limit, note });
+          resetKmhAccForm();
+          saveState();
+          renderAll();
+          showToast(`🏦 ${bankName} için ${fmt(limit)} -KMH limiti tanımlandı.`);
+        }
+      });
+
+      document.getElementById('kmhUsageForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const accountId = document.getElementById('kuAccountId').value;
+        const amount = parseFloat(document.getElementById('kuAmount').value) || 0;
+        const startDate = document.getElementById('kuStartDate').value;
+        const endDate = document.getElementById('kuEndDate').value || '';
+        const days = Math.max(1, parseInt(document.getElementById('kuDays').value, 10) || 1);
+        const status = document.getElementById('kuStatus').value;
+        const note = document.getElementById('kuNote').value.trim();
+
+        state.kmhUsageLogs.push({
+          id: 'KLOG_' + Date.now(),
+          accountId,
+          amount,
+          startDate,
+          endDate: status === 'KAPANDI' ? (endDate || startDate) : endDate,
+          days,
+          status,
+          note
+        });
+        document.getElementById('kuAmount').value = '';
+        document.getElementById('kuNote').value = '';
+        saveState();
+        renderAll();
+        showToast('⏱️ KMH gün ve tutar kullanımı bilgi amaçlı kaydedildi (Kasa bakiyesi etkilenmedi).');
+      });
+
+      document.getElementById('btnShowAllKmhLogs')?.addEventListener('click', () => {
+        state.activeKmhFilterId = 'ALL';
+        renderKmhSubSection();
+      });
+
+      document.body.addEventListener('click', (e) => {
+        const delBfBtn = e.target.closest('[data-del-bankfee]');
+        if (delBfBtn) {
+          if (!requireUnlock('Banka masraf kaydını silmek')) return;
+          const bfid = delBfBtn.getAttribute('data-del-bankfee');
+          const bf = (state.bankFeeEntries || []).find(x => x.id === bfid);
+          if (bf) {
+            recordUndoSnapshot(`Banka Masrafı: ${bf.bankName} - ${fmt(bf.amount)}`);
+            if (bf.linkedPnlId) state.pnlEntries = state.pnlEntries.filter(p => p.id !== bf.linkedPnlId);
+            if (bf.linkedKasaId) state.kasaEntries = state.kasaEntries.filter(k => k.id !== bf.linkedKasaId);
+            state.bankFeeEntries = state.bankFeeEntries.filter(x => x.id !== bfid);
+            saveState();
+            renderAll();
+            showToast('Banka masraf kaydı kaldırıldı.');
+          }
+          return;
+        }
+
+        const filtKmhBtn = e.target.closest('[data-filter-kmh-acc]');
+        if (filtKmhBtn) {
+          const aid = filtKmhBtn.getAttribute('data-filter-kmh-acc');
+          state.activeKmhFilterId = state.activeKmhFilterId === aid ? 'ALL' : aid;
+          renderKmhSubSection();
+          return;
+        }
+
+        const editKmhBtn = e.target.closest('[data-edit-kmh-acc]');
+        if (editKmhBtn) {
+          const aid = editKmhBtn.getAttribute('data-edit-kmh-acc');
+          const acc = (state.kmhAccounts || []).find(a => a.id === aid);
+          if (acc) {
+            setFoldPanelState('fold-kmh-acc', true);
+            document.getElementById('kmhEditId').value = acc.id;
+            document.getElementById('kmhBankName').value = acc.bankName || '';
+            document.getElementById('kmhLimitInput').value = acc.limit || 0;
+            document.getElementById('kmhNoteInput').value = acc.note || '';
+            document.getElementById('kmhAccFormHeading').textContent = `✏️ ${acc.bankName} -KMH Limitini Güncelle`;
+            document.getElementById('btnSubmitKmhAcc').textContent = '💾 Güncellemeyi Kaydet';
+            document.getElementById('btnCancelKmhEdit').classList.remove('hidden');
+            document.getElementById('fold-kmh-acc')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+          return;
+        }
+
+        const delKmhAccBtn = e.target.closest('[data-del-kmh-acc]');
+        if (delKmhAccBtn) {
+          if (!requireUnlock('KMH hesabını silmek')) return;
+          const aid = delKmhAccBtn.getAttribute('data-del-kmh-acc');
+          const hasLogs = (state.kmhUsageLogs || []).some(l => l.accountId === aid);
+          if (hasLogs) {
+            showToast('🛡️ Bu KMH hesabı üzerinde kullanım geçmişi kayıtları bulunuyor! Veri kaybını önlemek için hareket görmüş KMH kartı silinemez.');
+            return;
+          }
+          if ((state.kmhAccounts || []).length > 1) {
+            const acc = state.kmhAccounts.find(a => a.id === aid);
+            recordUndoSnapshot(`KMH Hesabı: ${acc ? acc.bankName : aid}`);
+            state.kmhAccounts = state.kmhAccounts.filter(a => a.id !== aid);
+            if (state.activeKmhFilterId === aid) state.activeKmhFilterId = 'ALL';
+            saveState();
+            renderAll();
+            showToast('Boş KMH hesabı kaldırıldı.');
+          }
+          return;
+        }
+
+        const closeKmhLogBtn = e.target.closest('[data-close-kmh-log]');
+        if (closeKmhLogBtn) {
+          const lid = closeKmhLogBtn.getAttribute('data-close-kmh-log');
+          const lg = (state.kmhUsageLogs || []).find(l => l.id === lid);
+          if (lg) {
+            const endIso = document.getElementById('kdDate')?.value || new Date().toISOString().slice(0, 10);
+            lg.endDate = endIso;
+            lg.days = computeEffectiveKmhDays({ ...lg, endDate: endIso, status: 'KAPANDI' });
+            lg.status = 'KAPANDI';
+            saveState();
+            renderAll();
+            showToast(`✅ KMH kullanımı ${lg.days} gün olarak kapatıldı.`);
+          }
+          return;
+        }
+
+        const delKmhLogBtn = e.target.closest('[data-del-kmh-log]');
+        if (delKmhLogBtn) {
+          if (!requireUnlock('KMH kullanım kaydını silmek')) return;
+          const lid = delKmhLogBtn.getAttribute('data-del-kmh-log');
+          const lg = (state.kmhUsageLogs || []).find(l => l.id === lid);
+          if (lg) {
+            recordUndoSnapshot(`KMH Kullanım Kaydı: ${fmt(lg.amount)} (${lg.days} Gün)`);
+            state.kmhUsageLogs = state.kmhUsageLogs.filter(l => l.id !== lid);
+            saveState();
+            renderAll();
+            showToast('KMH kullanım kaydı silindi.');
+          }
+          return;
+        }
+      });
+
+      renderBankFeesSubSection();
+      renderKmhSubSection();
     });
   </script>
   <script>
