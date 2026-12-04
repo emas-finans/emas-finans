@@ -57,6 +57,13 @@
       padding-top: 0.35rem;
       padding-bottom: 0.35rem;
     }
+    .mkt-no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .mkt-no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
   </style>
   <meta name="theme-color" content="#081226">
   <link rel="manifest" href="manifest.json">
@@ -69,7 +76,7 @@
 <body class="min-h-screen flex flex-col bg-[#081226]">
 
   <!-- Toast Bildirimi (Giriş ekranı dahil her katmanda görünür) -->
-  <div id="toastBox" class="fixed bottom-5 right-5 z-[80] hidden bg-slate-800 border border-amber-500/60 text-white px-4 py-3 rounded-xl shadow-2xl text-xs font-medium flex items-center gap-2">
+  <div id="toastBox" class="fixed bottom-14 right-5 z-[80] hidden bg-slate-800 border border-amber-500/60 text-white px-4 py-3 rounded-xl shadow-2xl text-xs font-medium flex items-center gap-2">
     <span id="toastMsg">İşlem kaydedildi.</span>
   </div>
 
@@ -477,7 +484,7 @@
               <p class="text-[11px] text-slate-400">Masaüstü ekranınıza en uygun yazı boyutunu seçin, sekmeleri istediğiniz sıraya dizin veya kullanmadıklarınızı gizleyin.</p>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
                 <label class="block font-bold text-teal-300">🔍 Yazı &amp; Tablo Ölçeği (Ekran Yoğunluğu)</label>
                 <select id="stgUiScale" class="w-full bg-slate-900 border border-teal-500/40 rounded-lg px-3 py-2 text-white font-semibold">
@@ -495,6 +502,15 @@
                   <option value="OPEN">Tüm Giriş Formları Açık Gelsin (Seri Veri Girişi)</option>
                 </select>
                 <p class="text-[11px] text-slate-400">Yoğun veri gireceğiniz günlerde açık, rapor incelerken kapalı tutabilirsiniz.</p>
+              </div>
+
+              <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
+                <label class="block font-bold text-emerald-300">📈 Alt Sabit Canlı Piyasa Bandı</label>
+                <select id="stgShowMarketBar" class="w-full bg-slate-900 border border-emerald-500/40 rounded-lg px-3 py-2 text-white font-semibold">
+                  <option value="SHOW">Alt Piyasa Bandı Açık Dursun (Varsayılan)</option>
+                  <option value="HIDE">Alt Piyasa Bandını Gizle</option>
+                </select>
+                <p class="text-[11px] text-slate-400">Döviz, altın (gram/ons/kg/çeyrek/cumhuriyet), BIST 100 ve BTC bandını yönetir.</p>
               </div>
 
               <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
@@ -1090,6 +1106,130 @@
           <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold">💾 Kaydı Güncelle</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MASRAF KODU HAREKETİ DÜZENLEME PENCERESİ (#editExpenseModal)          -->
+  <!-- ===================================================================== -->
+  <div id="editExpenseModal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="bg-slate-900 border border-teal-500/50 rounded-2xl max-w-3xl w-full p-6 space-y-4 shadow-2xl max-h-[92vh] overflow-y-auto custom-scrollbar">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <div>
+          <h3 class="text-base font-bold text-teal-300">✏️ Masraf Kodu Kaydını Düzenle (Kasa &amp; P&amp;L Senkronize)</h3>
+          <p class="text-xs text-slate-400">Yaptığınız değişiklik Masraf Kodları, Kasa Defteri ve Tek Sayfa P&amp;L tablosunda aynı anda güncellenir.</p>
+        </div>
+        <button id="btnCloseEditExpModal" type="button" class="text-slate-400 hover:text-white text-sm px-2">✕</button>
+      </div>
+      <form id="editExpenseForm" class="space-y-3.5 text-xs">
+        <input type="hidden" id="eemId" value="">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-teal-300 font-semibold mb-1">Masraf Kodu</label>
+            <select id="eemCodeId" required class="w-full bg-slate-950 border border-teal-500/40 rounded-lg px-3 py-2 text-white font-semibold"></select>
+          </div>
+          <div>
+            <label class="block text-slate-300 font-semibold mb-1">Tarih</label>
+            <input type="date" id="eemDate" required class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white">
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-emerald-300 font-semibold mb-1">P&amp;L Etkisi (Yansıyacağı Kalem)</label>
+            <select id="eemPnlGroup" class="w-full bg-slate-950 border border-emerald-500/40 rounded-lg px-3 py-2 text-white"></select>
+          </div>
+          <div>
+            <label class="block text-amber-300 font-semibold mb-1">Nereden Ödendi? (Kasa Defteri Yansıması)</label>
+            <select id="eemSource" class="w-full bg-slate-950 border border-amber-500/40 rounded-lg px-3 py-2 text-white font-semibold">
+              <option value="COMPANY_BANK">🏦 Şirket Banka / Nakit Kasası</option>
+              <option value="COMPANY_CARD">💳 Şirket Kredi Kartı</option>
+              <option value="ONUR_PERSONAL">👤 Onur Doğan (Şahsi Kart/Nakit +331)</option>
+              <option value="RUSTEM_PERSONAL">👤 Rüstem Çiftçi (Şahsi Kart/Nakit +331)</option>
+              <option value="KEREM_PERSONAL">👤 Kerem Karpuz (Şahsi Kart/Nakit +331)</option>
+              <option value="NONE_PNL_ONLY">📄 Sadece P&amp;L Tahakkuku (Kasadan Çıkmadı)</option>
+            </select>
+          </div>
+        </div>
+        <div id="eemCompanyCardWrap" class="hidden p-3 rounded-xl bg-purple-950/35 border border-purple-500/40">
+          <label class="block text-purple-300 font-semibold mb-1">💳 Hangi Şirket Kredi Kartından Çekildi?</label>
+          <select id="eemCompanyCardId" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white font-semibold"></select>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-white font-semibold mb-1">Tutar (₺)</label>
+            <input type="number" step="0.01" min="0.01" id="eemAmount" required class="w-full bg-slate-950 border border-teal-500/40 rounded-lg px-3 py-2 text-white font-bold text-sm">
+          </div>
+          <div>
+            <label class="block text-amber-300 font-semibold mb-1">KDV % (Manuel)</label>
+            <input type="number" step="0.01" min="0" max="100" list="vatRateSuggestionsList" id="eemVatRate" value="20" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white font-bold">
+          </div>
+          <div>
+            <label class="block text-purple-300 font-semibold mb-1">Tevkifat %</label>
+            <input type="number" step="0.01" min="0" max="100" id="eemTevkifatRate" value="0" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white">
+          </div>
+        </div>
+        <div>
+          <label class="block text-slate-300 font-semibold mb-1">Abone No / Fatura No / Masraf Açıklaması</label>
+          <input type="text" id="eemDesc" required class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white">
+        </div>
+        <div class="flex justify-end gap-2 pt-2 border-t border-slate-800">
+          <button type="button" id="btnCancelEditExpModal" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold">Vazgeç</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold">💾 Masraf Güncellemesini Kaydet</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- P&L KALEMİ İÇ DETAY & ALT MALİYET KIRILIMI PENCERESİ (#pnlDrilldownModal) -->
+  <!-- ===================================================================== -->
+  <div id="pnlDrilldownModal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 no-print">
+    <div class="bg-slate-900 border border-amber-500/50 rounded-2xl max-w-6xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 bg-slate-950/90 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3 shrink-0">
+        <div>
+          <h3 id="pdmTitle" class="text-base sm:text-lg font-bold text-amber-300">🔍 P&amp;L Kalemi Ayrıntılı Maliyet &amp; Gelir Dökümü</h3>
+          <p id="pdmSubtitle" class="text-xs text-slate-400 mt-0.5">Bu satırı oluşturan tüm fatura, masraf kodu, personel, vergi ve komisyon kalemlerinin detaylı açıklamaları</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" id="btnExportPnlDrillXlsx" class="px-3.5 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/35 text-emerald-300 border border-emerald-500/40 text-xs font-bold">📥 Bu Kalemi Excel (.xlsx) İndir</button>
+          <button type="button" id="btnClosePnlDrillModal" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold">✕ Kapat</button>
+        </div>
+      </div>
+
+      <div class="p-5 sm:p-6 overflow-y-auto space-y-5 text-xs custom-scrollbar flex-1">
+        <!-- Üst 3'lü Toplam Özeti -->
+        <div id="pdmTotalsBar" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+
+        <!-- Alt Başlık / Kaynak Bazlı Gruplanmış Kırılım (Örn: Davlumbaz/Baca vs Muhasebe vs Elektrik) -->
+        <div class="space-y-2">
+          <div class="font-bold text-sky-300">📊 Alt Başlık &amp; Maliyet Kaynağına Göre Toplam Dağılım</div>
+          <div id="pdmSubgroupsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
+        </div>
+
+        <!-- Satır Satır Tüm İşlemler ve Açıklamalar -->
+        <div class="bg-slate-950 border border-slate-800 rounded-2xl overflow-hidden">
+          <div class="px-4 py-3 border-b border-slate-800 flex items-center justify-between">
+            <span class="font-bold text-white">📋 Kalem İçindeki Tüm Hareketler ve Detaylı Açıklamaları</span>
+            <span id="pdmCountBadge" class="text-[11px] text-slate-400">0 Kayıt</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-slate-900 text-slate-400 border-b border-slate-800 uppercase text-[11px]">
+                  <th class="py-2.5 px-3">Tarih</th>
+                  <th class="py-2.5 px-3">Kaynak / Alt Kalem</th>
+                  <th class="py-2.5 px-3">Detaylı Açıklama</th>
+                  <th class="py-2.5 px-3 text-right">KDV Hariç Net</th>
+                  <th class="py-2.5 px-3 text-right">KDV</th>
+                  <th class="py-2.5 px-3 text-right">KDV Dahil Brüt</th>
+                  <th class="py-2.5 px-3 text-center">Git</th>
+                </tr>
+              </thead>
+              <tbody id="pdmRowsBody" class="divide-y divide-slate-800/60"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -1709,7 +1849,7 @@
     </div>
   </div>
 
-  <main class="flex-1 w-full max-w-none px-3 sm:px-5 lg:px-7 py-4 space-y-5">
+  <main id="appMainContentArea" class="flex-1 w-full max-w-none px-3 sm:px-5 lg:px-7 py-4 pb-16 space-y-5">
 
     <!-- AÇILIR/KAPANIR GENEL KULLANIM REHBERİ -->
     <section id="globalGuideBox" class="bg-gradient-to-r from-slate-900 via-slate-900 to-indigo-950/40 border border-indigo-500/40 rounded-2xl p-5 space-y-3 no-print">
@@ -1737,8 +1877,16 @@
       </div>
     </section>
 
-    <!-- ÜST 5'Lİ ÖZET KARTLARI (Her Sekmede Net Durumu Gösterir) -->
-    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+    <!-- ÜST 5'Lİ ÖZET KARTLARI (Varsayılan İnaktif/Kapalı Durur, Tıklayınca Aşağıya Açılır) -->
+    <section class="space-y-2.5">
+      <div id="topSummaryToggleBar" class="bg-slate-900/85 hover:bg-slate-800/80 border border-slate-800 hover:border-amber-500/40 rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 cursor-pointer transition select-none no-print">
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <span class="font-bold text-slate-200">📊 Genel Kasa, Ortak Cari &amp; Vadeli Çek Özet Kartları</span>
+          <span class="hidden sm:inline text-[11px] text-slate-400">• Şirket Banka Kasası, 331 Ortak Toplamları, Bekleyen Çekler ve Cari Borç Özeti</span>
+        </div>
+        <span id="topSummaryToggleBadge" class="px-3 py-1 rounded-xl bg-slate-800 text-amber-300 border border-amber-500/30 text-xs font-bold whitespace-nowrap">Özeti Aç ▾</span>
+      </div>
+      <div id="topSummaryCardsGrid" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
       <!-- 1. Şirket Banka Kasası -->
       <div class="bg-slate-900 border border-emerald-500/30 rounded-2xl p-4 flex flex-col justify-between print-card">
         <div>
@@ -1799,6 +1947,7 @@
         <div id="topVatCreditSub" class="mt-2 pt-2 border-t border-slate-800 text-[11px] text-emerald-400 font-medium">
           Faturalardan İndirilecek KDV: 0,00 ₺
         </div>
+      </div>
       </div>
     </section>
 
@@ -1975,7 +2124,9 @@
             <button data-kd-filter="COMPANY_BANK" class="kd-filter-btn px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 text-xs">🏦 Şirket Bankası</button>
             <button data-kd-filter="ONUR" class="kd-filter-btn px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 text-xs">👤 Onur Şahsi (Kart+Çek)</button>
             <button data-kd-filter="RUSTEM" class="kd-filter-btn px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 text-xs">👤 Rüstem Şahsi</button>
+            <button data-kd-filter="COMPANY_CARD" class="kd-filter-btn px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 text-xs">💳 Şirket Kartı</button>
             <button data-kd-filter="CHECKS" class="kd-filter-btn px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 text-xs">📝 Tüm Çekler</button>
+            <button data-kd-filter="EXPENSES" class="kd-filter-btn px-3 py-1.5 rounded-lg bg-slate-800 text-teal-300 text-xs">🏷️ Masraf Kodları</button>
             <button type="button" id="btnExportKasaXlsx" class="px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 font-bold text-xs">📥 Kasa Excel (.xlsx)</button>
           </div>
         </div>
@@ -2983,9 +3134,12 @@
         <!-- Sağ 2 Sütun: Tek Sayfa P&L Tablosu + Grafik -->
         <div class="lg:col-span-9 space-y-6" data-fold-peer="lg:col-span-9" data-fold-peer-expanded="lg:col-span-12">
           <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden print-card">
-            <div class="p-4 border-b border-slate-800">
-              <h2 class="text-base font-bold text-white print-text-dark">EMAS LOKANTA İŞLETMECİLİĞİ A.Ş. — WOKA TEMA WORLD AVM TEK SAYFA P&amp;L TABLOSU</h2>
-              <p class="text-xs text-slate-400">Kuruluş yatırım (CAPEX) harcamaları P&amp;L'i bozmaz; yalnızca işletme cirosu ve işletme giderleri yer alır.</p>
+            <div class="p-4 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="text-base font-bold text-white print-text-dark">EMAS LOKANTA İŞLETMECİLİĞİ A.Ş. — WOKA TEMA WORLD AVM TEK SAYFA P&amp;L TABLOSU</h2>
+                <p class="text-xs text-slate-400">Herhangi bir gelir veya gider satırının <strong>üzerine tıklayarak (veya çift tıklayarak)</strong> o kalemi oluşturan tüm alt masraf ve fatura detaylarını açabilirsiniz.</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-300 border border-amber-500/30 text-[11px] font-semibold no-print">🔍 Satıra Tıkla → İç Detayı Gör</span>
             </div>
             <div class="overflow-x-auto">
               <table class="w-full text-left border-collapse text-xs sm:text-sm">
@@ -3127,6 +3281,7 @@
                     <option value="COMPANY_CARD">💳 Şirket Kredi Kartı</option>
                     <option value="ONUR_PERSONAL">💳 Onur Doğan (Şahsi Kart/Nakit)</option>
                     <option value="RUSTEM_PERSONAL">💳 Rüstem Çiftçi (Şahsi Kart/Nakit)</option>
+                    <option value="KEREM_PERSONAL">💳 Kerem Karpuz (Şahsi Kart/Nakit)</option>
                     <option value="NONE_PNL_ONLY">📄 Sadece P&amp;L Tahakkuku (Kasadan Çıkmadı)</option>
                   </select>
                 </div>
@@ -3216,7 +3371,7 @@
                     <th class="py-3 px-3">P&amp;L Etkisi</th>
                     <th class="py-3 px-3 text-right">Net + KDV</th>
                     <th class="py-3 px-3 text-right">Toplam (₺)</th>
-                    <th class="py-3 px-3 text-center">Sil</th>
+                    <th class="py-3 px-3 text-center no-print">İşlem (🔓)</th>
                   </tr>
                 </thead>
                 <tbody id="expenseEntriesBody" class="divide-y divide-slate-800/60"></tbody>
@@ -3588,8 +3743,9 @@
             <input type="text" id="neIban" placeholder="TR..." class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white font-mono">
           </div>
           <div>
-            <label class="block text-purple-300 mb-1">Giydirilmiş Brüt (Tazminat Bazı ₺)</label>
-            <input type="number" step="0.01" min="0" id="neSeveranceBase" value="0" placeholder="Boşsa otomatik hesaplanır" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white">
+            <label class="block text-purple-300 font-semibold mb-1">⚖️ Kıdem Tazminatı Bazı (Otomatik)</label>
+            <div id="neAutoSevPreview" class="p-2 rounded-lg bg-purple-950/35 border border-purple-500/40 text-[11px] text-purple-200 font-semibold">Net maaş + yol + yemekten otomatik hesaplanır</div>
+            <input type="number" step="0.01" min="0" id="neSeveranceBase" value="0" title="0 bırakırsanız sistem net maaş, yol, yemek ve yasal tavandan otomatik hesaplar" placeholder="0 = Otomatik Hesapla" class="mt-1 w-full bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1 text-[11px] text-slate-400">
           </div>
           <div class="sm:col-span-3">
             <label class="block text-slate-400 mb-1">Özlük Notları (Hijyen Belgesi, Sağlık Raporu, İSG, Yıllık İzin, Beden vb.)</label>
@@ -3601,6 +3757,80 @@
         </form>
 
         <div id="personnelSubTabs" class="flex flex-wrap gap-1.5 pt-2 border-t border-slate-800"></div>
+      </div>
+
+      <!-- Resmi Tatil & Fazla Çalışma (Mesai) Giriş Penceresi (Tıklayınca Açılır) -->
+      <div class="fold-window bg-slate-900 border border-sky-500/40 rounded-2xl overflow-hidden shadow-lg no-print" data-fold-card="fold-emp-overtime">
+        <div class="p-4 flex items-center justify-between gap-2 cursor-pointer hover:bg-slate-800/60 transition select-none" data-fold-btn="fold-emp-overtime">
+          <div>
+            <h3 class="text-sm font-bold text-sky-300">⏰ Personel Resmi Tatil &amp; Fazla Çalışma (Mesai) Girişi</h3>
+            <p class="text-[11px] text-slate-400 mt-0.5">Resmi bayram/tatil yevmiyesi veya saatlik fazla mesai ücretini otomatik hesaplayıp işlemek için tıklayın</p>
+          </div>
+          <span data-fold-badge="fold-emp-overtime" class="px-3.5 py-1.5 rounded-xl bg-sky-500/20 text-sky-300 border border-sky-500/35 text-xs font-bold whitespace-nowrap">Pencereyi Aç ▾</span>
+        </div>
+        <div id="fold-emp-overtime" class="fold-body hidden p-5 border-t border-slate-800">
+          <form id="empOvertimeForm" class="space-y-3.5 text-xs">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <div>
+                <label class="block text-amber-300 font-semibold mb-1">Personel Seçin *</label>
+                <select id="otEmpId" required class="w-full bg-slate-950 border border-amber-500/40 rounded-lg px-3 py-2 text-white font-semibold"></select>
+              </div>
+              <div>
+                <label class="block text-slate-300 font-semibold mb-1">Mesai / Tatil Tarihi *</label>
+                <input type="date" id="otDate" required class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white">
+              </div>
+              <div>
+                <label class="block text-sky-300 font-semibold mb-1">Mesai / Tatil Türü</label>
+                <select id="otKind" class="w-full bg-slate-950 border border-sky-500/40 rounded-lg px-2.5 py-2 text-white font-semibold">
+                  <option value="FAZLA_MESAI">⏰ Fazla Çalışma / Ek Mesai (Saatlik %50 Zamlı — 1,5x)</option>
+                  <option value="RESMI_TATIL">🇹🇷 Resmi / Dini Bayram Tatili Çalışması (+1 Günlük Yevmiye)</option>
+                  <option value="HAFTA_TATILI">📅 Hafta Tatili / İzin Günü Çalışması (Günlük 1,5x)</option>
+                  <option value="MANUEL_MESAI">✏️ Sabit Tutar (Manuel Mesai / Ek Ödeme Yaz)</option>
+                </select>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div id="otQtyWrap">
+                  <label id="otQtyLabel" class="block text-slate-300 font-semibold mb-1">Mesai Saati</label>
+                  <input type="number" step="0.5" min="0.5" id="otQty" value="2" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-amber-300 font-bold">
+                </div>
+                <div>
+                  <label class="block text-emerald-300 font-semibold mb-1">Mesai Tutarı (₺) *</label>
+                  <input type="number" step="0.01" min="0.01" id="otAmount" required placeholder="0.00" class="w-full bg-slate-950 border border-emerald-500/40 rounded-lg px-2.5 py-2 text-white font-bold">
+                </div>
+              </div>
+            </div>
+
+            <div id="otCalcHintBar" class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-[11px] text-slate-300">
+              Personel seçtiğinizde aylık net maaşına göre saatlik/günlük mesai hak edişi otomatik hesaplanır; dilerseniz tutarı elle de değiştirebilirsiniz.
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+              <div>
+                <label class="block text-amber-300 font-semibold mb-1">Ödeme / Yansıma Şekli</label>
+                <select id="otPayMode" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white font-semibold">
+                  <option value="ACCRUE">📊 Personel Alacağına Ekle (Ay Sonu Maaşla Ödenecek — +P&amp;L)</option>
+                  <option value="PAY_NOW">💸 Hemen Ödendi (Kasadan Düş + P&amp;L'e İşle)</option>
+                </select>
+              </div>
+              <div id="otPaySourceWrap" class="hidden">
+                <label class="block text-purple-300 font-semibold mb-1">Hangi Hesaptan Ödendi?</label>
+                <select id="otPaySource" class="w-full bg-slate-950 border border-purple-500/40 rounded-lg px-3 py-2 text-white font-semibold">
+                  <option value="COMPANY_BANK">🏦 Şirket Banka / Nakit Kasası</option>
+                  <option value="COMPANY_CARD">💳 Şirket Kredi Kartı</option>
+                  <option value="ONUR_PERSONAL">👤 Onur Doğan Şahsi (+331)</option>
+                  <option value="RUSTEM_PERSONAL">👤 Rüstem Çiftçi Şahsi (+331)</option>
+                </select>
+              </div>
+              <div class="sm:col-span-2" id="otDescWrap">
+                <label class="block text-slate-300 font-semibold mb-1">Açıklama / Hangi Gün veya Neden?</label>
+                <div class="flex gap-2">
+                  <input type="text" id="otDesc" placeholder="Örn: 29 Ekim Resmi Tatil çalışması / Cumartesi +3 saat mesai..." class="flex-1 bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white">
+                  <button type="submit" class="px-5 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold whitespace-nowrap">⏰ Mesaiyi Kaydet</button>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
@@ -3728,9 +3958,13 @@
                   <input type="number" step="0.01" id="eeMeal" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white">
                 </div>
               </div>
-              <div>
-                <label class="block text-purple-300 mb-0.5">Giydirilmiş Brüt Ücret (Tazminat Hesabı İçin ₺)</label>
-                <input type="number" step="0.01" id="eeSeveranceBase" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white">
+              <div class="p-2.5 rounded-xl bg-purple-950/25 border border-purple-500/35 space-y-1">
+                <div class="flex items-center justify-between">
+                  <label class="block text-purple-300 font-semibold">⚖️ Kıdem Tazminatı Bazı (Otomatik)</label>
+                  <span class="text-[10px] text-slate-400">0 = Otomatik</span>
+                </div>
+                <div id="eeAutoSevPreview" class="text-[11px] text-purple-200 font-semibold">Otomatik hesaplanıyor...</div>
+                <input type="number" step="0.01" min="0" id="eeSeveranceBase" placeholder="0 bırakırsanız otomatik hesaplanır" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2 py-1 text-[11px] text-slate-300">
               </div>
               <div>
                 <label class="block text-slate-400 mb-0.5">Özlük Dosyası Notları (Belge, İzin, Tutanak, Beden vb.)</label>
@@ -3801,9 +4035,12 @@
 
           <div class="lg:col-span-9 space-y-5" data-fold-peer="lg:col-span-9" data-fold-peer-expanded="lg:col-span-12">
             <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
-              <div class="p-4 border-b border-slate-800 flex items-center justify-between">
-                <h4 class="text-sm font-bold text-white">📒 Bu Personelin Tüm Hesap Hareketleri &amp; Avans Ekstresi</h4>
-                <button type="button" id="btnExportSingleEmpXlsx" class="px-3 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs font-semibold">📥 Kişi Ekstresi (.xlsx)</button>
+              <div class="p-4 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                <h4 class="text-sm font-bold text-white">📒 Bu Personelin Tüm Maaş, Mesai, Resmi Tatil &amp; Avans Ekstresi</h4>
+                <div class="flex items-center gap-2">
+                  <button type="button" id="btnQuickOpenOvertimeForEmp" class="px-3 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/35 text-sky-300 border border-sky-500/35 text-xs font-bold">⏰ Mesai / Resmi Tatil Yaz</button>
+                  <button type="button" id="btnExportSingleEmpXlsx" class="px-3 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs font-semibold">📥 Kişi Ekstresi (.xlsx)</button>
+                </div>
               </div>
               <div class="overflow-x-auto max-h-[58vh] custom-scrollbar">
                 <table class="w-full text-left border-collapse text-xs">
@@ -4507,6 +4744,178 @@
     </section>
 
   </main>
+
+  <!-- ALT SABİT CANLI PİYASA BANDI (Döviz, Altın, Kg Külçe, BIST 100, BTC) -->
+  <footer id="liveMarketStickyFooter" class="fixed bottom-0 inset-x-0 z-30 bg-slate-950/95 border-t border-amber-500/30 backdrop-blur-md shadow-[0_-6px_24px_rgba(0,0,0,0.55)] no-print select-none">
+    <div class="w-full px-2.5 sm:px-4 py-1.5 flex items-center gap-2">
+      <!-- Sol Durum & Yenile -->
+      <div class="flex items-center gap-1.5 shrink-0 pr-2 border-r border-slate-800">
+        <span id="liveMarketPulseDot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span id="liveMarketSourceLabel" class="hidden sm:inline text-[10px] font-bold text-emerald-300 tracking-wide uppercase">Canlı</span>
+        <span id="liveMarketTimeLabel" class="text-[10px] text-slate-400 font-mono">--:--</span>
+        <button id="btnRefreshLiveMarkets" type="button" title="Canlı Piyasa Verilerini Şimdi Yenile" class="px-1.5 py-0.5 rounded bg-slate-900 hover:bg-slate-800 text-amber-300 border border-slate-700/80 text-[11px] font-bold transition">↻</button>
+      </div>
+
+      <!-- Orta Yatay Kaydırılabilir Canlı Piyasa Kalemleri (Herhangi birine tıklayınca Çevirici açılır) -->
+      <div id="liveMarketTickerStrip" class="flex-1 overflow-x-auto mkt-no-scrollbar flex items-center gap-1.5 sm:gap-2"></div>
+
+      <!-- Sağ Hızlı Çevirici Butonu -->
+      <div class="shrink-0 pl-1.5 border-l border-slate-800">
+        <button id="btnOpenMarketConverter" type="button" class="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 text-[11px] font-bold flex items-center gap-1 whitespace-nowrap transition">
+          <span>🧮</span> <span class="hidden md:inline">Çevirici</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CANLI DÖVİZ, ALTIN & BIST 100 ÇEVİRİCİ PENCERESİ -->
+  <div id="liveMarketConverterModal" class="fixed inset-0 z-[75] hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto no-print">
+    <div class="w-full max-w-4xl my-auto bg-slate-900 border border-amber-500/40 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+      <!-- Üst Başlık -->
+      <div class="px-4 sm:px-6 py-3.5 bg-slate-950 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <span class="text-lg">📈</span>
+          <div>
+            <h3 class="text-sm sm:text-base font-bold text-amber-300">Canlı Piyasa Ekranı &amp; Hızlı Döviz / Altın Çevirici</h3>
+            <p id="mktModalStatusSub" class="text-[11px] text-slate-400">Dolar, Euro, Sterlin, Frank, Gram/Ons/1 Kg/Çeyrek/Cumhuriyet Altını, BIST 100 ve BTC anlık kurları</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="btnRefreshLiveMarketsModal" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 text-xs font-bold transition">↻ Kurları Yenile</button>
+          <button id="btnCloseMarketConverter" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition">Kapat ✕</button>
+        </div>
+      </div>
+
+      <!-- İçerik Gövdesi -->
+      <div class="p-4 sm:p-6 overflow-y-auto space-y-5 text-xs custom-scrollbar">
+        <!-- 1. Anlık Çift Yönlü Döviz & Altın Çevirici -->
+        <div class="p-4 rounded-2xl bg-slate-950 border border-amber-500/30 space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="font-bold text-amber-300 text-xs sm:text-sm">🧮 Anlık Döviz &amp; Altın Çevirici</div>
+            <div class="flex flex-wrap items-center gap-1">
+              <span class="text-[10px] text-slate-400 mr-1">Hızlı Tutar:</span>
+              <button type="button" data-mkt-preset="1" class="px-2 py-0.5 rounded bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 font-semibold text-[11px]">1</button>
+              <button type="button" data-mkt-preset="10" class="px-2 py-0.5 rounded bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 font-semibold text-[11px]">10</button>
+              <button type="button" data-mkt-preset="100" class="px-2 py-0.5 rounded bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 font-semibold text-[11px]">100</button>
+              <button type="button" data-mkt-preset="1000" class="px-2 py-0.5 rounded bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 font-semibold text-[11px]">1.000</button>
+              <button type="button" data-mkt-preset="10000" class="px-2 py-0.5 rounded bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 font-semibold text-[11px]">10.000</button>
+              <button type="button" data-mkt-preset="100000" class="px-2 py-0.5 rounded bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 font-semibold text-[11px]">100.000</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
+            <div class="sm:col-span-3">
+              <label for="mktConvAmount" class="block text-[11px] text-slate-400 font-semibold mb-1">Miktar / Tutar</label>
+              <input id="mktConvAmount" type="number" step="any" min="0" value="1000" class="w-full bg-slate-900 border border-amber-500/40 rounded-xl px-3 py-2 text-sm font-bold text-white focus:outline-none focus:border-amber-400">
+            </div>
+            <div class="sm:col-span-4">
+              <label for="mktConvFrom" class="block text-[11px] text-slate-400 font-semibold mb-1">Çevrilecek Birim</label>
+              <select id="mktConvFrom" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-amber-200">
+                <option value="USD">💵 Amerikan Doları (USD)</option>
+                <option value="EUR">💶 Euro (EUR)</option>
+                <option value="GBP">💷 İngiliz Sterlini (GBP)</option>
+                <option value="CHF">🇨🇭 İsviçre Frangı (CHF)</option>
+                <option value="TRY">₺ Türk Lirası (TRY)</option>
+                <option value="GRAM_TRY">🪙 Gram Altın (24 Ayar)</option>
+                <option value="ONS_USD">🌍 Ons Altın (Troy Oz)</option>
+                <option value="KG_GOLD_USD">🧱 1 Kg Külçe Altın (999.9)</option>
+                <option value="CEYREK_TRY">🥇 Çeyrek Altın</option>
+                <option value="CUMHURIYET_TRY">🏅 Cumhuriyet Altını</option>
+                <option value="BTC_USD">₿ Bitcoin (BTC)</option>
+              </select>
+            </div>
+            <div class="sm:col-span-1 flex justify-center">
+              <button id="btnSwapMarketConv" type="button" title="Birimleri Yer Değiştir" class="w-full sm:w-10 py-2 rounded-xl bg-slate-800 hover:bg-amber-500/25 text-amber-300 border border-slate-700 font-bold text-sm transition">⇄</button>
+            </div>
+            <div class="sm:col-span-4">
+              <label for="mktConvTo" class="block text-[11px] text-slate-400 font-semibold mb-1">Hedef Birim</label>
+              <select id="mktConvTo" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-emerald-300">
+                <option value="TRY" selected>₺ Türk Lirası (TRY)</option>
+                <option value="USD">💵 Amerikan Doları (USD)</option>
+                <option value="EUR">💶 Euro (EUR)</option>
+                <option value="GBP">💷 İngiliz Sterlini (GBP)</option>
+                <option value="CHF">🇨🇭 İsviçre Frangı (CHF)</option>
+                <option value="GRAM_TRY">🪙 Gram Altın (24 Ayar)</option>
+                <option value="ONS_USD">🌍 Ons Altın (Troy Oz)</option>
+                <option value="KG_GOLD_USD">🧱 1 Kg Külçe Altın (999.9)</option>
+                <option value="CEYREK_TRY">🥇 Çeyrek Altın</option>
+                <option value="CUMHURIYET_TRY">🏅 Cumhuriyet Altını</option>
+                <option value="BTC_USD">₿ Bitcoin (BTC)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Ana Sonuç + 4'lü Eşzamanlı Karşılık Özeti -->
+          <div class="p-3.5 rounded-xl bg-gradient-to-r from-slate-900 via-slate-900 to-emerald-950/40 border border-emerald-500/30 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div id="mktConvFormulaHint" class="text-[11px] text-slate-400">1.000,00 USD karşılığı:</div>
+              <div id="mktConvPrimaryOut" class="text-lg sm:text-2xl font-extrabold text-emerald-300 tracking-tight mt-0.5">—</div>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 w-full lg:w-auto">
+              <div class="px-3 py-1.5 rounded-lg bg-slate-950/90 border border-slate-800">
+                <div class="text-[10px] text-slate-400">TL Karşılığı</div>
+                <div id="mktConvCrossTry" class="font-bold text-white text-xs">—</div>
+              </div>
+              <div class="px-3 py-1.5 rounded-lg bg-slate-950/90 border border-slate-800">
+                <div class="text-[10px] text-slate-400">Dolar Karşılığı</div>
+                <div id="mktConvCrossUsd" class="font-bold text-sky-300 text-xs">—</div>
+              </div>
+              <div class="px-3 py-1.5 rounded-lg bg-slate-950/90 border border-slate-800">
+                <div class="text-[10px] text-slate-400">Euro Karşılığı</div>
+                <div id="mktConvCrossEur" class="font-bold text-indigo-300 text-xs">—</div>
+              </div>
+              <div class="px-3 py-1.5 rounded-lg bg-slate-950/90 border border-slate-800">
+                <div class="text-[10px] text-slate-400">Gram Altın</div>
+                <div id="mktConvCrossGram" class="font-bold text-amber-300 text-xs">—</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Tüm Canlı Piyasalar Tablosu (11 Kalem) -->
+        <div class="bg-slate-950 border border-slate-800 rounded-2xl overflow-hidden">
+          <div class="px-4 py-2.5 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
+            <span class="font-bold text-slate-200">📋 Tüm Seçili Döviz, Altın, Endeks &amp; Kripto Kalemleri</span>
+            <span class="text-[11px] text-slate-400">1 Kg Külçe Altın ($) = 32,1507466 Troy Ons × Ons Altın ($)</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-slate-900/90 text-slate-400 border-b border-slate-800 text-[11px] uppercase">
+                  <th class="py-2.5 px-3.5">Enstrüman</th>
+                  <th class="py-2.5 px-3.5 text-right">Canlı Değer</th>
+                  <th class="py-2.5 px-3.5 text-right">Günlük Değişim</th>
+                  <th class="py-2.5 px-3.5 text-right">1 Birim (₺ TL)</th>
+                  <th class="py-2.5 px-3.5 text-right">1 Birim ($ USD)</th>
+                  <th class="py-2.5 px-3.5 text-center">İşlem</th>
+                </tr>
+              </thead>
+              <tbody id="mktModalRatesTableBody" class="divide-y divide-slate-800/60"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 3. Canlı Borsa İstanbul (BIST 100) & Uluslararası Akış Ekranı -->
+        <div class="bg-slate-950 border border-slate-800 rounded-2xl overflow-hidden">
+          <div class="px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="font-bold text-sky-300">📡 Canlı Borsa İstanbul (BIST 100) &amp; Küresel Piyasa Bandı</div>
+              <div class="text-[11px] text-slate-400">İstediğinizde canlı TradingView BIST 100 ve döviz/ons akış ekranını açabilirsiniz.</div>
+            </div>
+            <button id="btnToggleLiveTvWidget" type="button" class="px-3 py-1.5 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-500/40 text-xs font-bold transition">Canlı Grafiği Aç ▾</button>
+          </div>
+          <div id="mktLiveTvWidgetWrap" class="hidden border-t border-slate-800 p-3 bg-slate-900/60">
+            <div id="mktLiveTvMount" class="min-h-[76px] flex items-center justify-center text-slate-400 text-xs">Canlı piyasa bileşeni yükleniyor...</div>
+          </div>
+        </div>
+
+        <div class="text-[11px] text-slate-500 flex flex-wrap items-center justify-between gap-2">
+          <span>💡 Bilgi amaçlı canlı piyasa ekranıdır; kasa defteri, cari ve banka hesaplarınızı hiçbir şekilde etkilemez.</span>
+          <span>Görünürlük ayarı: <strong>⚙️ Ayarlar → 2. Görünüm → Alt Sabit Canlı Piyasa Bandı</strong></span>
+        </div>
+      </div>
+    </div>
+  </div>
   </div>
 
   <script>
@@ -4864,6 +5273,7 @@
       checkShareRustem: 50,
       uiScale: 'NORMAL',
       defaultFormsMode: 'CLOSED',
+      showMarketBar: true,
       tabOrder: [...ALL_MAIN_TAB_KEYS],
       hiddenTabs: [],
       defPurchaseVat: 20,
@@ -4871,7 +5281,7 @@
       defTevkifat: 0,
       monthlyLateRate: 4.5,
       customTaxCodes: [],
-      severanceCap: 0,
+      severanceCap: 73729.87,
       defSgkPct: 35,
       defRoad: 0,
       defMeal: 0,
@@ -5178,7 +5588,7 @@
 
     const DEFAULT_STATE = {
       editUnlocked: false,
-      guideVisible: true,
+      guideVisible: false,
       openingBankBalance: 0,
       officialCapital: 1000000,
       appTexts: {
@@ -5299,6 +5709,29 @@
       }
       if (!Array.isArray(p.expenseCodes) || p.expenseCodes.length === 0) p.expenseCodes = JSON.parse(JSON.stringify(DEFAULT_EXPENSE_CODES));
       if (!Array.isArray(p.expenseEntries)) p.expenseEntries = [];
+      // Tüm ödenmiş Masraf Kodu hareketlerinin Kasa Defterinde görünmesini garanti altına al (eksik olanları onar)
+      p.expenseEntries.forEach(ex => {
+        if (ex && ex.source && ex.source !== 'NONE_PNL_ONLY') {
+          const hasKasa = ex.linkedKasaId && p.kasaEntries.some(k => k.id === ex.linkedKasaId);
+          if (!hasKasa) {
+            const cObj = p.expenseCodes.find(c => c.id === ex.codeId);
+            const newKid = ex.linkedKasaId || ('KD_EX_' + (ex.id || Date.now()) + '_' + Math.floor(Math.random() * 1000));
+            ex.linkedKasaId = newKid;
+            p.kasaEntries.push({
+              id: newKid,
+              date: ex.date || '2026-11-30',
+              direction: 'OUT',
+              source: ex.source,
+              companyCardId: ex.source === 'COMPANY_CARD' ? (ex.companyCardId || (p.companyCards && p.companyCards[0] && p.companyCards[0].id) || 'CC_MAIN_1') : '',
+              amount: Number(ex.amount) || 0,
+              contractorId: '',
+              taxStatus: (Number(ex.vatRate) || 0) > 0 ? 'KDVLI' : 'KDVSIZ',
+              desc: `[${cObj ? cObj.code + ' ' + cObj.title : 'Masraf'}] ${ex.desc || ''}`.trim(),
+              linkedExpenseId: ex.id
+            });
+          }
+        }
+      });
       if (!Array.isArray(p.taxEntries)) p.taxEntries = [];
       const defMainTaxMap = { 'STOPAJ': '0003', 'GECICI_VERGI': '0033', 'KDV1': '0015', 'KDV2': '9015', 'SGK': '5510', 'KURUMLAR': '0010', 'DAMGA_HARC': '0040' };
       p.taxEntries.forEach(t => {
@@ -5344,6 +5777,12 @@
       if (!Array.isArray(p.settings.customTaxCodes)) p.settings.customTaxCodes = [];
       if (!Array.isArray(p.settings.bankList) || p.settings.bankList.length === 0) {
         p.settings.bankList = [...DEFAULT_BANK_SUGGESTIONS];
+      }
+      if (!p.settings.severanceCapMigratedV12) {
+        if (!p.settings.severanceCap || Number(p.settings.severanceCap) === 0) {
+          p.settings.severanceCap = 73729.87;
+        }
+        p.settings.severanceCapMigratedV12 = true;
       }
       if (!Array.isArray(p.undoHistory)) p.undoHistory = [];
       p.undoHistory = p.undoHistory.slice(0, 10);
@@ -5401,6 +5840,11 @@
       (state.pnlEntries || []).forEach(x => collectDate(x.date));
       (state.partnerAdjustments || []).forEach(x => collectDate(x.date));
       (state.obligations || []).forEach(x => collectDate(x.dueDate));
+      (state.expenseEntries || []).forEach(x => collectDate(x.date));
+      (state.taxEntries || []).forEach(x => { collectDate(x.dueDate); collectDate(x.paidDate); });
+      (state.employeeTransactions || []).forEach(x => collectDate(x.date));
+      (state.commissionEntries || []).forEach(x => collectDate(x.date));
+      (state.bankFeeEntries || []).forEach(x => collectDate(x.date));
 
       const sortedMonths = Array.from(monthsSet).sort();
       let opts = `<option value="ALL" class="bg-slate-800">Tüm Dönemler (Eylül 2026+ Kümülatif)</option>`;
@@ -6224,7 +6668,7 @@
       const cardOpts = (state.companyCards || []).map(cc =>
         `<option value="${cc.id}">💳 ${cc.cardName}${cc.last4 ? ' (*' + cc.last4 + ')' : ''}</option>`
       ).join('');
-      ['kdCompanyCardId', 'scpCompanyCardId', 'exCompanyCardId', 'pccCardId', 'ucpCardId', 'txPaidCardId', 'ptmCompanyCardId', 'ciPayCardId', 'sciPayCardId', 'pimCompanyCardId'].forEach(id => {
+      ['kdCompanyCardId', 'scpCompanyCardId', 'exCompanyCardId', 'eemCompanyCardId', 'pccCardId', 'ucpCardId', 'txPaidCardId', 'ptmCompanyCardId', 'ciPayCardId', 'sciPayCardId', 'pimCompanyCardId'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.innerHTML = cardOpts;
       });
@@ -6235,6 +6679,8 @@
       ).join('');
       const exCodeEl = document.getElementById('exCodeId');
       if (exCodeEl) exCodeEl.innerHTML = exCodeOpts;
+      const eemCodeEl = document.getElementById('eemCodeId');
+      if (eemCodeEl) eemCodeEl.innerHTML = exCodeOpts;
       const exFilterEl = document.getElementById('exFilterCode');
       if (exFilterEl) {
         const prevF = exFilterEl.value || 'ALL';
@@ -6244,7 +6690,7 @@
 
       // P&L Gider Grupları (Masraf ve Yeni Kod formları için)
       const expPnlOpts = getPnlGroups().filter(g => g.type === 'EXPENSE').map(g => `<option value="${g.id}">${g.title}</option>`).join('');
-      ['exPnlGroup', 'necDefaultPnl'].forEach(id => {
+      ['exPnlGroup', 'eemPnlGroup', 'necDefaultPnl'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.innerHTML = expPnlOpts;
       });
@@ -6567,8 +7013,10 @@
         if (f === 'ALL') return true;
         if (f === 'COMPANY_BANK') return ['COMPANY_BANK', 'ONUR_TO_BANK', 'RUSTEM_TO_BANK', 'KEREM_TO_BANK'].includes(k.source);
         if (f === 'ONUR') return ['ONUR_PERSONAL', 'ONUR_PERSONAL_CHECK', 'ONUR_TO_BANK'].includes(k.source);
+        if (f === 'COMPANY_CARD') return k.source === 'COMPANY_CARD';
         if (f === 'RUSTEM') return ['RUSTEM_PERSONAL', 'RUSTEM_TO_BANK'].includes(k.source);
         if (f === 'CHECKS') return ['COMPANY_CHECK', 'ONUR_PERSONAL_CHECK'].includes(k.source);
+        if (f === 'EXPENSES') return (state.expenseEntries || []).some(ex => ex.linkedKasaId === k.id);
         return true;
       }).sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.id || '').localeCompare(a.id || ''));
 
@@ -6602,13 +7050,17 @@
         if (isIn) sumIn += amt; else sumOut += amt;
 
         const linkedInvObj = item.linkedInvoiceId ? state.invoices.find(i => i.id === item.linkedInvoiceId) : null;
+        const linkedExpObj = (state.expenseEntries || []).find(ex => ex.linkedKasaId === item.id);
+        const linkedExpCode = linkedExpObj ? (state.expenseCodes || []).find(c => c.id === linkedExpObj.codeId) : null;
         const oneOffLabel = item.vendorName || (linkedInvObj && linkedInvObj.vendorName) || '';
         const invTagHtml = linkedInvObj ? `<span class="px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 text-[10px] font-semibold mr-1.5">🧾 Fatura${linkedInvObj.invoiceNo ? ' #' + linkedInvObj.invoiceNo : ''} Kapama</span>` : '';
         const cPill = item.contractorId
           ? `<button data-jump-contractor="${item.contractorId}" class="text-[11px] text-emerald-400 hover:underline font-semibold mr-1.5">🏗️ ${getContractorShort(item.contractorId)} →</button>${invTagHtml}`
-          : oneOffLabel
-            ? `<span class="text-[11px] text-amber-300 font-semibold mr-1.5">⚡ ${oneOffLabel}</span>${invTagHtml}`
-            : `<span class="text-[11px] text-slate-500 mr-1.5">[Genel]</span>${invTagHtml}`;
+          : linkedExpObj
+            ? `<button type="button" data-jump-expense="${linkedExpObj.codeId || 'ALL'}" class="px-2 py-0.5 rounded bg-teal-500/20 hover:bg-teal-500/35 text-teal-300 border border-teal-500/30 text-[10px] font-bold mr-1.5">🏷️ ${linkedExpCode ? linkedExpCode.code + ' • ' + linkedExpCode.title : 'Masraf Kodu'} →</button>`
+            : oneOffLabel
+              ? `<span class="text-[11px] text-amber-300 font-semibold mr-1.5">⚡ ${oneOffLabel}</span>${invTagHtml}`
+              : `<span class="text-[11px] text-slate-500 mr-1.5">[Genel]</span>${invTagHtml}`;
 
         const isKdvli = item.taxStatus !== 'KDVSIZ';
         return `
@@ -7285,8 +7737,11 @@
         const t = totals[g.id];
         const isRev = g.id === 'REVENUE';
         htmlRows += `
-          <tr class="${isRev ? 'bg-emerald-950/30 text-emerald-300 font-bold' : 'hover:bg-slate-800/40 text-slate-200'}">
-            <td class="py-3 px-4 font-semibold">${g.title}</td>
+          <tr data-pnl-drill="${g.id}" title="Bu kalemin altındaki tüm fatura ve masraf detaylarını görmek için tıklayın" class="cursor-pointer transition ${isRev ? 'bg-emerald-950/30 hover:bg-emerald-900/45 text-emerald-300 font-bold' : 'hover:bg-amber-500/10 text-slate-200'}">
+            <td class="py-3 px-4 font-semibold flex items-center justify-between gap-2">
+              <span>${g.title}</span>
+              <span class="px-2 py-0.5 rounded bg-slate-800/90 text-amber-300 border border-slate-700 text-[10px] font-semibold shrink-0 no-print">🔍 Detay</span>
+            </td>
             <td class="py-3 px-4 text-right">${fmt(t.net)}</td>
             <td class="py-3 px-4 text-right text-slate-400">${fmt(t.vat)}</td>
             <td class="py-3 px-4 text-right font-semibold">${fmt(t.gross)}</td>
@@ -7409,6 +7864,25 @@
       return cats;
     }
 
+    function estimate2026GrossFromNet(netVal) {
+      const n = Number(netVal) || 0;
+      if (n <= 0) return 0;
+      // 2026 Türkiye bordro parametreleri: Net Asgari Ücret 28.075,50 TL (Brüt 33.030,00 TL; GV+DV istisnası 4.462,03 TL)
+      if (n <= 28075.50) return n / 0.85;
+      return (n - 4462.03) / 0.71491;
+    }
+
+    function computeAutoSeveranceDetails(netSal, road, meal, manualBase) {
+      const estBareGross = estimate2026GrossFromNet(netSal);
+      const autoUncapped = estBareGross + (Number(road) || 0) + (Number(meal) || 0);
+      const rawGrossBase = Number(manualBase) > 0 ? Number(manualBase) : autoUncapped;
+      const sevCap = Number(state.settings?.severanceCap) || 0;
+      const isCapped = sevCap > 0 && rawGrossBase > sevCap;
+      const grossBase = isCapped ? sevCap : rawGrossBase;
+      return { estBareGross, autoUncapped, rawGrossBase, sevCap, isCapped, grossBase };
+    }
+    window.computeAutoSeveranceDetails = computeAutoSeveranceDetails;
+
     function getEmployeeStats(emp) {
       const netSal = Number(emp.netSalary) || 0;
       const sgk = Number(emp.sgkCost) || 0;
@@ -7416,22 +7890,24 @@
       const meal = Number(emp.mealAllowance) || 0;
       const monthlyTotal = netSal + sgk + road + meal;
 
-      // Kıdem tazminatı gün ve birikmiş karşılık hesabı
+      // Otomatik Kıdem Tazminatı Gün, Giydirilmiş Brüt ve Yasal Tavan Hesabı
       const startMs = emp.startDate ? new Date(emp.startDate).getTime() : Date.now();
       const endMs = (emp.status === 'AYRILDI' && emp.endDate) ? new Date(emp.endDate).getTime() : Date.now();
       const workedDays = Math.max(0, Math.floor((endMs - startMs) / (1000 * 60 * 60 * 24)));
-      const rawGrossBase = Number(emp.grossSeveranceBase) > 0 ? Number(emp.grossSeveranceBase) : (netSal * 1.38 + meal + road);
-      const sevCap = Number(state.settings?.severanceCap) || 0;
-      const grossBase = sevCap > 0 ? Math.min(rawGrossBase, sevCap) : rawGrossBase;
+      const sevInfo = computeAutoSeveranceDetails(netSal, road, meal, emp.grossSeveranceBase);
+      const grossBase = sevInfo.grossBase;
       const accruedSeverance = (grossBase * workedDays) / 365;
 
       const txs = (state.employeeTransactions || []).filter(t => t.empId === emp.id);
       let totalAccruedPayable = 0;
       let totalPaidOut = 0;
+      let overtimeTotal = 0;
       txs.forEach(t => {
         const a = Number(t.amount) || 0;
+        if (t.txType === 'ACCRUAL_OVERTIME' || t.txType === 'ACCRUAL_HOLIDAY') {
+          overtimeTotal += a;
+        }
         if (t.txType === 'ACCRUAL_PACKAGE') {
-          // Personele cebine ödenecek kısım: Net Maaş + Yol + Yemek (SGK devlete ödenir)
           totalAccruedPayable += Number(t.empPayablePart ?? a) || 0;
         } else if (t.txType.startsWith('ACCRUAL_')) {
           totalAccruedPayable += a;
@@ -7442,7 +7918,8 @@
 
       return {
         netSal, sgk, road, meal, monthlyTotal,
-        workedDays, grossBase, accruedSeverance,
+        workedDays, grossBase, sevInfo, accruedSeverance,
+        overtimeTotal,
         totalAccruedPayable, totalPaidOut,
         netBalance: totalAccruedPayable - totalPaidOut,
         txs
@@ -7483,18 +7960,19 @@
       }
 
       const srcLabelMap = {
-        'COMPANY_BANK': '🏦 Şirket Bankası',
-        'COMPANY_CARD': '💳 Şirket Kredi Kartı',
-        'ONUR_PERSONAL': '👤 Onur Şahsi',
-        'RUSTEM_PERSONAL': '👤 Rüstem Şahsi',
-        'NONE_PNL_ONLY': '📄 Tahakkuk'
+        'COMPANY_BANK': '🏦 Şirket Bankası (Kasa Defterinde)',
+        'COMPANY_CARD': '💳 Şirket Kredi Kartı (Kasa Defterinde)',
+        'ONUR_PERSONAL': '👤 Onur Şahsi (Kasa & 331\'de)',
+        'RUSTEM_PERSONAL': '👤 Rüstem Şahsi (Kasa & 331\'de)',
+        'KEREM_PERSONAL': '👤 Kerem Şahsi (Kasa & 331\'de)',
+        'NONE_PNL_ONLY': '📄 Sadece P&L Tahakkuku (Kasa Dışı)'
       };
 
       tbody.innerHTML = filtered.map(e => {
         const codeObj = codes.find(c => c.id === e.codeId);
         const calc = computeInvoiceAmounts(e.amount, 'KDVLI_DAHIL', e.vatRate, e.tevkifatRate || 0);
         return `
-          <tr class="hover:bg-slate-800/40">
+          <tr data-exp-row="${e.id}" class="hover:bg-slate-800/45 ${state.editUnlocked ? 'cursor-pointer' : ''}" title="${state.editUnlocked ? 'Düzenlemek için tıklayın' : 'Düzenlemek için sağ üstten 🔒 Kilitli tuşunu açın'}">
             <td class="py-2.5 px-3 text-slate-300 whitespace-nowrap">${e.date}</td>
             <td class="py-2.5 px-3">
               <span class="text-teal-300 font-bold">${codeObj ? codeObj.code : ''}</span>
@@ -7502,7 +7980,7 @@
             </td>
             <td class="py-2.5 px-3">
               <div class="text-slate-200">${e.desc}</div>
-              <div class="text-[10px] text-slate-400">${e.source === 'COMPANY_CARD' ? getCompanyCardLabel(e.companyCardId) : (srcLabelMap[e.source] || e.source)}</div>
+              <div class="text-[10px] ${e.source === 'NONE_PNL_ONLY' ? 'text-amber-300' : 'text-emerald-400'}">${e.source === 'COMPANY_CARD' ? ('💳 ' + getCompanyCardLabel(e.companyCardId) + ' (Kasa Defterinde)') : (srcLabelMap[e.source] || e.source)}</div>
             </td>
             <td class="py-2.5 px-3">${getPnlBadgeHtml(e.pnlGroup)}</td>
             <td class="py-2.5 px-3 text-right text-[11px] text-slate-300">
@@ -7510,8 +7988,9 @@
               ${calc.tevkifat > 0 ? `<div class="text-purple-300">KDV-2: ${fmt(calc.tevkifat)}</div>` : ''}
             </td>
             <td class="py-2.5 px-3 text-right font-bold text-white">${fmt(e.amount)}</td>
-            <td class="py-2.5 px-3 text-center">
-              <button type="button" data-del-expense="${e.id}" class="${state.editUnlocked ? 'text-rose-400 hover:text-rose-300' : 'text-slate-600'} px-1.5">✕</button>
+            <td class="py-2.5 px-3 text-center no-print whitespace-nowrap space-x-1">
+              <button type="button" data-edit-expense="${e.id}" class="px-2 py-1 rounded ${state.editUnlocked ? 'bg-amber-500/20 hover:bg-amber-500/35 text-amber-300 border border-amber-500/40' : 'bg-slate-800 text-slate-500'} font-semibold text-[11px]" title="Masraf tutarını, kodunu veya ödeme hesabını düzenle">✏️ Düzenle</button>
+              <button type="button" data-del-expense="${e.id}" class="${state.editUnlocked ? 'text-rose-400 hover:text-rose-300' : 'text-slate-600'} px-1.5" title="Masrafı Sil">✕</button>
             </td>
           </tr>
         `;
@@ -7692,7 +8171,11 @@
                 <td class="py-3 px-3 text-right font-semibold text-emerald-300">${fmt(st.netSal)}</td>
                 <td class="py-3 px-3 text-right text-slate-300">${fmt(st.sgk + st.road + st.meal)}</td>
                 <td class="py-3 px-3 text-right font-bold text-white">${fmt(st.monthlyTotal)}</td>
-                <td class="py-3 px-3 text-right font-semibold text-purple-300">${fmt(st.accruedSeverance)}</td>
+                <td class="py-3 px-3 text-right">
+                  <div class="font-semibold text-purple-300">${fmt(st.accruedSeverance)}</div>
+                  <div class="text-[10px] text-slate-400">Baz: ${fmt(st.grossBase)}${st.sevInfo.isCapped ? ' (Tavan)' : ''}</div>
+                  ${st.overtimeTotal > 0 ? `<div class="text-[10px] text-sky-300 font-semibold">⏰ Mesai: +${fmt(st.overtimeTotal)}</div>` : ''}
+                </td>
                 <td class="py-3 px-3 text-right font-bold ${st.netBalance >= 0 ? 'text-amber-300' : 'text-sky-400'}">
                   ${st.netBalance >= 0 ? fmt(st.netBalance) + ' Alacaklı' : fmt(Math.abs(st.netBalance)) + ' Avans Borçlu'}
                 </td>
@@ -7742,19 +8225,23 @@
             <div class="text-[10px] text-slate-400 mt-1">${st.netBalance >= 0 ? 'Personele Ödenecek Kalan' : 'Fazla Avans (Gelecek Maaştan Düşülecek)'}</div>
           </div>
           <div class="bg-slate-900 border border-purple-500/30 rounded-xl p-4">
-            <div class="text-purple-300 font-semibold">Birikmiş Kıdem Hak Edişi (${st.workedDays} Gün)</div>
+            <div class="text-purple-300 font-semibold">Otomatik Kıdem Hak Edişi (${st.workedDays} Gün)</div>
             <div class="text-lg font-bold text-purple-300 mt-1">${fmt(st.accruedSeverance)}</div>
-            <div class="text-[10px] text-slate-400 mt-1">Baz Brüt: ${fmt(st.grossBase)}</div>
+            <div class="text-[10px] text-slate-400 mt-1">Otomatik Baz: <strong>${fmt(st.grossBase)}</strong>${st.sevInfo.isCapped ? ' (Yasal Tavan)' : ''}${st.overtimeTotal > 0 ? ` • ⏰ Toplam Mesai: <strong class="text-sky-300">${fmt(st.overtimeTotal)}</strong>` : ''}</div>
           </div>
         `;
+        if (typeof window.refreshEmployeeAutoSevPreviews === 'function') window.refreshEmployeeAutoSevPreviews();
 
         const txLabels = {
           'PAY_AVANS': '💸 Maaş Avansı Ödendi',
           'PAY_MAAS': '🏦 Net Maaş Ödendi',
           'PAY_YOL_YEMEK': '🍽️ Yol / Yemek Ödendi',
           'PAY_TAZMINAT': '⚖️ Tazminat Ödendi',
+          'PAY_OVERTIME': '⏰ Fazla Mesai / Resmi Tatil Ödendi',
           'ACCRUAL_PACKAGE': '📊 Aylık Maaş+SGK+Yol+Yemek Tahakkuku',
-          'ACCRUAL_BONUS': '⭐ Mesai / Prim Hakedişi',
+          'ACCRUAL_OVERTIME': '⏰ Fazla Çalışma / Ek Mesai Hakedişi',
+          'ACCRUAL_HOLIDAY': '🇹🇷 Resmi / Bayram Tatili Mesai Hakedişi',
+          'ACCRUAL_BONUS': '⭐ Prim / İkramiye Hakedişi',
           'ACCRUAL_SEVERANCE': '⚖️ Tazminat Hakediş Tahakkuku'
         };
 
@@ -9304,6 +9791,11 @@
         if (editKasaBtn) {
           if (!requireUnlock('Kasa kaydını düzenlemek')) return;
           const kid = editKasaBtn.getAttribute('data-edit-kasa');
+          const linkedExp = (state.expenseEntries || []).find(ex => ex.linkedKasaId === kid);
+          if (linkedExp && typeof window.openEditExpenseModal === 'function') {
+            window.openEditExpenseModal(linkedExp.id);
+            return;
+          }
           const k = state.kasaEntries.find(x => x.id === kid);
           if (k) {
             document.getElementById('ekmId').value = k.id;
@@ -9410,6 +9902,14 @@
               c.status = 'BOS'; c.issueDate = ''; c.dueDate = ''; c.payee = ''; c.contractorId = ''; c.amount = 0; c.note = ''; c.linkedKasaId = '';
             }
           });
+          // Eğer silinen kasa hareketi bir Masraf Kodu kaydına bağlıysa P&L ve Masraf kaydını da temizle
+          const linkedExps = (state.expenseEntries || []).filter(ex => ex.linkedKasaId === kid);
+          linkedExps.forEach(ex => {
+            if (ex.linkedPnlId) state.pnlEntries = state.pnlEntries.filter(p => p.id !== ex.linkedPnlId);
+          });
+          if (linkedExps.length > 0) {
+            state.expenseEntries = state.expenseEntries.filter(ex => ex.linkedKasaId !== kid);
+          }
           saveState();
           populateSelects();
           renderAll();
@@ -11003,7 +11503,7 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
             const hasKasa = (state.kasaEntries || []).some(k => k.companyCardId === ccid);
             const hasCardTx = (state.cardTransactions || []).some(ct => ct.cardId === ccid);
             const hasTax = (state.taxEntries || []).some(tx => tx.paidCardId === ccid && tx.status === 'ODENDI');
-            const hasExp = (state.expenseEntries || []).some(ex => ex.paidCardId === ccid);
+            const hasExp = (state.expenseEntries || []).some(ex => (ex.companyCardId || ex.paidCardId) === ccid);
             const hasStmts = Array.isArray(_delCc.statements) && _delCc.statements.length > 0;
             if (hasKasa || hasCardTx || hasTax || hasExp || hasStmts) {
               showToast('🛡️ Bu şirket kredi kartı üzerinde harcama, ödeme veya PDF ekstre kaydı bulunuyor! Veri kaybını önlemek için hareket görmüş kart silinemez.');
@@ -11547,7 +12047,22 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
           }
         }
 
-        // 3. Özel GİB kodları, bankalar ve varsayılan oranlar
+        // 3. Alt Sabit Canlı Piyasa Bandı görünürlüğü
+        const showMkt = stg.showMarketBar !== false;
+        const mktFooter = document.getElementById('liveMarketStickyFooter');
+        const mainArea = document.getElementById('appMainContentArea');
+        const toastEl = document.getElementById('toastBox');
+        if (mktFooter) mktFooter.classList.toggle('hidden', !showMkt);
+        if (mainArea) {
+          mainArea.classList.toggle('pb-16', showMkt);
+          mainArea.classList.toggle('pb-5', !showMkt);
+        }
+        if (toastEl) {
+          toastEl.classList.toggle('bottom-14', showMkt);
+          toastEl.classList.toggle('bottom-5', !showMkt);
+        }
+
+        // 4. Özel GİB kodları, bankalar ve varsayılan oranlar
         syncCustomGibCodesAndBanks();
         applyDefaultRatesToEmptyForms();
         applyFormsOpenClosedPreference(!!forceFormsSync);
@@ -11970,6 +12485,8 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
         // Panel 2: Görünüm & Sekmeler
         document.getElementById('stgUiScale').value = stg.uiScale || 'NORMAL';
         document.getElementById('stgDefaultFormsMode').value = stg.defaultFormsMode || 'CLOSED';
+        const mktBarSel = document.getElementById('stgShowMarketBar');
+        if (mktBarSel) mktBarSel.value = stg.showMarketBar === false ? 'HIDE' : 'SHOW';
         draftTabOrder = [...(stg.tabOrder || ALL_MAIN_TAB_KEYS)];
         draftHiddenTabs = new Set(stg.hiddenTabs || []);
         renderSettingsTabsEditor();
@@ -12046,6 +12563,8 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
         stg.uiScale = document.getElementById('stgUiScale').value || 'NORMAL';
         const prevFormsMode = stg.defaultFormsMode;
         stg.defaultFormsMode = document.getElementById('stgDefaultFormsMode').value || 'CLOSED';
+        const mktBarSel = document.getElementById('stgShowMarketBar');
+        if (mktBarSel) stg.showMarketBar = mktBarSel.value !== 'HIDE';
         // En az 1 sekme görünür kalmalı
         if (draftHiddenTabs.size >= draftTabOrder.length) {
           draftHiddenTabs.delete(draftTabOrder[0]);
@@ -13056,6 +13575,1263 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
 
       renderBankFeesSubSection();
       renderKmhSubSection();
+
+      // =======================================================================
+      // v12 YENİLİKLERİ:
+      // 1) ÜST 5'Lİ ÖZET ÇUBUĞU AÇ/KAPAT (VARSAYILAN İNAKTİF/KAPALI)
+      // 2) OTOMATİK KIDEM TAZMİNATI BAZI + RESMİ TATİL & FAZLA MESAİ SİSTEMİ
+      // 3) MASRAF KODU DÜZENLEME (#editExpenseModal) & KASA TAM SENKRONİZASYON
+      // 4) P&L SATIR DETAY PENCERESİ (TIKLAMA / ÇİFT TIKLAMA İLE ALT KIRILIM)
+      // =======================================================================
+
+      // 1. Üst 5'li Özet Kartları Aç/Kapat
+      const topSumBar = document.getElementById('topSummaryToggleBar');
+      const topSumGrid = document.getElementById('topSummaryCardsGrid');
+      const topSumBadge = document.getElementById('topSummaryToggleBadge');
+      if (topSumBar && topSumGrid && topSumBadge) {
+        topSumBar.addEventListener('click', () => {
+          const willOpen = topSumGrid.classList.contains('hidden');
+          topSumGrid.classList.toggle('hidden', !willOpen);
+          topSumBadge.textContent = willOpen ? 'Özeti Gizle ▴' : 'Özeti Aç ▾';
+          topSumBar.classList.toggle('border-amber-500/50', willOpen);
+        });
+      }
+
+      // 2. Personel Formlarında Canlı Otomatik Kıdem Tazminatı Bazı Önizlemesi
+      function refreshEmployeeAutoSevPreviews() {
+        const renderPreview = (netId, roadId, mealId, manId, boxId) => {
+          const box = document.getElementById(boxId);
+          if (!box) return;
+          const net = parseFloat(document.getElementById(netId)?.value) || 0;
+          const road = parseFloat(document.getElementById(roadId)?.value) || 0;
+          const meal = parseFloat(document.getElementById(mealId)?.value) || 0;
+          const man = parseFloat(document.getElementById(manId)?.value) || 0;
+          const d = computeAutoSeveranceDetails(net, road, meal, man);
+          if (net <= 0 && road <= 0 && meal <= 0 && man <= 0) {
+            box.textContent = `Net maaş + yol + yemek girildiğinde otomatik hesaplanır (Tavan: ${fmt(d.sevCap || 73729.87)})`;
+            return;
+          }
+          if (man > 0) {
+            box.innerHTML = `Baz Alınan: <strong class="text-white">${fmt(d.grossBase)}</strong> ${d.isCapped ? `<span class="text-amber-300">(Tavan ${fmt(d.sevCap)} uygulandı)</span>` : '(Manuel Baz)'}`;
+          } else {
+            box.innerHTML = `Otomatik Baz: <strong class="text-emerald-300">${fmt(d.grossBase)}</strong> <span class="text-slate-400">(Brüt+Yol+Yemek: ${fmt(d.autoUncapped)}${d.isCapped ? ` → Tavan ${fmt(d.sevCap)}` : ''})</span>`;
+          }
+        };
+        renderPreview('neNetSalary', 'neRoad', 'neMeal', 'neSeveranceBase', 'neAutoSevPreview');
+        renderPreview('eeNetSalary', 'eeRoad', 'eeMeal', 'eeSeveranceBase', 'eeAutoSevPreview');
+      }
+      window.refreshEmployeeAutoSevPreviews = refreshEmployeeAutoSevPreviews;
+
+      ['neNetSalary', 'neRoad', 'neMeal', 'neSeveranceBase', 'eeNetSalary', 'eeRoad', 'eeMeal', 'eeSeveranceBase'].forEach(id => {
+        document.getElementById(id)?.addEventListener('input', refreshEmployeeAutoSevPreviews);
+      });
+      refreshEmployeeAutoSevPreviews();
+
+      // 3. Resmi Tatil & Fazla Çalışma (Mesai) Hesaplayıcı ve Kayıt Motoru
+      const todayV12 = document.getElementById('kdDate')?.value || new Date().toISOString().slice(0, 10);
+      if (document.getElementById('otDate')) document.getElementById('otDate').value = todayV12;
+
+      function syncOvertimeEmpDropdown() {
+        const sel = document.getElementById('otEmpId');
+        if (!sel) return;
+        const prev = sel.value;
+        const emps = (state.employees || []).filter(e => e.status !== 'AYRILDI');
+        if (emps.length === 0) {
+          sel.innerHTML = '<option value="">-- Önce Personel Kartı Açın --</option>';
+          return;
+        }
+        sel.innerHTML = emps.map(e => `<option value="${e.id}">👤 ${e.fullName} (${e.role} • Net: ${fmt(e.netSalary || 0)})</option>`).join('');
+        if (state.activeEmployeeId && state.activeEmployeeId !== 'OVERVIEW' && emps.some(e => e.id === state.activeEmployeeId)) {
+          sel.value = state.activeEmployeeId;
+        } else if (prev && emps.some(e => e.id === prev)) {
+          sel.value = prev;
+        }
+      }
+
+      let otAmountManuallyEdited = false;
+      document.getElementById('otAmount')?.addEventListener('input', () => { otAmountManuallyEdited = true; });
+
+      function recalcSuggestedOvertimeAmount(forceOverwrite) {
+        const empId = document.getElementById('otEmpId')?.value;
+        const emp = (state.employees || []).find(e => e.id === empId);
+        const kind = document.getElementById('otKind')?.value || 'FAZLA_MESAI';
+        const qtyWrap = document.getElementById('otQtyWrap');
+        const qtyLbl = document.getElementById('otQtyLabel');
+        const qtyInp = document.getElementById('otQty');
+        const amtInp = document.getElementById('otAmount');
+        const hintBar = document.getElementById('otCalcHintBar');
+        if (!amtInp || !hintBar) return;
+
+        if (kind === 'MANUEL_MESAI') {
+          if (qtyWrap) qtyWrap.classList.add('hidden');
+          hintBar.innerHTML = '✏️ Sabit / manuel mesai veya ek vardiya tutarını doğrudan <strong>Mesai Tutarı (₺)</strong> kutusuna yazabilirsiniz.';
+          return;
+        }
+        if (qtyWrap) qtyWrap.classList.remove('hidden');
+        if (qtyLbl) {
+          qtyLbl.textContent = kind === 'FAZLA_MESAI' ? 'Mesai Saati' : 'Çalışılan Gün';
+        }
+
+        const qty = Math.max(0, parseFloat(qtyInp?.value) || 0);
+        const netSal = Number(emp?.netSalary) || 0;
+        const hourlyNormal = netSal / 225; // İş Kanunu aylık 225 saat bazlı
+        const dailyNormal = netSal / 30;
+
+        let suggested = 0;
+        if (kind === 'FAZLA_MESAI') {
+          suggested = hourlyNormal * 1.5 * qty;
+          hintBar.innerHTML = emp
+            ? `⏰ <strong>${emp.fullName}</strong>: Normal Saatlik <strong>${fmt(hourlyNormal)}</strong> • %50 Zamlı Saatlik (1,5x): <strong class="text-sky-300">${fmt(hourlyNormal * 1.5)}</strong> × ${qty} Saat = <strong class="text-emerald-400">${fmt(suggested)}</strong>`
+            : 'Önce personel seçin.';
+        } else if (kind === 'RESMI_TATIL') {
+          suggested = dailyNormal * 1.0 * qty;
+          hintBar.innerHTML = emp
+            ? `🇹🇷 <strong>${emp.fullName}</strong>: Resmi/Bayram Tatili Ek Yevmiyesi (Günlük Net Maaş/30): <strong class="text-sky-300">${fmt(dailyNormal)}</strong> × ${qty} Gün = <strong class="text-emerald-400">${fmt(suggested)}</strong>`
+            : 'Önce personel seçin.';
+        } else if (kind === 'HAFTA_TATILI') {
+          suggested = dailyNormal * 1.5 * qty;
+          hintBar.innerHTML = emp
+            ? `📅 <strong>${emp.fullName}</strong>: Hafta Tatili Çalışması (%50 Zamlı Günlük 1,5x): <strong class="text-sky-300">${fmt(dailyNormal * 1.5)}</strong> × ${qty} Gün = <strong class="text-emerald-400">${fmt(suggested)}</strong>`
+            : 'Önce personel seçin.';
+        }
+
+        if ((forceOverwrite || !otAmountManuallyEdited) && suggested > 0) {
+          amtInp.value = suggested.toFixed(2);
+        }
+      }
+
+      document.getElementById('otEmpId')?.addEventListener('change', () => {
+        otAmountManuallyEdited = false;
+        recalcSuggestedOvertimeAmount(true);
+      });
+      document.getElementById('otKind')?.addEventListener('change', (e) => {
+        otAmountManuallyEdited = false;
+        const qInp = document.getElementById('otQty');
+        if (qInp) qInp.value = e.target.value === 'FAZLA_MESAI' ? '2' : '1';
+        recalcSuggestedOvertimeAmount(true);
+      });
+      document.getElementById('otQty')?.addEventListener('input', () => recalcSuggestedOvertimeAmount(true));
+
+      document.getElementById('otPayMode')?.addEventListener('change', (e) => {
+        const isPayNow = e.target.value === 'PAY_NOW';
+        document.getElementById('otPaySourceWrap')?.classList.toggle('hidden', !isPayNow);
+        const descWrap = document.getElementById('otDescWrap');
+        if (descWrap) {
+          descWrap.className = isPayNow ? 'sm:col-span-1' : 'sm:col-span-2';
+        }
+      });
+
+      document.querySelector('[data-fold-btn="fold-emp-overtime"]')?.addEventListener('click', () => {
+        syncOvertimeEmpDropdown();
+        otAmountManuallyEdited = false;
+        recalcSuggestedOvertimeAmount(true);
+      });
+
+      document.getElementById('btnQuickOpenOvertimeForEmp')?.addEventListener('click', () => {
+        setFoldPanelState('fold-emp-overtime', true);
+        syncOvertimeEmpDropdown();
+        otAmountManuallyEdited = false;
+        recalcSuggestedOvertimeAmount(true);
+        document.getElementById('fold-emp-overtime')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+
+      document.getElementById('empOvertimeForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const empId = document.getElementById('otEmpId').value;
+        const emp = (state.employees || []).find(x => x.id === empId);
+        if (!emp) {
+          showToast('⚠️ Lütfen önce bir personel kişi kartı açın ve seçin.');
+          return;
+        }
+        const date = document.getElementById('otDate').value;
+        const kind = document.getElementById('otKind').value;
+        const qty = parseFloat(document.getElementById('otQty').value) || 1;
+        const amount = parseFloat(document.getElementById('otAmount').value) || 0;
+        const payMode = document.getElementById('otPayMode').value;
+        const paySource = document.getElementById('otPaySource').value;
+        const rawDesc = document.getElementById('otDesc').value.trim();
+
+        const kindTag = kind === 'RESMI_TATIL'
+          ? `Resmi Tatil Mesaisi (${qty} Gün)`
+          : kind === 'HAFTA_TATILI'
+            ? `Hafta Tatili Mesaisi (${qty} Gün)`
+            : kind === 'FAZLA_MESAI'
+              ? `Fazla Mesai (${qty} Saat)`
+              : 'Ek Mesai';
+        const finalDesc = rawDesc ? `[${kindTag}] ${rawDesc}` : kindTag;
+        const txType = kind === 'RESMI_TATIL' ? 'ACCRUAL_HOLIDAY' : 'ACCRUAL_OVERTIME';
+
+        const pnlId = 'PT_OT_' + Date.now();
+        state.pnlEntries.push({
+          id: pnlId,
+          type: 'EXPENSE',
+          date,
+          group: 'LABOR',
+          amount,
+          vatRate: 0,
+          desc: `[Personel ${kindTag} - ${emp.fullName}] ${rawDesc || ''}`.trim()
+        });
+
+        state.employeeTransactions.push({
+          id: 'ETX_OT_' + Date.now(),
+          empId: emp.id,
+          date,
+          txType,
+          overtimeKind: kind,
+          overtimeQty: qty,
+          amount,
+          empPayablePart: amount,
+          source: 'NONE',
+          desc: finalDesc,
+          linkedPnlId: pnlId,
+          linkedKasaId: ''
+        });
+
+        if (payMode === 'PAY_NOW') {
+          const kId = recordUnifiedPayment({
+            date,
+            direction: 'OUT',
+            source: paySource,
+            companyCardId: state.companyCards[0]?.id || '',
+            amount,
+            contractorId: '',
+            taxStatus: 'KDVLI',
+            desc: `[Personel Mesai Ödemesi - ${emp.fullName}] ${finalDesc}`
+          });
+          state.employeeTransactions.push({
+            id: 'ETX_OTPAY_' + (Date.now() + 1),
+            empId: emp.id,
+            date,
+            txType: 'PAY_OVERTIME',
+            amount,
+            empPayablePart: amount,
+            source: paySource,
+            desc: `Ödendi: ${finalDesc}`,
+            linkedPnlId: '',
+            linkedKasaId: kId
+          });
+        }
+
+        document.getElementById('otDesc').value = '';
+        otAmountManuallyEdited = false;
+        saveState();
+        renderAll();
+        syncOvertimeEmpDropdown();
+        showToast(payMode === 'PAY_NOW'
+          ? `✅ ${emp.fullName} için ${fmt(amount)} mesai P&L'e ve Kasa çıkışına işlendi!`
+          : `⏰ ${emp.fullName} için ${fmt(amount)} mesai hak edişi personel alacağına ve P&L'e eklendi!`);
+      });
+
+      // 4. Masraf Kodu Kaydını Düzenleme (#editExpenseModal) & Kasa Senkronizasyonu
+      function syncEemCardWrap() {
+        const src = document.getElementById('eemSource')?.value;
+        document.getElementById('eemCompanyCardWrap')?.classList.toggle('hidden', src !== 'COMPANY_CARD');
+      }
+      document.getElementById('eemSource')?.addEventListener('change', syncEemCardWrap);
+      document.getElementById('btnCloseEditExpModal')?.addEventListener('click', () => document.getElementById('editExpenseModal').classList.add('hidden'));
+      document.getElementById('btnCancelEditExpModal')?.addEventListener('click', () => document.getElementById('editExpenseModal').classList.add('hidden'));
+
+      function openEditExpenseModal(expId) {
+        if (!requireUnlock('Masraf kaydını düzenlemek')) return;
+        const ex = (state.expenseEntries || []).find(x => x.id === expId);
+        if (!ex) return;
+        populateSelects();
+        document.getElementById('eemId').value = ex.id;
+        document.getElementById('eemCodeId').value = ex.codeId || '';
+        document.getElementById('eemDate').value = ex.date || '';
+        document.getElementById('eemPnlGroup').value = ex.pnlGroup || 'OPEX';
+        document.getElementById('eemSource').value = ex.source || 'COMPANY_BANK';
+        if (ex.companyCardId && document.getElementById('eemCompanyCardId')) {
+          document.getElementById('eemCompanyCardId').value = ex.companyCardId;
+        }
+        syncEemCardWrap();
+        document.getElementById('eemAmount').value = Number(ex.amount) || 0;
+        document.getElementById('eemVatRate').value = ex.vatRate ?? 20;
+        document.getElementById('eemTevkifatRate').value = ex.tevkifatRate ?? 0;
+        document.getElementById('eemDesc').value = ex.desc || '';
+        document.getElementById('editExpenseModal').classList.remove('hidden');
+      }
+      window.openEditExpenseModal = openEditExpenseModal;
+
+      document.getElementById('editExpenseForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const eid = document.getElementById('eemId').value;
+        const ex = (state.expenseEntries || []).find(x => x.id === eid);
+        if (!ex) return;
+
+        const codeId = document.getElementById('eemCodeId').value;
+        const codeObj = (state.expenseCodes || []).find(c => c.id === codeId);
+        const date = document.getElementById('eemDate').value;
+        const pnlGroup = document.getElementById('eemPnlGroup').value;
+        const source = document.getElementById('eemSource').value;
+        const companyCardId = source === 'COMPANY_CARD' ? (document.getElementById('eemCompanyCardId')?.value || state.companyCards[0]?.id || 'CC_MAIN_1') : '';
+        const amount = parseFloat(document.getElementById('eemAmount').value) || 0;
+        const vatRate = parseFloat(document.getElementById('eemVatRate').value) || 0;
+        const tevkifatRate = parseFloat(document.getElementById('eemTevkifatRate').value) || 0;
+        const desc = document.getElementById('eemDesc').value.trim();
+
+        ex.codeId = codeId;
+        ex.date = date;
+        ex.pnlGroup = pnlGroup;
+        ex.source = source;
+        ex.companyCardId = companyCardId;
+        ex.amount = amount;
+        ex.vatRate = vatRate;
+        ex.tevkifatRate = tevkifatRate;
+        ex.desc = desc;
+
+        // 1) P&L Kaydını Güncelle veya Oluştur
+        let pnlRec = ex.linkedPnlId ? state.pnlEntries.find(p => p.id === ex.linkedPnlId) : null;
+        if (pnlRec) {
+          pnlRec.date = date;
+          pnlRec.group = pnlGroup;
+          pnlRec.amount = amount;
+          pnlRec.vatRate = vatRate;
+          pnlRec.desc = `[${codeObj ? codeObj.code : 'MSF'}] ${desc}`;
+        } else {
+          ex.linkedPnlId = 'PT_EX_' + Date.now();
+          state.pnlEntries.push({
+            id: ex.linkedPnlId,
+            type: 'EXPENSE',
+            date,
+            group: pnlGroup,
+            amount,
+            vatRate,
+            desc: `[${codeObj ? codeObj.code : 'MSF'}] ${desc}`
+          });
+        }
+
+        // 2) Kasa Defteri Kaydını Güncelle / Oluştur / Kaldır
+        if (source === 'NONE_PNL_ONLY') {
+          if (ex.linkedKasaId) {
+            state.kasaEntries = state.kasaEntries.filter(k => k.id !== ex.linkedKasaId);
+            ex.linkedKasaId = '';
+          }
+        } else {
+          const kasaDesc = `[${codeObj ? codeObj.code + ' ' + codeObj.title : 'Masraf'}] ${desc}`;
+          const existingKasa = ex.linkedKasaId ? state.kasaEntries.find(k => k.id === ex.linkedKasaId) : null;
+          if (existingKasa) {
+            existingKasa.date = date;
+            existingKasa.direction = 'OUT';
+            existingKasa.source = source;
+            existingKasa.companyCardId = companyCardId;
+            existingKasa.amount = amount;
+            existingKasa.taxStatus = vatRate > 0 ? 'KDVLI' : 'KDVSIZ';
+            existingKasa.desc = kasaDesc;
+          } else {
+            ex.linkedKasaId = recordUnifiedPayment({
+              date,
+              direction: 'OUT',
+              source,
+              companyCardId,
+              amount,
+              contractorId: '',
+              taxStatus: vatRate > 0 ? 'KDVLI' : 'KDVSIZ',
+              desc: kasaDesc
+            });
+          }
+        }
+
+        document.getElementById('editExpenseModal').classList.add('hidden');
+        saveState();
+        renderAll();
+        showToast('✅ Masraf kaydı, Kasa Defteri ve P&L tablosu senkronize olarak güncellendi!');
+      });
+
+      // 5. P&L Satır Detay İnceleme (Drill-Down) Motoru
+      let activeDrillGroupId = null;
+
+      function collectPnlGroupDetailItems(groupId) {
+        const items = [];
+        const invGroupMap = {
+          'PNL_COGS': 'COGS',
+          'PNL_LABOR': 'LABOR',
+          'PNL_RENT': 'RENT',
+          'PNL_UTILITIES': 'UTILITIES',
+          'PNL_COMMISSIONS': 'COMMISSIONS',
+          'PNL_OPEX': 'OPEX',
+          'PNL_TAXES': 'TAXES'
+        };
+
+        // A) pnlEntries üzerinden gelen tüm kayıtlar (Masraf Kodu, Personel, Vergi, POS, Banka Masrafı, Kredi Faizi, Doğrudan P&L)
+        (state.pnlEntries || []).filter(pe => matchPeriod(pe.date) && pe.group === groupId).forEach(pe => {
+          const calc = computeInvoiceAmounts(pe.amount, 'KDVLI_DAHIL', pe.vatRate, 0);
+          let sourceBadge = '📑 Doğrudan P&L Kaydı';
+          let subBucket = 'Doğrudan P&L Kayıtları';
+          let cleanDesc = pe.desc || '-';
+          let gotoTab = 'pnl';
+
+          const expMatch = (state.expenseEntries || []).find(ex => ex.linkedPnlId === pe.id);
+          if (expMatch) {
+            const cObj = (state.expenseCodes || []).find(c => c.id === expMatch.codeId);
+            sourceBadge = cObj ? `🏷️ ${cObj.code} — ${cObj.title}` : '🏷️ Masraf Kodu';
+            subBucket = cObj ? `${cObj.code} • ${cObj.title}` : 'Kodlu Masraflar';
+            cleanDesc = expMatch.desc || pe.desc;
+            gotoTab = 'expenses';
+          } else {
+            const empTxMatch = (state.employeeTransactions || []).find(et => et.linkedPnlId === pe.id);
+            if (empTxMatch) {
+              const empObj = (state.employees || []).find(em => em.id === empTxMatch.empId);
+              const isOt = empTxMatch.txType === 'ACCRUAL_OVERTIME' || empTxMatch.txType === 'ACCRUAL_HOLIDAY';
+              sourceBadge = `👥 ${empObj ? empObj.fullName : 'Personel'}${isOt ? ' (Mesai/Tatil)' : ''}`;
+              subBucket = isOt ? '⏰ Fazla Mesai & Resmi Tatil' : '👥 Maaş, SGK, Yol & Yemek';
+              cleanDesc = empTxMatch.desc || pe.desc;
+              gotoTab = 'personnel';
+            } else {
+              const taxMatch = (state.taxEntries || []).find(tx => tx.linkedPnlId === pe.id);
+              if (taxMatch) {
+                sourceBadge = `🏛️ [${taxMatch.mainTaxCode || '0003'}] ${taxMatch.taxType}`;
+                subBucket = `🏛️ ${taxMatch.mainTaxCode || ''} ${taxMatch.taxType}`;
+                cleanDesc = `${taxMatch.period || ''} — ${taxMatch.note || ''}`.trim();
+                gotoTab = 'taxes';
+              } else {
+                const commRev = (state.commissionEntries || []).find(cm => cm.linkedRevPnlId === pe.id);
+                const commExp = (state.commissionEntries || []).find(cm => cm.linkedCommPnlId === pe.id);
+                const commAny = commRev || commExp;
+                if (commAny) {
+                  const ch = (state.salesChannels || []).find(c => c.id === commAny.channelId);
+                  const chName = ch ? ch.name : 'POS / Platform';
+                  sourceBadge = `🛵 ${chName}`;
+                  subBucket = `🛵 ${chName}`;
+                  cleanDesc = commAny.desc || pe.desc;
+                  gotoTab = 'commissions';
+                } else {
+                  const bfMatch = (state.bankFeeEntries || []).find(bf => bf.linkedPnlId === pe.id);
+                  if (bfMatch) {
+                    sourceBadge = `💸 ${bfMatch.bankName} Banka Masrafı`;
+                    subBucket = `💸 Banka Masraf / EFT / Faiz (${bfMatch.bankName})`;
+                    cleanDesc = bfMatch.desc || pe.desc;
+                    gotoTab = 'commissions';
+                  } else if ((pe.id || '').startsWith('PT_LNINT_')) {
+                    sourceBadge = '🏦 Ticari Kredi Faiz + BSMV';
+                    subBucket = '🏦 Kredi Taksit Faizleri';
+                    gotoTab = 'cardsloans';
+                  }
+                }
+              }
+            }
+          }
+
+          items.push({
+            date: pe.date || '',
+            sourceBadge,
+            subBucket,
+            desc: cleanDesc,
+            net: calc.net,
+            vat: calc.vat,
+            gross: calc.gross,
+            gotoTab
+          });
+        });
+
+        // B) Faturalar sekmesinden P&L'e yansıyan faturalar
+        (state.invoices || []).filter(inv => {
+          if (!matchPeriod(inv.date)) return false;
+          if (!inv.pnlEffect || inv.pnlEffect === 'CAPEX_ONLY') return false;
+          const mapped = invGroupMap[inv.pnlEffect] || 'OPEX';
+          return mapped === groupId;
+        }).forEach(inv => {
+          const calc = computeInvoiceAmounts(inv.amount, inv.vatMode, inv.vatRate, inv.tevkifatRate);
+          const vInfo = getInvoiceVendorInfo(inv);
+          items.push({
+            date: inv.date || '',
+            sourceBadge: `🧾 Fatura: ${vInfo.shortLabel}${inv.invoiceNo ? ' (#' + inv.invoiceNo + ')' : ''}`,
+            subBucket: `🧾 Faturalar — ${vInfo.shortLabel}`,
+            desc: inv.desc || '-',
+            net: calc.net,
+            vat: calc.vat,
+            gross: calc.gross,
+            gotoTab: 'invoices'
+          });
+        });
+
+        items.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+        return items;
+      }
+
+      function openPnlDrilldownModal(groupId) {
+        const grp = getPnlGroups().find(g => g.id === groupId);
+        if (!grp) return;
+        activeDrillGroupId = groupId;
+        const items = collectPnlGroupDetailItems(groupId);
+        const periodSel = document.getElementById('periodSelect');
+        const periodText = periodSel && periodSel.selectedOptions[0] ? periodSel.selectedOptions[0].textContent : 'Seçili Dönem';
+
+        let sumNet = 0, sumVat = 0, sumGross = 0;
+        const bucketMap = {};
+        items.forEach(it => {
+          sumNet += it.net;
+          sumVat += it.vat;
+          sumGross += it.gross;
+          if (!bucketMap[it.subBucket]) bucketMap[it.subBucket] = { net: 0, gross: 0, count: 0 };
+          bucketMap[it.subBucket].net += it.net;
+          bucketMap[it.subBucket].gross += it.gross;
+          bucketMap[it.subBucket].count += 1;
+        });
+
+        document.getElementById('pdmTitle').textContent = `🔍 ${grp.title} — Ayrıntılı Maliyet & Kalem Dökümü`;
+        document.getElementById('pdmSubtitle').textContent = `Dönem: ${periodText} • Bu satırı oluşturan tüm alt kalemler ve açıklamaları`;
+        document.getElementById('pdmCountBadge').textContent = `${items.length} Adet Hareket`;
+
+        document.getElementById('pdmTotalsBar').innerHTML = `
+          <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800">
+            <div class="text-slate-400">KDV Hariç Net Toplam (P&amp;L'e Yansıyan)</div>
+            <div class="text-lg font-bold text-amber-300 mt-0.5">${fmt(sumNet)}</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800">
+            <div class="text-slate-400">Toplam KDV Tutarı</div>
+            <div class="text-lg font-bold text-sky-400 mt-0.5">${fmt(sumVat)}</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800">
+            <div class="text-slate-400">KDV Dahil Brüt Toplam</div>
+            <div class="text-lg font-bold text-white mt-0.5">${fmt(sumGross)}</div>
+          </div>
+        `;
+
+        const buckets = Object.entries(bucketMap).sort((a, b) => b[1].net - a[1].net);
+        const subGrid = document.getElementById('pdmSubgroupsGrid');
+        if (buckets.length === 0) {
+          subGrid.innerHTML = `<div class="sm:col-span-4 p-4 rounded-xl bg-slate-950 border border-slate-800 text-slate-400 text-center">Bu dönemde bu P&amp;L kalemine ait henüz bir kayıt girilmemiş (0,00 ₺).</div>`;
+        } else {
+          subGrid.innerHTML = buckets.map(([bName, bVal]) => {
+            const sharePct = sumNet > 0 ? ((bVal.net / sumNet) * 100).toFixed(1) : '0.0';
+            return `
+              <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 flex flex-col justify-between">
+                <div class="font-bold text-white truncate" title="${bName}">${bName}</div>
+                <div class="mt-1.5 flex items-baseline justify-between gap-2">
+                  <span class="text-sm font-bold text-amber-300">${fmt(bVal.net)} <span class="text-[10px] text-slate-400 font-normal">Net</span></span>
+                  <span class="text-[11px] font-semibold text-sky-300">%${sharePct}</span>
+                </div>
+                <div class="text-[10px] text-slate-400 mt-0.5">KDV Dahil: ${fmt(bVal.gross)} (${bVal.count} işlem)</div>
+              </div>
+            `;
+          }).join('');
+        }
+
+        const rBody = document.getElementById('pdmRowsBody');
+        if (items.length === 0) {
+          rBody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-slate-400">Seçili dönemde bu kalem altında henüz maliyet/gelir kaydı bulunmuyor.</td></tr>`;
+        } else {
+          rBody.innerHTML = items.map(it => `
+            <tr class="hover:bg-slate-900/70">
+              <td class="py-2.5 px-3 text-slate-300 whitespace-nowrap">${it.date}</td>
+              <td class="py-2.5 px-3 font-semibold text-amber-300">${it.sourceBadge}</td>
+              <td class="py-2.5 px-3 text-white font-medium">${it.desc}</td>
+              <td class="py-2.5 px-3 text-right font-semibold text-slate-200 whitespace-nowrap">${fmt(it.net)}</td>
+              <td class="py-2.5 px-3 text-right text-sky-400 whitespace-nowrap">${fmt(it.vat)}</td>
+              <td class="py-2.5 px-3 text-right font-bold text-white whitespace-nowrap">${fmt(it.gross)}</td>
+              <td class="py-2.5 px-3 text-center whitespace-nowrap">
+                <button type="button" data-pdm-goto="${it.gotoTab}" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 font-semibold text-[11px]">Git →</button>
+              </td>
+            </tr>
+          `).join('');
+        }
+
+        document.getElementById('pnlDrilldownModal').classList.remove('hidden');
+      }
+      window.openPnlDrilldownModal = openPnlDrilldownModal;
+
+      document.getElementById('btnClosePnlDrillModal')?.addEventListener('click', () => {
+        document.getElementById('pnlDrilldownModal').classList.add('hidden');
+      });
+
+      document.getElementById('btnExportPnlDrillXlsx')?.addEventListener('click', () => {
+        if (!activeDrillGroupId) return;
+        const grp = getPnlGroups().find(g => g.id === activeDrillGroupId);
+        const items = collectPnlGroupDetailItems(activeDrillGroupId);
+        exportSheetsToXlsx(`EMAS_PnL_Detay_${activeDrillGroupId}`, [{
+          name: 'PnL_Kalem_Detayi',
+          headers: ['P&L Ana Kalemi', 'Tarih', 'Kaynak / Alt Başlık', 'Detaylı Açıklama', 'KDV Hariç Net (TL)', 'KDV Tutarı (TL)', 'KDV Dahil Brüt (TL)'],
+          rows: items.map(it => [
+            grp ? grp.title : activeDrillGroupId,
+            it.date,
+            it.sourceBadge,
+            it.desc,
+            Number(it.net.toFixed(2)),
+            Number(it.vat.toFixed(2)),
+            Number(it.gross.toFixed(2))
+          ])
+        }]);
+      });
+
+      // Tıklama ve Çift Tıklama Delegasyonları (P&L Satır Detayı, Masraf Düzenleme, Kasadan Masrafa Git)
+      document.body.addEventListener('click', (e) => {
+        const pnlRow = e.target.closest('[data-pnl-drill]');
+        if (pnlRow) {
+          openPnlDrilldownModal(pnlRow.getAttribute('data-pnl-drill'));
+          return;
+        }
+
+        const pdmGoto = e.target.closest('[data-pdm-goto]');
+        if (pdmGoto) {
+          const targetTab = pdmGoto.getAttribute('data-pdm-goto');
+          document.getElementById('pnlDrilldownModal').classList.add('hidden');
+          switchTab(targetTab);
+          return;
+        }
+
+        const editExpBtn = e.target.closest('[data-edit-expense]');
+        if (editExpBtn) {
+          openEditExpenseModal(editExpBtn.getAttribute('data-edit-expense'));
+          return;
+        }
+
+        // Kilit açıkken masraf satırının üzerine doğrudan tıklayınca da düzenleme açılsın
+        const expRow = e.target.closest('[data-exp-row]');
+        if (expRow && state.editUnlocked && !e.target.closest('button')) {
+          openEditExpenseModal(expRow.getAttribute('data-exp-row'));
+          return;
+        }
+
+        const jumpExpBtn = e.target.closest('[data-jump-expense]');
+        if (jumpExpBtn) {
+          const cid = jumpExpBtn.getAttribute('data-jump-expense') || 'ALL';
+          switchTab('expenses');
+          const fSel = document.getElementById('exFilterCode');
+          if (fSel) {
+            fSel.value = cid;
+            renderExpensesSection();
+          }
+          return;
+        }
+      });
+
+      document.body.addEventListener('dblclick', (e) => {
+        const pnlRow = e.target.closest('[data-pnl-drill]');
+        if (pnlRow) {
+          openPnlDrilldownModal(pnlRow.getAttribute('data-pnl-drill'));
+          return;
+        }
+        const expRow = e.target.closest('[data-exp-row]');
+        if (expRow && !e.target.closest('button')) {
+          openEditExpenseModal(expRow.getAttribute('data-exp-row'));
+        }
+      });
+
+      syncOvertimeEmpDropdown();
+
+      // =======================================================================
+      // CANLI PİYASA BANDI & HIZLI DÖVİZ / ALTIN ÇEVİRİCİ MOTORU (v13 / sw-v15)
+      // =======================================================================
+      const TROY_OZ_PER_KG = 1000 / 31.1034768; // 32.15074656862798
+      const GRAMS_PER_TROY_OZ = 31.1034768;
+      const MARKET_CACHE_KEY = 'emas_finans_live_market_cache_v1';
+
+      // Doğrulanmış 04.12.2026 başlangıç/çevrimdışı referans değerleri
+      const DEFAULT_MARKET_SNAPSHOT = {
+        updatedAtIso: '2026-12-04T18:10:11+03:00',
+        isLiveFetched: false,
+        sourceNote: '04.12.2026 Piyasa Referansı',
+        items: {
+          USD:            { price: 50.9859,   changePct: -0.01 },
+          EUR:            { price: 55.2491,   changePct:  0.11 },
+          GBP:            { price: 66.2694,   changePct:  0.15 },
+          CHF:            { price: 59.8491,   changePct:  0.01 },
+          GRAM_TRY:       { price: 6077.72,   changePct: -2.35 },
+          ONS_USD:        { price: 3690.68,   changePct: -2.35 },
+          KG_GOLD_USD:    { price: 118658.10, changePct: -2.35 },
+          CEYREK_TRY:     { price: 10126.78,  changePct: -2.35 },
+          CUMHURIYET_TRY: { price: 39926.00,  changePct: -2.35 },
+          XU100:          { price: 10922.46,  changePct:  0.31 },
+          BTC_USD:        { price: 48131.18,  changePct: -8.80 }
+        }
+      };
+
+      const MARKET_INSTRUMENT_META = [
+        { key: 'USD',            icon: '💵', shortLabel: 'USD/TL',      fullLabel: 'Amerikan Doları (USD/TRY)',     quote: 'TRY', decimals: 4, convUnit: true },
+        { key: 'EUR',            icon: '💶', shortLabel: 'EUR/TL',      fullLabel: 'Euro (EUR/TRY)',                quote: 'TRY', decimals: 4, convUnit: true },
+        { key: 'GBP',            icon: '💷', shortLabel: 'GBP/TL',      fullLabel: 'İngiliz Sterlini (GBP/TRY)',    quote: 'TRY', decimals: 4, convUnit: true },
+        { key: 'CHF',            icon: '🇨🇭', shortLabel: 'CHF/TL',      fullLabel: 'İsviçre Frangı (CHF/TRY)',      quote: 'TRY', decimals: 4, convUnit: true },
+        { key: 'GRAM_TRY',       icon: '🪙', shortLabel: 'Gram Altın',  fullLabel: 'Gram Altın (24 Ayar TL)',       quote: 'TRY', decimals: 2, convUnit: true },
+        { key: 'ONS_USD',        icon: '🌍', shortLabel: 'Ons Altın',   fullLabel: 'Ons Altın (Troy Oz USD)',       quote: 'USD', decimals: 2, convUnit: true },
+        { key: 'KG_GOLD_USD',    icon: '🧱', shortLabel: '1 Kg Altın',  fullLabel: '1 Kg Külçe Altın (USD)',        quote: 'USD', decimals: 2, convUnit: true },
+        { key: 'CEYREK_TRY',     icon: '🥇', shortLabel: 'Çeyrek',      fullLabel: 'Çeyrek Altın (TL)',             quote: 'TRY', decimals: 2, convUnit: true },
+        { key: 'CUMHURIYET_TRY', icon: '🏅', shortLabel: 'Cumhuriyet',  fullLabel: 'Cumhuriyet Altını (TL)',        quote: 'TRY', decimals: 2, convUnit: true },
+        { key: 'XU100',          icon: '📈', shortLabel: 'BIST 100',    fullLabel: 'Borsa İstanbul BIST 100 (XU100)', quote: 'PTS', decimals: 2, convUnit: false },
+        { key: 'BTC_USD',        icon: '₿',  shortLabel: 'Bitcoin',     fullLabel: 'Bitcoin (BTC/USD)',             quote: 'USD', decimals: 2, convUnit: true }
+      ];
+
+      let liveMarketState = JSON.parse(JSON.stringify(DEFAULT_MARKET_SNAPSHOT));
+      let liveMarketPollTimer = null;
+      let liveMarketFetching = false;
+      let tvWidgetMounted = false;
+
+      function loadCachedMarketState() {
+        try {
+          const raw = localStorage.getItem(MARKET_CACHE_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.items && typeof parsed.items === 'object') {
+            Object.keys(DEFAULT_MARKET_SNAPSHOT.items).forEach(k => {
+              const cand = parsed.items[k];
+              if (cand && Number(cand.price) > 0 && isFinite(Number(cand.price))) {
+                liveMarketState.items[k] = {
+                  price: Number(cand.price),
+                  changePct: isFinite(Number(cand.changePct)) ? Number(cand.changePct) : DEFAULT_MARKET_SNAPSHOT.items[k].changePct
+                };
+              }
+            });
+            if (parsed.updatedAtIso) liveMarketState.updatedAtIso = parsed.updatedAtIso;
+            if (parsed.sourceNote) liveMarketState.sourceNote = parsed.sourceNote;
+            liveMarketState.isLiveFetched = !!parsed.isLiveFetched;
+          }
+        } catch (err) {}
+      }
+
+      function saveCachedMarketState() {
+        try {
+          localStorage.setItem(MARKET_CACHE_KEY, JSON.stringify(liveMarketState));
+        } catch (err) {}
+      }
+
+      function parseFlexibleMarketNumber(val) {
+        if (typeof val === 'number') return isFinite(val) ? val : NaN;
+        if (val === null || val === undefined) return NaN;
+        let s = String(val).trim().replace(/[%$₺€£\s]/g, '');
+        if (!s) return NaN;
+        const hasComma = s.includes(',');
+        const hasDot = s.includes('.');
+        if (hasComma && hasDot) {
+          if (s.lastIndexOf(',') > s.lastIndexOf('.')) {
+            s = s.replace(/\./g, '').replace(',', '.');
+          } else {
+            s = s.replace(/,/g, '');
+          }
+        } else if (hasComma) {
+          s = s.replace(',', '.');
+        }
+        const n = parseFloat(s);
+        return isFinite(n) ? n : NaN;
+      }
+
+      function fmtMarketPrice(val, quote, decimals) {
+        const n = Number(val);
+        if (!isFinite(n) || n <= 0) return '—';
+        const formatted = n.toLocaleString('tr-TR', {
+          minimumFractionDigits: decimals,
+          maximumFractionDigits: decimals
+        });
+        if (quote === 'TRY') return formatted + ' ₺';
+        if (quote === 'USD') return '$ ' + formatted;
+        return formatted;
+      }
+
+      function fmtChangeBadgeHtml(pct) {
+        const n = Number(pct);
+        if (!isFinite(n)) return '<span class="text-[10px] text-slate-400">0,00%</span>';
+        const absStr = Math.abs(n).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        if (n > 0.004) {
+          return `<span class="text-[10px] font-bold text-emerald-400">▲ +%${absStr}</span>`;
+        }
+        if (n < -0.004) {
+          return `<span class="text-[10px] font-bold text-rose-400">▼ -%${absStr}</span>`;
+        }
+        return `<span class="text-[10px] font-semibold text-slate-400">• %0,00</span>`;
+      }
+
+      function getUnitValueInTry(unitKey) {
+        const it = liveMarketState.items;
+        const usdTry = Number(it.USD?.price) || 50.9859;
+        if (unitKey === 'TRY') return 1;
+        if (unitKey === 'USD') return usdTry;
+        if (unitKey === 'EUR') return Number(it.EUR?.price) || 0;
+        if (unitKey === 'GBP') return Number(it.GBP?.price) || 0;
+        if (unitKey === 'CHF') return Number(it.CHF?.price) || 0;
+        if (unitKey === 'GRAM_TRY') return Number(it.GRAM_TRY?.price) || 0;
+        if (unitKey === 'CEYREK_TRY') return Number(it.CEYREK_TRY?.price) || 0;
+        if (unitKey === 'CUMHURIYET_TRY') return Number(it.CUMHURIYET_TRY?.price) || 0;
+        if (unitKey === 'ONS_USD') return (Number(it.ONS_USD?.price) || 0) * usdTry;
+        if (unitKey === 'KG_GOLD_USD') return (Number(it.KG_GOLD_USD?.price) || 0) * usdTry;
+        if (unitKey === 'BTC_USD') return (Number(it.BTC_USD?.price) || 0) * usdTry;
+        return 0;
+      }
+
+      function renderLiveMarketBarAndModal() {
+        const strip = document.getElementById('liveMarketTickerStrip');
+        const dot = document.getElementById('liveMarketPulseDot');
+        const srcLbl = document.getElementById('liveMarketSourceLabel');
+        const timeLbl = document.getElementById('liveMarketTimeLabel');
+
+        if (dot && srcLbl) {
+          if (liveMarketState.isLiveFetched) {
+            dot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
+            srcLbl.textContent = 'Canlı';
+            srcLbl.className = 'hidden sm:inline text-[10px] font-bold text-emerald-300 tracking-wide uppercase';
+          } else {
+            dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+            srcLbl.textContent = 'Piyasa';
+            srcLbl.className = 'hidden sm:inline text-[10px] font-bold text-amber-300 tracking-wide uppercase';
+          }
+        }
+
+        if (timeLbl) {
+          try {
+            const dt = new Date(liveMarketState.updatedAtIso);
+            if (!isNaN(dt.getTime())) {
+              timeLbl.textContent = dt.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+            }
+          } catch (e) {}
+        }
+
+        if (strip) {
+          strip.innerHTML = MARKET_INSTRUMENT_META.map(m => {
+            const rec = liveMarketState.items[m.key] || { price: 0, changePct: 0 };
+            const pText = fmtMarketPrice(rec.price, m.quote, m.decimals);
+            const cHtml = fmtChangeBadgeHtml(rec.changePct);
+            return `
+              <button type="button" data-mkt-pill="${m.key}" title="${m.fullLabel} — Çeviriciyi açmak için tıklayın"
+                class="shrink-0 px-2.5 py-1 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-slate-800 hover:border-amber-500/40 flex items-center gap-1.5 transition">
+                <span class="text-[11px]">${m.icon}</span>
+                <span class="text-[11px] font-semibold text-slate-300">${m.shortLabel}</span>
+                <span class="text-[11px] font-extrabold text-white">${pText}</span>
+                ${cHtml}
+              </button>
+            `;
+          }).join('');
+        }
+
+        // Modal alt başlığı & 11 kalem tablosu
+        const modalSub = document.getElementById('mktModalStatusSub');
+        if (modalSub) {
+          let dtText = '';
+          try {
+            const d = new Date(liveMarketState.updatedAtIso);
+            if (!isNaN(d.getTime())) {
+              dtText = d.toLocaleString('tr-TR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+            }
+          } catch (e) {}
+          modalSub.textContent = `${liveMarketState.sourceNote || 'Canlı Piyasa'} • Son Güncelleme: ${dtText || '—'}`;
+        }
+
+        const tbody = document.getElementById('mktModalRatesTableBody');
+        if (tbody) {
+          const usdTry = Number(liveMarketState.items.USD?.price) || 50.9859;
+          tbody.innerHTML = MARKET_INSTRUMENT_META.map(m => {
+            const rec = liveMarketState.items[m.key] || { price: 0, changePct: 0 };
+            const pText = fmtMarketPrice(rec.price, m.quote, m.decimals);
+            const cHtml = fmtChangeBadgeHtml(rec.changePct);
+            let tryEq = '—';
+            let usdEq = '—';
+            if (m.convUnit) {
+              const valTry = getUnitValueInTry(m.key);
+              const valUsd = usdTry > 0 ? (valTry / usdTry) : 0;
+              tryEq = fmtMarketPrice(valTry, 'TRY', 2);
+              usdEq = fmtMarketPrice(valUsd, 'USD', 2);
+            } else {
+              tryEq = '<span class="text-slate-500">Endeks Puanı</span>';
+              usdEq = fmtMarketPrice(usdTry > 0 ? (rec.price / usdTry) : 0, 'USD', 2) + ' <span class="text-[10px] text-slate-500">(Baz)</span>';
+            }
+            const actionBtn = m.convUnit
+              ? `<button type="button" data-mkt-select-from="${m.key}" class="px-2.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/30 text-amber-300 border border-amber-500/30 text-[11px] font-bold transition">Çeviriciye Al</button>`
+              : `<button type="button" data-mkt-open-tv="1" class="px-2.5 py-1 rounded-lg bg-sky-500/15 hover:bg-sky-500/30 text-sky-300 border border-sky-500/30 text-[11px] font-bold transition">Canlı Akış</button>`;
+            return `
+              <tr class="hover:bg-slate-900/70 transition">
+                <td class="py-2.5 px-3.5 font-semibold text-slate-200">${m.icon} ${m.fullLabel}</td>
+                <td class="py-2.5 px-3.5 text-right font-extrabold text-white">${pText}</td>
+                <td class="py-2.5 px-3.5 text-right">${cHtml}</td>
+                <td class="py-2.5 px-3.5 text-right font-semibold text-slate-200">${tryEq}</td>
+                <td class="py-2.5 px-3.5 text-right font-semibold text-sky-300">${usdEq}</td>
+                <td class="py-2.5 px-3.5 text-center">${actionBtn}</td>
+              </tr>
+            `;
+          }).join('');
+        }
+
+        recalcMarketConverter();
+      }
+
+      function recalcMarketConverter() {
+        const amtEl = document.getElementById('mktConvAmount');
+        const fromEl = document.getElementById('mktConvFrom');
+        const toEl = document.getElementById('mktConvTo');
+        const outEl = document.getElementById('mktConvPrimaryOut');
+        const hintEl = document.getElementById('mktConvFormulaHint');
+        if (!amtEl || !fromEl || !toEl || !outEl) return;
+
+        const rawAmt = parseFloat(amtEl.value);
+        const amount = (isFinite(rawAmt) && rawAmt >= 0) ? rawAmt : 0;
+        const fromKey = fromEl.value || 'USD';
+        const toKey = toEl.value || 'TRY';
+
+        const fromTry = getUnitValueInTry(fromKey);
+        const toTry = getUnitValueInTry(toKey);
+        const totalTry = amount * fromTry;
+        const converted = toTry > 0 ? (totalTry / toTry) : 0;
+
+        const unitNames = {
+          TRY: '₺ TL',
+          USD: '$ USD',
+          EUR: '€ EUR',
+          GBP: '£ GBP',
+          CHF: 'CHF',
+          GRAM_TRY: 'Gram Altın',
+          ONS_USD: 'Ons Altın',
+          KG_GOLD_USD: 'Kg Külçe Altın',
+          CEYREK_TRY: 'Adet Çeyrek Altın',
+          CUMHURIYET_TRY: 'Adet Cumhuriyet Altını',
+          BTC_USD: 'BTC'
+        };
+
+        const decMap = {
+          BTC_USD: 6,
+          KG_GOLD_USD: 4,
+          ONS_USD: 4,
+          GRAM_TRY: 3,
+          CEYREK_TRY: 3,
+          CUMHURIYET_TRY: 3
+        };
+        const outDec = decMap[toKey] || 2;
+        const amtFmt = amount.toLocaleString('tr-TR', { maximumFractionDigits: 4 });
+        const convFmt = converted.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: outDec });
+
+        if (hintEl) {
+          hintEl.textContent = `${amtFmt} ${unitNames[fromKey] || fromKey} anlık karşılığı:`;
+        }
+        outEl.textContent = `${convFmt} ${unitNames[toKey] || toKey}`;
+
+        const usdVal = getUnitValueInTry('USD') > 0 ? (totalTry / getUnitValueInTry('USD')) : 0;
+        const eurVal = getUnitValueInTry('EUR') > 0 ? (totalTry / getUnitValueInTry('EUR')) : 0;
+        const gramVal = getUnitValueInTry('GRAM_TRY') > 0 ? (totalTry / getUnitValueInTry('GRAM_TRY')) : 0;
+
+        const cTryEl = document.getElementById('mktConvCrossTry');
+        const cUsdEl = document.getElementById('mktConvCrossUsd');
+        const cEurEl = document.getElementById('mktConvCrossEur');
+        const cGramEl = document.getElementById('mktConvCrossGram');
+        if (cTryEl) cTryEl.textContent = fmtMarketPrice(totalTry, 'TRY', 2);
+        if (cUsdEl) cUsdEl.textContent = fmtMarketPrice(usdVal, 'USD', 2);
+        if (cEurEl) cEurEl.textContent = eurVal.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+        if (cGramEl) cGramEl.textContent = gramVal.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 3 }) + ' gr';
+      }
+
+      function openMarketConverterModal(selectedKey) {
+        const modal = document.getElementById('liveMarketConverterModal');
+        if (!modal) return;
+        const fromEl = document.getElementById('mktConvFrom');
+        const toEl = document.getElementById('mktConvTo');
+        const amtEl = document.getElementById('mktConvAmount');
+
+        if (selectedKey && selectedKey !== 'XU100' && fromEl && toEl) {
+          fromEl.value = selectedKey;
+          if (selectedKey === 'TRY') {
+            toEl.value = 'USD';
+          } else if (selectedKey === 'ONS_USD' || selectedKey === 'KG_GOLD_USD' || selectedKey === 'BTC_USD') {
+            toEl.value = 'USD';
+          } else {
+            toEl.value = 'TRY';
+          }
+          if (amtEl) {
+            const smallUnitKeys = ['KG_GOLD_USD', 'ONS_USD', 'BTC_USD', 'CUMHURIYET_TRY', 'CEYREK_TRY', 'GRAM_TRY'];
+            amtEl.value = smallUnitKeys.includes(selectedKey) ? '1' : '1000';
+          }
+        }
+
+        renderLiveMarketBarAndModal();
+        modal.classList.remove('hidden');
+
+        if (selectedKey === 'XU100') {
+          ensureLiveTvWidgetVisible();
+        }
+      }
+
+      function ensureLiveTvWidgetVisible() {
+        const wrap = document.getElementById('mktLiveTvWidgetWrap');
+        const btn = document.getElementById('btnToggleLiveTvWidget');
+        const mount = document.getElementById('mktLiveTvMount');
+        if (!wrap || !mount) return;
+        wrap.classList.remove('hidden');
+        if (btn) btn.textContent = 'Canlı Grafiği Gizle ▴';
+        if (tvWidgetMounted) return;
+        tvWidgetMounted = true;
+        try {
+          mount.innerHTML = '';
+          const container = document.createElement('div');
+          container.className = 'tradingview-widget-container w-full';
+          const inner = document.createElement('div');
+          inner.className = 'tradingview-widget-container__widget';
+          container.appendChild(inner);
+          const sc = document.createElement('script');
+          sc.type = 'text/javascript';
+          sc.async = true;
+          sc.src = 'https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js';
+          sc.onerror = () => {
+            mount.innerHTML = '<div class="p-3 text-slate-400 text-xs">Canlı Borsa İstanbul bileşeni bu ağda kısıtlandı; üstteki tabloda son BIST 100 ve kur değerleri aktiftir.</div>';
+          };
+          sc.text = JSON.stringify({
+            symbols: [
+              { proName: 'BIST:XU100', title: 'BIST 100' },
+              { proName: 'FX:USDTRY', title: 'USD/TRY' },
+              { proName: 'FX:EURTRY', title: 'EUR/TRY' },
+              { proName: 'OANDA:XAUUSD', title: 'Ons Altın ($)' },
+              { proName: 'BITSTAMP:BTCUSD', title: 'Bitcoin ($)' }
+            ],
+            showSymbolLogo: true,
+            isTransparent: true,
+            displayMode: 'adaptive',
+            colorTheme: 'dark',
+            locale: 'tr'
+          });
+          container.appendChild(sc);
+          mount.appendChild(container);
+        } catch (err) {
+          mount.innerHTML = '<div class="p-3 text-slate-400 text-xs">Canlı grafik şu an yüklenemedi.</div>';
+        }
+      }
+
+      async function fetchLiveMarketRates(manualToast) {
+        if (liveMarketFetching) return;
+        liveMarketFetching = true;
+        const btnA = document.getElementById('btnRefreshLiveMarkets');
+        const btnB = document.getElementById('btnRefreshLiveMarketsModal');
+        if (btnA) btnA.classList.add('animate-spin');
+        if (btnB) btnB.textContent = '↻ Yenileniyor...';
+
+        let updatedAny = false;
+        let usedTurkishFeed = false;
+
+        // Katman 1: Küresel CDN Döviz, Altın (XAU) & BTC API (cdn.jsdelivr.net — CORS açık, önbellekli)
+        try {
+          const ctrl1 = new AbortController();
+          const t1 = setTimeout(() => ctrl1.abort(), 7000);
+          const res1 = await fetch('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.min.json', { signal: ctrl1.signal });
+          clearTimeout(t1);
+          if (res1 && res1.ok) {
+            const data1 = await res1.json();
+            const r = data1 && data1.usd ? data1.usd : null;
+            if (r && Number(r.try) > 1) {
+              const usdTry = Number(r.try);
+              const eurTry = Number(r.eur) > 0 ? (usdTry / Number(r.eur)) : liveMarketState.items.EUR.price;
+              const gbpTry = Number(r.gbp) > 0 ? (usdTry / Number(r.gbp)) : liveMarketState.items.GBP.price;
+              const chfTry = Number(r.chf) > 0 ? (usdTry / Number(r.chf)) : liveMarketState.items.CHF.price;
+              const onsUsd = Number(r.xau) > 0 ? (1 / Number(r.xau)) : liveMarketState.items.ONS_USD.price;
+              const btcUsd = Number(r.btc) > 0 ? (1 / Number(r.btc)) : liveMarketState.items.BTC_USD.price;
+
+              liveMarketState.items.USD.price = usdTry;
+              liveMarketState.items.EUR.price = eurTry;
+              liveMarketState.items.GBP.price = gbpTry;
+              liveMarketState.items.CHF.price = chfTry;
+              liveMarketState.items.ONS_USD.price = onsUsd;
+              liveMarketState.items.KG_GOLD_USD.price = onsUsd * TROY_OZ_PER_KG;
+              liveMarketState.items.BTC_USD.price = btcUsd;
+
+              const spotGramTry = (onsUsd * usdTry) / GRAMS_PER_TROY_OZ;
+              if (spotGramTry > 100) {
+                liveMarketState.items.GRAM_TRY.price = spotGramTry;
+                liveMarketState.items.CEYREK_TRY.price = spotGramTry * 1.635;
+                liveMarketState.items.CUMHURIYET_TRY.price = spotGramTry * 6.66;
+              }
+              updatedAny = true;
+            }
+          }
+        } catch (err) {
+          // Çevrimdışı veya ağ kısıtlamasında sessizce bir sonraki katmana geç
+        }
+
+        // Katman 2: Türkiye Serbest Piyasa / Kapalıçarşı & BIST 100 JSON (Truncgil)
+        try {
+          const ctrl2 = new AbortController();
+          const t2 = setTimeout(() => ctrl2.abort(), 6500);
+          const res2 = await fetch('https://finance.truncgil.com/api/today.json', { signal: ctrl2.signal }).catch(() => null);
+          clearTimeout(t2);
+          if (res2 && res2.ok) {
+            const trData = await res2.json();
+            if (trData && typeof trData === 'object') {
+              const pickEntry = (candidates) => {
+                for (const k of candidates) {
+                  if (trData[k] && typeof trData[k] === 'object') return trData[k];
+                }
+                return null;
+              };
+              const extractSellAndChg = (obj) => {
+                if (!obj) return null;
+                const p = parseFlexibleMarketNumber(obj.Selling ?? obj['Satış'] ?? obj.selling ?? obj.Buying ?? obj['Alış']);
+                const c = parseFlexibleMarketNumber(obj.Change ?? obj['Değişim'] ?? obj.change);
+                if (!isFinite(p) || p <= 0) return null;
+                return { price: p, changePct: isFinite(c) ? c : null };
+              };
+
+              const trMap = [
+                { target: 'USD',            keys: ['USD', 'ABD DOLARI'] },
+                { target: 'EUR',            keys: ['EUR', 'EURO'] },
+                { target: 'GBP',            keys: ['GBP', 'İNGİLİZ STERLİNİ'] },
+                { target: 'CHF',            keys: ['CHF', 'İSVİÇRE FRANGI'] },
+                { target: 'GRAM_TRY',       keys: ['GRA', 'gram-altin', 'GRAM ALTIN'] },
+                { target: 'ONS_USD',        keys: ['ONS', 'ons', 'ONS ALTIN'] },
+                { target: 'CEYREK_TRY',     keys: ['CEYREKALTIN', 'ceyrek-altin', 'ÇEYREK ALTIN'] },
+                { target: 'CUMHURIYET_TRY', keys: ['CUMHURIYETALTINI', 'cumhuriyet-altini', 'CUMHURİYET ALTINI', 'ATAALTIN'] },
+                { target: 'XU100',          keys: ['XU100', 'BIST100', 'BIST 100'] }
+              ];
+
+              trMap.forEach(row => {
+                const parsed = extractSellAndChg(pickEntry(row.keys));
+                if (parsed) {
+                  liveMarketState.items[row.target].price = parsed.price;
+                  if (parsed.changePct !== null) {
+                    liveMarketState.items[row.target].changePct = parsed.changePct;
+                  }
+                  usedTurkishFeed = true;
+                  updatedAny = true;
+                }
+              });
+
+              // Ons güncellendiyse 1 Kg Külçe Altın ($) değerini tam ons katsayısıyla senkronla
+              if (liveMarketState.items.ONS_USD.price > 0) {
+                liveMarketState.items.KG_GOLD_USD.price = liveMarketState.items.ONS_USD.price * TROY_OZ_PER_KG;
+                liveMarketState.items.KG_GOLD_USD.changePct = liveMarketState.items.ONS_USD.changePct;
+              }
+            }
+          }
+        } catch (err) {
+          // CORS veya bağlantı hatasında Katman 1 verilerini koru
+        }
+
+        // Katman 3: Anlık 24s BTC/USD & Ons Altın (PAXG/USD) fiyat + % değişim (Binance Public Ticker)
+        try {
+          const ctrl3 = new AbortController();
+          const t3 = setTimeout(() => ctrl3.abort(), 5500);
+          const res3 = await fetch('https://api.binance.com/api/v3/ticker/24hr?symbols=%5B%22BTCUSDT%22,%22PAXGUSDT%22%5D', { signal: ctrl3.signal }).catch(() => null);
+          clearTimeout(t3);
+          if (res3 && res3.ok) {
+            const arr = await res3.json();
+            if (Array.isArray(arr)) {
+              arr.forEach(t => {
+                const lastP = parseFloat(t.lastPrice);
+                const chgP = parseFloat(t.priceChangePercent);
+                if (t.symbol === 'BTCUSDT' && lastP > 100) {
+                  liveMarketState.items.BTC_USD.price = lastP;
+                  if (isFinite(chgP)) liveMarketState.items.BTC_USD.changePct = chgP;
+                  updatedAny = true;
+                }
+                if (t.symbol === 'PAXGUSDT' && lastP > 500 && !usedTurkishFeed) {
+                  liveMarketState.items.ONS_USD.price = lastP;
+                  liveMarketState.items.KG_GOLD_USD.price = lastP * TROY_OZ_PER_KG;
+                  if (isFinite(chgP)) {
+                    liveMarketState.items.ONS_USD.changePct = chgP;
+                    liveMarketState.items.KG_GOLD_USD.changePct = chgP;
+                  }
+                  updatedAny = true;
+                }
+              });
+            }
+          }
+        } catch (err) {
+          // Sessiz yedek
+        }
+
+        if (updatedAny) {
+          liveMarketState.updatedAtIso = new Date().toISOString();
+          liveMarketState.isLiveFetched = true;
+          liveMarketState.sourceNote = usedTurkishFeed
+            ? 'Canlı Serbest Piyasa & Küresel Kur Akışı'
+            : 'Canlı Küresel Döviz, Altın & Kripto Akışı';
+          saveCachedMarketState();
+          if (manualToast) showToast('Canlı piyasa verileri güncellendi.');
+        } else if (manualToast) {
+          showToast('Canlı kur sunucusuna ulaşılamadı; son kayıtlı piyasa değerleri gösteriliyor.');
+        }
+
+        if (btnA) btnA.classList.remove('animate-spin');
+        if (btnB) btnB.textContent = '↻ Kurları Yenile';
+        liveMarketFetching = false;
+        renderLiveMarketBarAndModal();
+      }
+
+      function initLiveMarketModule() {
+        loadCachedMarketState();
+        renderLiveMarketBarAndModal();
+
+        // Yatay piyasa bandında fare tekerleğiyle kolay kaydırma
+        const strip = document.getElementById('liveMarketTickerStrip');
+        if (strip) {
+          strip.addEventListener('wheel', (ev) => {
+            if (Math.abs(ev.deltaY) > Math.abs(ev.deltaX)) {
+              strip.scrollLeft += ev.deltaY;
+              ev.preventDefault();
+            }
+          }, { passive: false });
+        }
+
+        document.getElementById('btnRefreshLiveMarkets')?.addEventListener('click', () => {
+          fetchLiveMarketRates(true);
+        });
+        document.getElementById('btnRefreshLiveMarketsModal')?.addEventListener('click', () => {
+          fetchLiveMarketRates(true);
+        });
+        document.getElementById('btnOpenMarketConverter')?.addEventListener('click', () => {
+          openMarketConverterModal();
+        });
+        document.getElementById('btnCloseMarketConverter')?.addEventListener('click', () => {
+          document.getElementById('liveMarketConverterModal')?.classList.add('hidden');
+        });
+        document.getElementById('liveMarketConverterModal')?.addEventListener('click', (ev) => {
+          if (ev.target.id === 'liveMarketConverterModal') {
+            ev.currentTarget.classList.add('hidden');
+          }
+        });
+
+        document.getElementById('mktConvAmount')?.addEventListener('input', recalcMarketConverter);
+        document.getElementById('mktConvFrom')?.addEventListener('change', recalcMarketConverter);
+        document.getElementById('mktConvTo')?.addEventListener('change', recalcMarketConverter);
+
+        document.getElementById('btnSwapMarketConv')?.addEventListener('click', () => {
+          const fEl = document.getElementById('mktConvFrom');
+          const tEl = document.getElementById('mktConvTo');
+          if (!fEl || !tEl) return;
+          const tmp = fEl.value;
+          fEl.value = tEl.value;
+          tEl.value = tmp;
+          recalcMarketConverter();
+        });
+
+        document.getElementById('btnToggleLiveTvWidget')?.addEventListener('click', () => {
+          const wrap = document.getElementById('mktLiveTvWidgetWrap');
+          const btn = document.getElementById('btnToggleLiveTvWidget');
+          if (!wrap) return;
+          if (wrap.classList.contains('hidden')) {
+            ensureLiveTvWidgetVisible();
+          } else {
+            wrap.classList.add('hidden');
+            if (btn) btn.textContent = 'Canlı Grafiği Aç ▾';
+          }
+        });
+
+        document.body.addEventListener('click', (ev) => {
+          const pill = ev.target.closest('[data-mkt-pill]');
+          if (pill) {
+            openMarketConverterModal(pill.getAttribute('data-mkt-pill'));
+            return;
+          }
+          const preset = ev.target.closest('[data-mkt-preset]');
+          if (preset) {
+            const amtEl = document.getElementById('mktConvAmount');
+            if (amtEl) {
+              amtEl.value = preset.getAttribute('data-mkt-preset') || '1';
+              recalcMarketConverter();
+            }
+            return;
+          }
+          const selFrom = ev.target.closest('[data-mkt-select-from]');
+          if (selFrom) {
+            const k = selFrom.getAttribute('data-mkt-select-from');
+            openMarketConverterModal(k);
+            return;
+          }
+          const openTv = ev.target.closest('[data-mkt-open-tv]');
+          if (openTv) {
+            ensureLiveTvWidgetVisible();
+          }
+        });
+
+        // İlk açılışta ve her 60 saniyede bir canlı verileri tazele
+        fetchLiveMarketRates(false);
+        if (liveMarketPollTimer) clearInterval(liveMarketPollTimer);
+        liveMarketPollTimer = setInterval(() => {
+          if (document.visibilityState !== 'hidden' && activeAuthSession && activeAuthSession.unlocked) {
+            fetchLiveMarketRates(false);
+          }
+        }, 60000);
+      }
+
+      initLiveMarketModule();
     });
   </script>
   <script>
