@@ -1,4 +1,4 @@
-const CACHE_NAME = 'emas-finans-pwa-v17';
+const CACHE_NAME = 'emas-finans-pwa-v18';
 const ASSETS = [
   './',
   './index.html',

@@ -64,6 +64,282 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
+
+    /* ===================================================================== */
+    /* GÖZ DOSTU OKUNABİLİRLİK, ZEBRA TABLOLAR & AÇIK/KOYU/ÖZEL TEMA MOTORU  */
+    /* ===================================================================== */
+    :root {
+      --emas-bg: #0b1528;
+      --emas-card: #111c33;
+      --emas-sub: #081020;
+      --emas-muted-bg: #1e293b;
+      --emas-border: #26354d;
+      --emas-text: #f8fafc;
+      --emas-text-sec: #cbd5e1;
+      --emas-text-muted: #94a3b8;
+      --emas-zebra: rgba(30, 41, 59, 0.38);
+      --emas-hover: rgba(51, 65, 85, 0.52);
+      --emas-accent: #f59e0b;
+    }
+
+    /* Yumuşak Kurumsal Gri-Lacivert (Göz Yormayan Orta-Koyu Mod) */
+    html.theme-soft-dark {
+      --emas-bg: #182232;
+      --emas-card: #212e42;
+      --emas-sub: #151e2d;
+      --emas-muted-bg: #2c3c54;
+      --emas-border: #384b66;
+      --emas-text: #f8fafc;
+      --emas-text-sec: #e2e8f0;
+      --emas-text-muted: #b0bfd4;
+      --emas-zebra: rgba(15, 23, 42, 0.26);
+      --emas-hover: rgba(56, 75, 102, 0.45);
+    }
+
+    /* Açık Ferah Ofis Teması */
+    html.theme-light {
+      --emas-bg: #eef2f6;
+      --emas-card: #ffffff;
+      --emas-sub: #f8fafc;
+      --emas-muted-bg: #e2e8f0;
+      --emas-border: #cbd5e1;
+      --emas-text: #0f172a;
+      --emas-text-sec: #27364b;
+      --emas-text-muted: #475569;
+      --emas-zebra: #f4f7fa;
+      --emas-hover: #e8eff7;
+    }
+
+    /* Sıcak Kağıt / Göz Dinlendirici Krem Teması (Sıfır Beyaz Parlama) */
+    html.theme-paper {
+      --emas-bg: #f2efe8;
+      --emas-card: #fbfaf6;
+      --emas-sub: #f5f2eb;
+      --emas-muted-bg: #e5e0d4;
+      --emas-border: #cfc8b8;
+      --emas-text: #1c1917;
+      --emas-text-sec: #33302b;
+      --emas-text-muted: #57534e;
+      --emas-zebra: #f4f0e6;
+      --emas-hover: #ebe5d8;
+    }
+
+    /* Rakam Hizalama ve Tablo Satır Seçilebilirliği (Tüm Temalarda) */
+    table {
+      font-variant-numeric: tabular-nums;
+    }
+    table tbody tr:nth-child(even) {
+      background-color: var(--emas-zebra);
+    }
+    table tbody tr:hover {
+      background-color: var(--emas-hover) !important;
+    }
+    table td, table th {
+      line-height: 1.45;
+    }
+
+    /* Yumuşak Koyu ve Özel Renk Uygulamaları */
+    html.theme-soft-dark body,
+    html.theme-soft-dark .bg-\[\#081226\],
+    html.theme-light body,
+    html.theme-light .bg-\[\#081226\],
+    html.theme-paper body,
+    html.theme-paper .bg-\[\#081226\],
+    html.custom-surface-active body,
+    html.custom-surface-active .bg-\[\#081226\] {
+      background-color: var(--emas-bg) !important;
+      color: var(--emas-text) !important;
+    }
+
+    html.theme-soft-dark .bg-slate-900,
+    html.theme-soft-dark .bg-slate-900\/95,
+    html.theme-soft-dark .bg-slate-900\/90,
+    html.theme-soft-dark .bg-slate-900\/85,
+    html.theme-soft-dark .bg-slate-900\/80,
+    html.theme-soft-dark .bg-slate-900\/70,
+    html.theme-soft-dark .bg-slate-900\/60,
+    html.custom-surface-active .bg-slate-900,
+    html.custom-surface-active .bg-slate-900\/95,
+    html.custom-surface-active .bg-slate-900\/90,
+    html.custom-surface-active .bg-slate-900\/85 {
+      background-color: var(--emas-card) !important;
+    }
+
+    html.theme-soft-dark .bg-slate-950,
+    html.theme-soft-dark .bg-slate-950\/95,
+    html.theme-soft-dark .bg-slate-950\/90,
+    html.theme-soft-dark .bg-slate-950\/80,
+    html.theme-soft-dark .bg-slate-950\/70,
+    html.custom-surface-active .bg-slate-950,
+    html.custom-surface-active .bg-slate-950\/95,
+    html.custom-surface-active .bg-slate-950\/90 {
+      background-color: var(--emas-sub) !important;
+    }
+
+    html.theme-soft-dark .border-slate-800,
+    html.theme-soft-dark .border-slate-800\/80,
+    html.theme-soft-dark .border-slate-700,
+    html.custom-surface-active .border-slate-800,
+    html.custom-surface-active .border-slate-700 {
+      border-color: var(--emas-border) !important;
+    }
+
+    /* AÇIK TEMA & SICAK KAĞIT TEMASI KAPSAMLI KONTRAST DÖNÜŞÜMÜ */
+    html.light-ink-mode .bg-slate-900,
+    html.light-ink-mode .bg-slate-900\/95,
+    html.light-ink-mode .bg-slate-900\/90,
+    html.light-ink-mode .bg-slate-900\/85,
+    html.light-ink-mode .bg-slate-900\/80,
+    html.light-ink-mode .bg-slate-900\/70,
+    html.light-ink-mode .bg-slate-900\/60 {
+      background-color: var(--emas-card) !important;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+    }
+
+    html.light-ink-mode .bg-slate-950:not(.fixed),
+    html.light-ink-mode .bg-slate-950\/95:not(.fixed),
+    html.light-ink-mode .bg-slate-950\/90:not(.fixed),
+    html.light-ink-mode .bg-slate-950\/80:not(.fixed),
+    html.light-ink-mode .bg-slate-950\/70:not(.fixed) {
+      background-color: var(--emas-sub) !important;
+    }
+
+    html.light-ink-mode footer#liveMarketStickyFooter {
+      background-color: var(--emas-card) !important;
+      border-top-color: var(--emas-border) !important;
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08) !important;
+    }
+
+    html.light-ink-mode .fixed.bg-slate-950\/80,
+    html.light-ink-mode .fixed.bg-slate-950\/85 {
+      background-color: rgba(15, 23, 42, 0.55) !important;
+    }
+
+    html.light-ink-mode .bg-slate-800,
+    html.light-ink-mode .bg-slate-800\/90,
+    html.light-ink-mode .bg-slate-800\/80,
+    html.light-ink-mode .bg-slate-800\/60,
+    html.light-ink-mode .bg-slate-700 {
+      background-color: var(--emas-muted-bg) !important;
+    }
+
+    html.light-ink-mode .from-slate-900 {
+      --tw-gradient-from: var(--emas-card) !important;
+      --tw-gradient-to: var(--emas-sub) !important;
+      --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important;
+    }
+
+    html.light-ink-mode [class*="bg-emerald-950"] { background-color: #ecfdf5 !important; }
+    html.light-ink-mode [class*="bg-amber-950"]   { background-color: #fffbeb !important; }
+    html.light-ink-mode [class*="bg-purple-950"]  { background-color: #f5f3ff !important; }
+    html.light-ink-mode [class*="bg-indigo-950"]  { background-color: #eef2ff !important; }
+    html.light-ink-mode [class*="bg-sky-950"]     { background-color: #f0f9ff !important; }
+    html.light-ink-mode [class*="bg-teal-950"]    { background-color: #f0fdfa !important; }
+    html.light-ink-mode [class*="bg-rose-950"]    { background-color: #fff1f2 !important; }
+
+    html.light-ink-mode .border-slate-800,
+    html.light-ink-mode .border-slate-800\/80,
+    html.light-ink-mode .border-slate-800\/60,
+    html.light-ink-mode .border-slate-700,
+    html.light-ink-mode .border-slate-700\/80,
+    html.light-ink-mode .border-slate-600 {
+      border-color: var(--emas-border) !important;
+    }
+    html.light-ink-mode .divide-slate-800\/60 > :not([hidden]) ~ :not([hidden]),
+    html.light-ink-mode .divide-slate-800 > :not([hidden]) ~ :not([hidden]) {
+      border-color: var(--emas-border) !important;
+    }
+
+    html.light-ink-mode .text-white:not(.bg-rose-600):not(.bg-emerald-600):not(#toastBox),
+    html.light-ink-mode .text-slate-100,
+    html.light-ink-mode .text-slate-200 {
+      color: var(--emas-text) !important;
+    }
+    html.light-ink-mode .bg-rose-600,
+    html.light-ink-mode .bg-emerald-600 {
+      color: #ffffff !important;
+    }
+    html.light-ink-mode #toastBox,
+    html.light-ink-mode #toastBox span {
+      background-color: #0f172a !important;
+      color: #ffffff !important;
+    }
+    html.light-ink-mode .text-slate-300 {
+      color: var(--emas-text-sec) !important;
+    }
+    html.light-ink-mode .text-slate-400,
+    html.light-ink-mode .text-slate-500 {
+      color: var(--emas-text-muted) !important;
+    }
+
+    /* Açık temada koyu mürekkep tonlarıyla yüksek okunabilirlikli vurgu yazıları */
+    html.light-ink-mode .text-amber-200,
+    html.light-ink-mode .text-amber-300,
+    html.light-ink-mode .text-amber-400   { color: #b45309 !important; }
+    html.light-ink-mode .text-emerald-200,
+    html.light-ink-mode .text-emerald-300,
+    html.light-ink-mode .text-emerald-400 { color: #047857 !important; }
+    html.light-ink-mode .text-sky-200,
+    html.light-ink-mode .text-sky-300,
+    html.light-ink-mode .text-sky-400     { color: #0369a1 !important; }
+    html.light-ink-mode .text-teal-200,
+    html.light-ink-mode .text-teal-300,
+    html.light-ink-mode .text-teal-400    { color: #0f766e !important; }
+    html.light-ink-mode .text-rose-200,
+    html.light-ink-mode .text-rose-300,
+    html.light-ink-mode .text-rose-400    { color: #be123c !important; }
+    html.light-ink-mode .text-purple-200,
+    html.light-ink-mode .text-purple-300,
+    html.light-ink-mode .text-purple-400  { color: #6d28d9 !important; }
+    html.light-ink-mode .text-indigo-200,
+    html.light-ink-mode .text-indigo-300,
+    html.light-ink-mode .text-indigo-400  { color: #4338ca !important; }
+
+    html.light-ink-mode input,
+    html.light-ink-mode select,
+    html.light-ink-mode textarea {
+      color: var(--emas-text) !important;
+    }
+    html.light-ink-mode select option {
+      background-color: var(--emas-card) !important;
+      color: var(--emas-text) !important;
+    }
+
+    /* Sol Kenar Menüsü Aktif Sekme ve Özel Vurgu Rengi */
+    .side-nav-item-active {
+      background-color: color-mix(in srgb, var(--emas-accent) 18%, transparent) !important;
+      border-color: color-mix(in srgb, var(--emas-accent) 55%, transparent) !important;
+      color: var(--emas-accent) !important;
+      font-weight: 700 !important;
+    }
+    html.light-ink-mode .side-nav-item-active {
+      background-color: color-mix(in srgb, var(--emas-accent) 15%, #ffffff) !important;
+      color: #0f172a !important;
+      border-left: 4px solid var(--emas-accent) !important;
+    }
+    #hdrCompanyTitle {
+      color: var(--emas-accent) !important;
+    }
+    html.light-ink-mode .custom-scrollbar::-webkit-scrollbar-track {
+      background: #e2e8f0;
+    }
+    html.light-ink-mode .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+    }
+
+    /* Sol kenar menüsü daraltılmış (ikon/kompakt) görünüm */
+    aside#leftSidebarNav.sidebar-collapsed {
+      width: 4.5rem !important;
+    }
+    aside#leftSidebarNav.sidebar-collapsed .side-nav-label,
+    aside#leftSidebarNav.sidebar-collapsed .side-nav-group-hdr {
+      display: none !important;
+    }
+    aside#leftSidebarNav.sidebar-collapsed .side-tab-btn {
+      justify-content: center !important;
+      padding-left: 0.5rem !important;
+      padding-right: 0.5rem !important;
+    }
   </style>
   <meta name="theme-color" content="#081226">
   <link rel="manifest" href="manifest.json">
@@ -277,6 +553,11 @@
           📊 Excel / CSV İndir
         </button>
 
+        <button id="btnQuickThemeCycle" type="button" class="px-3 py-1.5 rounded-lg bg-sky-500/15 hover:bg-sky-500/30 text-sky-300 border border-sky-500/35 text-xs font-bold transition flex items-center gap-1.5" title="Açık Ofis / Sıcak Kağıt / Yumuşak Gri / Koyu Gece temaları arasında tek tıkla geçiş yap">
+          <span id="hdrThemeIcon">🌤️</span>
+          <span id="hdrThemeLabel">Tema</span>
+        </button>
+
         <button id="btnToggleFullscreen" type="button" class="px-3 py-1.5 rounded-lg bg-teal-500/20 hover:bg-teal-500/35 text-teal-200 border border-teal-500/40 text-xs font-bold transition flex items-center gap-1.5" title="Uygulamayı kenarlıksız tam ekran moduna büyüt / küçült (F11)">
           <span id="fsIconSpan">⛶</span>
           <span id="fsTextSpan">Tam Ekran</span>
@@ -480,8 +761,75 @@
           <!-- =============================================================== -->
           <div id="stg-panel-ui" class="stg-panel hidden space-y-5">
             <div class="border-b border-slate-800 pb-2">
-              <h3 class="text-sm font-bold text-amber-300">🖥️ 2. Görünüm, Yazı/Tablo Boyutu, Sekme Gizleme/Sıralama ve Form Davranışı</h3>
-              <p class="text-[11px] text-slate-400">Masaüstü ekranınıza en uygun yazı boyutunu seçin, sekmeleri istediğiniz sıraya dizin veya kullanmadıklarınızı gizleyin.</p>
+              <h3 class="text-sm font-bold text-amber-300">🎨 2. Tema (Açık / Koyu), Özel Renklendirme, Sol Menü ve Göz Dostu Yerleşim</h3>
+              <p class="text-[11px] text-slate-400">Gözünüzü yormayan Açık/Koyu temayı veya kendi renklerinizi seçin, menü konumunu ve sayfa genişliğini ayarlayın.</p>
+            </div>
+
+            <!-- YENİ: TEMA MODU, RENK PALETİ, MENÜ KONUMU VE SAYFA GENİŞLİĞİ -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="p-4 rounded-xl bg-slate-950 border border-sky-500/35 space-y-3">
+                <label for="stgThemeMode" class="block font-bold text-sky-300">☀️ / 🌙 Tema Modu (Açık, Sıcak Kağıt, Yumuşak Gri, Koyu)</label>
+                <select id="stgThemeMode" class="w-full bg-slate-900 border border-sky-500/40 rounded-lg px-3 py-2 text-white font-bold">
+                  <option value="SOFT_DARK">🌤️ Yumuşak Kurumsal Gri-Lacivert (Göz Dostu Koyu)</option>
+                  <option value="LIGHT">☀️ Açık Ferah Ofis Teması (Beyaz Zemin &amp; Koyu Yazı)</option>
+                  <option value="PAPER">🌿 Sıcak Kağıt / Krem Teması (Sıfır Beyaz Parlama — Uzun Çalışma)</option>
+                  <option value="DARK">🌙 Klasik Gece Laciverti (Tam Koyu)</option>
+                </select>
+
+                <div class="pt-1 space-y-1.5">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[11px] font-semibold text-slate-300">🎨 Vurgu &amp; Başlık Rengi Seçimi</span>
+                    <input type="color" id="stgAccentColor" value="#f59e0b" class="w-8 h-7 rounded cursor-pointer bg-transparent border border-slate-700">
+                  </div>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <button type="button" data-accent-preset="#f59e0b" class="px-2.5 py-1 rounded-lg text-[10px] font-bold border border-amber-500/50 bg-amber-500/20 text-amber-300">Kehribar</button>
+                    <button type="button" data-accent-preset="#0284c7" class="px-2.5 py-1 rounded-lg text-[10px] font-bold border border-sky-500/50 bg-sky-500/20 text-sky-300">Okyanus Mavi</button>
+                    <button type="button" data-accent-preset="#059669" class="px-2.5 py-1 rounded-lg text-[10px] font-bold border border-emerald-500/50 bg-emerald-500/20 text-emerald-300">Zümrüt Yeşil</button>
+                    <button type="button" data-accent-preset="#0d9488" class="px-2.5 py-1 rounded-lg text-[10px] font-bold border border-teal-500/50 bg-teal-500/20 text-teal-300">Turkuaz</button>
+                    <button type="button" data-accent-preset="#4f46e5" class="px-2.5 py-1 rounded-lg text-[10px] font-bold border border-indigo-500/50 bg-indigo-500/20 text-indigo-300">İndigo</button>
+                    <button type="button" data-accent-preset="#e11d48" class="px-2.5 py-1 rounded-lg text-[10px] font-bold border border-rose-500/50 bg-rose-500/20 text-rose-300">Mercan</button>
+                  </div>
+                </div>
+
+                <div class="pt-2 border-t border-slate-800 space-y-2">
+                  <div class="flex items-center justify-between">
+                    <label class="flex items-center gap-2 cursor-pointer font-semibold text-slate-200">
+                      <input type="checkbox" id="stgUseCustomSurface" class="rounded accent-amber-500">
+                      <span>Kendi Özel Arka Plan &amp; Kart Rengimi Kullan</span>
+                    </label>
+                    <button type="button" id="btnResetCustomColors" class="text-[10px] text-amber-300 hover:underline font-semibold">↺ Renkleri Sıfırla</button>
+                  </div>
+                  <div id="stgCustomColorsRow" class="grid grid-cols-2 gap-2.5">
+                    <div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-800">
+                      <span class="text-[11px] text-slate-300">Sayfa Zemini</span>
+                      <input type="color" id="stgCustomBgColor" value="#182232" class="w-7 h-6 rounded cursor-pointer bg-transparent border-0">
+                    </div>
+                    <div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-800">
+                      <span class="text-[11px] text-slate-300">Kart &amp; Tablo Rengi</span>
+                      <input type="color" id="stgCustomCardColor" value="#212e42" class="w-7 h-6 rounded cursor-pointer bg-transparent border-0">
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-xl bg-slate-950 border border-amber-500/35 space-y-3">
+                <div>
+                  <label for="stgNavLayout" class="block font-bold text-amber-300 mb-1">🧭 Masaüstü Menü Konumu (Sol Menü / Üst Menü)</label>
+                  <select id="stgNavLayout" class="w-full bg-slate-900 border border-amber-500/40 rounded-lg px-3 py-2 text-white font-bold">
+                    <option value="LEFT">📌 Sol Dikey Kenar Menüsü (Derli Toplu — Önerilen)</option>
+                    <option value="TOP">↔️ Üst Yatay Sekme Menüsü (Klasik Görünüm)</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="stgContentWidth" class="block font-bold text-emerald-300 mb-1">📐 Masaüstü Ekran &amp; Tablo Genişliği (Göz Yorgunluğu Kontrolü)</label>
+                  <select id="stgContentWidth" class="w-full bg-slate-900 border border-emerald-500/40 rounded-lg px-3 py-2 text-white font-bold">
+                    <option value="COMPACT_1360">🎯 Derli Toplu Odaklı Görünüm (1360px Ortalı — Önerilen)</option>
+                    <option value="WIDE_1640">🖥️ Dengeli Geniş Masaüstü (1640px Ortalı)</option>
+                    <option value="FULL">↔️ Tam Ekran Uçtan Uca (%100 Genişlik)</option>
+                  </select>
+                  <p class="text-[11px] text-slate-400 mt-1">Odaklı görünüm, geniş monitörlerde satırların uçtan uca uzamasını önleyerek rakamları kolayca seçmenizi sağlar.</p>
+                </div>
+              </div>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -1493,19 +1841,39 @@
           </div>
         </div>
 
-        <!-- Çok Satırlı Fatura Kalemleri Alanı -->
-        <div class="p-3.5 rounded-xl bg-slate-950/90 border border-sky-500/35 space-y-2.5">
+        <div class="p-3.5 rounded-xl bg-slate-950/90 border border-sky-500/35 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <span class="font-bold text-sky-300">📋 Fatura Kalemleri / Malzeme &amp; Hizmet Satırları</span>
-              <span id="eimLineCountBadge" class="ml-1.5 px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 text-[10px] font-bold">1 Kalem</span>
+            <div class="flex items-center gap-2">
+              <span class="font-bold text-sky-300">🧾 Fatura Kalemleri (Gerçek Fatura Tablosu)</span>
+              <span id="eimLineCountBadge" class="px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 text-[10px] font-bold">1 Satır</span>
             </div>
-            <button type="button" id="btnAddInvLine_eim" class="px-3 py-1.5 rounded-lg bg-sky-500/20 hover:bg-sky-500/35 text-sky-200 border border-sky-400/40 font-bold text-xs transition">
+            <button type="button" id="btnAddInvLine_eim" class="px-3 py-1.5 rounded-lg bg-sky-500/20 hover:bg-sky-500/35 text-sky-300 border border-sky-400/40 font-bold text-xs transition">
               ➕ Yeni Satır / Kalem Ekle
             </button>
           </div>
-          <div id="eimLinesContainer" class="space-y-2"></div>
-          <div id="eimLiveCalcLine" class="p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-[11px] text-slate-300">Matrah: 0,00 ₺ • KDV: 0,00 ₺ • Tedarikçiye Ödenecek: 0,00 ₺</div>
+
+          <div class="overflow-x-auto rounded-xl border border-slate-800 bg-slate-900">
+            <table class="w-full text-left border-collapse text-xs min-w-[780px]">
+              <thead>
+                <tr class="bg-slate-950 text-slate-400 border-b border-slate-800 text-[10px] uppercase tracking-wide">
+                  <th class="py-2 px-2 w-8 text-center">#</th>
+                  <th class="py-2 px-2 w-24">Stok Kodu</th>
+                  <th class="py-2 px-2 min-w-[180px]">Ürün / Hizmet Açıklaması</th>
+                  <th class="py-2 px-2 w-44">Masraf Kodu (Varsa)</th>
+                  <th class="py-2 px-2 w-20 text-right">Miktar</th>
+                  <th class="py-2 px-2 w-28 text-right">Birim Fiyat</th>
+                  <th class="py-2 px-2 w-20 text-right">KDV %</th>
+                  <th class="py-2 px-2 w-24 text-right">KDV Tutarı</th>
+                  <th class="py-2 px-2 w-28 text-right">Satır Tutarı</th>
+                  <th class="py-2 px-1.5 w-8 text-center">Sil</th>
+                </tr>
+              </thead>
+              <tbody id="eimLinesContainer" class="divide-y divide-slate-800/70"></tbody>
+            </table>
+          </div>
+
+          <!-- Gerçek e-Fatura Sağ-Alt Dip Toplam Ön İzleme Kutusu -->
+          <div id="eimLiveCalcLine" class="pt-1"></div>
         </div>
 
         <div>
@@ -1937,7 +2305,24 @@
     </div>
   </div>
 
-  <main id="appMainContentArea" class="flex-1 w-full max-w-none px-3 sm:px-5 lg:px-7 py-4 pb-16 space-y-5">
+  <div id="appBodyWorkspaceRow" class="flex-1 flex flex-col lg:flex-row w-full min-h-0">
+    <!-- SOL DİKEY KENAR MENÜSÜ (Masaüstünde tüm sekmeleri derli toplu solda toplar) -->
+    <aside id="leftSidebarNav" class="hidden lg:flex lg:flex-col w-60 shrink-0 bg-slate-900/95 border-r border-slate-800 px-2.5 py-3 pb-16 select-none no-print transition-all">
+      <div class="flex items-center justify-between px-2 pb-2 mb-2 border-b border-slate-800/80">
+        <span class="side-nav-group-hdr text-[10px] font-bold uppercase tracking-wider text-slate-400">📂 Modül Menüsü</span>
+        <button id="btnToggleSidebarCollapse" type="button" title="Sol menüyü daralt / genişlet" class="px-2 py-0.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold transition">◀</button>
+      </div>
+      <nav id="leftSidebarLinksBox" class="flex-1 space-y-1 overflow-y-auto custom-scrollbar pr-0.5"></nav>
+      <div class="pt-2 mt-2 border-t border-slate-800/80 px-1 side-nav-label">
+        <button type="button" id="btnSidebarOpenAppearance" class="w-full py-1.5 px-2.5 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-800 text-[11px] font-semibold text-slate-300 flex items-center justify-between transition">
+          <span>🎨 Tema &amp; Renk Seçimi</span>
+          <span>→</span>
+        </button>
+      </div>
+    </aside>
+
+    <main id="appMainContentArea" class="flex-1 min-w-0 w-full px-3 sm:px-5 lg:px-6 py-4 pb-16">
+      <div id="appContentWidthBox" class="w-full max-w-[1360px] mx-auto space-y-5">
 
     <!-- AÇILIR/KAPANIR GENEL KULLANIM REHBERİ -->
     <section id="globalGuideBox" class="bg-gradient-to-r from-slate-900 via-slate-900 to-indigo-950/40 border border-indigo-500/40 rounded-2xl p-5 space-y-3 no-print">
@@ -2477,8 +2862,8 @@
                 <div class="col-span-2">
                   <label class="block text-sky-300 font-semibold mb-1">KDV &amp; Tutar Giriş Şekli</label>
                   <select id="sciVatMode" class="w-full bg-slate-950 border border-sky-500/40 rounded-lg px-2.5 py-2 text-white font-medium">
-                    <option value="KDVLI_DAHIL">KDV'li (Girdiğim Tutar KDV Dahil Brüt)</option>
-                    <option value="KDVLI_HARIC">KDV'li (Girdiğim Tutar KDV Hariç Matrah)</option>
+                    <option value="KDVLI_HARIC" selected>KDV'li — Gerçek Fatura Düzeni (Birim Fiyat KDV Hariç)</option>
+                    <option value="KDVLI_DAHIL">KDV'li (Birim Fiyat KDV Dahil Brüt)</option>
                     <option value="KDVLI_TEVKIFAT_DAHIL">Tevkifatlı Dip Toplam (Tedarikçiye Ödenecek Net)</option>
                     <option value="KDVSIZ">KDV'siz / Faturasız İşlem (%0 KDV)</option>
                   </select>
@@ -2531,21 +2916,40 @@
                 </div>
               </div>
 
-              <!-- Çok Satırlı Fatura Kalemleri Kutusu -->
-              <div class="p-3.5 rounded-xl bg-slate-950/90 border border-sky-500/35 space-y-2.5">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <div>
-                    <span class="font-bold text-sky-300">📋 Fatura Kalemleri / Malzeme &amp; Hizmet Detayları</span>
-                    <span id="sciLineCountBadge" class="ml-1.5 px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 text-[10px] font-bold">1 Kalem</span>
-                    <p class="text-[10px] text-slate-400 mt-0.5">Tek kalem veya birden fazla satır (Örn: Elektrik Bedeli, Su Tüketim, Atık Su) girebilir, her satıra ayrı Masraf Kodu bağlayabilirsiniz.</p>
-                  </div>
-                  <button type="button" id="btnAddInvLine_sci" class="px-3 py-1.5 rounded-lg bg-sky-500/20 hover:bg-sky-500/35 text-sky-200 border border-sky-400/40 font-bold text-xs transition">
-                    ➕ Yeni Satır / Kalem Ekle
-                  </button>
-                </div>
-                <div id="sciLinesContainer" class="space-y-2"></div>
-                <div id="sciLiveCalcLine" class="p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-[11px] text-slate-300">Matrah: 0,00 ₺ • KDV: 0,00 ₺ • Tedarikçiye Ödenecek: 0,00 ₺</div>
-              </div>
+        <div class="p-3.5 rounded-xl bg-slate-950/90 border border-sky-500/35 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="font-bold text-sky-300">🧾 Fatura Kalemleri (Gerçek Fatura Tablosu)</span>
+              <span id="sciLineCountBadge" class="px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 text-[10px] font-bold">1 Satır</span>
+            </div>
+            <button type="button" id="btnAddInvLine_sci" class="px-3 py-1.5 rounded-lg bg-sky-500/20 hover:bg-sky-500/35 text-sky-300 border border-sky-400/40 font-bold text-xs transition">
+              ➕ Yeni Satır / Kalem Ekle
+            </button>
+          </div>
+
+          <div class="overflow-x-auto rounded-xl border border-slate-800 bg-slate-900">
+            <table class="w-full text-left border-collapse text-xs min-w-[780px]">
+              <thead>
+                <tr class="bg-slate-950 text-slate-400 border-b border-slate-800 text-[10px] uppercase tracking-wide">
+                  <th class="py-2 px-2 w-8 text-center">#</th>
+                  <th class="py-2 px-2 w-24">Stok Kodu</th>
+                  <th class="py-2 px-2 min-w-[180px]">Ürün / Hizmet Açıklaması</th>
+                  <th class="py-2 px-2 w-44">Masraf Kodu (Varsa)</th>
+                  <th class="py-2 px-2 w-20 text-right">Miktar</th>
+                  <th class="py-2 px-2 w-28 text-right">Birim Fiyat</th>
+                  <th class="py-2 px-2 w-20 text-right">KDV %</th>
+                  <th class="py-2 px-2 w-24 text-right">KDV Tutarı</th>
+                  <th class="py-2 px-2 w-28 text-right">Satır Tutarı</th>
+                  <th class="py-2 px-1.5 w-8 text-center">Sil</th>
+                </tr>
+              </thead>
+              <tbody id="sciLinesContainer" class="divide-y divide-slate-800/70"></tbody>
+            </table>
+          </div>
+
+          <!-- Gerçek e-Fatura Sağ-Alt Dip Toplam Ön İzleme Kutusu -->
+          <div id="sciLiveCalcLine" class="pt-1"></div>
+        </div>
 
               <div>
                 <label class="block text-slate-400 mb-1">Genel Fatura Başlığı / Notu (Opsiyonel — Boş bırakılırsa kalemlerden otomatik oluşur)</label>
@@ -2853,8 +3257,8 @@
               <div class="col-span-2">
                 <label class="block text-sky-300 font-semibold mb-1">KDV &amp; Tutar Şekli</label>
                 <select id="ciVatMode" class="w-full bg-slate-950 border border-sky-500/40 rounded-lg px-2 py-2 text-white">
-                  <option value="KDVLI_DAHIL">KDV'li (Tutar KDV Dahil Brüt)</option>
-                  <option value="KDVLI_HARIC">KDV'li (Tutar KDV Hariç Matrah)</option>
+                  <option value="KDVLI_HARIC" selected>KDV'li — Gerçek Fatura Düzeni (Birim Fiyat KDV Hariç)</option>
+                  <option value="KDVLI_DAHIL">KDV'li (Birim Fiyat KDV Dahil Brüt)</option>
                   <option value="KDVLI_TEVKIFAT_DAHIL">Tevkifatlı Dip Toplam (Ödenecek Net)</option>
                   <option value="KDVSIZ">KDV'siz / Faturasız (%0)</option>
                 </select>
@@ -2907,21 +3311,40 @@
               </div>
             </div>
 
-            <!-- Çok Satırlı Fatura Kalemleri Kutusu -->
-            <div class="p-3.5 rounded-xl bg-slate-950/90 border border-sky-500/35 space-y-2.5">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <span class="font-bold text-sky-300">📋 Fatura Kalemleri / Malzeme &amp; Hizmet Detayları</span>
-                  <span id="ciLineCountBadge" class="ml-1.5 px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 text-[10px] font-bold">1 Kalem</span>
-                  <p class="text-[10px] text-slate-400 mt-0.5">Birden fazla kalem (Örn: Elektrik Bedeli, Su Tüketim Bedeli, Atık Su Bedeli) ekleyebilir ve her satıra Masraf Kodu seçebilirsiniz.</p>
-                </div>
-                <button type="button" id="btnAddInvLine_ci" class="px-3 py-1.5 rounded-lg bg-sky-500/20 hover:bg-sky-500/35 text-sky-200 border border-sky-400/40 font-bold text-xs transition">
-                  ➕ Yeni Satır / Kalem Ekle
-                </button>
-              </div>
-              <div id="ciLinesContainer" class="space-y-2"></div>
-              <div id="ciLiveCalcLine" class="p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-[11px] text-slate-300">Matrah: 0,00 ₺ • KDV: 0,00 ₺ • Tedarikçiye Ödenecek: 0,00 ₺</div>
+        <div class="p-3.5 rounded-xl bg-slate-950/90 border border-sky-500/35 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="font-bold text-sky-300">🧾 Fatura Kalemleri (Gerçek Fatura Tablosu)</span>
+              <span id="ciLineCountBadge" class="px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 text-[10px] font-bold">1 Satır</span>
             </div>
+            <button type="button" id="btnAddInvLine_ci" class="px-3 py-1.5 rounded-lg bg-sky-500/20 hover:bg-sky-500/35 text-sky-300 border border-sky-400/40 font-bold text-xs transition">
+              ➕ Yeni Satır / Kalem Ekle
+            </button>
+          </div>
+
+          <div class="overflow-x-auto rounded-xl border border-slate-800 bg-slate-900">
+            <table class="w-full text-left border-collapse text-xs min-w-[780px]">
+              <thead>
+                <tr class="bg-slate-950 text-slate-400 border-b border-slate-800 text-[10px] uppercase tracking-wide">
+                  <th class="py-2 px-2 w-8 text-center">#</th>
+                  <th class="py-2 px-2 w-24">Stok Kodu</th>
+                  <th class="py-2 px-2 min-w-[180px]">Ürün / Hizmet Açıklaması</th>
+                  <th class="py-2 px-2 w-44">Masraf Kodu (Varsa)</th>
+                  <th class="py-2 px-2 w-20 text-right">Miktar</th>
+                  <th class="py-2 px-2 w-28 text-right">Birim Fiyat</th>
+                  <th class="py-2 px-2 w-20 text-right">KDV %</th>
+                  <th class="py-2 px-2 w-24 text-right">KDV Tutarı</th>
+                  <th class="py-2 px-2 w-28 text-right">Satır Tutarı</th>
+                  <th class="py-2 px-1.5 w-8 text-center">Sil</th>
+                </tr>
+              </thead>
+              <tbody id="ciLinesContainer" class="divide-y divide-slate-800/70"></tbody>
+            </table>
+          </div>
+
+          <!-- Gerçek e-Fatura Sağ-Alt Dip Toplam Ön İzleme Kutusu -->
+          <div id="ciLiveCalcLine" class="pt-1"></div>
+        </div>
 
             <div>
               <label class="block text-slate-400 mb-1">Genel Fatura Başlığı / Notu (Opsiyonel — Boş bırakılırsa kalemlerden otomatik oluşur)</label>
@@ -4874,7 +5297,9 @@
       </div>
     </section>
 
-  </main>
+      </div>
+    </main>
+  </div>
 
   <!-- ALT SABİT CANLI PİYASA BANDI (Döviz, Altın, Kg Külçe, BIST 100, BTC) -->
   <footer id="liveMarketStickyFooter" class="fixed bottom-0 inset-x-0 z-30 bg-slate-950/95 border-t border-amber-500/30 backdrop-blur-md shadow-[0_-6px_24px_rgba(0,0,0,0.55)] no-print select-none">
@@ -5403,6 +5828,14 @@
       checkShareOnur: 50,
       checkShareRustem: 50,
       uiScale: 'NORMAL',
+      themeMode: 'SOFT_DARK',
+      accentColor: '#f59e0b',
+      useCustomSurface: false,
+      customBgColor: '#182232',
+      customCardColor: '#212e42',
+      navLayout: 'LEFT',
+      contentWidth: 'COMPACT_1360',
+      sidebarCollapsed: false,
       defaultFormsMode: 'CLOSED',
       showMarketBar: true,
       tabOrder: [...ALL_MAIN_TAB_KEYS],
@@ -6701,8 +7134,15 @@
             ? pnlGroupToInvEffect(codeObj.defaultPnl)
             : (ln.pnlEffect || inv.pnlEffect || 'CAPEX_ONLY');
           const pnlGroup = invEffectToPnlGroup(pnlEffect);
+          const qtyVal = (Number(ln.qty) > 0) ? Number(ln.qty) : 1;
+          const unitVal = (ln.unitPrice !== undefined && ln.unitPrice !== '' && isFinite(Number(ln.unitPrice)))
+            ? Number(ln.unitPrice)
+            : (qtyVal > 0 ? amt / qtyVal : amt);
           return {
             index: idx,
+            stockCode: (ln.stockCode || '').trim(),
+            qty: qtyVal,
+            unitPrice: unitVal,
             desc: (ln.desc || '').trim() || inv.desc || `Kalem #${idx + 1}`,
             amount: amt,
             vatRate: vRate,
@@ -6723,6 +7163,9 @@
       const pnlGroup = invEffectToPnlGroup(pnlEffect);
       return [{
         index: 0,
+        stockCode: (inv.stockCode || '').trim(),
+        qty: 1,
+        unitPrice: Number(inv.amount) || 0,
         desc: inv.desc || '',
         amount: Number(inv.amount) || 0,
         vatRate: vm === 'KDVSIZ' ? 0 : baseVat,
@@ -6829,6 +7272,12 @@
           btn.classList.remove('border-amber-500', 'text-amber-400', 'font-semibold');
           btn.classList.add('border-transparent', 'text-slate-400', 'font-medium');
         }
+      });
+
+      document.querySelectorAll('.side-tab-btn').forEach(sbtn => {
+        const active = sbtn.dataset.tab === tabId;
+        sbtn.classList.toggle('side-nav-item-active', active);
+        sbtn.classList.toggle('text-slate-300', !active);
       });
     }
 
@@ -7875,8 +8324,9 @@
                   ${calc.effLines.map((ln, idx) => `
                     <div class="flex flex-wrap items-center gap-1">
                       <span class="text-slate-400">${idx + 1})</span>
+                      ${ln.stockCode ? `<span class="px-1.5 py-0.5 rounded bg-slate-800 text-amber-300 font-mono text-[10px]">[${ln.stockCode}]</span>` : ''}
                       <span class="text-slate-100 font-medium">${ln.desc}</span>
-                      <span class="text-slate-400">(${fmt(ln.calc.net)}${ln.calc.isVat ? ` + %${ln.vatRate} KDV` : ''})</span>
+                      <span class="text-slate-400">(${ln.qty !== 1 ? `${ln.qty} × ${fmt(ln.unitPrice)} = ` : ''}${fmt(ln.calc.net)}${ln.calc.isVat ? ` + %${ln.vatRate} KDV: ${fmt(ln.calc.vat)}` : ''})</span>
                       ${ln.codeObj ? `<button type="button" data-jump-expense="${ln.codeObj.id}" class="px-1.5 py-0.5 rounded bg-teal-500/20 hover:bg-teal-500/35 text-teal-300 text-[10px] font-bold" title="Masraf Kodları sekmesinde gör">🏷️ ${ln.codeObj.code}</button>` : ''}
                     </div>
                   `).join('')}
@@ -12433,17 +12883,144 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
         });
       }
 
+      function hexLuminance(hex) {
+        const clean = String(hex || '').replace('#', '').trim();
+        if (clean.length !== 6) return 30;
+        const r = parseInt(clean.slice(0, 2), 16) || 0;
+        const g = parseInt(clean.slice(2, 4), 16) || 0;
+        const b = parseInt(clean.slice(4, 6), 16) || 0;
+        return 0.299 * r + 0.587 * g + 0.114 * b;
+      }
+
+      function renderLeftSidebarButtons() {
+        const sideBox = document.getElementById('leftSidebarLinksBox');
+        const navBar = document.getElementById('mainNavTabsBar');
+        if (!sideBox || !navBar) return;
+        const stg = state.settings || DEFAULT_SETTINGS;
+        const hiddenSet = new Set(stg.hiddenTabs || []);
+        const order = Array.isArray(stg.tabOrder) ? stg.tabOrder : ALL_MAIN_TAB_KEYS;
+        const activePanel = document.querySelector('.tab-panel:not(.hidden)');
+        const activeKey = activePanel ? activePanel.id.replace(/^tab-/, '') : 'kasadefteri';
+
+        const iconMap = {
+          kasadefteri: '📒',
+          contractors: '🏗️',
+          invoices: '🧾',
+          expenses: '🏷️',
+          taxes: '🏛️',
+          personnel: '👥',
+          commissions: '🛵',
+          cardsloans: '💳',
+          onurchecks: '📝',
+          companychecks: '🏦',
+          partners: '🤝',
+          pnl: '📑'
+        };
+        const shortTitleMap = {
+          kasadefteri: 'Kasa Defteri',
+          contractors: 'Tedarikçi Carileri',
+          invoices: 'Faturalar & KDV',
+          expenses: 'Masraf Kodları',
+          taxes: 'Vergi & SGK',
+          personnel: 'Personel & Özlük',
+          commissions: 'POS & Komisyon',
+          cardsloans: 'Kartlar & Krediler',
+          onurchecks: 'Onur Şahsi Çekleri',
+          companychecks: 'Şirket Çekleri',
+          partners: '3 Ortak & 331',
+          pnl: 'Tek Sayfa P&L'
+        };
+
+        sideBox.innerHTML = order.filter(k => !hiddenSet.has(k)).map(tKey => {
+          const customRaw = (state.appTexts && state.appTexts.tabs && state.appTexts.tabs[tKey]) ? state.appTexts.tabs[tKey] : '';
+          const cleanLbl = customRaw
+            ? customRaw.replace(/^[^\wÇĞİÖŞÜçğıöşü0-9]+\s*/, '').replace(/\s*\(.*?\)\s*$/, '').trim()
+            : (shortTitleMap[tKey] || tKey);
+          const ic = iconMap[tKey] || '📌';
+          const isAct = tKey === activeKey;
+          return `
+            <button type="button" data-tab="${tKey}" title="${cleanLbl}"
+              class="side-tab-btn w-full text-left px-3 py-2.5 rounded-xl border border-transparent flex items-center gap-2.5 text-xs font-medium transition hover:bg-slate-800/70 ${isAct ? 'side-nav-item-active' : 'text-slate-300'}">
+              <span class="text-sm shrink-0">${ic}</span>
+              <span class="side-nav-label truncate">${cleanLbl}</span>
+            </button>
+          `;
+        }).join('');
+      }
+
       function applySettingsToRuntime(forceFormsSync) {
         const stg = state.settings || DEFAULT_SETTINGS;
-        // 1. UI Yazı & Tablo Ölçeği
         const root = document.documentElement;
+
+        // 1. UI Yazı & Tablo Ölçeği
         root.classList.remove('ui-scale-compact', 'ui-scale-normal', 'ui-scale-large');
         if (stg.uiScale === 'COMPACT') root.classList.add('ui-scale-compact');
         else if (stg.uiScale === 'LARGE') root.classList.add('ui-scale-large');
         else root.classList.add('ui-scale-normal');
 
-        // 2. 12 Ana Sekme Sıralaması ve Gizleme
+        // 1B. Tema Modu (Açık / Sıcak Kağıt / Yumuşak Gri / Koyu) & Özel Renkler
+        root.classList.remove('theme-soft-dark', 'theme-light', 'theme-paper', 'light-ink-mode', 'custom-surface-active');
+        ['--emas-bg', '--emas-card', '--emas-sub', '--emas-muted-bg', '--emas-border', '--emas-zebra'].forEach(v => root.style.removeProperty(v));
+
+        const tMode = stg.themeMode || 'SOFT_DARK';
+        if (tMode === 'LIGHT') {
+          root.classList.add('theme-light', 'light-ink-mode');
+        } else if (tMode === 'PAPER') {
+          root.classList.add('theme-paper', 'light-ink-mode');
+        } else if (tMode === 'SOFT_DARK') {
+          root.classList.add('theme-soft-dark');
+        }
+
+        const accent = stg.accentColor || '#f59e0b';
+        root.style.setProperty('--emas-accent', accent);
+
+        if (stg.useCustomSurface && stg.customBgColor && stg.customCardColor) {
+          root.classList.add('custom-surface-active');
+          root.style.setProperty('--emas-bg', stg.customBgColor);
+          root.style.setProperty('--emas-card', stg.customCardColor);
+          const lum = hexLuminance(stg.customCardColor);
+          if (lum > 150) {
+            root.classList.add('light-ink-mode');
+            root.style.setProperty('--emas-sub', stg.customBgColor);
+            root.style.setProperty('--emas-muted-bg', 'rgba(15,23,42,0.08)');
+            root.style.setProperty('--emas-border', 'rgba(15,23,42,0.18)');
+            root.style.setProperty('--emas-zebra', 'rgba(15,23,42,0.035)');
+          } else {
+            root.classList.remove('light-ink-mode');
+            root.style.setProperty('--emas-sub', stg.customBgColor);
+            root.style.setProperty('--emas-border', 'rgba(255,255,255,0.14)');
+            root.style.setProperty('--emas-zebra', 'rgba(255,255,255,0.035)');
+          }
+        }
+
+        const hdrTIcon = document.getElementById('hdrThemeIcon');
+        const hdrTLbl = document.getElementById('hdrThemeLabel');
+        if (hdrTIcon && hdrTLbl) {
+          const tMeta = {
+            LIGHT:     ['☀️', 'Açık Ofis'],
+            PAPER:     ['🌿', 'Sıcak Kağıt'],
+            SOFT_DARK: ['🌤️', 'Yumuşak'],
+            DARK:      ['🌙', 'Koyu']
+          }[tMode] || ['🌤️', 'Tema'];
+          hdrTIcon.textContent = stg.useCustomSurface ? '🎨' : tMeta[0];
+          hdrTLbl.textContent = stg.useCustomSurface ? 'Özel Renk' : tMeta[1];
+        }
+
+        // 1C. Masaüstü Sayfa Genişliği (Göz Yormayan Odaklı Görünüm)
+        const widthBox = document.getElementById('appContentWidthBox');
+        if (widthBox) {
+          widthBox.classList.remove('max-w-[1360px]', 'max-w-[1640px]', 'max-w-none');
+          const cw = stg.contentWidth || 'COMPACT_1360';
+          if (cw === 'FULL') widthBox.classList.add('max-w-none');
+          else if (cw === 'WIDE_1640') widthBox.classList.add('max-w-[1640px]');
+          else widthBox.classList.add('max-w-[1360px]');
+        }
+
+        // 2. 12 Ana Sekme Sıralaması, Gizleme ve Sol Dikey Kenar Menüsü / Üst Menü Konumu
         const navBar = document.getElementById('mainNavTabsBar');
+        const sideAside = document.getElementById('leftSidebarNav');
+        const useLeftNav = (stg.navLayout || 'LEFT') !== 'TOP';
+
         if (navBar) {
           const hiddenSet = new Set(stg.hiddenTabs || []);
           const order = Array.isArray(stg.tabOrder) ? stg.tabOrder : ALL_MAIN_TAB_KEYS;
@@ -12454,13 +13031,24 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
               btn.classList.toggle('hidden', hiddenSet.has(tKey));
             }
           });
-          // Eğer aktif sekme gizlendiyse ilk görünür sekmeye geç
+          // Masaüstünde sol menü aktifse üst barı yalnız mobilde göster (lg:hidden)
+          navBar.classList.toggle('lg:hidden', useLeftNav);
+
           const activePanel = document.querySelector('.tab-panel:not(.hidden)');
           const activeKey = activePanel ? activePanel.id.replace(/^tab-/, '') : 'kasadefteri';
           if (hiddenSet.has(activeKey)) {
             const firstVisible = order.find(k => !hiddenSet.has(k)) || 'kasadefteri';
             switchTab(firstVisible);
           }
+        }
+
+        if (sideAside) {
+          sideAside.classList.toggle('lg:flex', useLeftNav);
+          sideAside.classList.toggle('lg:hidden', !useLeftNav);
+          sideAside.classList.toggle('sidebar-collapsed', !!stg.sidebarCollapsed);
+          const colBtn = document.getElementById('btnToggleSidebarCollapse');
+          if (colBtn) colBtn.textContent = stg.sidebarCollapsed ? '▶' : '◀';
+          renderLeftSidebarButtons();
         }
 
         // 3. Alt Sabit Canlı Piyasa Bandı görünürlüğü
@@ -12898,11 +13486,18 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
           </div>
         `).join('');
 
-        // Panel 2: Görünüm & Sekmeler
+        // Panel 2: Görünüm, Tema, Renk, Menü & Sekmeler
         document.getElementById('stgUiScale').value = stg.uiScale || 'NORMAL';
         document.getElementById('stgDefaultFormsMode').value = stg.defaultFormsMode || 'CLOSED';
         const mktBarSel = document.getElementById('stgShowMarketBar');
         if (mktBarSel) mktBarSel.value = stg.showMarketBar === false ? 'HIDE' : 'SHOW';
+        if (document.getElementById('stgThemeMode')) document.getElementById('stgThemeMode').value = stg.themeMode || 'SOFT_DARK';
+        if (document.getElementById('stgAccentColor')) document.getElementById('stgAccentColor').value = stg.accentColor || '#f59e0b';
+        if (document.getElementById('stgUseCustomSurface')) document.getElementById('stgUseCustomSurface').checked = !!stg.useCustomSurface;
+        if (document.getElementById('stgCustomBgColor')) document.getElementById('stgCustomBgColor').value = stg.customBgColor || '#182232';
+        if (document.getElementById('stgCustomCardColor')) document.getElementById('stgCustomCardColor').value = stg.customCardColor || '#212e42';
+        if (document.getElementById('stgNavLayout')) document.getElementById('stgNavLayout').value = stg.navLayout || 'LEFT';
+        if (document.getElementById('stgContentWidth')) document.getElementById('stgContentWidth').value = stg.contentWidth || 'COMPACT_1360';
         draftTabOrder = [...(stg.tabOrder || ALL_MAIN_TAB_KEYS)];
         draftHiddenTabs = new Set(stg.hiddenTabs || []);
         renderSettingsTabsEditor();
@@ -12981,6 +13576,13 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
         stg.defaultFormsMode = document.getElementById('stgDefaultFormsMode').value || 'CLOSED';
         const mktBarSel = document.getElementById('stgShowMarketBar');
         if (mktBarSel) stg.showMarketBar = mktBarSel.value !== 'HIDE';
+        if (document.getElementById('stgThemeMode')) stg.themeMode = document.getElementById('stgThemeMode').value || 'SOFT_DARK';
+        if (document.getElementById('stgAccentColor')) stg.accentColor = document.getElementById('stgAccentColor').value || '#f59e0b';
+        if (document.getElementById('stgUseCustomSurface')) stg.useCustomSurface = !!document.getElementById('stgUseCustomSurface').checked;
+        if (document.getElementById('stgCustomBgColor')) stg.customBgColor = document.getElementById('stgCustomBgColor').value || '#182232';
+        if (document.getElementById('stgCustomCardColor')) stg.customCardColor = document.getElementById('stgCustomCardColor').value || '#212e42';
+        if (document.getElementById('stgNavLayout')) stg.navLayout = document.getElementById('stgNavLayout').value || 'LEFT';
+        if (document.getElementById('stgContentWidth')) stg.contentWidth = document.getElementById('stgContentWidth').value || 'COMPACT_1360';
         // En az 1 sekme görünür kalmalı
         if (draftHiddenTabs.size >= draftTabOrder.length) {
           draftHiddenTabs.delete(draftTabOrder[0]);
@@ -15332,44 +15934,56 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
         const codeObj = useExpCode ? (state.expenseCodes || []).find(c => c.id === useExpCode) : null;
         const useVat = d.vatRate !== undefined ? d.vatRate : (codeObj ? (codeObj.defaultVat ?? defVat) : defVat);
 
-        const rowEl = document.createElement('div');
+        const rowEl = document.createElement('tr');
         rowEl.setAttribute('data-inv-line-row', prefix);
         if (d.vatTouched) rowEl.setAttribute('data-vat-touched', '1');
-        rowEl.className = 'p-2.5 rounded-xl bg-slate-900 border border-slate-800 grid grid-cols-1 lg:grid-cols-12 gap-2 items-end';
+        rowEl.className = 'align-middle';
 
+        const safeStock = String(d.stockCode || '').replace(/"/g, '&quot;');
         const safeDesc = String(d.desc || '').replace(/"/g, '&quot;');
-        const safeAmt = (d.amount !== undefined && d.amount !== '' && Number(d.amount) > 0) ? String(d.amount) : '';
+        const qtyNum = (d.qty !== undefined && Number(d.qty) > 0) ? Number(d.qty) : 1;
+        const hasInitAmt = (d.amount !== undefined && d.amount !== '' && Number(d.amount) > 0);
+        const unitNum = (d.unitPrice !== undefined && d.unitPrice !== '' && Number(d.unitPrice) > 0)
+          ? Number(d.unitPrice)
+          : (hasInitAmt ? Number((Number(d.amount) / qtyNum).toFixed(4)) : '');
+        const safeAmt = hasInitAmt ? String(Number(d.amount).toFixed(2)) : '';
 
         rowEl.innerHTML = `
-          <div class="lg:col-span-4">
-            <label class="block text-[10px] text-slate-400 font-semibold mb-0.5"><span data-il-idx>1.</span> Kalem / Malzeme / Hizmet Açıklaması</label>
-            <input type="text" data-il-desc value="${safeDesc}" placeholder="Örn: Elektrik Bedeli, Su Tüketim, Atık Su..." class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white font-medium">
-          </div>
-          <div class="lg:col-span-2">
-            <label class="block text-[10px] text-amber-300 font-semibold mb-0.5">Satır Tutarı (₺)</label>
-            <input type="number" step="0.01" min="0" data-il-amount value="${safeAmt}" placeholder="0.00" class="w-full bg-slate-950 border border-amber-500/40 rounded-lg px-2.5 py-1.5 text-xs text-white font-bold">
-          </div>
-          <div class="lg:col-span-2">
-            <label class="block text-[10px] text-sky-300 font-semibold mb-0.5">KDV %</label>
-            <input type="number" step="0.01" min="0" max="100" list="vatRateSuggestionsList" data-il-vat value="${useVat}" class="w-full bg-slate-950 border border-sky-500/35 rounded-lg px-2 py-1.5 text-xs text-white font-bold">
-          </div>
-          <div class="lg:col-span-3">
-            <label class="block text-[10px] text-teal-300 font-semibold mb-0.5">🏷️ Satır Masraf Kodu (İsteğe Bağlı)</label>
-            <select data-il-expcode class="w-full bg-slate-950 border border-teal-500/35 rounded-lg px-2 py-1.5 text-[11px] text-white font-medium">
+          <td class="py-1.5 px-2 text-center font-bold text-slate-400 text-[11px]" data-il-idx>1</td>
+          <td class="py-1.5 px-1.5">
+            <input type="text" data-il-stock value="${safeStock}" placeholder="Kod..." class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-[11px] font-mono text-amber-300">
+          </td>
+          <td class="py-1.5 px-1.5">
+            <input type="text" data-il-desc value="${safeDesc}" placeholder="Ürün / hizmet açıklaması..." class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white font-medium">
+          </td>
+          <td class="py-1.5 px-1.5">
+            <select data-il-expcode class="w-full bg-slate-950 border border-teal-500/35 rounded-lg px-1.5 py-1.5 text-[11px] text-white font-medium">
               ${buildLineExpenseCodeOptionsHtml(useExpCode)}
             </select>
-          </div>
-          <div class="lg:col-span-1 flex items-center justify-between lg:justify-end gap-1">
-            <span data-il-mini class="lg:hidden text-[10px] text-slate-400">0,00 ₺</span>
-            <button type="button" data-il-remove title="Bu satırı kaldır" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-500/25 text-slate-400 hover:text-rose-300 border border-slate-700 text-xs font-bold transition">✕</button>
-          </div>
+          </td>
+          <td class="py-1.5 px-1.5">
+            <input type="number" step="any" min="0" data-il-qty value="${qtyNum}" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-right text-white font-semibold">
+          </td>
+          <td class="py-1.5 px-1.5">
+            <input type="number" step="any" min="0" data-il-unitprice value="${unitNum}" placeholder="0.00" class="w-full bg-slate-950 border border-amber-500/40 rounded-lg px-2 py-1.5 text-xs text-right text-white font-bold">
+          </td>
+          <td class="py-1.5 px-1.5">
+            <input type="number" step="0.01" min="0" max="100" list="vatRateSuggestionsList" data-il-vat value="${useVat}" class="w-full bg-slate-950 border border-sky-500/35 rounded-lg px-2 py-1.5 text-xs text-right text-white font-bold">
+          </td>
+          <td class="py-1.5 px-2 text-right font-semibold text-sky-400 text-[11px] whitespace-nowrap" data-il-vatamt>0,00 ₺</td>
+          <td class="py-1.5 px-1.5">
+            <input type="number" step="0.01" min="0" data-il-amount value="${safeAmt}" placeholder="0.00" class="w-full bg-slate-950 border border-emerald-500/40 rounded-lg px-2 py-1.5 text-xs text-right text-emerald-300 font-extrabold">
+          </td>
+          <td class="py-1.5 px-1 text-center">
+            <button type="button" data-il-remove title="Bu satırı kaldır" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-rose-500/25 text-slate-400 hover:text-rose-400 border border-slate-700 text-xs font-bold transition">✕</button>
+          </td>
         `;
 
         container.appendChild(rowEl);
         syncInvoiceBuilderUI(prefix);
       }
 
-      function syncInvoiceBuilderUI(prefix) {
+      function syncInvoiceBuilderUI(prefix, sourceTarget) {
         const cfg = INV_BUILDER_CFG[prefix];
         if (!cfg) return;
         const container = document.getElementById(cfg.containerId);
@@ -15381,26 +15995,59 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
           return;
         }
 
-        const vatMode = document.getElementById(cfg.vatModeId)?.value || 'KDVLI_DAHIL';
+        const vatMode = document.getElementById(cfg.vatModeId)?.value || 'KDVLI_HARIC';
         const tevRate = parseFloat(document.getElementById(cfg.tevRateId)?.value) || 0;
 
-        let sumRaw = 0, sumNet = 0, sumVat = 0, sumTev = 0, sumPayable = 0;
+        let sumRaw = 0, sumNet = 0, sumVat = 0, sumTev = 0, sumGross = 0, sumPayable = 0;
+        const vatBuckets = {};
 
         rows.forEach((r, idx) => {
-          const idxSpan = r.querySelector('[data-il-idx]');
-          if (idxSpan) idxSpan.textContent = `${idx + 1}.`;
+          const idxCell = r.querySelector('[data-il-idx]');
+          if (idxCell) idxCell.textContent = `${idx + 1}`;
 
-          const amt = parseFloat(r.querySelector('[data-il-amount]')?.value) || 0;
+          const qtyEl = r.querySelector('[data-il-qty]');
+          const upEl = r.querySelector('[data-il-unitprice]');
+          const amtEl = r.querySelector('[data-il-amount]');
+          const vatAmtCell = r.querySelector('[data-il-vatamt]');
+
+          const qtyRaw = parseFloat(qtyEl?.value);
+          const qty = (isFinite(qtyRaw) && qtyRaw > 0) ? qtyRaw : 1;
+
+          // Çift yönlü hesaplama: Miktar veya Birim Fiyat yazıldıysa Satır Tutarını hesapla; doğrudan Satır Tutarı yazıldıysa Birim Fiyatı güncelle
+          if (sourceTarget && (sourceTarget === qtyEl || sourceTarget === upEl)) {
+            const upVal = parseFloat(upEl?.value);
+            if (isFinite(upVal) && upVal >= 0 && amtEl) {
+              amtEl.value = (qty * upVal).toFixed(2);
+            }
+          } else if (sourceTarget && sourceTarget === amtEl) {
+            const aTyped = parseFloat(amtEl?.value);
+            if (isFinite(aTyped) && aTyped >= 0 && upEl) {
+              upEl.value = Number((aTyped / qty).toFixed(4));
+            }
+          } else if (upEl && amtEl && upEl.value !== '' && (amtEl.value === '' || Number(amtEl.value) === 0)) {
+            const upInit = parseFloat(upEl.value);
+            if (isFinite(upInit) && upInit > 0) {
+              amtEl.value = (qty * upInit).toFixed(2);
+            }
+          }
+
+          const amt = parseFloat(amtEl?.value) || 0;
           const vRate = vatMode === 'KDVSIZ' ? 0 : (parseFloat(r.querySelector('[data-il-vat]')?.value) || 0);
           const c = computeInvoiceAmounts(amt, vatMode, vRate, tevRate);
+
+          if (vatAmtCell) vatAmtCell.textContent = fmt(c.vat);
+
           sumRaw += amt;
           sumNet += c.net;
           sumVat += c.vat;
           sumTev += c.tevkifat;
+          sumGross += c.gross;
           sumPayable += c.payableToSupplier;
 
-          const mini = r.querySelector('[data-il-mini]');
-          if (mini) mini.textContent = `Net: ${fmt(c.net)} • Top: ${fmt(c.payableToSupplier)}`;
+          if (c.vat > 0.004 || vRate > 0) {
+            const rk = String(vRate);
+            vatBuckets[rk] = (vatBuckets[rk] || 0) + c.vat;
+          }
 
           const rmBtn = r.querySelector('[data-il-remove]');
           if (rmBtn) {
@@ -15409,14 +16056,65 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
         });
 
         const badge = document.getElementById(cfg.countBadgeId);
-        if (badge) badge.textContent = `${rows.length} Kalem`;
+        if (badge) badge.textContent = `${rows.length} Satır`;
 
         const hiddenAmt = document.getElementById(cfg.amountId);
         if (hiddenAmt) hiddenAmt.value = sumRaw > 0 ? sumRaw.toFixed(2) : '0';
 
+        // Gerçek e-Fatura Sağ-Alt Dip Toplam Ön İzlemesi
         const prevEl = document.getElementById(cfg.previewId);
         if (prevEl) {
-          prevEl.innerHTML = `<strong>${rows.length} Kalem Toplamı</strong> • KDV Hariç Matrah: <strong class="text-white">${fmt(sumNet)}</strong> • Toplam KDV: <strong class="text-sky-300">${fmt(sumVat)}</strong>${sumTev > 0 ? ` • KDV-2 Tevkifat: <strong class="text-purple-300">-${fmt(sumTev)}</strong>` : ''} • Tedarikçiye Ödenecek: <strong class="text-emerald-300">${fmt(sumPayable)}</strong>`;
+          const vatRateKeys = Object.keys(vatBuckets).sort((a, b) => Number(a) - Number(b));
+          const vatBreakdownRows = vatRateKeys.length > 0
+            ? vatRateKeys.map(rk => `
+                <div class="flex items-center justify-between py-1 border-b border-slate-800/60 text-[11px]">
+                  <span class="text-slate-400">Hesaplanan KDV (%${rk})</span>
+                  <span class="font-semibold text-sky-400">${fmt(vatBuckets[rk])}</span>
+                </div>
+              `).join('')
+            : `
+              <div class="flex items-center justify-between py-1 border-b border-slate-800/60 text-[11px]">
+                <span class="text-slate-400">Hesaplanan KDV</span>
+                <span class="font-semibold text-slate-400">0,00 ₺</span>
+              </div>
+            `;
+
+          prevEl.innerHTML = `
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+              <div class="text-[11px] text-slate-400 space-y-1">
+                <div>📄 <strong>Fatura Ön İzleme Özeti:</strong> Toplam <strong>${rows.length}</strong> satır kalem işleniyor.</div>
+                <div>💡 Masraf kodu seçtiğinizde KDV oranı otomatik gelir; isterseniz KDV % kutusundan elle de değiştirebilirsiniz.</div>
+              </div>
+              <div class="w-full sm:w-88 md:w-96 rounded-xl bg-slate-900 border border-slate-700 p-3 space-y-0.5 shadow-md">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-amber-300 pb-1 border-b border-slate-800">🧾 Fatura Dip Toplam Ön İzlemesi</div>
+                <div class="flex items-center justify-between py-1 border-b border-slate-800/60 text-xs">
+                  <span class="text-slate-300">Mal / Hizmet Toplam Tutarı (Matrah)</span>
+                  <strong class="text-white">${fmt(sumNet)}</strong>
+                </div>
+                ${vatBreakdownRows}
+                ${vatRateKeys.length > 1 ? `
+                  <div class="flex items-center justify-between py-1 border-b border-slate-800/60 text-[11px]">
+                    <span class="text-slate-300 font-medium">Toplam KDV</span>
+                    <strong class="text-sky-300">${fmt(sumVat)}</strong>
+                  </div>
+                ` : ''}
+                ${sumTev > 0.004 ? `
+                  <div class="flex items-center justify-between py-1 border-b border-slate-800/60 text-[11px]">
+                    <span class="text-purple-300 font-medium">KDV Tevkifatı (KDV-2 İndirimi)</span>
+                    <strong class="text-purple-300">-${fmt(sumTev)}</strong>
+                  </div>
+                ` : ''}
+                <div class="flex items-center justify-between py-1 border-b border-slate-800/60 text-xs">
+                  <span class="text-slate-300">Vergiler Dahil Toplam Tutar</span>
+                  <strong class="text-white">${fmt(sumGross)}</strong>
+                </div>
+                <div class="flex items-center justify-between pt-2 text-sm">
+                  <span class="font-extrabold text-emerald-400">ÖDENECEK DİP TOPLAM</span>
+                  <span class="font-extrabold text-base text-emerald-400">${fmt(sumPayable)}</span>
+                </div>
+              </div>
+            </div>
+          `;
         }
       }
 
@@ -15439,6 +16137,9 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
         const effLines = getInvoiceEffectiveLines(inv);
         effLines.forEach(ln => {
           addInvoiceLineRow(prefix, {
+            stockCode: ln.stockCode || '',
+            qty: ln.qty || 1,
+            unitPrice: ln.unitPrice,
             desc: ln.desc,
             amount: ln.amount,
             vatRate: ln.vatRate,
@@ -15456,7 +16157,7 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
         const container = document.getElementById(cfg.containerId);
         if (!container) return null;
 
-        const vatMode = document.getElementById(cfg.vatModeId)?.value || 'KDVLI_DAHIL';
+        const vatMode = document.getElementById(cfg.vatModeId)?.value || 'KDVLI_HARIC';
         const formTev = parseFloat(document.getElementById(cfg.tevRateId)?.value) || 0;
         const formPnl = document.getElementById(cfg.pnlEffectId)?.value || 'CAPEX_ONLY';
         const defExpCode = document.getElementById(cfg.expCodeId)?.value || '';
@@ -15468,24 +16169,35 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
 
         for (let i = 0; i < rawRows.length; i++) {
           const r = rawRows[i];
+          const sCode = (r.querySelector('[data-il-stock]')?.value || '').trim();
           const dVal = (r.querySelector('[data-il-desc]')?.value || '').trim();
-          const aVal = parseFloat(r.querySelector('[data-il-amount]')?.value) || 0;
+          const qRaw = parseFloat(r.querySelector('[data-il-qty]')?.value);
+          const qty = (isFinite(qRaw) && qRaw > 0) ? qRaw : 1;
+          const upRaw = parseFloat(r.querySelector('[data-il-unitprice]')?.value);
+          let aVal = parseFloat(r.querySelector('[data-il-amount]')?.value) || 0;
+          if (aVal <= 0 && isFinite(upRaw) && upRaw > 0) {
+            aVal = qty * upRaw;
+          }
+          const unitPrice = (isFinite(upRaw) && upRaw > 0) ? upRaw : (qty > 0 ? aVal / qty : aVal);
           const vVal = vatMode === 'KDVSIZ' ? 0 : (parseFloat(r.querySelector('[data-il-vat]')?.value) || 0);
           const ecVal = r.querySelector('[data-il-expcode]')?.value || '';
 
-          if (aVal <= 0 && !dVal && rawRows.length > 1) continue;
+          if (aVal <= 0 && !dVal && !sCode && rawRows.length > 1) continue;
           if (aVal <= 0) {
-            showToast(`⚠️ Lütfen ${i + 1}. fatura satırının tutarını girin.`);
-            r.querySelector('[data-il-amount]')?.focus();
+            showToast(`⚠️ Lütfen ${i + 1}. satırın Birim Fiyat veya Satır Tutarını girin.`);
+            r.querySelector('[data-il-unitprice]')?.focus();
             return null;
           }
-          const lineDesc = dVal || headerDesc || `Fatura Kalemi #${i + 1}`;
+          const lineDesc = dVal || headerDesc || (sCode ? `Stok ${sCode}` : `Fatura Kalemi #${i + 1}`);
           const codeObj = ecVal ? (state.expenseCodes || []).find(c => c.id === ecVal) : null;
           const linePnl = codeObj ? pnlGroupToInvEffect(codeObj.defaultPnl) : formPnl;
 
           totalRawAmount += aVal;
           validLines.push({
             id: 'IL_' + Date.now() + '_' + i,
+            stockCode: sCode,
+            qty: Number(qty.toFixed(4)),
+            unitPrice: Number(unitPrice.toFixed(4)),
             desc: lineDesc,
             amount: Number(aVal.toFixed(2)),
             vatRate: vVal,
@@ -15618,7 +16330,7 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
               if (ev.target.matches('[data-il-vat]')) {
                 ev.target.closest('[data-inv-line-row]')?.setAttribute('data-vat-touched', '1');
               }
-              syncInvoiceBuilderUI(prefix);
+              syncInvoiceBuilderUI(prefix, ev.target);
             });
             container.addEventListener('change', (ev) => {
               if (ev.target.matches('[data-il-expcode]')) {
@@ -15646,10 +16358,16 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
               if (allRows.length > 1 && row) {
                 row.remove();
               } else if (row) {
+                const sInp = row.querySelector('[data-il-stock]');
                 const dInp = row.querySelector('[data-il-desc]');
+                const qInp = row.querySelector('[data-il-qty]');
+                const uInp = row.querySelector('[data-il-unitprice]');
                 const aInp = row.querySelector('[data-il-amount]');
                 const eSel = row.querySelector('[data-il-expcode]');
+                if (sInp) sInp.value = '';
                 if (dInp) dInp.value = '';
+                if (qInp) qInp.value = '1';
+                if (uInp) uInp.value = '';
                 if (aInp) aInp.value = '';
                 if (eSel) eSel.value = '';
                 row.removeAttribute('data-vat-touched');
@@ -15872,8 +16590,111 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
       }
 
 
+
+      // =======================================================================
+      // SOL KENAR MENÜSÜ, HIZLI TEMA GEÇİŞİ & ÖZEL RENK SEÇİCİ ETKİLEŞİMLERİ
+      // =======================================================================
+      function initSidebarAndThemeControls() {
+        // Sol menü sekme tıklaması
+        document.getElementById('leftSidebarLinksBox')?.addEventListener('click', (ev) => {
+          const btn = ev.target.closest('.side-tab-btn[data-tab]');
+          if (!btn) return;
+          switchTab(btn.getAttribute('data-tab'));
+        });
+
+        // Sol menüyü daralt / genişlet
+        document.getElementById('btnToggleSidebarCollapse')?.addEventListener('click', () => {
+          if (!state.settings) state.settings = JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
+          state.settings.sidebarCollapsed = !state.settings.sidebarCollapsed;
+          applySettingsToRuntime(false);
+          saveState();
+        });
+
+        // Sol menü altından doğrudan Ayarlar -> 2. Görünüm & Tema aç
+        document.getElementById('btnSidebarOpenAppearance')?.addEventListener('click', () => {
+          openSettingsCenterModal('ui');
+        });
+
+        // Üst bardaki Hızlı Tema Değiştirme tuşu (Yumuşak Gri -> Açık Ofis -> Sıcak Kağıt -> Koyu Gece)
+        document.getElementById('btnQuickThemeCycle')?.addEventListener('click', () => {
+          if (!state.settings) state.settings = JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
+          const cycle = ['SOFT_DARK', 'LIGHT', 'PAPER', 'DARK'];
+          const cur = state.settings.themeMode || 'SOFT_DARK';
+          const next = cycle[(cycle.indexOf(cur) + 1) % cycle.length];
+          state.settings.themeMode = next;
+          state.settings.useCustomSurface = false;
+          applySettingsToRuntime(false);
+          saveState();
+          const names = {
+            SOFT_DARK: '🌤️ Yumuşak Kurumsal Gri',
+            LIGHT: '☀️ Açık Ferah Ofis',
+            PAPER: '🌿 Göz Dostu Sıcak Kağıt',
+            DARK: '🌙 Klasik Gece Laciverti'
+          };
+          showToast(`Tema değiştirildi: ${names[next]}`);
+        });
+
+        // Ayarlar içindeyken tema / renk seçildiğinde canlı önizleme uygula
+        ['stgThemeMode', 'stgAccentColor', 'stgUseCustomSurface', 'stgCustomBgColor', 'stgCustomCardColor', 'stgNavLayout', 'stgContentWidth'].forEach(id => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          const previewHandler = () => {
+            if (!state.settings) state.settings = JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
+            if (id === 'stgThemeMode') state.settings.themeMode = el.value;
+            if (id === 'stgAccentColor') state.settings.accentColor = el.value;
+            if (id === 'stgUseCustomSurface') state.settings.useCustomSurface = el.checked;
+            if (id === 'stgCustomBgColor') {
+              state.settings.customBgColor = el.value;
+              const chk = document.getElementById('stgUseCustomSurface');
+              if (chk) chk.checked = true;
+              state.settings.useCustomSurface = true;
+            }
+            if (id === 'stgCustomCardColor') {
+              state.settings.customCardColor = el.value;
+              const chk = document.getElementById('stgUseCustomSurface');
+              if (chk) chk.checked = true;
+              state.settings.useCustomSurface = true;
+            }
+            if (id === 'stgNavLayout') state.settings.navLayout = el.value;
+            if (id === 'stgContentWidth') state.settings.contentWidth = el.value;
+            applySettingsToRuntime(false);
+          };
+          el.addEventListener('input', previewHandler);
+          el.addEventListener('change', previewHandler);
+        });
+
+        document.body.addEventListener('click', (ev) => {
+          const accBtn = ev.target.closest('[data-accent-preset]');
+          if (accBtn) {
+            const hex = accBtn.getAttribute('data-accent-preset') || '#f59e0b';
+            const inp = document.getElementById('stgAccentColor');
+            if (inp) inp.value = hex;
+            if (!state.settings) state.settings = JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
+            state.settings.accentColor = hex;
+            applySettingsToRuntime(false);
+          }
+        });
+
+        document.getElementById('btnResetCustomColors')?.addEventListener('click', () => {
+          if (!state.settings) state.settings = JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
+          state.settings.useCustomSurface = false;
+          state.settings.accentColor = '#f59e0b';
+          state.settings.customBgColor = '#182232';
+          state.settings.customCardColor = '#212e42';
+          if (document.getElementById('stgUseCustomSurface')) document.getElementById('stgUseCustomSurface').checked = false;
+          if (document.getElementById('stgAccentColor')) document.getElementById('stgAccentColor').value = '#f59e0b';
+          if (document.getElementById('stgCustomBgColor')) document.getElementById('stgCustomBgColor').value = '#182232';
+          if (document.getElementById('stgCustomCardColor')) document.getElementById('stgCustomCardColor').value = '#212e42';
+          applySettingsToRuntime(false);
+          showToast('Renk ayarları varsayılana döndürüldü.');
+        });
+
+        applySettingsToRuntime(false);
+      }
+
       initMultiLineInvoiceBuilders();
       initExpenseCodeEditor();
+      initSidebarAndThemeControls();
       populateSelects();
     });
   </script>
