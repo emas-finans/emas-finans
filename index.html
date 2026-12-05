@@ -327,6 +327,44 @@
       background: #94a3b8;
     }
 
+    /* Masaüstünde Sol Modül Menüsü Sabit (Sticky) Kalsın — Aşağı Kaydırınca Kaybolmasın */
+    @media (min-width: 1024px) {
+      aside#leftSidebarNav {
+        position: sticky !important;
+        top: var(--emas-hdr-h, 62px) !important;
+        align-self: flex-start !important;
+        height: calc(100vh - var(--emas-hdr-h, 62px) - var(--emas-ftr-h, 38px)) !important;
+        max-height: calc(100vh - var(--emas-hdr-h, 62px) - var(--emas-ftr-h, 38px)) !important;
+        overflow-y: auto;
+        z-index: 20;
+      }
+    }
+
+    /* Uzun açıklamaların satırları şişirmesini önleyen çoklu satır kısaltma sınıfları */
+    .emas-clamp-1 {
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      word-break: break-word;
+    }
+    .emas-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      word-break: break-word;
+    }
+    details.inv-lines-fold > summary::-webkit-details-marker {
+      display: none;
+    }
+    details.inv-lines-fold > summary {
+      list-style: none;
+    }
+    details.inv-lines-fold[open] > summary .fold-arrow-ic {
+      transform: rotate(180deg);
+    }
+
     /* Sol kenar menüsü daraltılmış (ikon/kompakt) görünüm */
     aside#leftSidebarNav.sidebar-collapsed {
       width: 4.5rem !important;
@@ -352,8 +390,9 @@
 <body class="min-h-screen flex flex-col bg-[#081226]">
 
   <!-- Toast Bildirimi (Giriş ekranı dahil her katmanda görünür) -->
-  <div id="toastBox" class="fixed bottom-14 right-5 z-[80] hidden bg-slate-800 border border-amber-500/60 text-white px-4 py-3 rounded-xl shadow-2xl text-xs font-medium flex items-center gap-2">
-    <span id="toastMsg">İşlem kaydedildi.</span>
+  <div id="toastBox" class="fixed bottom-14 right-5 z-[80] hidden bg-slate-800 border border-amber-500/60 text-white px-4 py-3 rounded-xl shadow-2xl text-xs font-medium flex items-center gap-3 max-w-md">
+    <span id="toastMsg" class="leading-snug">İşlem kaydedildi.</span>
+    <button id="btnToastQuickUndo" type="button" class="hidden shrink-0 px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-[11px] transition">↩️ Geri Al (Ctrl+Z)</button>
   </div>
 
   <!-- 0. YETKİLİ GİRİŞ & 24 SAAT / MANUEL KİLİT KALKANI -->
@@ -497,7 +536,7 @@
   <div id="appProtectedShell" class="hidden min-h-screen flex flex-col">
 
   <!-- ÜST BAŞLIK (Sadece WOKA Tema World AVM - Çanakkale Kaldırıldı) -->
-  <header class="bg-slate-900/95 border-b border-slate-800 sticky top-0 z-30 backdrop-blur">
+  <header id="appMainTopHeader" class="bg-slate-900/95 border-b border-slate-800 sticky top-0 z-30 backdrop-blur">
     <div class="w-full max-w-none px-3 sm:px-5 lg:px-7 py-2.5 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
         <div class="w-11 h-11 rounded-xl overflow-hidden border border-amber-400/50 shadow-lg shadow-amber-500/20 bg-slate-950 shrink-0"><img src="icon-192.png" alt="EMAS Finans" class="w-full h-full object-cover scale-125 max-w-full h-auto"></div>
@@ -551,6 +590,11 @@
 
         <button id="btnExportCsv" class="px-3 py-1.5 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/30 text-xs font-semibold transition">
           📊 Excel / CSV İndir
+        </button>
+
+        <button id="btnHeaderQuickUndo" type="button" class="hidden px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/35 text-amber-300 border border-amber-400/50 text-xs font-bold transition flex items-center gap-1.5 shadow-sm" title="Son silinen kaydı geri yükle (Klavye kısayolu: Ctrl + Z)">
+          <span>↩️</span>
+          <span id="hdrQuickUndoText">Geri Al</span>
         </button>
 
         <button id="btnQuickThemeCycle" type="button" class="px-3 py-1.5 rounded-lg bg-sky-500/15 hover:bg-sky-500/30 text-sky-300 border border-sky-500/35 text-xs font-bold transition flex items-center gap-1.5" title="Açık Ofis / Sıcak Kağıt / Yumuşak Gri / Koyu Gece temaları arasında tek tıkla geçiş yap">
@@ -2305,9 +2349,9 @@
     </div>
   </div>
 
-  <div id="appBodyWorkspaceRow" class="flex-1 flex flex-col lg:flex-row w-full min-h-0">
-    <!-- SOL DİKEY KENAR MENÜSÜ (Masaüstünde tüm sekmeleri derli toplu solda toplar) -->
-    <aside id="leftSidebarNav" class="hidden lg:flex lg:flex-col w-60 shrink-0 bg-slate-900/95 border-r border-slate-800 px-2.5 py-3 pb-16 select-none no-print transition-all">
+  <div id="appBodyWorkspaceRow" class="flex-1 flex flex-col lg:flex-row lg:items-start w-full">
+    <!-- SOL DİKEY KENAR MENÜSÜ (Ekran aşağı kaydırılsa bile solda sabit kalır) -->
+    <aside id="leftSidebarNav" class="hidden lg:flex lg:flex-col w-60 shrink-0 bg-slate-900/95 border-r border-slate-800 px-2.5 py-3 select-none no-print transition-all">
       <div class="flex items-center justify-between px-2 pb-2 mb-2 border-b border-slate-800/80">
         <span class="side-nav-group-hdr text-[10px] font-bold uppercase tracking-wider text-slate-400">📂 Modül Menüsü</span>
         <button id="btnToggleSidebarCollapse" type="button" title="Sol menüyü daralt / genişlet" class="px-2 py-0.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold transition">◀</button>
@@ -2322,7 +2366,7 @@
     </aside>
 
     <main id="appMainContentArea" class="flex-1 min-w-0 w-full px-3 sm:px-5 lg:px-6 py-4 pb-16">
-      <div id="appContentWidthBox" class="w-full max-w-[1360px] mx-auto space-y-5">
+      <div id="appContentWidthBox" class="w-full max-w-[1480px] mx-auto space-y-5">
 
     <!-- AÇILIR/KAPANIR GENEL KULLANIM REHBERİ -->
     <section id="globalGuideBox" class="bg-gradient-to-r from-slate-900 via-slate-900 to-indigo-950/40 border border-indigo-500/40 rounded-2xl p-5 space-y-3 no-print">
@@ -3107,16 +3151,59 @@
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs">
               <thead>
-                <tr class="bg-slate-950 text-slate-400 border-b border-slate-800 uppercase text-[11px]">
-                  <th class="py-3 px-3">Banka / Seri No</th>
-                  <th class="py-3 px-3">Yazılan / Vade</th>
-                  <th class="py-3 px-3">Verilen Cari &amp; Lehdar</th>
-                  <th class="py-3 px-3 text-right">Tutar (₺)</th>
-                  <th class="py-3 px-3 text-center">Durum</th>
-                  <th class="py-3 px-3 text-center">İşlem</th>
+                <tr class="bg-slate-950 text-slate-400 border-b border-slate-800 uppercase text-[11px] select-none">
+                  <th data-ochk-sort="bankSerial" class="py-3 px-3 cursor-pointer hover:text-amber-300 transition whitespace-nowrap" title="Banka ve Seri No'ya göre sırala">
+                    Banka / Seri No <span data-ochk-sort-ic="bankSerial" class="text-[10px] opacity-60">⇅</span>
+                  </th>
+                  <th data-ochk-sort="issueDate" class="py-3 px-3 cursor-pointer hover:text-amber-300 transition whitespace-nowrap" title="Yazıldığı tarihe göre sırala">
+                    Yazıldığı Tarih <span data-ochk-sort-ic="issueDate" class="text-[10px] opacity-60">⇅</span>
+                  </th>
+                  <th data-ochk-sort="dueDate" class="py-3 px-3 cursor-pointer hover:text-amber-300 transition whitespace-nowrap" title="Vade tarihine göre sırala">
+                    Vade Tarihi <span data-ochk-sort-ic="dueDate" class="text-[10px] text-amber-400">▲</span>
+                  </th>
+                  <th data-ochk-sort="payee" class="py-3 px-3 cursor-pointer hover:text-amber-300 transition whitespace-nowrap" title="Verilen cari ve lehdara göre sırala">
+                    Verilen Cari &amp; Lehdar <span data-ochk-sort-ic="payee" class="text-[10px] opacity-60">⇅</span>
+                  </th>
+                  <th data-ochk-sort="amount" class="py-3 px-3 text-right cursor-pointer hover:text-amber-300 transition whitespace-nowrap" title="Çek tutarına göre sırala">
+                    Tutar (₺) <span data-ochk-sort-ic="amount" class="text-[10px] opacity-60">⇅</span>
+                  </th>
+                  <th data-ochk-sort="status" class="py-3 px-3 text-center cursor-pointer hover:text-amber-300 transition whitespace-nowrap" title="Çek durumuna göre sırala">
+                    Durum <span data-ochk-sort-ic="status" class="text-[10px] opacity-60">⇅</span>
+                  </th>
+                  <th class="py-3 px-3 text-center whitespace-nowrap">İşlem</th>
+                </tr>
+                <tr class="bg-slate-900/90 border-b border-slate-800 text-[11px] no-print">
+                  <th class="py-2 px-2">
+                    <input id="ochkFilterBank" type="text" placeholder="Banka / Seri ara..." class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-[11px] text-white font-normal focus:outline-none focus:border-amber-400">
+                  </th>
+                  <th class="py-2 px-2">
+                    <input id="ochkFilterIssue" type="text" placeholder="YYYY-AA / gün..." class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-[11px] text-white font-normal focus:outline-none focus:border-amber-400">
+                  </th>
+                  <th class="py-2 px-2">
+                    <input id="ochkFilterDue" type="text" placeholder="YYYY-AA / vade..." class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-[11px] text-white font-normal focus:outline-none focus:border-amber-400">
+                  </th>
+                  <th class="py-2 px-2">
+                    <input id="ochkFilterPayee" type="text" placeholder="Cari, lehdar, not..." class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-[11px] text-white font-normal focus:outline-none focus:border-amber-400">
+                  </th>
+                  <th class="py-2 px-2">
+                    <input id="ochkFilterAmount" type="number" step="any" min="0" placeholder="Min ₺..." class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-[11px] text-right text-white font-normal focus:outline-none focus:border-amber-400">
+                  </th>
+                  <th class="py-2 px-2">
+                    <select id="ochkFilterStatus" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-1.5 py-1 text-[11px] text-white font-normal">
+                      <option value="ALL">Tüm Durumlar</option>
+                      <option value="VADELI_BEKLIYOR">⏳ Vadeli Bekleyen</option>
+                      <option value="ONUR_ODEDI">✅ Onur Ödedi</option>
+                      <option value="SIRKET_KARSILADI">🏦 Şirket Karşıladı</option>
+                      <option value="YARI_RUSTEM">🤝 Onur &amp; Rüstem</option>
+                    </select>
+                  </th>
+                  <th class="py-2 px-2 text-center">
+                    <button id="btnResetOchkFilters" type="button" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 text-[10px] font-bold whitespace-nowrap transition" title="Tüm filtreleri ve sıralamayı sıfırla">↺ Temizle</button>
+                  </th>
                 </tr>
               </thead>
               <tbody id="onurChecksTableBody" class="divide-y divide-slate-800/60"></tbody>
+              <tfoot id="onurChecksTableFoot" class="bg-slate-950 border-t border-slate-800 font-bold text-xs"></tfoot>
             </table>
           </div>
         </div>
@@ -3183,25 +3270,81 @@
             <h2 class="text-base font-bold text-sky-400">🏦 EMAS A.Ş. — VakıfBank Şirket Çek Karnesi (Onur Doğan &amp; Rüstem Çiftçi Ödeme Kurgulu)</h2>
             <p class="text-xs text-slate-400">Başlangıçtaki 10 yapraklı çek karnesi. Kasa Defteri veya Tedarikçi Carilerinden çek verdiğinizde buraya işlenir; vadesi geldiğinde <strong>"Çeki Öde"</strong> ile kapatılır.</p>
           </div>
-          <button id="btnAddExtraCheckLeaf" class="px-3.5 py-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-500/30 text-xs font-bold transition">
-            + Yeni Çek Yaprağı Ekle
-          </button>
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="companyChecksFilterBadge" class="px-3 py-1.5 rounded-xl bg-sky-500/15 text-sky-300 border border-sky-500/30 text-xs font-bold">0 Dolu Yaprak</span>
+            <button id="btnAddExtraCheckLeaf" class="px-3.5 py-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-500/30 text-xs font-bold transition">
+              + Yeni Çek Yaprağı Ekle
+            </button>
+          </div>
         </div>
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse text-xs">
             <thead>
-              <tr class="bg-slate-950 text-slate-400 border-b border-slate-800 uppercase text-[11px]">
-                <th class="py-3 px-4">Yaprak No</th>
-                <th class="py-3 px-4">Yazıldığı Tarih</th>
-                <th class="py-3 px-4">Vade Tarihi</th>
-                <th class="py-3 px-4">Kime Verildi / Tedarikçi Cari</th>
-                <th class="py-3 px-4 text-right">Çek Tutarı</th>
-                <th class="py-3 px-4">Onur (%50) / Rüstem (%50)</th>
-                <th class="py-3 px-4 text-center">Durumu</th>
-                <th class="py-3 px-4 text-center">İşlem</th>
+              <tr class="bg-slate-950 text-slate-400 border-b border-slate-800 uppercase text-[11px] select-none">
+                <th data-cchk-sort="leafNo" class="py-3 px-3.5 cursor-pointer hover:text-sky-300 transition whitespace-nowrap" title="Yaprak ve Seri No'ya göre sırala">
+                  Yaprak / Seri No <span data-cchk-sort-ic="leafNo" class="text-[10px] text-sky-400">▲</span>
+                </th>
+                <th data-cchk-sort="issueDate" class="py-3 px-3 cursor-pointer hover:text-sky-300 transition whitespace-nowrap" title="Yazıldığı tarihe göre sırala">
+                  Yazıldığı Tarih <span data-cchk-sort-ic="issueDate" class="text-[10px] opacity-60">⇅</span>
+                </th>
+                <th data-cchk-sort="dueDate" class="py-3 px-3 cursor-pointer hover:text-sky-300 transition whitespace-nowrap" title="Vade tarihine göre sırala">
+                  Vade Tarihi <span data-cchk-sort-ic="dueDate" class="text-[10px] opacity-60">⇅</span>
+                </th>
+                <th data-cchk-sort="payee" class="py-3 px-3 cursor-pointer hover:text-sky-300 transition whitespace-nowrap" title="Verilen firma ve cariye göre sırala">
+                  Kime Verildi / Tedarikçi Cari <span data-cchk-sort-ic="payee" class="text-[10px] opacity-60">⇅</span>
+                </th>
+                <th data-cchk-sort="amount" class="py-3 px-3 text-right cursor-pointer hover:text-sky-300 transition whitespace-nowrap" title="Çek tutarına göre sırala">
+                  Çek Tutarı <span data-cchk-sort-ic="amount" class="text-[10px] opacity-60">⇅</span>
+                </th>
+                <th data-cchk-sort="share" class="py-3 px-3 cursor-pointer hover:text-sky-300 transition whitespace-nowrap" title="Ortak pay tutarına göre sırala">
+                  Onur / Rüstem Payı <span data-cchk-sort-ic="share" class="text-[10px] opacity-60">⇅</span>
+                </th>
+                <th data-cchk-sort="status" class="py-3 px-3 text-center cursor-pointer hover:text-sky-300 transition whitespace-nowrap" title="Çek durumuna göre sırala">
+                  Durumu <span data-cchk-sort-ic="status" class="text-[10px] opacity-60">⇅</span>
+                </th>
+                <th class="py-3 px-3 text-center whitespace-nowrap">İşlem</th>
+              </tr>
+              <tr class="bg-slate-900/90 border-b border-slate-800 text-[11px] no-print">
+                <th class="py-2 px-2">
+                  <input id="cchkFilterLeaf" type="text" placeholder="#Yaprak, banka, no..." class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-[11px] text-white font-normal focus:outline-none focus:border-sky-400">
+                </th>
+                <th class="py-2 px-2">
+                  <input id="cchkFilterIssue" type="text" placeholder="YYYY-AA / tarih..." class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-[11px] text-white font-normal focus:outline-none focus:border-sky-400">
+                </th>
+                <th class="py-2 px-2">
+                  <input id="cchkFilterDue" type="text" placeholder="YYYY-AA / vade..." class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-[11px] text-white font-normal focus:outline-none focus:border-sky-400">
+                </th>
+                <th class="py-2 px-2">
+                  <input id="cchkFilterPayee" type="text" placeholder="Firma, cari, not..." class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-[11px] text-white font-normal focus:outline-none focus:border-sky-400">
+                </th>
+                <th class="py-2 px-2">
+                  <input id="cchkFilterAmount" type="number" step="any" min="0" placeholder="Min ₺..." class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-[11px] text-right text-white font-normal focus:outline-none focus:border-sky-400">
+                </th>
+                <th class="py-2 px-2">
+                  <select id="cchkFilterPaidMode" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-1.5 py-1 text-[11px] text-white font-normal">
+                    <option value="ALL">Tüm Ödeme Modları</option>
+                    <option value="SPLIT_ONUR_RUSTEM">Onur &amp; Rüstem Ortak</option>
+                    <option value="COMPANY_BANK">Şirket Bankası</option>
+                    <option value="ONUR_EXTERNAL">Onur Şahsiden</option>
+                    <option value="RUSTEM_EXTERNAL">Rüstem Şahsiden</option>
+                  </select>
+                </th>
+                <th class="py-2 px-2">
+                  <select id="cchkFilterStatus" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-1.5 py-1 text-[11px] text-white font-normal">
+                    <option value="ALL">Tüm Yapraklar</option>
+                    <option value="NON_EMPTY">📋 Tüm Dolu Çekler</option>
+                    <option value="VADELI">⏳ Vadeli Bekleyen</option>
+                    <option value="ODENDI">✓ Ödenen / Kapanan</option>
+                    <option value="BOS">⚪ Boş Yapraklar</option>
+                  </select>
+                </th>
+                <th class="py-2 px-2 text-center">
+                  <button id="btnResetCchkFilters" type="button" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 text-[10px] font-bold whitespace-nowrap transition" title="Tüm filtreleri ve sıralamayı sıfırla">↺ Temizle</button>
+                </th>
               </tr>
             </thead>
             <tbody id="companyChecksTableBody" class="divide-y divide-slate-800/60"></tbody>
+            <tfoot id="companyChecksTableFoot" class="bg-slate-950 border-t border-slate-800 font-bold text-xs"></tfoot>
           </table>
         </div>
       </div>
@@ -5301,6 +5444,23 @@
     </main>
   </div>
 
+  <!-- TAM FATURA FİŞ ÖNİZLEME PENCERESİ (Uzun açıklamaları tabloyu şişirmeden tam detay gösterir) -->
+  <div id="invoiceFullPreviewModal" class="fixed inset-0 z-[72] hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto no-print">
+    <div class="w-full max-w-4xl my-auto bg-slate-900 border border-sky-500/40 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+      <div class="px-5 py-3.5 bg-slate-950 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h3 id="ifpmTitle" class="text-sm sm:text-base font-bold text-sky-300">🧾 Fatura Detay &amp; Kalemler Önizlemesi</h3>
+          <p id="ifpmSubtitle" class="text-[11px] text-slate-400"></p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="btnIfpmEdit" type="button" class="px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/35 text-amber-300 border border-amber-500/40 text-xs font-bold transition">✏️ Düzenle</button>
+          <button id="btnCloseIfpmModal" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition">Kapat ✕</button>
+        </div>
+      </div>
+      <div id="ifpmBody" class="p-5 overflow-y-auto space-y-4 text-xs custom-scrollbar"></div>
+    </div>
+  </div>
+
   <!-- ALT SABİT CANLI PİYASA BANDI (Döviz, Altın, Kg Külçe, BIST 100, BTC) -->
   <footer id="liveMarketStickyFooter" class="fixed bottom-0 inset-x-0 z-30 bg-slate-950/95 border-t border-amber-500/30 backdrop-blur-md shadow-[0_-6px_24px_rgba(0,0,0,0.55)] no-print select-none">
     <div class="w-full px-2.5 sm:px-4 py-1.5 flex items-center gap-2">
@@ -7018,11 +7178,20 @@
       }
     }
 
+    let toastHideTimer = null;
+    let lastUndoRecordedAt = 0;
+
     function showToast(msg) {
       const box = document.getElementById('toastBox');
-      document.getElementById('toastMsg').textContent = msg;
+      const msgEl = document.getElementById('toastMsg');
+      const undoBtn = document.getElementById('btnToastQuickUndo');
+      if (!box || !msgEl) return;
+      msgEl.textContent = msg;
+      const showInlineUndo = (Date.now() - lastUndoRecordedAt < 1500) && Array.isArray(state?.undoHistory) && state.undoHistory.length > 0;
+      if (undoBtn) undoBtn.classList.toggle('hidden', !showInlineUndo);
       box.classList.remove('hidden');
-      setTimeout(() => box.classList.add('hidden'), 3200);
+      if (toastHideTimer) clearTimeout(toastHideTimer);
+      toastHideTimer = setTimeout(() => box.classList.add('hidden'), showInlineUndo ? 6000 : 3400);
     }
 
     function fmt(val) {
@@ -7203,6 +7372,72 @@
         vatRatesLabel,
         effLines
       };
+    }
+
+    function escapeAttrText(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function summarizeShortLineName(rawDesc, maxLen) {
+      const lim = maxLen || 38;
+      const clean = String(rawDesc || '').replace(/\s+/g, ' ').trim();
+      if (clean.length <= lim) return clean;
+      return clean.slice(0, lim - 1).trim() + '…';
+    }
+
+    function getCompactInvoiceHeadline(inv, effLines) {
+      const lines = effLines || [];
+      const rawDesc = String(inv.desc || '').replace(/\s+/g, ' ').trim();
+      if (lines.length > 1) {
+        const autoPlus = lines.map(l => l.desc).join(' + ');
+        const isAutoConcat = !rawDesc || rawDesc === autoPlus || rawDesc.length > 95;
+        if (isAutoConcat) {
+          return lines.slice(0, 3).map(l => summarizeShortLineName(l.desc, 28)).join(' • ') + (lines.length > 3 ? ` (+${lines.length - 3})` : '');
+        }
+      }
+      return summarizeShortLineName(rawDesc || (lines[0] && lines[0].desc) || 'Fatura Kaydı', 85);
+    }
+
+    function buildCompactInvoiceLinesFoldHtml(inv, calc) {
+      const effLines = calc.effLines || [];
+      if (effLines.length === 0) return '';
+      const showFold = effLines.length > 1 || (effLines[0] && (effLines[0].codeObj || effLines[0].stockCode || String(effLines[0].desc || '').length > 85));
+      if (!showFold) return '';
+
+      const rowsHtml = effLines.map((ln, idx) => {
+        const fullLineTip = escapeAttrText(`${ln.stockCode ? '[' + ln.stockCode + '] ' : ''}${ln.desc} — Miktar: ${ln.qty} × ${fmt(ln.unitPrice)} | Matrah: ${fmt(ln.calc.net)} + %${ln.vatRate} KDV (${fmt(ln.calc.vat)}) = ${fmt(ln.calc.gross)}`);
+        return `
+          <div class="py-1 px-2 rounded bg-slate-950/70 border border-slate-800/80 flex items-center justify-between gap-2 text-[11px]" title="${fullLineTip}">
+            <div class="flex items-center gap-1.5 min-w-0 flex-1">
+              <span class="text-slate-400 font-bold shrink-0">${idx + 1}.</span>
+              ${ln.stockCode ? `<span class="px-1.5 py-0.5 rounded bg-slate-800 text-amber-300 font-mono text-[10px] shrink-0">${escapeAttrText(ln.stockCode)}</span>` : ''}
+              <span class="text-slate-200 font-medium truncate">${escapeAttrText(ln.desc)}</span>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0 whitespace-nowrap">
+              <span class="text-slate-400 text-[10px]">${ln.qty !== 1 ? `${ln.qty}×${fmt(ln.unitPrice)} = ` : ''}<strong class="text-white">${fmt(ln.calc.net)}</strong>${ln.calc.isVat ? ` +%${ln.vatRate}` : ''}</span>
+              ${ln.codeObj ? `<button type="button" data-jump-expense="${ln.codeObj.id}" class="px-1.5 py-0.5 rounded bg-teal-500/20 hover:bg-teal-500/35 text-teal-300 text-[10px] font-bold" title="${escapeAttrText(ln.codeObj.code + ' — ' + ln.codeObj.title)}">🏷️ ${ln.codeObj.code}</button>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const summaryLabel = effLines.length > 1
+        ? `📦 ${effLines.length} Kalem İçeriği`
+        : `🔎 Kalem Detayı`;
+
+      return `
+        <div class="mt-1 flex flex-wrap items-center gap-1.5">
+          <details class="inv-lines-fold w-full">
+            <summary class="cursor-pointer inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-sky-500/10 hover:bg-sky-500/20 text-sky-400 border border-sky-500/25 text-[10px] font-bold select-none transition">
+              <span>${summaryLabel}</span>
+              <span class="fold-arrow-ic inline-block transition-transform text-[9px]">▾</span>
+            </summary>
+            <div class="mt-1.5 space-y-1 max-w-[430px]">
+              ${rowsHtml}
+            </div>
+          </details>
+        </div>
+      `;
     }
 
     function getInvoiceSettlementStats(inv) {
@@ -7710,6 +7945,7 @@
       renderPersonnelSection();
       renderCommissionsSection();
       renderCardsLoansSection();
+      if (typeof window.syncQuickUndoButtonUI === 'function') window.syncQuickUndoButtonUI();
     }
 
     // --- SEKME 1 RENDER: KASA DEFTERİ ---
@@ -7795,8 +8031,8 @@
         return `
           <tr class="hover:bg-slate-800/40 transition">
             <td class="py-3 px-4 whitespace-nowrap text-slate-300 font-medium">${item.date}</td>
-            <td class="py-3 px-4">
-              <div>${cPill}<span class="font-semibold text-white">${item.desc}</span></div>
+            <td class="py-2.5 px-3.5 max-w-[440px]">
+              <div class="emas-clamp-2" title="${escapeAttrText(item.desc)}">${cPill}<span class="font-semibold text-white">${item.desc}</span></div>
             </td>
             <td class="py-3 px-4">${badgeMap[item.source] || item.source}</td>
             <td class="py-3 px-4 text-center">
@@ -8054,20 +8290,15 @@
               ? `<span class="ml-1.5 px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[10px] font-bold">🌗 Kalan: ${fmt(sttl.remaining)}</span>`
               : `<span class="ml-1.5 px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 text-[10px] font-bold">⏳ Açık Fatura</span>`;
           const effLines = calc.effLines || [];
-          const linesDetailHtml = (effLines.length > 1 || (effLines[0] && effLines[0].codeObj))
-            ? `<div class="mt-1 space-y-0.5 pl-2 border-l-2 border-sky-500/35 text-[11px] text-slate-300">` +
-              effLines.map((ln, iIdx) => {
-                const cChip = ln.codeObj ? `<button type="button" data-jump-expense="${ln.codeObj.id}" class="ml-1 px-1.5 py-0.5 rounded bg-teal-500/20 hover:bg-teal-500/35 text-teal-300 text-[10px] font-bold">🏷️ ${ln.codeObj.code} ${ln.codeObj.title}</button>` : '';
-                return `<div>${iIdx + 1}) <strong class="text-white">${ln.desc}</strong> — Matrah: ${fmt(ln.calc.net)} ${ln.calc.isVat ? `(+%${ln.vatRate} KDV: ${fmt(ln.calc.vat)})` : ''}${cChip}</div>`;
-              }).join('') + `</div>`
-            : '';
+          const shortTitle = getCompactInvoiceHeadline(inv, effLines);
+          const foldHtml = buildCompactInvoiceLinesFoldHtml(inv, calc);
           combined.push({
             date: inv.date,
             rowType: 'INVOICE',
             id: inv.id,
             canClose: sttl.status !== 'KAPALI',
             badge: calc.isVat ? `🧾 Fatura (${calc.vatRatesLabel} KDV${calc.isTevkifat ? ' • Tevkifatlı' : ''})` : '📄 KDV\'siz Teslim',
-            detail: `<div><span class="font-semibold text-white">${inv.desc}</span> ${inv.invoiceNo ? `<span class="text-amber-300">(No: ${inv.invoiceNo})</span>` : ''} — Net: ${fmt(calc.net)} | KDV: ${fmt(calc.vat)}${tevNote}${closeBadge}</div>${linesDetailHtml}`,
+            detail: `<div class="max-w-[460px]"><div class="emas-clamp-1" title="${escapeAttrText(inv.desc)}"><span class="font-semibold text-white">${escapeAttrText(shortTitle)}</span> ${inv.invoiceNo ? `<span class="text-amber-300 font-mono text-[11px]">(#${escapeAttrText(inv.invoiceNo)})</span>` : ''}</div><div class="text-[11px] text-slate-400 mt-0.5">Matrah: ${fmt(calc.net)} • KDV: ${fmt(calc.vat)}${tevNote} ${closeBadge}</div>${foldHtml}</div>`,
             isVat: calc.isVat,
             invAmt: calc.payableToSupplier,
             payAmt: 0
@@ -8116,6 +8347,7 @@
               <td class="py-3 px-4 text-right font-bold text-emerald-400">${r.payAmt > 0 ? fmt(r.payAmt) : '-'}</td>
               <td class="py-3 px-4 text-center no-print whitespace-nowrap space-x-1">
                 ${r.rowType === 'INVOICE' && r.canClose ? `<button type="button" data-open-payinv="${r.id}" class="px-2 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-[10px]">💳 Kapat</button>` : ''}
+                ${r.rowType === 'INVOICE' ? `<button type="button" data-preview-inv="${r.id}" class="text-sky-400 hover:text-sky-300 px-1" title="Tam Fatura Önizlemesini Aç">🔍</button>` : ''}
                 <button type="button" ${r.rowType === 'INVOICE' ? `data-edit-inv="${r.id}"` : `data-edit-kasa="${r.id}"`} class="${state.editUnlocked ? 'text-amber-400 hover:text-amber-300' : 'text-slate-600'} px-1.5">✏️</button>
                 <button type="button" ${r.rowType === 'INVOICE' ? `data-del-inv="${r.id}"` : `data-del-kasa="${r.id}"`} class="${state.editUnlocked ? 'text-rose-400 hover:text-rose-300' : 'text-slate-600'} px-1.5">✕</button>
               </td>
@@ -8125,13 +8357,88 @@
       }
     }
 
-    // --- SEKME 3 RENDER: ONUR ŞAHSİ ÇEKLERİ ---
+    // --- SEKME 3 & 4 SIRALAMA VE SÜTUN FİLTRESİ DURUMU ---
+    let ochkSortState = { key: 'dueDate', dir: 'asc' };
+    let cchkSortState = { key: 'leafNo', dir: 'asc' };
+
+    function updateSortHeaderIcons(attrPrefix, sortState, accentClass) {
+      document.querySelectorAll(`[data-${attrPrefix}-sort-ic]`).forEach(sp => {
+        const k = sp.getAttribute(`data-${attrPrefix}-sort-ic`);
+        if (k === sortState.key) {
+          sp.textContent = sortState.dir === 'asc' ? '▲' : '▼';
+          sp.className = `text-[10px] font-extrabold ${accentClass}`;
+        } else {
+          sp.textContent = '⇅';
+          sp.className = 'text-[10px] opacity-55';
+        }
+      });
+    }
+
+    function matchDateFlexible(isoDateStr, queryStr) {
+      const q = String(queryStr || '').trim().toLowerCase();
+      if (!q) return true;
+      const d = String(isoDateStr || '').toLowerCase();
+      if (!d) return false;
+      // Hem YYYY-MM-DD hem GG.AA.YYYY biçiminde aramayı destekle
+      const parts = d.split('-');
+      const trDate = parts.length === 3 ? `${parts[2]}.${parts[1]}.${parts[0]}` : '';
+      return d.includes(q) || trDate.includes(q);
+    }
+
+    // --- SEKME 3 RENDER: ONUR ŞAHSİ ÇEKLERİ (TÜM SÜTUNLARDA SIRALAMA & FİLTRE) ---
     function renderOnurChecksSection(totalOnurChkAll) {
-      document.getElementById('onurChecksBadge').textContent = `Toplam Verilen Şahsi Çek: ${fmt(totalOnurChkAll)}`;
       const tbody = document.getElementById('onurChecksTableBody');
-      if (state.onurChecks.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="6" class="py-10 text-center text-slate-400">Henüz kayıtlı Onur Doğan şahsi çeki bulunmuyor (<strong>0,00 ₺</strong>). Soldaki formdan, Kasa Defterinden veya Tedarikçi Cari sekmesinden şahsi çek çıkışı yapabilirsiniz.</td></tr>`;
+      const tfoot = document.getElementById('onurChecksTableFoot');
+      const badgeEl = document.getElementById('onurChecksBadge');
+      const computedAll = (state.onurChecks || []).reduce((s, x) => s + (Number(x.amount) || 0), 0);
+      const totalAll = (typeof totalOnurChkAll === 'number' && !isNaN(totalOnurChkAll)) ? totalOnurChkAll : computedAll;
+
+      updateSortHeaderIcons('ochk', ochkSortState, 'text-amber-400');
+
+      if (!state.onurChecks || state.onurChecks.length === 0) {
+        if (badgeEl) badgeEl.textContent = `Toplam Verilen Şahsi Çek: ${fmt(0)}`;
+        tbody.innerHTML = `<tr><td colspan="7" class="py-10 text-center text-slate-400">Henüz kayıtlı Onur Doğan şahsi çeki bulunmuyor (<strong>0,00 ₺</strong>). Soldaki formdan, Kasa Defterinden veya Tedarikçi Cari sekmesinden şahsi çek çıkışı yapabilirsiniz.</td></tr>`;
+        if (tfoot) tfoot.innerHTML = '';
         return;
+      }
+
+      const fBank = (document.getElementById('ochkFilterBank')?.value || '').trim().toLowerCase();
+      const fIssue = (document.getElementById('ochkFilterIssue')?.value || '').trim();
+      const fDue = (document.getElementById('ochkFilterDue')?.value || '').trim();
+      const fPayee = (document.getElementById('ochkFilterPayee')?.value || '').trim().toLowerCase();
+      const fMinAmt = parseFloat(document.getElementById('ochkFilterAmount')?.value);
+      const fStatus = document.getElementById('ochkFilterStatus')?.value || 'ALL';
+
+      const filtered = state.onurChecks.filter(oc => {
+        if (fBank && !(`${oc.bankName || ''} ${oc.serialNo || ''}`.toLowerCase().includes(fBank))) return false;
+        if (!matchDateFlexible(oc.issueDate, fIssue)) return false;
+        if (!matchDateFlexible(oc.dueDate, fDue)) return false;
+        if (fPayee) {
+          const hay = `${oc.payee || ''} ${getContractorShort(oc.contractorId)} ${oc.note || ''}`.toLowerCase();
+          if (!hay.includes(fPayee)) return false;
+        }
+        if (isFinite(fMinAmt) && fMinAmt > 0 && (Number(oc.amount) || 0) < fMinAmt) return false;
+        if (fStatus !== 'ALL' && (oc.status || 'VADELI_BEKLIYOR') !== fStatus) return false;
+        return true;
+      });
+
+      const dirMul = ochkSortState.dir === 'desc' ? -1 : 1;
+      const sorted = [...filtered].sort((a, b) => {
+        const k = ochkSortState.key;
+        if (k === 'amount') return ((Number(a.amount) || 0) - (Number(b.amount) || 0)) * dirMul;
+        if (k === 'issueDate') return String(a.issueDate || '').localeCompare(String(b.issueDate || '')) * dirMul;
+        if (k === 'dueDate') return String(a.dueDate || '').localeCompare(String(b.dueDate || '')) * dirMul;
+        if (k === 'bankSerial') return `${a.bankName || ''} ${a.serialNo || ''}`.localeCompare(`${b.bankName || ''} ${b.serialNo || ''}`, 'tr') * dirMul;
+        if (k === 'payee') return `${a.payee || ''} ${getContractorShort(a.contractorId)}`.localeCompare(`${b.payee || ''} ${getContractorShort(b.contractorId)}`, 'tr') * dirMul;
+        if (k === 'status') return String(a.status || '').localeCompare(String(b.status || '')) * dirMul;
+        return 0;
+      });
+
+      const filteredSum = sorted.reduce((s, x) => s + (Number(x.amount) || 0), 0);
+      if (badgeEl) {
+        badgeEl.textContent = sorted.length !== state.onurChecks.length
+          ? `Filtre: ${sorted.length}/${state.onurChecks.length} Çek (${fmt(filteredSum)}) • Toplam: ${fmt(totalAll)}`
+          : `Toplam Verilen Şahsi Çek (${sorted.length} Adet): ${fmt(totalAll)}`;
       }
 
       const statusLabels = {
@@ -8141,24 +8448,27 @@
         'YARI_RUSTEM': '<span class="px-2.5 py-1 rounded-full bg-purple-500/15 text-purple-300 font-semibold text-[11px]">🤝 Onur &amp; Rüstem %50-%50</span>'
       };
 
-      const sorted = [...state.onurChecks].sort((a, b) => (a.dueDate || '').localeCompare(b.dueDate || ''));
+      if (sorted.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-slate-400">Seçili sütun filtrelerine uyan şahsi çek bulunamadı. Sağ üstteki <strong>↺ Temizle</strong> tuşuyla filtreleri sıfırlayabilirsiniz.</td></tr>`;
+        if (tfoot) tfoot.innerHTML = '';
+        return;
+      }
+
       tbody.innerHTML = sorted.map(oc => `
         <tr class="hover:bg-slate-800/40">
-          <td class="py-3 px-3">
-            <div class="font-bold text-white">${oc.bankName}</div>
-            <div class="text-[11px] text-amber-300">No: ${oc.serialNo}</div>
+          <td class="py-2.5 px-3 whitespace-nowrap">
+            <div class="font-bold text-white">${escapeAttrText(oc.bankName)}</div>
+            <div class="text-[11px] text-amber-300 font-mono">No: ${escapeAttrText(oc.serialNo)}</div>
           </td>
-          <td class="py-3 px-3">
-            <div class="text-[11px] text-slate-400">Yazılan: ${oc.issueDate}</div>
-            <div class="font-bold text-amber-400">Vade: ${oc.dueDate}</div>
+          <td class="py-2.5 px-3 text-slate-300 whitespace-nowrap">${oc.issueDate || '-'}</td>
+          <td class="py-2.5 px-3 font-bold text-amber-400 whitespace-nowrap">${oc.dueDate || '-'}</td>
+          <td class="py-2.5 px-3 max-w-[320px]">
+            <div class="font-semibold text-white truncate" title="${escapeAttrText(oc.payee)}">${escapeAttrText(oc.payee)}</div>
+            <div class="text-[11px] text-emerald-400 emas-clamp-1" title="${escapeAttrText(getContractorShort(oc.contractorId) + ' • ' + (oc.note || ''))}">${getContractorShort(oc.contractorId)}${oc.note ? ' • ' + escapeAttrText(oc.note) : ''}</div>
           </td>
-          <td class="py-3 px-3">
-            <div class="font-semibold text-white">${oc.payee}</div>
-            <div class="text-[11px] text-emerald-400">${getContractorShort(oc.contractorId)} • ${oc.note || ''}</div>
-          </td>
-          <td class="py-3 px-3 text-right font-bold text-white">${fmt(oc.amount)}</td>
-          <td class="py-3 px-3 text-center">${statusLabels[oc.status] || oc.status}</td>
-          <td class="py-3 px-3 text-center whitespace-nowrap space-x-1">
+          <td class="py-2.5 px-3 text-right font-bold text-white whitespace-nowrap">${fmt(oc.amount)}</td>
+          <td class="py-2.5 px-3 text-center whitespace-nowrap">${statusLabels[oc.status] || oc.status}</td>
+          <td class="py-2.5 px-3 text-center whitespace-nowrap space-x-1">
             ${oc.status === 'VADELI_BEKLIYOR' ? `
               <button data-open-onurchk="${oc.id}" class="px-2.5 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-[11px]">Ödendi Kapat</button>
             ` : `
@@ -8169,9 +8479,20 @@
           </td>
         </tr>
       `).join('');
+
+      if (tfoot) {
+        const pendSum = sorted.filter(x => x.status === 'VADELI_BEKLIYOR').reduce((s, x) => s + (Number(x.amount) || 0), 0);
+        tfoot.innerHTML = `
+          <tr>
+            <td colspan="4" class="py-2.5 px-3 text-right text-slate-300">LİSTELENEN TOPLAM (${sorted.length} Çek • Bekleyen: <span class="text-amber-300">${fmt(pendSum)}</span>):</td>
+            <td class="py-2.5 px-3 text-right text-amber-300 font-extrabold whitespace-nowrap">${fmt(filteredSum)}</td>
+            <td colspan="2"></td>
+          </tr>
+        `;
+      }
     }
 
-    // --- SEKME 4 RENDER: ŞİRKET ÇEKLERİ (VAKIFBANK) ---
+    // --- SEKME 4 RENDER: ŞİRKET ÇEKLERİ (VAKIFBANK - TÜM SÜTUNLARDA SIRALAMA & FİLTRE) ---
     function getCompanyCheckShareAmounts(amount) {
       const a = Number(amount) || 0;
       const oPct = Number(state.settings?.checkShareOnur ?? 50);
@@ -8187,6 +8508,8 @@
 
     function renderCompanyChecksSection() {
       const tbody = document.getElementById('companyChecksTableBody');
+      const tfoot = document.getElementById('companyChecksTableFoot');
+      const fBadge = document.getElementById('companyChecksFilterBadge');
       const shCfg = getCompanyCheckShareAmounts(100);
       const modeMap = {
         'COMPANY_BANK': 'Şirket Bankasından Ödendi',
@@ -8195,37 +8518,105 @@
         'RUSTEM_EXTERNAL': 'Rüstem Çiftçi Ödedi'
       };
 
-      tbody.innerHTML = state.companyChecks.map(c => {
+      updateSortHeaderIcons('cchk', cchkSortState, 'text-sky-400');
+
+      const fLeaf = (document.getElementById('cchkFilterLeaf')?.value || '').trim().toLowerCase();
+      const fIssue = (document.getElementById('cchkFilterIssue')?.value || '').trim();
+      const fDue = (document.getElementById('cchkFilterDue')?.value || '').trim();
+      const fPayee = (document.getElementById('cchkFilterPayee')?.value || '').trim().toLowerCase();
+      const fMinAmt = parseFloat(document.getElementById('cchkFilterAmount')?.value);
+      const fMode = document.getElementById('cchkFilterPaidMode')?.value || 'ALL';
+      const fStat = document.getElementById('cchkFilterStatus')?.value || 'ALL';
+
+      const filtered = (state.companyChecks || []).filter(c => {
+        const isBos = c.status === 'BOS';
+        if (fLeaf) {
+          const leafHay = `#${c.leafNo} yaprak ${c.leafNo} ${c.bankName || 'vakıfbank'} ${c.serial || ''}`.toLowerCase();
+          if (!leafHay.includes(fLeaf)) return false;
+        }
+        if (!matchDateFlexible(c.issueDate, fIssue)) return false;
+        if (!matchDateFlexible(c.dueDate, fDue)) return false;
+        if (fPayee) {
+          const pHay = `${c.payee || ''} ${getContractorShort(c.contractorId)} ${c.note || ''}`.toLowerCase();
+          if (!pHay.includes(fPayee)) return false;
+        }
+        if (isFinite(fMinAmt) && fMinAmt > 0 && (Number(c.amount) || 0) < fMinAmt) return false;
+        if (fMode !== 'ALL') {
+          if (isBos) return false;
+          if (c.status === 'ODENDI' && c.paidMode !== fMode) return false;
+          if (c.status !== 'ODENDI' && fMode !== 'SPLIT_ONUR_RUSTEM') return false;
+        }
+        if (fStat === 'NON_EMPTY' && isBos) return false;
+        if (fStat === 'VADELI' && c.status !== 'VADELI') return false;
+        if (fStat === 'ODENDI' && c.status !== 'ODENDI') return false;
+        if (fStat === 'BOS' && !isBos) return false;
+        return true;
+      });
+
+      const dirMul = cchkSortState.dir === 'desc' ? -1 : 1;
+      const sorted = [...filtered].sort((a, b) => {
+        const k = cchkSortState.key;
+        if (k === 'leafNo') return ((Number(a.leafNo) || 0) - (Number(b.leafNo) || 0)) * dirMul;
+        // Tarih, tutar veya lehdar sıralamasında boş yapraklar her zaman en altta dursun
+        const aBos = a.status === 'BOS' ? 1 : 0;
+        const bBos = b.status === 'BOS' ? 1 : 0;
+        if (k !== 'status' && aBos !== bBos) return aBos - bBos;
+
+        if (k === 'amount' || k === 'share') return ((Number(a.amount) || 0) - (Number(b.amount) || 0)) * dirMul;
+        if (k === 'issueDate') return String(a.issueDate || '').localeCompare(String(b.issueDate || '')) * dirMul;
+        if (k === 'dueDate') return String(a.dueDate || '').localeCompare(String(b.dueDate || '')) * dirMul;
+        if (k === 'payee') return `${a.payee || ''} ${getContractorShort(a.contractorId)}`.localeCompare(`${b.payee || ''} ${getContractorShort(b.contractorId)}`, 'tr') * dirMul;
+        if (k === 'status') {
+          const rank = { VADELI: 1, ODENDI: 2, BOS: 3 };
+          return ((rank[a.status] || 9) - (rank[b.status] || 9)) * dirMul;
+        }
+        return 0;
+      });
+
+      const usedInSorted = sorted.filter(c => c.status !== 'BOS');
+      const sumAmt = usedInSorted.reduce((s, c) => s + (Number(c.amount) || 0), 0);
+      const sumShares = getCompanyCheckShareAmounts(sumAmt);
+      if (fBadge) {
+        fBadge.textContent = `${usedInSorted.length} Dolu Yaprak • Toplam: ${fmt(sumAmt)}`;
+      }
+
+      if (sorted.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" class="py-8 text-center text-slate-400">Seçili sütun filtrelerine uyan şirket çeki yaprağı bulunamadı. Sağ üstteki <strong>↺ Temizle</strong> tuşuyla sıfırlayabilirsiniz.</td></tr>`;
+        if (tfoot) tfoot.innerHTML = '';
+        return;
+      }
+
+      tbody.innerHTML = sorted.map(c => {
         const isBos = c.status === 'BOS';
         const isPaid = c.status === 'ODENDI';
         const shares = getCompanyCheckShareAmounts(c.amount);
 
         return `
           <tr class="hover:bg-slate-800/40">
-            <td class="py-3 px-4 font-bold text-white">
-              <div>Yaprak #${c.leafNo} • <span class="text-sky-400">${c.bankName || 'VakıfBank'}</span></div>
-              <div class="text-[11px] text-amber-300 font-medium">No: ${c.serial}</div>
+            <td class="py-2.5 px-3.5 font-bold text-white whitespace-nowrap">
+              <div>Yaprak #${c.leafNo} • <span class="text-sky-400">${escapeAttrText(c.bankName || 'VakıfBank')}</span></div>
+              <div class="text-[11px] text-amber-300 font-mono">No: ${escapeAttrText(c.serial)}</div>
             </td>
-            <td class="py-3 px-4 text-slate-300">${c.issueDate || '-'}</td>
-            <td class="py-3 px-4 font-bold text-amber-300">${c.dueDate || '-'}</td>
-            <td class="py-3 px-4">
+            <td class="py-2.5 px-3 text-slate-300 whitespace-nowrap">${c.issueDate || '-'}</td>
+            <td class="py-2.5 px-3 font-bold text-amber-300 whitespace-nowrap">${c.dueDate || '-'}</td>
+            <td class="py-2.5 px-3 max-w-[300px]">
               ${isBos ? '<span class="text-slate-500">Boş Yaprak (Düzenle ile doldurabilir veya Kasadan seçebilirsiniz)</span>' : `
-                <div class="font-semibold text-white">${c.payee}</div>
-                <div class="text-[11px] text-emerald-400">${getContractorShort(c.contractorId)} • ${c.note || ''}</div>
+                <div class="font-semibold text-white truncate" title="${escapeAttrText(c.payee)}">${escapeAttrText(c.payee)}</div>
+                <div class="text-[11px] text-emerald-400 emas-clamp-1" title="${escapeAttrText(getContractorShort(c.contractorId) + ' • ' + (c.note || ''))}">${getContractorShort(c.contractorId)}${c.note ? ' • ' + escapeAttrText(c.note) : ''}</div>
               `}
             </td>
-            <td class="py-3 px-4 text-right font-bold ${isBos ? 'text-slate-500' : 'text-white'}">${fmt(c.amount)}</td>
-            <td class="py-3 px-4 text-[11px] text-slate-300">
+            <td class="py-2.5 px-3 text-right font-bold whitespace-nowrap ${isBos ? 'text-slate-500' : 'text-white'}">${fmt(c.amount)}</td>
+            <td class="py-2.5 px-3 text-[11px] text-slate-300 whitespace-nowrap">
               ${isBos ? '-' : `Onur (%${shares.oPct}): ${fmt(shares.onurAmt)}<br>Rüstem (%${shares.rPct}): ${fmt(shares.rustemAmt)}`}
             </td>
-            <td class="py-3 px-4 text-center">
+            <td class="py-2.5 px-3 text-center whitespace-nowrap">
               ${isBos
                 ? '<span class="px-2 py-0.5 rounded bg-slate-800 text-slate-400 text-[11px]">Boş</span>'
                 : isPaid
                   ? `<span class="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 font-semibold text-[11px]">✓ Ödendi</span><div class="text-[10px] text-slate-400 mt-0.5">${modeMap[c.paidMode] || ''}</div>`
                   : '<span class="px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 font-semibold text-[11px]">⏳ Vadeli Bekliyor</span>'}
             </td>
-            <td class="py-3 px-4 text-center whitespace-nowrap space-x-1">
+            <td class="py-2.5 px-3 text-center whitespace-nowrap space-x-1">
               ${!isBos ? (!isPaid ? `
                 <button data-open-compchk="${c.leafNo}" class="px-2.5 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-[11px]">💳 Çeki Öde</button>
               ` : `
@@ -8237,6 +8628,18 @@
           </tr>
         `;
       }).join('');
+
+      if (tfoot) {
+        const pendAmt = usedInSorted.filter(c => c.status === 'VADELI').reduce((s, c) => s + (Number(c.amount) || 0), 0);
+        tfoot.innerHTML = `
+          <tr>
+            <td colspan="4" class="py-2.5 px-3 text-right text-slate-300">FİLTRE TOPLAMI (${usedInSorted.length} Dolu Çek • Bekleyen: <span class="text-amber-300">${fmt(pendAmt)}</span>):</td>
+            <td class="py-2.5 px-3 text-right text-sky-400 font-extrabold whitespace-nowrap">${fmt(sumAmt)}</td>
+            <td class="py-2.5 px-3 text-[10px] text-slate-300 whitespace-nowrap">Onur: ${fmt(sumShares.onurAmt)} • Rüstem: ${fmt(sumShares.rustemAmt)}</td>
+            <td colspan="2"></td>
+          </tr>
+        `;
+      }
     }
 
 
@@ -8307,56 +8710,51 @@
             : `<span class="px-2.5 py-1 rounded-full bg-rose-500/15 text-rose-300 font-bold text-[11px]">⏳ Açık (Ödenmedi)</span>
                ${inv.dueDate ? `<div class="text-[10px] text-amber-300 mt-0.5">Vade: ${inv.dueDate}</div>` : ''}`;
 
+        const shortHeadline = getCompactInvoiceHeadline(inv, calc.effLines);
+        const foldHtml = buildCompactInvoiceLinesFoldHtml(inv, calc);
+        const fullHoverTip = escapeAttrText((calc.effLines || []).map((l, i) => `${i + 1}) ${l.desc} (${fmt(l.calc.net)})`).join('\n'));
         return `
-          <tr class="hover:bg-slate-800/40">
-            <td class="py-3 px-3 whitespace-nowrap">
-              <div class="font-medium text-white">${inv.date}</div>
-              <div class="text-[11px] text-slate-400">${inv.invoiceNo || 'Belgesiz'}</div>
+          <tr class="hover:bg-slate-800/40 align-middle">
+            <td class="py-2.5 px-3 whitespace-nowrap">
+              <div class="font-semibold text-white">${inv.date}</div>
+              <div class="text-[10px] text-slate-400 font-mono truncate max-w-[125px]" title="${escapeAttrText(inv.invoiceNo || 'Belgesiz')}">${inv.invoiceNo || 'Belgesiz'}</div>
             </td>
-            <td class="py-3 px-3">
-              <div class="font-semibold ${vInfo.isOneOff ? 'text-purple-300' : 'text-amber-300'}">${vInfo.shortLabel}</div>
-              <div class="text-[10px] text-slate-400">${vInfo.subTitle}</div>
+            <td class="py-2.5 px-3 max-w-[185px]">
+              <div class="font-bold truncate ${vInfo.isOneOff ? 'text-purple-300' : 'text-amber-300'}" title="${escapeAttrText(vInfo.shortLabel)}">${vInfo.shortLabel}</div>
+              <div class="text-[10px] text-slate-400 truncate" title="${escapeAttrText(vInfo.subTitle)}">${vInfo.subTitle}</div>
             </td>
-            <td class="py-3 px-3 text-slate-200">
-              <div class="font-semibold text-white">${inv.desc}</div>
-              ${(calc.effLines && (calc.effLines.length > 1 || (calc.effLines[0] && calc.effLines[0].codeObj))) ? `
-                <div class="mt-1 space-y-0.5 pl-2 border-l-2 border-sky-500/35 text-[11px] text-slate-300">
-                  ${calc.effLines.map((ln, idx) => `
-                    <div class="flex flex-wrap items-center gap-1">
-                      <span class="text-slate-400">${idx + 1})</span>
-                      ${ln.stockCode ? `<span class="px-1.5 py-0.5 rounded bg-slate-800 text-amber-300 font-mono text-[10px]">[${ln.stockCode}]</span>` : ''}
-                      <span class="text-slate-100 font-medium">${ln.desc}</span>
-                      <span class="text-slate-400">(${ln.qty !== 1 ? `${ln.qty} × ${fmt(ln.unitPrice)} = ` : ''}${fmt(ln.calc.net)}${ln.calc.isVat ? ` + %${ln.vatRate} KDV: ${fmt(ln.calc.vat)}` : ''})</span>
-                      ${ln.codeObj ? `<button type="button" data-jump-expense="${ln.codeObj.id}" class="px-1.5 py-0.5 rounded bg-teal-500/20 hover:bg-teal-500/35 text-teal-300 text-[10px] font-bold" title="Masraf Kodları sekmesinde gör">🏷️ ${ln.codeObj.code}</button>` : ''}
-                    </div>
-                  `).join('')}
-                </div>
-              ` : ''}
+            <td class="py-2.5 px-3 min-w-[240px] max-w-[420px] text-slate-200">
+              <div class="font-semibold text-white emas-clamp-2 leading-snug" title="${fullHoverTip}">${escapeAttrText(shortHeadline)}</div>
+              ${foldHtml}
             </td>
-            <td class="py-3 px-3">
+            <td class="py-2.5 px-3 whitespace-nowrap">
               <div class="flex flex-col gap-1 items-start">
                 ${Array.from(new Set((calc.effLines || []).map(l => l.pnlEffect || 'CAPEX_ONLY'))).map(pe => getPnlBadgeHtml(pe)).join('')}
-                ${Array.from(new Set((calc.effLines || []).filter(l => l.codeObj).map(l => `${l.codeObj.id}|${l.codeObj.code} — ${l.codeObj.title}`))).map(tag => {
-                  const [cid, clbl] = tag.split('|');
-                  return `<button type="button" data-jump-expense="${cid}" class="px-2 py-0.5 rounded bg-teal-500/15 hover:bg-teal-500/30 text-teal-300 border border-teal-500/30 text-[10px] font-bold truncate max-w-[190px]" title="${clbl}">🏷️ ${clbl}</button>`;
-                }).join('')}
+                <div class="flex flex-wrap gap-1">
+                  ${Array.from(new Set((calc.effLines || []).filter(l => l.codeObj).map(l => `${l.codeObj.id}|${l.codeObj.code}|${l.codeObj.code} — ${l.codeObj.title}`))).map(tag => {
+                    const [cid, cshort, clbl] = tag.split('|');
+                    return `<button type="button" data-jump-expense="${cid}" class="px-1.5 py-0.5 rounded bg-teal-500/15 hover:bg-teal-500/30 text-teal-300 border border-teal-500/30 text-[10px] font-bold" title="${escapeAttrText(clbl)}">🏷️ ${cshort}</button>`;
+                  }).join('')}
+                </div>
               </div>
             </td>
-            <td class="py-3 px-3 text-right text-slate-300 whitespace-nowrap">${fmt(calc.net)}</td>
-            <td class="py-3 px-3 text-right whitespace-nowrap">
-              <div class="${calc.isVat ? 'text-sky-400 font-semibold' : 'text-slate-500'}">${fmt(calc.vat)} ${calc.isVat ? `(${calc.vatRatesLabel})` : '(KDV\'siz)'}</div>
-              ${calc.isTevkifat ? `<div class="text-[10px] text-purple-300 font-semibold">Tevkifat (%${inv.tevkifatRate}): -${fmt(calc.tevkifat)}</div>` : ''}
+            <td class="py-2.5 px-3 text-right text-slate-300 whitespace-nowrap font-medium">${fmt(calc.net)}</td>
+            <td class="py-2.5 px-3 text-right whitespace-nowrap">
+              <div class="${calc.isVat ? 'text-sky-400 font-semibold' : 'text-slate-500'}">${fmt(calc.vat)}</div>
+              <div class="text-[10px] text-slate-400">${calc.isVat ? calc.vatRatesLabel : 'KDV\'siz'}</div>
+              ${calc.isTevkifat ? `<div class="text-[10px] text-purple-300 font-semibold">Tevkifat: -${fmt(calc.tevkifat)}</div>` : ''}
             </td>
-            <td class="py-3 px-3 text-right whitespace-nowrap">
-              <div class="font-bold text-white">${fmt(calc.payableToSupplier)}</div>
+            <td class="py-2.5 px-3 text-right whitespace-nowrap">
+              <div class="font-extrabold text-white">${fmt(calc.payableToSupplier)}</div>
               ${calc.isTevkifat ? `<div class="text-[10px] text-slate-400">Brüt: ${fmt(calc.gross)}</div>` : ''}
             </td>
-            <td class="py-3 px-3 text-center whitespace-nowrap">${statusCell}</td>
-            <td class="py-3 px-3 text-center no-print whitespace-nowrap space-x-1">
+            <td class="py-2.5 px-3 text-center whitespace-nowrap">${statusCell}</td>
+            <td class="py-2.5 px-3 text-center no-print whitespace-nowrap space-x-1">
               ${sttl.status !== 'KAPALI' ? `<button type="button" data-open-payinv="${inv.id}" class="px-2.5 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-[11px]">💳 Kapat / Öde</button>` : ''}
               ${sttl.manualClosed > 0.01 ? `<button type="button" data-reopen-inv="${inv.id}" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10px]" title="Mahsup kapamasını geri aç">↩️ Aç</button>` : ''}
-              <button type="button" data-edit-inv="${inv.id}" class="${state.editUnlocked ? 'text-amber-400 hover:text-amber-300' : 'text-slate-600'} px-1.5" title="Faturayı Düzenle">✏️</button>
-              <button type="button" data-del-inv="${inv.id}" class="${state.editUnlocked && sttl.totalPaid <= 0.005 ? 'text-rose-400 hover:text-rose-300' : 'text-slate-600'} px-1.5" title="Faturayı Sil">✕</button>
+              <button type="button" data-preview-inv="${inv.id}" class="text-sky-400 hover:text-sky-300 px-1" title="Fatura Fiş Önizlemesini Aç">🔍</button>
+              <button type="button" data-edit-inv="${inv.id}" class="${state.editUnlocked ? 'text-amber-400 hover:text-amber-300' : 'text-slate-600'} px-1" title="Faturayı Düzenle">✏️</button>
+              <button type="button" data-del-inv="${inv.id}" class="${state.editUnlocked && sttl.totalPaid <= 0.005 ? 'text-rose-400 hover:text-rose-300' : 'text-slate-600'} px-1" title="Faturayı Sil">✕</button>
             </td>
           </tr>
         `;
@@ -8826,9 +9224,9 @@
               <span class="text-teal-300 font-bold">${codeObj ? codeObj.code : ''}</span>
               <div class="text-[11px] text-white font-medium">${codeObj ? codeObj.title : 'Masraf'}</div>
             </td>
-            <td class="py-2.5 px-3">
-              <div class="text-slate-200 font-medium">${r.desc}</div>
-              <div class="text-[10px] ${r.subToneClass}">${r.subLabel}</div>
+            <td class="py-2.5 px-3 max-w-[420px]">
+              <div class="text-slate-200 font-medium emas-clamp-2 leading-snug" title="${escapeAttrText(r.desc)}">${escapeAttrText(r.desc)}</div>
+              <div class="text-[10px] ${r.subToneClass} truncate" title="${escapeAttrText(r.subLabel)}">${r.subLabel}</div>
             </td>
             <td class="py-2.5 px-3">${getPnlBadgeHtml(r.pnlGroup)}</td>
             <td class="py-2.5 px-3 text-right text-[11px] text-slate-300 whitespace-nowrap">
@@ -9926,6 +10324,8 @@
           showToast(`🛡️ Bu cari üzerinde ${invCnt} fatura ve ${kasaCnt + chkCnt} ödeme/çek hareketi var! Veri kaybını önlemek için hareket görmüş cari kart silinemez.`);
           return;
         }
+        const _delC = state.contractors.find(x => x.id === cid);
+        recordUndoSnapshot(`Cari Kart: ${_delC ? (_delC.companyTitle || _delC.tabName) : cid}`);
         state.contractors = state.contractors.filter(x => x.id !== cid);
         state.activeContractorTab = 'OVERVIEW';
         saveState();
@@ -11726,6 +12126,8 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
           showToast(`🛡️ Bu personel kartı üzerinde ${txCnt} adet maaş/avans/ödeme hareketi bulunuyor! Veri kaybını önlemek için hareket görmüş personel kartı silinemez.`);
           return;
         }
+        const _delEmp = state.employees.find(x => x.id === eid);
+        recordUndoSnapshot(`Personel Kartı: ${_delEmp ? _delEmp.fullName : eid}`);
         state.employees = state.employees.filter(x => x.id !== eid);
         state.activeEmployeeId = 'OVERVIEW';
         saveState();
@@ -12328,6 +12730,7 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
           const cardId = delPdfBtn.getAttribute('data-stmt-card');
           const card = (state.companyCards || []).find(c => c.id === cardId);
           if (card && Array.isArray(card.statements)) {
+            recordUndoSnapshot(`Kart PDF Ekstresi (${card.cardName || ''})`);
             card.statements = card.statements.filter(s => s.id !== sid);
             saveState();
             renderAll();
@@ -12765,7 +13168,7 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
       // v8 MERKEZİ AYARLAR SİSTEMİ (7 PANEL), VADE UYARILARI & GERİ ALMA MOTORU
       // =======================================================================
       const UNDO_TRACKED_KEYS = [
-        'kasaEntries', 'invoices', 'onurChecks', 'companyChecks', 'partnerAdjustments',
+        'contractors', 'kasaEntries', 'invoices', 'onurChecks', 'companyChecks', 'partnerAdjustments',
         'pnlEntries', 'obligations', 'expenseCodes', 'expenseEntries', 'taxEntries',
         'employees', 'employeeTransactions', 'salesChannels', 'commissionEntries',
         'companyCards', 'cardTransactions', 'bankLoans', 'bankFeeEntries', 'kmhAccounts', 'kmhUsageLogs'
@@ -12785,6 +13188,8 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
           data: snapData
         });
         state.undoHistory = state.undoHistory.slice(0, 10);
+        lastUndoRecordedAt = Date.now();
+        if (typeof window.syncQuickUndoButtonUI === 'function') window.syncQuickUndoButtonUI();
       }
       window.recordUndoSnapshot = recordUndoSnapshot;
 
@@ -12801,8 +13206,10 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
         populateSelects();
         renderAll();
         renderSettingsUndoList();
-        showToast(`↩️ "${entry.label}" bağlantılı tüm hesap hareketleriyle geri yüklendi!`);
+        if (typeof window.syncQuickUndoButtonUI === 'function') window.syncQuickUndoButtonUI();
+        showToast(`↩️ Geri Alındı: "${entry.label}" tüm hesap hareketleriyle geri yüklendi!`);
       }
+      window.restoreUndoSnapshot = restoreUndoSnapshot;
 
       let lastAppliedFormsMode = null;
 
@@ -13009,11 +13416,11 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
         // 1C. Masaüstü Sayfa Genişliği (Göz Yormayan Odaklı Görünüm)
         const widthBox = document.getElementById('appContentWidthBox');
         if (widthBox) {
-          widthBox.classList.remove('max-w-[1360px]', 'max-w-[1640px]', 'max-w-none');
+          widthBox.classList.remove('max-w-[1360px]', 'max-w-[1480px]', 'max-w-[1680px]', 'max-w-none');
           const cw = stg.contentWidth || 'COMPACT_1360';
           if (cw === 'FULL') widthBox.classList.add('max-w-none');
-          else if (cw === 'WIDE_1640') widthBox.classList.add('max-w-[1640px]');
-          else widthBox.classList.add('max-w-[1360px]');
+          else if (cw === 'WIDE_1640') widthBox.classList.add('max-w-[1680px]');
+          else widthBox.classList.add('max-w-[1480px]');
         }
 
         // 2. 12 Ana Sekme Sıralaması, Gizleme ve Sol Dikey Kenar Menüsü / Üst Menü Konumu
@@ -16214,7 +16621,9 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
 
         let finalDesc = headerDesc;
         if (!finalDesc) {
-          finalDesc = validLines.map(l => l.desc).join(' + ');
+          finalDesc = validLines.length === 1
+            ? validLines[0].desc
+            : validLines.slice(0, 3).map(l => summarizeShortLineName(l.desc, 34)).join(' • ') + (validLines.length > 3 ? ` (+${validLines.length - 3} Kalem)` : '');
         }
 
         // Birincil P&L etkisi (ilk P&L etkili satır veya form seçimi)
@@ -16692,9 +17101,287 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
         applySettingsToRuntime(false);
       }
 
+
+      // =======================================================================
+      // CTRL+Z HIZLI GERİ ALMA, FATURA FİŞ ÖNİZLEMESİ & SABİT SOL MENÜ MOTORU
+      // =======================================================================
+      function syncQuickUndoButtonUI() {
+        const btn = document.getElementById('btnHeaderQuickUndo');
+        const txt = document.getElementById('hdrQuickUndoText');
+        if (!btn || !txt) return;
+        const cnt = Array.isArray(state?.undoHistory) ? state.undoHistory.length : 0;
+        if (cnt > 0) {
+          btn.classList.remove('hidden');
+          const latest = state.undoHistory[0];
+          txt.textContent = `Geri Al (${cnt})`;
+          btn.title = `Son silineni geri al (Ctrl+Z): ${latest ? latest.label : ''}`;
+        } else {
+          btn.classList.add('hidden');
+        }
+      }
+      window.syncQuickUndoButtonUI = syncQuickUndoButtonUI;
+
+      function triggerLatestUndo() {
+        if (!activeAuthSession || !activeAuthSession.unlocked) return false;
+        const list = state?.undoHistory || [];
+        if (list.length === 0) {
+          showToast('ℹ️ Geri alınacak silinmiş bir kayıt bulunmuyor.');
+          return false;
+        }
+        lastUndoRecordedAt = 0;
+        window.restoreUndoSnapshot(list[0].id);
+        return true;
+      }
+      window.triggerLatestUndo = triggerLatestUndo;
+
+      function openInvoiceFullPreviewModal(invId) {
+        const inv = (state.invoices || []).find(i => i.id === invId);
+        if (!inv) return;
+        const sttl = getInvoiceSettlementStats(inv);
+        const calc = sttl.calc;
+        const vInfo = getInvoiceVendorInfo(inv);
+
+        document.getElementById('ifpmTitle').textContent = `🧾 Fatura Önizlemesi ${inv.invoiceNo ? '(#' + inv.invoiceNo + ')' : ''}`;
+        document.getElementById('ifpmSubtitle').textContent = `${vInfo.exportLabel} • Tarih: ${inv.date}${inv.dueDate ? ' • Vade: ' + inv.dueDate : ''}`;
+        const editBtn = document.getElementById('btnIfpmEdit');
+        if (editBtn) editBtn.setAttribute('data-ifpm-edit-id', inv.id);
+
+        const vatBuckets = {};
+        (calc.effLines || []).forEach(ln => {
+          if (ln.calc.vat > 0.004 || ln.vatRate > 0) {
+            const k = String(ln.vatRate);
+            vatBuckets[k] = (vatBuckets[k] || 0) + ln.calc.vat;
+          }
+        });
+        const vatRowsHtml = Object.keys(vatBuckets).sort((a, b) => Number(a) - Number(b)).map(rk => `
+          <div class="flex justify-between py-1 border-b border-slate-800/60">
+            <span class="text-slate-400">Hesaplanan KDV (%${rk})</span>
+            <strong class="text-sky-400">${fmt(vatBuckets[rk])}</strong>
+          </div>
+        `).join('');
+
+        document.getElementById('ifpmBody').innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 rounded-xl bg-slate-950 border border-slate-800">
+            <div>
+              <div class="text-[10px] uppercase text-slate-400 font-bold">Faturayı Kesen Tedarikçi / Cari</div>
+              <div class="font-bold text-amber-300 text-sm mt-0.5">${escapeAttrText(vInfo.shortLabel)}</div>
+              <div class="text-[11px] text-slate-300 mt-0.5">${escapeAttrText(vInfo.subTitle)}</div>
+            </div>
+            <div class="sm:text-right">
+              <div class="text-[10px] uppercase text-slate-400 font-bold">Belge &amp; Ödeme Durumu</div>
+              <div class="font-bold text-white text-sm mt-0.5">${escapeAttrText(inv.invoiceNo || 'Belge No Girilmedi')} • ${inv.date}</div>
+              <div class="text-[11px] ${sttl.status === 'KAPALI' ? 'text-emerald-400' : 'text-amber-300'} font-semibold mt-0.5">
+                ${sttl.status === 'KAPALI' ? `✅ Kapandı (${sttl.sourcesLabel || 'Ödendi'})` : `⏳ Açık Bakiye: ${fmt(sttl.remaining)}`}
+              </div>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto rounded-xl border border-slate-800 bg-slate-950">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-slate-900 text-slate-400 border-b border-slate-800 text-[10px] uppercase">
+                  <th class="py-2.5 px-3 w-8 text-center">#</th>
+                  <th class="py-2.5 px-3">Stok Kodu</th>
+                  <th class="py-2.5 px-3">Ürün / Hizmet Açıklaması (Tam Metin)</th>
+                  <th class="py-2.5 px-3">Masraf Kodu</th>
+                  <th class="py-2.5 px-3 text-right">Miktar</th>
+                  <th class="py-2.5 px-3 text-right">Birim Fiyat</th>
+                  <th class="py-2.5 px-3 text-right">KDV</th>
+                  <th class="py-2.5 px-3 text-right">Matrah</th>
+                  <th class="py-2.5 px-3 text-right">Satır Toplamı</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800/70">
+                ${(calc.effLines || []).map((ln, idx) => `
+                  <tr>
+                    <td class="py-2.5 px-3 text-center text-slate-400 font-bold">${idx + 1}</td>
+                    <td class="py-2.5 px-3 font-mono text-amber-300 whitespace-nowrap">${escapeAttrText(ln.stockCode || '-')}</td>
+                    <td class="py-2.5 px-3 text-white font-medium leading-relaxed">${escapeAttrText(ln.desc)}</td>
+                    <td class="py-2.5 px-3 whitespace-nowrap">${ln.codeObj ? `<span class="px-2 py-0.5 rounded bg-teal-500/15 text-teal-300 font-bold text-[10px]">🏷️ ${ln.codeObj.code} — ${escapeAttrText(ln.codeObj.title)}</span>` : '<span class="text-slate-500">-</span>'}</td>
+                    <td class="py-2.5 px-3 text-right text-slate-200 whitespace-nowrap">${ln.qty}</td>
+                    <td class="py-2.5 px-3 text-right text-slate-200 whitespace-nowrap">${fmt(ln.unitPrice)}</td>
+                    <td class="py-2.5 px-3 text-right text-sky-400 whitespace-nowrap">%${ln.vatRate} (${fmt(ln.calc.vat)})</td>
+                    <td class="py-2.5 px-3 text-right font-semibold text-slate-200 whitespace-nowrap">${fmt(ln.calc.net)}</td>
+                    <td class="py-2.5 px-3 text-right font-bold text-white whitespace-nowrap">${fmt(ln.calc.gross)}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+
+          <div class="flex justify-end">
+            <div class="w-full sm:w-96 rounded-xl bg-slate-950 border border-slate-800 p-3.5 space-y-1">
+              <div class="flex justify-between py-1 border-b border-slate-800/60">
+                <span class="text-slate-300">Mal / Hizmet Toplam Tutarı (Matrah)</span>
+                <strong class="text-white">${fmt(calc.net)}</strong>
+              </div>
+              ${vatRowsHtml}
+              <div class="flex justify-between py-1 border-b border-slate-800/60">
+                <span class="text-slate-300">Toplam KDV</span>
+                <strong class="text-sky-400">${fmt(calc.vat)}</strong>
+              </div>
+              ${calc.isTevkifat ? `
+                <div class="flex justify-between py-1 border-b border-slate-800/60">
+                  <span class="text-purple-300">KDV-2 Tevkifatı</span>
+                  <strong class="text-purple-300">-${fmt(calc.tevkifat)}</strong>
+                </div>
+              ` : ''}
+              <div class="flex justify-between pt-2 text-sm">
+                <span class="font-extrabold text-emerald-400">ÖDENECEK DİP TOPLAM</span>
+                <span class="font-extrabold text-base text-emerald-400">${fmt(calc.payableToSupplier)}</span>
+              </div>
+            </div>
+          </div>
+        `;
+
+        document.getElementById('invoiceFullPreviewModal')?.classList.remove('hidden');
+      }
+
+      function initStickySidebarAndUndoShortcuts() {
+        // 1. Üst bar ve alt piyasa bandı yüksekliğini canlı ölçüp sol menüyü milimetrik sabitle
+        const syncStickyHeights = () => {
+          const hdr = document.getElementById('appMainTopHeader');
+          const ftr = document.getElementById('liveMarketStickyFooter');
+          const hdrH = (hdr && hdr.offsetHeight > 20) ? hdr.offsetHeight : 62;
+          const ftrH = (ftr && !ftr.classList.contains('hidden') && ftr.offsetHeight > 10) ? ftr.offsetHeight : 0;
+          document.documentElement.style.setProperty('--emas-hdr-h', hdrH + 'px');
+          document.documentElement.style.setProperty('--emas-ftr-h', ftrH + 'px');
+        };
+        syncStickyHeights();
+        window.addEventListener('resize', syncStickyHeights);
+        if (typeof ResizeObserver !== 'undefined') {
+          const ro = new ResizeObserver(syncStickyHeights);
+          const hdrEl = document.getElementById('appMainTopHeader');
+          const ftrEl = document.getElementById('liveMarketStickyFooter');
+          if (hdrEl) ro.observe(hdrEl);
+          if (ftrEl) ro.observe(ftrEl);
+        }
+
+        // 2. Üst Bar & Toast İçi Hızlı Geri Al Tuşları
+        document.getElementById('btnHeaderQuickUndo')?.addEventListener('click', () => {
+          triggerLatestUndo();
+        });
+        document.getElementById('btnToastQuickUndo')?.addEventListener('click', () => {
+          document.getElementById('toastBox')?.classList.add('hidden');
+          triggerLatestUndo();
+        });
+
+        // 3. Global Ctrl + Z (ve Mac için Cmd + Z) Klavye Kısayolu
+        window.addEventListener('keydown', (ev) => {
+          if (!activeAuthSession || !activeAuthSession.unlocked) return;
+          const isUndoCombo = (ev.ctrlKey || ev.metaKey) && !ev.shiftKey && !ev.altKey && (ev.key === 'z' || ev.key === 'Z');
+          if (!isUndoCombo) return;
+
+          const el = ev.target;
+          const tag = (el && el.tagName) ? el.tagName.toUpperCase() : '';
+          const isTypingField = (
+            (tag === 'INPUT' && !['BUTTON', 'CHECKBOX', 'RADIO', 'SUBMIT', 'COLOR', 'FILE'].includes(String(el.type || '').toUpperCase())) ||
+            tag === 'TEXTAREA' ||
+            Boolean(el && el.isContentEditable)
+          );
+          if (isTypingField) return; // Metin kutusu içindeyken normal yazı geri alma çalışsın
+
+          if (Array.isArray(state?.undoHistory) && state.undoHistory.length > 0) {
+            ev.preventDefault();
+            triggerLatestUndo();
+          }
+        });
+
+        // 4. Fatura Fiş Önizleme Modalı Etkileşimleri
+        const closePrev = () => document.getElementById('invoiceFullPreviewModal')?.classList.add('hidden');
+        document.getElementById('btnCloseIfpmModal')?.addEventListener('click', closePrev);
+        document.getElementById('invoiceFullPreviewModal')?.addEventListener('click', (ev) => {
+          if (ev.target.id === 'invoiceFullPreviewModal') closePrev();
+        });
+        document.getElementById('btnIfpmEdit')?.addEventListener('click', (ev) => {
+          const iid = ev.currentTarget.getAttribute('data-ifpm-edit-id');
+          closePrev();
+          if (iid) window.openEditInvoiceModalById(iid);
+        });
+
+        document.body.addEventListener('click', (ev) => {
+          const prevBtn = ev.target.closest('[data-preview-inv]');
+          if (prevBtn) {
+            openInvoiceFullPreviewModal(prevBtn.getAttribute('data-preview-inv'));
+          }
+        });
+
+        syncQuickUndoButtonUI();
+      }
+
       initMultiLineInvoiceBuilders();
       initExpenseCodeEditor();
+
+      // =======================================================================
+      // ÇEK SAYFALARI SÜTUN BAŞLIĞI SIRALAMA VE FİLTRE DİNLEYİCİLERİ (v18)
+      // =======================================================================
+      function initChecksSortAndFilterListeners() {
+        document.body.addEventListener('click', (ev) => {
+          const oTh = ev.target.closest('[data-ochk-sort]');
+          if (oTh) {
+            const k = oTh.getAttribute('data-ochk-sort');
+            if (ochkSortState.key === k) {
+              ochkSortState.dir = ochkSortState.dir === 'asc' ? 'desc' : 'asc';
+            } else {
+              ochkSortState.key = k;
+              ochkSortState.dir = k === 'amount' ? 'desc' : 'asc';
+            }
+            renderOnurChecksSection();
+            return;
+          }
+
+          const cTh = ev.target.closest('[data-cchk-sort]');
+          if (cTh) {
+            const k = cTh.getAttribute('data-cchk-sort');
+            if (cchkSortState.key === k) {
+              cchkSortState.dir = cchkSortState.dir === 'asc' ? 'desc' : 'asc';
+            } else {
+              cchkSortState.key = k;
+              cchkSortState.dir = (k === 'amount' || k === 'share') ? 'desc' : 'asc';
+            }
+            renderCompanyChecksSection();
+          }
+        });
+
+        ['ochkFilterBank', 'ochkFilterIssue', 'ochkFilterDue', 'ochkFilterPayee', 'ochkFilterAmount', 'ochkFilterStatus'].forEach(id => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.addEventListener('input', () => renderOnurChecksSection());
+          el.addEventListener('change', () => renderOnurChecksSection());
+        });
+
+        ['cchkFilterLeaf', 'cchkFilterIssue', 'cchkFilterDue', 'cchkFilterPayee', 'cchkFilterAmount', 'cchkFilterPaidMode', 'cchkFilterStatus'].forEach(id => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.addEventListener('input', () => renderCompanyChecksSection());
+          el.addEventListener('change', () => renderCompanyChecksSection());
+        });
+
+        document.getElementById('btnResetOchkFilters')?.addEventListener('click', () => {
+          ['ochkFilterBank', 'ochkFilterIssue', 'ochkFilterDue', 'ochkFilterPayee', 'ochkFilterAmount'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.value = '';
+          });
+          if (document.getElementById('ochkFilterStatus')) document.getElementById('ochkFilterStatus').value = 'ALL';
+          ochkSortState = { key: 'dueDate', dir: 'asc' };
+          renderOnurChecksSection();
+        });
+
+        document.getElementById('btnResetCchkFilters')?.addEventListener('click', () => {
+          ['cchkFilterLeaf', 'cchkFilterIssue', 'cchkFilterDue', 'cchkFilterPayee', 'cchkFilterAmount'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.value = '';
+          });
+          if (document.getElementById('cchkFilterPaidMode')) document.getElementById('cchkFilterPaidMode').value = 'ALL';
+          if (document.getElementById('cchkFilterStatus')) document.getElementById('cchkFilterStatus').value = 'ALL';
+          cchkSortState = { key: 'leafNo', dir: 'asc' };
+          renderCompanyChecksSection();
+        });
+      }
+
       initSidebarAndThemeControls();
+      initStickySidebarAndUndoShortcuts();
+      initChecksSortAndFilterListeners();
       populateSelects();
     });
   </script>
