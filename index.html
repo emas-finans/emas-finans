@@ -1110,6 +1110,74 @@
   </div>
 
   <!-- ===================================================================== -->
+  <!-- MASRAF KODU TANIMI & VARSAYILAN KDV DÜZENLEME MODALI                  -->
+  <!-- ===================================================================== -->
+  <div id="editExpenseCodeModal" class="fixed inset-0 z-[55] hidden bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="bg-slate-900 border border-teal-400/50 rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-2xl max-h-[92vh] overflow-y-auto custom-scrollbar">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <div>
+          <h3 class="text-base font-bold text-teal-300">🏷️ Masraf Kodu Tanımını &amp; KDV Oranını Düzenle</h3>
+          <p class="text-xs text-slate-400">Kod adını, P&amp;L grubunu ve varsayılan KDV oranını (%1, %10, %20 vb.) güncelleyin.</p>
+        </div>
+        <button id="btnCloseEditExpCodeModal" type="button" class="text-slate-400 hover:text-white text-sm px-2">✕</button>
+      </div>
+
+      <form id="editExpenseCodeForm" class="space-y-3.5 text-xs">
+        <input type="hidden" id="eecId" value="">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label for="eecCode" class="block text-teal-300 font-semibold mb-1">Masraf Kodu</label>
+            <input type="text" id="eecCode" required placeholder="MSF-02" class="w-full bg-slate-950 border border-teal-500/40 rounded-lg px-3 py-2 text-teal-200 font-bold uppercase">
+          </div>
+          <div class="sm:col-span-2">
+            <label for="eecTitle" class="block text-slate-200 font-semibold mb-1">Masraf Kodu Başlığı</label>
+            <input type="text" id="eecTitle" required placeholder="Su &amp; İSKİ Gideri" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white font-semibold">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="eecDefaultPnl" class="block text-emerald-300 font-semibold mb-1">Varsayılan P&amp;L Gider Kalemi</label>
+            <select id="eecDefaultPnl" class="w-full bg-slate-950 border border-emerald-500/40 rounded-lg px-2.5 py-2 text-white font-semibold"></select>
+          </div>
+          <div>
+            <label for="eecDefaultVat" class="block text-amber-300 font-semibold mb-1">Varsayılan KDV Oranı (%)</label>
+            <input type="number" step="0.01" min="0" max="100" list="vatRateSuggestionsList" id="eecDefaultVat" required value="1" class="w-full bg-slate-950 border border-amber-500/50 rounded-lg px-3 py-2 text-white font-extrabold text-sm">
+            <div class="flex flex-wrap items-center gap-1 mt-1.5">
+              <span class="text-[10px] text-slate-400">Hızlı Seç:</span>
+              <button type="button" data-eec-vat-preset="0" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold text-[10px]">%0</button>
+              <button type="button" data-eec-vat-preset="1" class="px-2 py-0.5 rounded bg-amber-500/20 hover:bg-amber-500/35 text-amber-300 border border-amber-500/40 font-bold text-[10px]">%1</button>
+              <button type="button" data-eec-vat-preset="10" class="px-2 py-0.5 rounded bg-sky-500/20 hover:bg-sky-500/35 text-sky-300 border border-sky-500/40 font-bold text-[10px]">%10</button>
+              <button type="button" data-eec-vat-preset="20" class="px-2 py-0.5 rounded bg-emerald-500/20 hover:bg-emerald-500/35 text-emerald-300 border border-emerald-500/40 font-bold text-[10px]">%20</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
+          <label class="flex items-start gap-2 cursor-pointer">
+            <input type="checkbox" id="eecSyncExistingPnl" checked class="mt-0.5 rounded accent-teal-500">
+            <span class="text-[11px] text-slate-300">Bu koda bağlı geçmiş masraf kayıtlarının <strong>P&amp;L gider grubunu</strong> da yeni seçime göre senkronla</span>
+          </label>
+          <label class="flex items-start gap-2 cursor-pointer">
+            <input type="checkbox" id="eecSyncExistingVat" class="mt-0.5 rounded accent-amber-500">
+            <span class="text-[11px] text-slate-300">Bu koda bağlı daha önce girilmiş masraf ve fatura satırlarının <strong>KDV oranını</strong> da bu yeni % oranına güncelle</span>
+          </label>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800">
+          <button type="button" id="btnDeleteExpenseCode" class="px-3 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 border border-rose-500/35 font-semibold text-xs transition">
+            🗑️ Kodu Sil
+          </button>
+          <div class="flex items-center gap-2">
+            <button type="button" id="btnCancelEditExpCodeModal" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold">Vazgeç</button>
+            <button type="submit" class="px-5 py-2 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold">💾 Masraf Kodunu Güncelle</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
   <!-- MASRAF KODU HAREKETİ DÜZENLEME PENCERESİ (#editExpenseModal)          -->
   <!-- ===================================================================== -->
   <div id="editExpenseModal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4 no-print">
@@ -1417,7 +1485,10 @@
             </select>
           </div>
           <div>
-            <label class="block text-teal-300 font-semibold mb-1">🏷️ Entegre Masraf Kodu (İsteğe Bağlı — Tüm Satırlara / Varsayılan)</label>
+            <div class="flex items-center justify-between mb-1 gap-1">
+              <label class="block text-teal-300 font-semibold">🏷️ Entegre Masraf Kodu (Varsayılan)</label>
+              <button type="button" data-edit-selected-expcode="eimExpenseCodeId" class="text-[10px] text-amber-300 hover:text-amber-200 font-bold whitespace-nowrap">✏️ Kodu / KDV Düzenle</button>
+            </div>
             <select id="eimExpenseCodeId" class="w-full bg-slate-950 border border-teal-500/40 rounded-lg px-2.5 py-2 text-white font-semibold"></select>
           </div>
         </div>
@@ -2452,7 +2523,10 @@
                   </select>
                 </div>
                 <div>
-                  <label class="block text-teal-300 font-semibold mb-1">🏷️ Entegre Masraf Kodu (İsteğe Bağlı)</label>
+                  <div class="flex items-center justify-between mb-1 gap-1">
+                    <label class="block text-teal-300 font-semibold">🏷️ Entegre Masraf Kodu (İsteğe Bağlı)</label>
+                    <button type="button" data-edit-selected-expcode="sciExpenseCodeId" class="text-[10px] text-amber-300 hover:text-amber-200 font-bold whitespace-nowrap">✏️ Kodu / KDV Düzenle</button>
+                  </div>
                   <select id="sciExpenseCodeId" class="w-full bg-slate-950 border border-teal-500/40 rounded-lg px-2.5 py-2 text-white font-semibold"></select>
                 </div>
               </div>
@@ -2825,7 +2899,10 @@
                 </select>
               </div>
               <div>
-                <label class="block text-teal-300 font-semibold mb-1">🏷️ Entegre Masraf Kodu (İsteğe Bağlı)</label>
+                <div class="flex items-center justify-between mb-1 gap-1">
+                  <label class="block text-teal-300 font-semibold">🏷️ Entegre Masraf Kodu (İsteğe Bağlı)</label>
+                  <button type="button" data-edit-selected-expcode="ciExpenseCodeId" class="text-[10px] text-amber-300 hover:text-amber-200 font-bold whitespace-nowrap">✏️ Kodu / KDV Düzenle</button>
+                </div>
                 <select id="ciExpenseCodeId" class="w-full bg-slate-950 border border-teal-500/40 rounded-lg px-2.5 py-2 text-white font-semibold"></select>
               </div>
             </div>
@@ -3312,7 +3389,10 @@
             <form id="expenseEntryForm" class="space-y-3 text-xs">
               <div class="grid grid-cols-2 gap-2.5">
                 <div>
-                  <label class="block text-teal-300 font-semibold mb-1">Masraf Kodu Seçin</label>
+                  <div class="flex items-center justify-between mb-1">
+                    <label class="block text-teal-300 font-semibold">Masraf Kodu Seçin</label>
+                    <button type="button" data-edit-selected-expcode="exCodeId" class="text-[10px] text-amber-300 hover:text-amber-200 font-bold" title="Seçili masraf kodunun KDV oranını veya başlığını düzenle">✏️ Kodu Düzenle</button>
+                  </div>
                   <select id="exCodeId" required class="w-full bg-slate-950 border border-teal-500/40 rounded-lg px-2.5 py-2 text-white font-semibold"></select>
                 </div>
                 <div>
@@ -5286,7 +5366,7 @@
 
     const DEFAULT_EXPENSE_CODES = [
       { id: 'MSF_01', code: 'MSF-01', title: 'Elektrik Enerji Gideri', defaultPnl: 'UTILITIES', defaultVat: 20 },
-      { id: 'MSF_02', code: 'MSF-02', title: 'Su & İSKİ Gideri', defaultPnl: 'UTILITIES', defaultVat: 10 },
+      { id: 'MSF_02', code: 'MSF-02', title: 'Su & İSKİ Gideri', defaultPnl: 'UTILITIES', defaultVat: 1 },
       { id: 'MSF_03', code: 'MSF-03', title: 'Doğalgaz (Wok Ocak & Mutfak)', defaultPnl: 'UTILITIES', defaultVat: 20 },
       { id: 'MSF_04', code: 'MSF-04', title: 'Fiber İnternet, Sabit Hat & GSM', defaultPnl: 'UTILITIES', defaultVat: 20 },
       { id: 'MSF_05', code: 'MSF-05', title: 'Araç Yakıt, HGS & Ulaşım', defaultPnl: 'OPEX', defaultVat: 20 },
@@ -5834,6 +5914,13 @@
           p.settings.severanceCap = 73729.87;
         }
         p.settings.severanceCapMigratedV12 = true;
+      }
+      if (!p.settings.msf02VatMigratedV15) {
+        const msf02 = (p.expenseCodes || []).find(c => c.id === 'MSF_02');
+        if (msf02 && Number(msf02.defaultVat) === 10) {
+          msf02.defaultVat = 1;
+        }
+        p.settings.msf02VatMigratedV15 = true;
       }
       if (!Array.isArray(p.undoHistory)) p.undoHistory = [];
       p.undoHistory = p.undoHistory.slice(0, 10);
@@ -6869,7 +6956,7 @@
 
       // P&L Gider Grupları (Masraf ve Yeni Kod formları için)
       const expPnlOpts = getPnlGroups().filter(g => g.type === 'EXPENSE').map(g => `<option value="${g.id}">${g.title}</option>`).join('');
-      ['exPnlGroup', 'eemPnlGroup', 'necDefaultPnl'].forEach(id => {
+      ['exPnlGroup', 'eemPnlGroup', 'necDefaultPnl', 'eecDefaultPnl'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.innerHTML = expPnlOpts;
       });
@@ -8241,14 +8328,21 @@
         const sumGross = cRows.reduce((s, x) => s + (Number(x.gross) || 0), 0);
         const sumNet = cRows.reduce((s, x) => s + (Number(x.net) || 0), 0);
         const isActiveCard = curFilter === c.id;
+        const vatBadge = `Vars. %${c.defaultVat ?? 20} KDV`;
         return `
-          <div data-exp-card-filter="${c.id}" class="cursor-pointer bg-slate-900 hover:bg-slate-800/80 border ${isActiveCard ? 'border-teal-400 ring-1 ring-teal-400/40' : 'border-slate-800'} rounded-xl p-3 flex flex-col justify-between transition" title="Sadece bu masraf kodunu filtrelemek için tıklayın">
-            <div class="flex items-center justify-between gap-1">
-              <span class="px-2 py-0.5 rounded bg-teal-500/15 text-teal-300 font-bold text-[10px]">${c.code}</span>
-              ${getPnlBadgeHtml(c.defaultPnl)}
+          <div data-exp-card-filter="${c.id}" data-expcode-card="${c.id}" class="cursor-pointer bg-slate-900 hover:bg-slate-800/80 border ${isActiveCard ? 'border-teal-400 ring-1 ring-teal-400/40' : 'border-slate-800'} rounded-xl p-3 flex flex-col justify-between transition" title="Filtrelemek için tıklayın • Kilit açıkken düzenlemek için ✏️ Düzenle tuşuna basın veya çift tıklayın">
+            <div class="flex flex-wrap items-center justify-between gap-1">
+              <div class="flex items-center gap-1">
+                <span class="px-2 py-0.5 rounded bg-teal-500/15 text-teal-300 font-bold text-[10px]">${c.code}</span>
+                <span class="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30 font-bold text-[10px]">${vatBadge}</span>
+              </div>
+              <button type="button" data-edit-expcode="${c.id}" class="px-2 py-0.5 rounded ${state.editUnlocked ? 'bg-amber-500/20 hover:bg-amber-500/35 text-amber-300 border border-amber-500/40' : 'bg-slate-800 text-slate-400 hover:text-slate-200 border border-slate-700'} text-[10px] font-bold transition" title="${state.editUnlocked ? 'Masraf kodunu ve varsayılan KDV oranını düzenle' : 'Düzenlemek için sağ üstten 🔒 Kilitli tuşunu açın'}">✏️ Düzenle</button>
             </div>
-            <div class="font-semibold text-white mt-1.5 truncate" title="${c.title}">${c.title}</div>
-            <div class="mt-1">
+            <div class="mt-1.5">
+              <div class="font-semibold text-white truncate" title="${c.title}">${c.title}</div>
+              <div class="mt-0.5">${getPnlBadgeHtml(c.defaultPnl)}</div>
+            </div>
+            <div class="mt-1.5 pt-1.5 border-t border-slate-800/80">
               <div class="text-sm font-bold ${sumGross > 0 ? 'text-amber-300' : 'text-slate-500'}">${fmt(sumGross)}</div>
               <div class="text-[10px] text-slate-400">KDV Hariç Net: <strong class="text-slate-200">${fmt(sumNet)}</strong> (${cRows.length} kayıt)</div>
             </div>
@@ -12291,10 +12385,16 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
 
       function applyDefaultRatesToEmptyForms() {
         const stg = state.settings || DEFAULT_SETTINGS;
-        ['sciVatRate', 'ciVatRate', 'exVatRate'].forEach(id => {
+        ['sciVatRate', 'ciVatRate'].forEach(id => {
           const el = document.getElementById(id);
           if (el && document.activeElement !== el) el.value = String(stg.defPurchaseVat ?? 20);
         });
+        const exVatEl = document.getElementById('exVatRate');
+        if (exVatEl && document.activeElement !== exVatEl) {
+          const curExCodeId = document.getElementById('exCodeId')?.value;
+          const curExCode = (state.expenseCodes || []).find(c => c.id === curExCodeId) || (state.expenseCodes || [])[0];
+          exVatEl.value = String(curExCode ? (curExCode.defaultVat ?? (stg.defPurchaseVat ?? 20)) : (stg.defPurchaseVat ?? 20));
+        }
         ['sciTevkifatRate', 'ciTevkifatRate', 'exTevkifatRate'].forEach(id => {
           const el = document.getElementById(id);
           if (el && document.activeElement !== el) el.value = String(stg.defTevkifat ?? 0);
@@ -15205,7 +15305,7 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
         const opts = [`<option value="">-- Masraf Kodu Yok (Üst P&amp;L) --</option>`];
         (state.expenseCodes || []).forEach(ec => {
           const sel = ec.id === selectedId ? ' selected' : '';
-          opts.push(`<option value="${ec.id}"${sel}>🏷️ ${ec.code} — ${ec.title}</option>`);
+          opts.push(`<option value="${ec.id}"${sel}>🏷️ ${ec.code} — ${ec.title} (%${ec.defaultVat ?? 20} KDV)</option>`);
         });
         return opts.join('');
       }
@@ -15561,6 +15661,11 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
 
         // Masraf Kodları kartına tıklayınca hızlı filtrele + Fatura kaynaklı masraf satırına tıklayınca faturayı düzenle
         document.body.addEventListener('click', (ev) => {
+          if (ev.target.closest('[data-edit-expcode]')) {
+            const ecBtn = ev.target.closest('[data-edit-expcode]');
+            window.openEditExpenseCodeModal(ecBtn.getAttribute('data-edit-expcode'));
+            return;
+          }
           const cardFilter = ev.target.closest('[data-exp-card-filter]');
           if (cardFilter) {
             const cid = cardFilter.getAttribute('data-exp-card-filter');
@@ -15585,7 +15690,190 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
         });
       }
 
+
+      // =======================================================================
+      // MASRAF KODU TANIMI & VARSAYILAN KDV ORANI DÜZENLEME MOTORU (v15)
+      // =======================================================================
+      function openEditExpenseCodeModal(codeId) {
+        if (!requireUnlock('Masraf kodu tanımını ve KDV oranını düzenlemek')) return;
+        const cObj = (state.expenseCodes || []).find(c => c.id === codeId);
+        if (!cObj) {
+          showToast('⚠️ Düzenlemek için önce listeden bir Masraf Kodu seçin.');
+          return;
+        }
+        populateSelects();
+        document.getElementById('eecId').value = cObj.id;
+        document.getElementById('eecCode').value = cObj.code || '';
+        document.getElementById('eecTitle').value = cObj.title || '';
+        const pnlSel = document.getElementById('eecDefaultPnl');
+        if (pnlSel) pnlSel.value = cObj.defaultPnl || 'OPEX';
+        document.getElementById('eecDefaultVat').value = String(cObj.defaultVat ?? 20);
+        const syncPnlChk = document.getElementById('eecSyncExistingPnl');
+        const syncVatChk = document.getElementById('eecSyncExistingVat');
+        if (syncPnlChk) syncPnlChk.checked = true;
+        if (syncVatChk) syncVatChk.checked = false;
+        document.getElementById('editExpenseCodeModal')?.classList.remove('hidden');
+      }
+      window.openEditExpenseCodeModal = openEditExpenseCodeModal;
+
+      function initExpenseCodeEditor() {
+        const closeFn = () => document.getElementById('editExpenseCodeModal')?.classList.add('hidden');
+        document.getElementById('btnCloseEditExpCodeModal')?.addEventListener('click', closeFn);
+        document.getElementById('btnCancelEditExpCodeModal')?.addEventListener('click', closeFn);
+        document.getElementById('editExpenseCodeModal')?.addEventListener('click', (ev) => {
+          if (ev.target.id === 'editExpenseCodeModal') closeFn();
+        });
+
+        document.body.addEventListener('click', (ev) => {
+          const vatPreset = ev.target.closest('[data-eec-vat-preset]');
+          if (vatPreset) {
+            const vInp = document.getElementById('eecDefaultVat');
+            if (vInp) vInp.value = vatPreset.getAttribute('data-eec-vat-preset') || '0';
+            return;
+          }
+          const selQuickBtn = ev.target.closest('[data-edit-selected-expcode]');
+          if (selQuickBtn) {
+            const targetSelectId = selQuickBtn.getAttribute('data-edit-selected-expcode');
+            const selEl = targetSelectId ? document.getElementById(targetSelectId) : null;
+            let chosenId = selEl ? selEl.value : '';
+            if (!chosenId && state.expenseCodes && state.expenseCodes.length > 0) {
+              // Fatura ekranında üst seçim boşsa satırlarda seçili olan ilk masraf koduna bak, yoksa ilk koda aç
+              const openLineSel = Array.from(document.querySelectorAll('[data-il-expcode]')).find(s => !!s.value);
+              chosenId = openLineSel ? openLineSel.value : state.expenseCodes[0].id;
+            }
+            openEditExpenseCodeModal(chosenId);
+          }
+        });
+
+        document.body.addEventListener('dblclick', (ev) => {
+          const codeCard = ev.target.closest('[data-expcode-card]');
+          if (codeCard && !ev.target.closest('button')) {
+            openEditExpenseCodeModal(codeCard.getAttribute('data-expcode-card'));
+          }
+        });
+
+        document.getElementById('editExpenseCodeForm')?.addEventListener('submit', (ev) => {
+          ev.preventDefault();
+          const cid = document.getElementById('eecId').value;
+          const cObj = (state.expenseCodes || []).find(c => c.id === cid);
+          if (!cObj) return;
+
+          const newCode = (document.getElementById('eecCode').value || '').trim().toUpperCase();
+          const newTitle = (document.getElementById('eecTitle').value || '').trim();
+          const newPnl = document.getElementById('eecDefaultPnl').value || 'OPEX';
+          const rawVat = parseFloat(document.getElementById('eecDefaultVat').value);
+          const newVat = (isFinite(rawVat) && rawVat >= 0) ? rawVat : 0;
+
+          if (!newCode || !newTitle) {
+            showToast('⚠️ Masraf kodu ve başlığı boş bırakılamaz.');
+            return;
+          }
+
+          const syncPnl = !!document.getElementById('eecSyncExistingPnl')?.checked;
+          const syncVat = !!document.getElementById('eecSyncExistingVat')?.checked;
+
+          cObj.code = newCode;
+          cObj.title = newTitle;
+          cObj.defaultPnl = newPnl;
+          cObj.defaultVat = newVat;
+
+          // İsteğe bağlı: geçmiş doğrudan masraf kayıtlarını ve bağlı P&L/Kasa açıklamalarını senkronla
+          (state.expenseEntries || []).forEach(ex => {
+            if (ex.codeId !== cid) return;
+            if (syncPnl) ex.pnlGroup = newPnl;
+            if (syncVat) ex.vatRate = newVat;
+            if (ex.linkedPnlId) {
+              const pe = (state.pnlEntries || []).find(p => p.id === ex.linkedPnlId);
+              if (pe) {
+                if (syncPnl) pe.group = newPnl;
+                if (syncVat) pe.vatRate = newVat;
+                pe.desc = `[${newCode}] ${ex.desc || ''}`.trim();
+              }
+            }
+            if (ex.linkedKasaId) {
+              const ke = (state.kasaEntries || []).find(k => k.id === ex.linkedKasaId);
+              if (ke) {
+                ke.desc = `[${newCode} ${newTitle}] ${ex.desc || ''}`.trim();
+                if (syncVat) ke.taxStatus = newVat > 0 ? 'KDVLI' : 'KDVSIZ';
+              }
+            }
+          });
+
+          // İsteğe bağlı: bu masraf koduna bağlı geçmiş fatura satırlarının KDV ve P&L etkisini senkronla
+          if (syncPnl || syncVat) {
+            (state.invoices || []).forEach(inv => {
+              if (Array.isArray(inv.lines) && inv.lines.length > 0) {
+                inv.lines.forEach(ln => {
+                  const effCode = ln.expenseCodeId !== undefined ? ln.expenseCodeId : inv.expenseCodeId;
+                  if (effCode === cid) {
+                    if (syncPnl) ln.pnlEffect = pnlGroupToInvEffect(newPnl);
+                    if (syncVat && inv.vatMode !== 'KDVSIZ') ln.vatRate = newVat;
+                  }
+                });
+              } else if (inv.expenseCodeId === cid) {
+                if (syncPnl) inv.pnlEffect = pnlGroupToInvEffect(newPnl);
+                if (syncVat && inv.vatMode !== 'KDVSIZ') inv.vatRate = newVat;
+              }
+            });
+          }
+
+          // Açık duran fatura formlarında bu masraf kodunu seçmiş satırların KDV oranını anında tazele
+          ['ci', 'sci', 'eim'].forEach(prefix => {
+            const cfg = INV_BUILDER_CFG[prefix];
+            const cont = cfg ? document.getElementById(cfg.containerId) : null;
+            if (!cont) return;
+            cont.querySelectorAll('[data-inv-line-row]').forEach(row => {
+              const sel = row.querySelector('[data-il-expcode]');
+              if (sel && sel.value === cid) {
+                const vInp = row.querySelector('[data-il-vat]');
+                if (vInp) vInp.value = String(newVat);
+              }
+            });
+            syncInvoiceBuilderUI(prefix);
+          });
+
+          closeFn();
+          saveState();
+          populateSelects();
+          renderAll();
+          showToast(`✅ ${newCode} (${newTitle}) masraf kodu güncellendi (Varsayılan KDV: %${newVat}).`);
+        });
+
+        document.getElementById('btnDeleteExpenseCode')?.addEventListener('click', () => {
+          const cid = document.getElementById('eecId').value;
+          const cObj = (state.expenseCodes || []).find(c => c.id === cid);
+          if (!cObj) return;
+
+          const directCnt = (state.expenseEntries || []).filter(e => e.codeId === cid).length;
+          let invLineCnt = 0;
+          (state.invoices || []).forEach(inv => {
+            getInvoiceEffectiveLines(inv).forEach(ln => {
+              if (ln.expenseCodeId === cid) invLineCnt++;
+            });
+          });
+
+          if (directCnt > 0 || invLineCnt > 0) {
+            showToast(`🛡️ Bu masraf koduna bağlı ${directCnt + invLineCnt} adet kayıt/fatura kalemi bulunuyor! Veri kaybını önlemek için silinemez; adını veya KDV oranını güncelleyebilirsiniz.`);
+            return;
+          }
+          if ((state.expenseCodes || []).length <= 1) {
+            showToast('⚠️ Sistemde en az 1 adet masraf kodu bulunmalıdır.');
+            return;
+          }
+
+          recordUndoSnapshot(`Masraf Kodu Tanımı: ${cObj.code} — ${cObj.title}`);
+          state.expenseCodes = state.expenseCodes.filter(c => c.id !== cid);
+          closeFn();
+          saveState();
+          populateSelects();
+          renderAll();
+          showToast(`🗑️ ${cObj.code} masraf kodu silindi (İsterseniz Ayarlar → Geri Al menüsünden geri yükleyebilirsiniz).`);
+        });
+      }
+
+
       initMultiLineInvoiceBuilders();
+      initExpenseCodeEditor();
       populateSelects();
     });
   </script>
