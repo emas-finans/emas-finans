@@ -1329,7 +1329,7 @@
 
   <!-- 3. FATURA DÜZENLEME MODALI (Manuel KDV % ve Tevkifat % Destekli) -->
   <div id="editInvoiceModal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-slate-900 border border-sky-500/50 rounded-2xl max-w-3xl w-full p-6 space-y-4 shadow-2xl max-h-[92vh] overflow-y-auto custom-scrollbar">
+    <div class="bg-slate-900 border border-sky-500/50 rounded-2xl max-w-4xl w-full p-6 space-y-4 shadow-2xl max-h-[92vh] overflow-y-auto custom-scrollbar">
       <div class="flex items-center justify-between border-b border-slate-800 pb-3">
         <h3 class="text-base font-bold text-sky-400">✏️ Fatura / Tevkifat / P&amp;L Kaydını Düzenle</h3>
         <button id="btnCloseEditInvModal" type="button" class="text-slate-400 hover:text-white text-sm px-2">✕</button>
@@ -1401,13 +1401,10 @@
             <input type="number" step="0.01" min="0" max="100" id="eimTevkifatRate" value="0" class="w-full bg-slate-950 border border-purple-500/40 rounded-lg px-2.5 py-2 text-white font-bold">
           </div>
         </div>
-        <div class="grid grid-cols-2 gap-3">
+        <input type="hidden" id="eimAmount" value="0">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block text-slate-300 font-semibold mb-1">Tutar (₺)</label>
-            <input type="number" step="0.01" min="0" id="eimAmount" required class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white font-bold">
-          </div>
-          <div>
-            <label class="block text-emerald-300 font-semibold mb-1">P&amp;L Etkisi</label>
+            <label class="block text-emerald-300 font-semibold mb-1">Varsayılan P&amp;L Etkisi</label>
             <select id="eimPnlEffect" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-white">
               <option value="CAPEX_ONLY">🏗️ Kuruluş Yatırımı (CAPEX - P&amp;L Dışı)</option>
               <option value="PNL_COGS">🥩 2. Satılan Malın Maliyeti (SMM / Gıda)</option>
@@ -1419,10 +1416,30 @@
               <option value="PNL_TAXES">🏛️ 8. Vergi, Stopaj &amp; Resmi Harç</option>
             </select>
           </div>
+          <div>
+            <label class="block text-teal-300 font-semibold mb-1">🏷️ Entegre Masraf Kodu (İsteğe Bağlı — Tüm Satırlara / Varsayılan)</label>
+            <select id="eimExpenseCodeId" class="w-full bg-slate-950 border border-teal-500/40 rounded-lg px-2.5 py-2 text-white font-semibold"></select>
+          </div>
         </div>
+
+        <!-- Çok Satırlı Fatura Kalemleri Alanı -->
+        <div class="p-3.5 rounded-xl bg-slate-950/90 border border-sky-500/35 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="font-bold text-sky-300">📋 Fatura Kalemleri / Malzeme &amp; Hizmet Satırları</span>
+              <span id="eimLineCountBadge" class="ml-1.5 px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 text-[10px] font-bold">1 Kalem</span>
+            </div>
+            <button type="button" id="btnAddInvLine_eim" class="px-3 py-1.5 rounded-lg bg-sky-500/20 hover:bg-sky-500/35 text-sky-200 border border-sky-400/40 font-bold text-xs transition">
+              ➕ Yeni Satır / Kalem Ekle
+            </button>
+          </div>
+          <div id="eimLinesContainer" class="space-y-2"></div>
+          <div id="eimLiveCalcLine" class="p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-[11px] text-slate-300">Matrah: 0,00 ₺ • KDV: 0,00 ₺ • Tedarikçiye Ödenecek: 0,00 ₺</div>
+        </div>
+
         <div>
-          <label class="block text-slate-300 mb-1">Açıklama</label>
-          <input type="text" id="eimDesc" required class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white">
+          <label class="block text-slate-400 mb-1">Genel Fatura Başlığı / Notu (Opsiyonel — Boş bırakılırsa satırlardan otomatik oluşur)</label>
+          <input type="text" id="eimDesc" placeholder="Örn: Aralık 2026 AVM Enerji &amp; Su Faturası" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white">
         </div>
         <div class="flex justify-end gap-2 pt-2 border-t border-slate-800">
           <button type="button" id="btnCancelEditInvModal" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300">Vazgeç</button>
@@ -2419,13 +2436,10 @@
                   <input type="number" step="0.01" min="0" max="100" id="sciTevkifatRate" value="0" class="w-full bg-slate-950 border border-purple-500/40 rounded-lg px-2.5 py-1.5 text-white font-bold">
                 </div>
               </div>
-              <div class="grid grid-cols-2 gap-3">
+              <input type="hidden" id="sciAmount" value="0">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label class="block text-slate-300 font-medium mb-1">Tutar (₺)</label>
-                  <input type="number" step="0.01" min="0.01" id="sciAmount" placeholder="0.00" required class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white font-bold">
-                </div>
-                <div>
-                  <label class="block text-emerald-300 font-semibold mb-1">P&amp;L Etkisi</label>
+                  <label class="block text-emerald-300 font-semibold mb-1">Varsayılan P&amp;L Etkisi</label>
                   <select id="sciPnlEffect" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-white">
                     <option value="CAPEX_ONLY">🏗️ Kuruluş Yatırımı (CAPEX - P&amp;L Dışı)</option>
                     <option value="PNL_COGS">🥩 2. SMM / Gıda &amp; Ambalaj</option>
@@ -2437,11 +2451,31 @@
                     <option value="PNL_TAXES">🏛️ 8. Vergi &amp; Harç</option>
                   </select>
                 </div>
+                <div>
+                  <label class="block text-teal-300 font-semibold mb-1">🏷️ Entegre Masraf Kodu (İsteğe Bağlı)</label>
+                  <select id="sciExpenseCodeId" class="w-full bg-slate-950 border border-teal-500/40 rounded-lg px-2.5 py-2 text-white font-semibold"></select>
+                </div>
               </div>
-              <div id="sciLiveCalcLine" class="p-2 rounded-lg bg-slate-950 border border-slate-800 text-[11px] text-slate-300">Matrah: 0,00 ₺ • KDV: 0,00 ₺ • Tedarikçiye Ödenecek: 0,00 ₺</div>
+
+              <!-- Çok Satırlı Fatura Kalemleri Kutusu -->
+              <div class="p-3.5 rounded-xl bg-slate-950/90 border border-sky-500/35 space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <span class="font-bold text-sky-300">📋 Fatura Kalemleri / Malzeme &amp; Hizmet Detayları</span>
+                    <span id="sciLineCountBadge" class="ml-1.5 px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 text-[10px] font-bold">1 Kalem</span>
+                    <p class="text-[10px] text-slate-400 mt-0.5">Tek kalem veya birden fazla satır (Örn: Elektrik Bedeli, Su Tüketim, Atık Su) girebilir, her satıra ayrı Masraf Kodu bağlayabilirsiniz.</p>
+                  </div>
+                  <button type="button" id="btnAddInvLine_sci" class="px-3 py-1.5 rounded-lg bg-sky-500/20 hover:bg-sky-500/35 text-sky-200 border border-sky-400/40 font-bold text-xs transition">
+                    ➕ Yeni Satır / Kalem Ekle
+                  </button>
+                </div>
+                <div id="sciLinesContainer" class="space-y-2"></div>
+                <div id="sciLiveCalcLine" class="p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-[11px] text-slate-300">Matrah: 0,00 ₺ • KDV: 0,00 ₺ • Tedarikçiye Ödenecek: 0,00 ₺</div>
+              </div>
+
               <div>
-                <label class="block text-slate-400 mb-1">Fatura İçeriği / Açıklama</label>
-                <input type="text" id="sciDesc" placeholder="Örn: Elektrik pano, kablo ve işçilik faturası" required class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white">
+                <label class="block text-slate-400 mb-1">Genel Fatura Başlığı / Notu (Opsiyonel — Boş bırakılırsa kalemlerden otomatik oluşur)</label>
+                <input type="text" id="sciDesc" placeholder="Örn: Aralık 2026 Tema World AVM Elektrik &amp; Su Faturası" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white">
               </div>
 
               <!-- Fatura Girişinde Ödeme Durumu & Nereden Ödendiği -->
@@ -2775,14 +2809,11 @@
                 <input type="number" step="0.01" min="0" max="100" id="ciTevkifatRate" value="0" class="w-full bg-slate-950 border border-purple-500/40 rounded-lg px-2.5 py-1.5 text-white font-bold">
               </div>
             </div>
-            <div class="grid grid-cols-2 gap-2.5">
+            <input type="hidden" id="ciAmount" value="0">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <div>
-                <label class="block text-slate-300 font-medium mb-1">Tutar (₺)</label>
-                <input type="number" step="0.01" min="0.01" id="ciAmount" placeholder="0.00" required class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white font-bold">
-              </div>
-              <div>
-                <label class="block text-emerald-300 font-semibold mb-1">P&amp;L Etkisi</label>
-                <select id="ciPnlEffect" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-2 text-white">
+                <label class="block text-emerald-300 font-semibold mb-1">Varsayılan P&amp;L Etkisi</label>
+                <select id="ciPnlEffect" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-white">
                   <option value="CAPEX_ONLY">🏗️ Kuruluş Yatırımı (CAPEX - P&amp;L Dışı)</option>
                   <option value="PNL_COGS">🥩 2. SMM / Gıda &amp; Ambalaj</option>
                   <option value="PNL_LABOR">👥 3. Personel &amp; İşçilik</option>
@@ -2793,11 +2824,31 @@
                   <option value="PNL_TAXES">🏛️ 8. Vergi &amp; Harç</option>
                 </select>
               </div>
+              <div>
+                <label class="block text-teal-300 font-semibold mb-1">🏷️ Entegre Masraf Kodu (İsteğe Bağlı)</label>
+                <select id="ciExpenseCodeId" class="w-full bg-slate-950 border border-teal-500/40 rounded-lg px-2.5 py-2 text-white font-semibold"></select>
+              </div>
             </div>
-            <div id="ciLiveCalcLine" class="p-2 rounded-lg bg-slate-950 border border-slate-800 text-[11px] text-slate-300">Matrah: 0,00 ₺ • KDV: 0,00 ₺ • Tedarikçiye Ödenecek: 0,00 ₺</div>
+
+            <!-- Çok Satırlı Fatura Kalemleri Kutusu -->
+            <div class="p-3.5 rounded-xl bg-slate-950/90 border border-sky-500/35 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span class="font-bold text-sky-300">📋 Fatura Kalemleri / Malzeme &amp; Hizmet Detayları</span>
+                  <span id="ciLineCountBadge" class="ml-1.5 px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 text-[10px] font-bold">1 Kalem</span>
+                  <p class="text-[10px] text-slate-400 mt-0.5">Birden fazla kalem (Örn: Elektrik Bedeli, Su Tüketim Bedeli, Atık Su Bedeli) ekleyebilir ve her satıra Masraf Kodu seçebilirsiniz.</p>
+                </div>
+                <button type="button" id="btnAddInvLine_ci" class="px-3 py-1.5 rounded-lg bg-sky-500/20 hover:bg-sky-500/35 text-sky-200 border border-sky-400/40 font-bold text-xs transition">
+                  ➕ Yeni Satır / Kalem Ekle
+                </button>
+              </div>
+              <div id="ciLinesContainer" class="space-y-2"></div>
+              <div id="ciLiveCalcLine" class="p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-[11px] text-slate-300">Matrah: 0,00 ₺ • KDV: 0,00 ₺ • Tedarikçiye Ödenecek: 0,00 ₺</div>
+            </div>
+
             <div>
-              <label class="block text-slate-400 mb-1">Açıklama / Malzeme &amp; İş Detayı</label>
-              <input type="text" id="ciDesc" placeholder="Örn: Havalandırma davlumbaz ve kanal faturası" required class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white">
+              <label class="block text-slate-400 mb-1">Genel Fatura Başlığı / Notu (Opsiyonel — Boş bırakılırsa kalemlerden otomatik oluşur)</label>
+              <input type="text" id="ciDesc" placeholder="Örn: Aralık 2026 Tema World AVM Elektrik &amp; Su Faturası" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white">
             </div>
 
             <!-- Fatura Girişinde Ödeme / Kapama Durumu & Nereden Ödendiği -->
@@ -6510,8 +6561,122 @@
       };
     }
 
+    function pnlGroupToInvEffect(grp) {
+      const m = {
+        COGS: 'PNL_COGS',
+        LABOR: 'PNL_LABOR',
+        RENT: 'PNL_RENT',
+        UTILITIES: 'PNL_UTILITIES',
+        COMMISSIONS: 'PNL_COMMISSIONS',
+        OPEX: 'PNL_OPEX',
+        TAXES: 'PNL_TAXES'
+      };
+      return m[grp] || (grp && grp.startsWith('PNL_') ? grp : 'PNL_OPEX');
+    }
+
+    function invEffectToPnlGroup(eff) {
+      if (!eff || eff === 'CAPEX_ONLY' || eff === 'NONE') return null;
+      const m = {
+        PNL_COGS: 'COGS',
+        PNL_LABOR: 'LABOR',
+        PNL_RENT: 'RENT',
+        PNL_UTILITIES: 'UTILITIES',
+        PNL_COMMISSIONS: 'COMMISSIONS',
+        PNL_OPEX: 'OPEX',
+        PNL_TAXES: 'TAXES',
+        COGS: 'COGS',
+        LABOR: 'LABOR',
+        RENT: 'RENT',
+        UTILITIES: 'UTILITIES',
+        COMMISSIONS: 'COMMISSIONS',
+        OPEX: 'OPEX',
+        TAXES: 'TAXES'
+      };
+      return m[eff] || 'OPEX';
+    }
+
+    function getInvoiceEffectiveLines(inv) {
+      if (!inv) return [];
+      const codes = (typeof state === 'object' && state && Array.isArray(state.expenseCodes)) ? state.expenseCodes : DEFAULT_EXPENSE_CODES;
+      const vm = inv.vatMode || 'KDVLI_DAHIL';
+      const baseTev = Number(inv.tevkifatRate) || 0;
+      const baseVat = Number(inv.vatRate ?? 20);
+
+      if (Array.isArray(inv.lines) && inv.lines.length > 0) {
+        return inv.lines.map((ln, idx) => {
+          const codeId = ln.expenseCodeId !== undefined ? (ln.expenseCodeId || '') : (inv.expenseCodeId || '');
+          const codeObj = codeId ? (codes.find(c => c.id === codeId) || null) : null;
+          const vRate = vm === 'KDVSIZ' ? 0 : (ln.vatRate !== undefined && ln.vatRate !== '' ? Number(ln.vatRate) : baseVat);
+          const tRate = ln.tevkifatRate !== undefined && ln.tevkifatRate !== '' ? Number(ln.tevkifatRate) : baseTev;
+          const amt = Number(ln.amount) || 0;
+          const calc = computeInvoiceAmounts(amt, vm, vRate, tRate);
+          const pnlEffect = codeObj
+            ? pnlGroupToInvEffect(codeObj.defaultPnl)
+            : (ln.pnlEffect || inv.pnlEffect || 'CAPEX_ONLY');
+          const pnlGroup = invEffectToPnlGroup(pnlEffect);
+          return {
+            index: idx,
+            desc: (ln.desc || '').trim() || inv.desc || `Kalem #${idx + 1}`,
+            amount: amt,
+            vatRate: vRate,
+            tevkifatRate: tRate,
+            expenseCodeId: codeId,
+            codeObj,
+            pnlEffect,
+            pnlGroup,
+            calc
+          };
+        });
+      }
+
+      const codeId = inv.expenseCodeId || '';
+      const codeObj = codeId ? (codes.find(c => c.id === codeId) || null) : null;
+      const calc = computeInvoiceAmounts(inv.amount, vm, baseVat, baseTev);
+      const pnlEffect = codeObj ? pnlGroupToInvEffect(codeObj.defaultPnl) : (inv.pnlEffect || 'CAPEX_ONLY');
+      const pnlGroup = invEffectToPnlGroup(pnlEffect);
+      return [{
+        index: 0,
+        desc: inv.desc || '',
+        amount: Number(inv.amount) || 0,
+        vatRate: vm === 'KDVSIZ' ? 0 : baseVat,
+        tevkifatRate: baseTev,
+        expenseCodeId: codeId,
+        codeObj,
+        pnlEffect,
+        pnlGroup,
+        calc
+      }];
+    }
+
+    function getInvoiceCalc(inv) {
+      const effLines = getInvoiceEffectiveLines(inv);
+      let net = 0, vat = 0, tevkifat = 0, payableToSupplier = 0, gross = 0;
+      const rateSet = new Set();
+      effLines.forEach(l => {
+        net += l.calc.net;
+        vat += l.calc.vat;
+        tevkifat += l.calc.tevkifat;
+        payableToSupplier += l.calc.payableToSupplier;
+        gross += l.calc.gross;
+        if (l.calc.isVat) rateSet.add(Number(l.vatRate) || 0);
+      });
+      const ratesArr = Array.from(rateSet).sort((a, b) => a - b);
+      const vatRatesLabel = ratesArr.length > 0 ? ratesArr.map(r => `%${r}`).join(' + ') : "KDV'siz";
+      return {
+        net,
+        vat,
+        tevkifat,
+        payableToSupplier,
+        gross,
+        isVat: vat > 0.004,
+        isTevkifat: tevkifat > 0.004,
+        vatRatesLabel,
+        effLines
+      };
+    }
+
     function getInvoiceSettlementStats(inv) {
-      const calc = computeInvoiceAmounts(inv.amount, inv.vatMode, inv.vatRate, inv.tevkifatRate);
+      const calc = getInvoiceCalc(inv);
       const payable = Number(calc.payableToSupplier) || 0;
       const linkedPayments = (state.kasaEntries || []).filter(k => k.direction === 'OUT' && k.linkedInvoiceId === inv.id);
       const paidViaKasa = linkedPayments.reduce((s, k) => s + (Number(k.amount) || 0), 0);
@@ -6686,6 +6851,20 @@
         const prevF = exFilterEl.value || 'ALL';
         exFilterEl.innerHTML = `<option value="ALL">Tüm Masraf Kodları</option>` + exCodeOpts;
         exFilterEl.value = prevF;
+      }
+      const invExOpts = `<option value="">-- Masraf Kodu Yok (Sadece Cari / Genel) --</option>` + (state.expenseCodes || []).map(ec =>
+        `<option value="${ec.id}">🏷️ ${ec.code} — ${ec.title} (Vars. %${ec.defaultVat ?? 20} KDV)</option>`
+      ).join('');
+      ['ciExpenseCodeId', 'sciExpenseCodeId', 'eimExpenseCodeId'].forEach(id => {
+        const sel = document.getElementById(id);
+        if (sel) {
+          const prev = sel.value || '';
+          sel.innerHTML = invExOpts;
+          if (Array.from(sel.options).some(o => o.value === prev)) sel.value = prev;
+        }
+      });
+      if (typeof window.refreshInvoiceLineExpenseSelects === 'function') {
+        window.refreshInvoiceLineExpenseSelects();
       }
 
       // P&L Gider Grupları (Masraf ve Yeni Kod formları için)
@@ -6942,7 +7121,7 @@
       let totalIndirilecekKdv = 0;
       let totalKdv2Tevkifat = 0;
       state.invoices.filter(i => matchPeriod(i.date)).forEach(inv => {
-        const calc = computeInvoiceAmounts(inv.amount, inv.vatMode, inv.vatRate, inv.tevkifatRate);
+        const calc = getInvoiceCalc(inv);
         totalIndirilecekKdv += calc.vat;
         totalKdv2Tevkifat += calc.tevkifat;
       });
@@ -7016,7 +7195,14 @@
         if (f === 'COMPANY_CARD') return k.source === 'COMPANY_CARD';
         if (f === 'RUSTEM') return ['RUSTEM_PERSONAL', 'RUSTEM_TO_BANK'].includes(k.source);
         if (f === 'CHECKS') return ['COMPANY_CHECK', 'ONUR_PERSONAL_CHECK'].includes(k.source);
-        if (f === 'EXPENSES') return (state.expenseEntries || []).some(ex => ex.linkedKasaId === k.id);
+        if (f === 'EXPENSES') {
+          if ((state.expenseEntries || []).some(ex => ex.linkedKasaId === k.id)) return true;
+          if (k.linkedInvoiceId) {
+            const lInv = state.invoices.find(i => i.id === k.linkedInvoiceId);
+            if (lInv && getInvoiceEffectiveLines(lInv).some(ln => !!ln.expenseCodeId)) return true;
+          }
+          return false;
+        }
         return true;
       }).sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.id || '').localeCompare(a.id || ''));
 
@@ -7053,7 +7239,14 @@
         const linkedExpObj = (state.expenseEntries || []).find(ex => ex.linkedKasaId === item.id);
         const linkedExpCode = linkedExpObj ? (state.expenseCodes || []).find(c => c.id === linkedExpObj.codeId) : null;
         const oneOffLabel = item.vendorName || (linkedInvObj && linkedInvObj.vendorName) || '';
-        const invTagHtml = linkedInvObj ? `<span class="px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 text-[10px] font-semibold mr-1.5">🧾 Fatura${linkedInvObj.invoiceNo ? ' #' + linkedInvObj.invoiceNo : ''} Kapama</span>` : '';
+        const invExpCodes = linkedInvObj
+          ? Array.from(new Set(getInvoiceEffectiveLines(linkedInvObj).filter(ln => ln.codeObj).map(ln => `${ln.codeObj.code}:${ln.codeObj.id}`)))
+          : [];
+        const invExpBadgesHtml = invExpCodes.map(pair => {
+          const [cCode, cId] = pair.split(':');
+          return `<button type="button" data-jump-expense="${cId}" class="px-1.5 py-0.5 rounded bg-teal-500/20 hover:bg-teal-500/35 text-teal-300 text-[10px] font-bold mr-1">🏷️ ${cCode}</button>`;
+        }).join('');
+        const invTagHtml = linkedInvObj ? `<span class="px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 text-[10px] font-semibold mr-1.5">🧾 ${linkedInvObj.invoiceNo ? '#' + linkedInvObj.invoiceNo : 'Faturalı'}</span>${invExpBadgesHtml}` : '';
         const cPill = item.contractorId
           ? `<button data-jump-contractor="${item.contractorId}" class="text-[11px] text-emerald-400 hover:underline font-semibold mr-1.5">🏗️ ${getContractorShort(item.contractorId)} →</button>${invTagHtml}`
           : linkedExpObj
@@ -7104,7 +7297,7 @@
       const cInvoices = state.invoices.filter(i => i.contractorId === c.id);
       let invNet = 0, invVat = 0, invTevkifat = 0, invPayableVat = 0, invGrossVat = 0, invNoVat = 0;
       cInvoices.forEach(inv => {
-        const calc = computeInvoiceAmounts(inv.amount, inv.vatMode, inv.vatRate, inv.tevkifatRate);
+        const calc = getInvoiceCalc(inv);
         if (calc.isVat) {
           invNet += calc.net;
           invVat += calc.vat;
@@ -7324,13 +7517,21 @@
             : sttl.status === 'KISMI'
               ? `<span class="ml-1.5 px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[10px] font-bold">🌗 Kalan: ${fmt(sttl.remaining)}</span>`
               : `<span class="ml-1.5 px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 text-[10px] font-bold">⏳ Açık Fatura</span>`;
+          const effLines = calc.effLines || [];
+          const linesDetailHtml = (effLines.length > 1 || (effLines[0] && effLines[0].codeObj))
+            ? `<div class="mt-1 space-y-0.5 pl-2 border-l-2 border-sky-500/35 text-[11px] text-slate-300">` +
+              effLines.map((ln, iIdx) => {
+                const cChip = ln.codeObj ? `<button type="button" data-jump-expense="${ln.codeObj.id}" class="ml-1 px-1.5 py-0.5 rounded bg-teal-500/20 hover:bg-teal-500/35 text-teal-300 text-[10px] font-bold">🏷️ ${ln.codeObj.code} ${ln.codeObj.title}</button>` : '';
+                return `<div>${iIdx + 1}) <strong class="text-white">${ln.desc}</strong> — Matrah: ${fmt(ln.calc.net)} ${ln.calc.isVat ? `(+%${ln.vatRate} KDV: ${fmt(ln.calc.vat)})` : ''}${cChip}</div>`;
+              }).join('') + `</div>`
+            : '';
           combined.push({
             date: inv.date,
             rowType: 'INVOICE',
             id: inv.id,
             canClose: sttl.status !== 'KAPALI',
-            badge: calc.isVat ? `🧾 Fatura (%${inv.vatRate} KDV${calc.isTevkifat ? ' • Tevkifatlı' : ''})` : '📄 KDV\'siz Teslim',
-            detail: `${inv.desc} ${inv.invoiceNo ? `(No: ${inv.invoiceNo})` : ''} — Net: ${fmt(calc.net)} | KDV: ${fmt(calc.vat)}${tevNote} ${closeBadge}`,
+            badge: calc.isVat ? `🧾 Fatura (${calc.vatRatesLabel} KDV${calc.isTevkifat ? ' • Tevkifatlı' : ''})` : '📄 KDV\'siz Teslim',
+            detail: `<div><span class="font-semibold text-white">${inv.desc}</span> ${inv.invoiceNo ? `<span class="text-amber-300">(No: ${inv.invoiceNo})</span>` : ''} — Net: ${fmt(calc.net)} | KDV: ${fmt(calc.vat)}${tevNote}${closeBadge}</div>${linesDetailHtml}`,
             isVat: calc.isVat,
             invAmt: calc.payableToSupplier,
             payAmt: 0
@@ -7580,11 +7781,33 @@
               <div class="font-semibold ${vInfo.isOneOff ? 'text-purple-300' : 'text-amber-300'}">${vInfo.shortLabel}</div>
               <div class="text-[10px] text-slate-400">${vInfo.subTitle}</div>
             </td>
-            <td class="py-3 px-3 text-slate-200">${inv.desc}</td>
-            <td class="py-3 px-3">${getPnlBadgeHtml(inv.pnlEffect || 'CAPEX_ONLY')}</td>
+            <td class="py-3 px-3 text-slate-200">
+              <div class="font-semibold text-white">${inv.desc}</div>
+              ${(calc.effLines && (calc.effLines.length > 1 || (calc.effLines[0] && calc.effLines[0].codeObj))) ? `
+                <div class="mt-1 space-y-0.5 pl-2 border-l-2 border-sky-500/35 text-[11px] text-slate-300">
+                  ${calc.effLines.map((ln, idx) => `
+                    <div class="flex flex-wrap items-center gap-1">
+                      <span class="text-slate-400">${idx + 1})</span>
+                      <span class="text-slate-100 font-medium">${ln.desc}</span>
+                      <span class="text-slate-400">(${fmt(ln.calc.net)}${ln.calc.isVat ? ` + %${ln.vatRate} KDV` : ''})</span>
+                      ${ln.codeObj ? `<button type="button" data-jump-expense="${ln.codeObj.id}" class="px-1.5 py-0.5 rounded bg-teal-500/20 hover:bg-teal-500/35 text-teal-300 text-[10px] font-bold" title="Masraf Kodları sekmesinde gör">🏷️ ${ln.codeObj.code}</button>` : ''}
+                    </div>
+                  `).join('')}
+                </div>
+              ` : ''}
+            </td>
+            <td class="py-3 px-3">
+              <div class="flex flex-col gap-1 items-start">
+                ${Array.from(new Set((calc.effLines || []).map(l => l.pnlEffect || 'CAPEX_ONLY'))).map(pe => getPnlBadgeHtml(pe)).join('')}
+                ${Array.from(new Set((calc.effLines || []).filter(l => l.codeObj).map(l => `${l.codeObj.id}|${l.codeObj.code} — ${l.codeObj.title}`))).map(tag => {
+                  const [cid, clbl] = tag.split('|');
+                  return `<button type="button" data-jump-expense="${cid}" class="px-2 py-0.5 rounded bg-teal-500/15 hover:bg-teal-500/30 text-teal-300 border border-teal-500/30 text-[10px] font-bold truncate max-w-[190px]" title="${clbl}">🏷️ ${clbl}</button>`;
+                }).join('')}
+              </div>
+            </td>
             <td class="py-3 px-3 text-right text-slate-300 whitespace-nowrap">${fmt(calc.net)}</td>
             <td class="py-3 px-3 text-right whitespace-nowrap">
-              <div class="${calc.isVat ? 'text-sky-400 font-semibold' : 'text-slate-500'}">${fmt(calc.vat)} ${calc.isVat ? `(%${inv.vatRate})` : '(KDV\'siz)'}</div>
+              <div class="${calc.isVat ? 'text-sky-400 font-semibold' : 'text-slate-500'}">${fmt(calc.vat)} ${calc.isVat ? `(${calc.vatRatesLabel})` : '(KDV\'siz)'}</div>
               ${calc.isTevkifat ? `<div class="text-[10px] text-purple-300 font-semibold">Tevkifat (%${inv.tevkifatRate}): -${fmt(calc.tevkifat)}</div>` : ''}
             </td>
             <td class="py-3 px-3 text-right whitespace-nowrap">
@@ -7715,14 +7938,16 @@
         'PNL_OPEX': 'OPEX',
         'PNL_TAXES': 'TAXES'
       };
-      state.invoices.filter(i => matchPeriod(i.date) && i.pnlEffect && i.pnlEffect !== 'CAPEX_ONLY').forEach(inv => {
-        const calc = computeInvoiceAmounts(inv.amount, inv.vatMode, inv.vatRate, inv.tevkifatRate);
-        const mapGrp = invGroupMap[inv.pnlEffect] || 'OPEX';
-        if (totals[mapGrp]) {
-          totals[mapGrp].net += calc.net;
-          totals[mapGrp].vat += calc.vat;
-          totals[mapGrp].gross += calc.gross;
-        }
+      state.invoices.filter(i => matchPeriod(i.date)).forEach(inv => {
+        getInvoiceEffectiveLines(inv).forEach(ln => {
+          if (!ln.pnlGroup) return;
+          const mapGrp = totals[ln.pnlGroup] ? ln.pnlGroup : (invGroupMap[ln.pnlEffect] || null);
+          if (mapGrp && totals[mapGrp]) {
+            totals[mapGrp].net += ln.calc.net;
+            totals[mapGrp].vat += ln.calc.vat;
+            totals[mapGrp].gross += ln.calc.gross;
+          }
+        });
       });
 
       const revNet = totals.REVENUE.net;
@@ -7926,39 +8151,8 @@
       };
     }
 
-    function renderExpensesSection() {
-      const grid = document.getElementById('expenseCodeSummaryGrid');
-      const tbody = document.getElementById('expenseEntriesBody');
-      const filterSel = document.getElementById('exFilterCode');
-      if (!grid || !tbody) return;
-
-      const curFilter = filterSel ? (filterSel.value || 'ALL') : 'ALL';
-      const codes = state.expenseCodes || [];
-      const entries = (state.expenseEntries || []).filter(e => matchPeriod(e.date));
-
-      grid.innerHTML = codes.map(c => {
-        const sum = entries.filter(e => e.codeId === c.id).reduce((s, x) => s + (Number(x.amount) || 0), 0);
-        return `
-          <div class="bg-slate-900 border border-slate-800 rounded-xl p-3 flex flex-col justify-between">
-            <div class="flex items-center justify-between gap-1">
-              <span class="px-2 py-0.5 rounded bg-teal-500/15 text-teal-300 font-bold text-[10px]">${c.code}</span>
-              ${getPnlBadgeHtml(c.defaultPnl)}
-            </div>
-            <div class="font-semibold text-white mt-1.5 truncate" title="${c.title}">${c.title}</div>
-            <div class="text-sm font-bold ${sum > 0 ? 'text-amber-300' : 'text-slate-500'} mt-1">${fmt(sum)}</div>
-          </div>
-        `;
-      }).join('');
-
-      const filtered = entries
-        .filter(e => curFilter === 'ALL' || e.codeId === curFilter)
-        .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-
-      if (filtered.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="7" class="py-8 text-center text-slate-400">Seçili görünümde kayıtlı masraf hareketi bulunmuyor (0,00 ₺). Soldaki formdan ekleyebilirsiniz.</td></tr>';
-        return;
-      }
-
+    function getCombinedExpenseCodeRows(onlyCurrentPeriod) {
+      const rows = [];
       const srcLabelMap = {
         'COMPANY_BANK': '🏦 Şirket Bankası (Kasa Defterinde)',
         'COMPANY_CARD': '💳 Şirket Kredi Kartı (Kasa Defterinde)',
@@ -7968,30 +8162,137 @@
         'NONE_PNL_ONLY': '📄 Sadece P&L Tahakkuku (Kasa Dışı)'
       };
 
-      tbody.innerHTML = filtered.map(e => {
-        const codeObj = codes.find(c => c.id === e.codeId);
+      // 1) Doğrudan Masraf Kodları sekmesinden girilen kayıtlar
+      (state.expenseEntries || []).forEach(e => {
+        if (onlyCurrentPeriod && !matchPeriod(e.date)) return;
         const calc = computeInvoiceAmounts(e.amount, 'KDVLI_DAHIL', e.vatRate, e.tevkifatRate || 0);
+        const srcText = e.source === 'COMPANY_CARD'
+          ? ('💳 ' + getCompanyCardLabel(e.companyCardId) + ' (Kasa Defterinde)')
+          : (srcLabelMap[e.source] || e.source);
+        rows.push({
+          rowKind: 'DIRECT_EXPENSE',
+          id: e.id,
+          invoiceId: '',
+          date: e.date || '',
+          codeId: e.codeId || '',
+          desc: e.desc || '',
+          subLabel: srcText,
+          subToneClass: e.source === 'NONE_PNL_ONLY' ? 'text-amber-300' : 'text-emerald-400',
+          pnlGroup: e.pnlGroup || 'OPEX',
+          vatRate: Number(e.vatRate) || 0,
+          tevkifatRate: Number(e.tevkifatRate) || 0,
+          net: calc.net,
+          vat: calc.vat,
+          tevkifat: calc.tevkifat,
+          gross: calc.gross,
+          exportSource: e.source || ''
+        });
+      });
+
+      // 2) Faturalar / Cari Faturalar içinden Masraf Kodu seçilerek girilen kalemler
+      (state.invoices || []).forEach(inv => {
+        if (onlyCurrentPeriod && !matchPeriod(inv.date)) return;
+        const sttl = getInvoiceSettlementStats(inv);
+        const vInfo = getInvoiceVendorInfo(inv);
+        const stText = sttl.status === 'KAPALI'
+          ? `✅ Ödendi (${sttl.sourcesLabel || 'Kapandı'})`
+          : sttl.status === 'KISMI'
+            ? `🌗 Kısmi Ödendi (Kalan: ${fmt(sttl.remaining)})`
+            : `⏳ Açık Cari Fatura`;
+        getInvoiceEffectiveLines(inv).forEach((ln, idx) => {
+          if (!ln.expenseCodeId) return;
+          rows.push({
+            rowKind: 'INVOICE_LINE',
+            id: `${inv.id}__L${idx}`,
+            invoiceId: inv.id,
+            contractorId: inv.contractorId || '',
+            date: inv.date || '',
+            codeId: ln.expenseCodeId,
+            desc: ln.desc || inv.desc || '',
+            subLabel: `🧾 Cari Fatura: ${vInfo.shortLabel}${inv.invoiceNo ? ' (#' + inv.invoiceNo + ')' : ''} • ${stText}`,
+            subToneClass: 'text-sky-300',
+            pnlGroup: ln.pnlGroup || (ln.codeObj ? ln.codeObj.defaultPnl : 'OPEX'),
+            vatRate: ln.vatRate,
+            tevkifatRate: ln.tevkifatRate,
+            net: ln.calc.net,
+            vat: ln.calc.vat,
+            tevkifat: ln.calc.tevkifat,
+            gross: ln.calc.gross,
+            exportSource: `FATURA (${vInfo.exportLabel}${inv.invoiceNo ? ' #' + inv.invoiceNo : ''})`
+          });
+        });
+      });
+
+      return rows;
+    }
+
+    function renderExpensesSection() {
+      const grid = document.getElementById('expenseCodeSummaryGrid');
+      const tbody = document.getElementById('expenseEntriesBody');
+      const filterSel = document.getElementById('exFilterCode');
+      if (!grid || !tbody) return;
+
+      const curFilter = filterSel ? (filterSel.value || 'ALL') : 'ALL';
+      const codes = state.expenseCodes || [];
+      const allRows = getCombinedExpenseCodeRows(true);
+
+      grid.innerHTML = codes.map(c => {
+        const cRows = allRows.filter(r => r.codeId === c.id);
+        const sumGross = cRows.reduce((s, x) => s + (Number(x.gross) || 0), 0);
+        const sumNet = cRows.reduce((s, x) => s + (Number(x.net) || 0), 0);
+        const isActiveCard = curFilter === c.id;
         return `
-          <tr data-exp-row="${e.id}" class="hover:bg-slate-800/45 ${state.editUnlocked ? 'cursor-pointer' : ''}" title="${state.editUnlocked ? 'Düzenlemek için tıklayın' : 'Düzenlemek için sağ üstten 🔒 Kilitli tuşunu açın'}">
-            <td class="py-2.5 px-3 text-slate-300 whitespace-nowrap">${e.date}</td>
+          <div data-exp-card-filter="${c.id}" class="cursor-pointer bg-slate-900 hover:bg-slate-800/80 border ${isActiveCard ? 'border-teal-400 ring-1 ring-teal-400/40' : 'border-slate-800'} rounded-xl p-3 flex flex-col justify-between transition" title="Sadece bu masraf kodunu filtrelemek için tıklayın">
+            <div class="flex items-center justify-between gap-1">
+              <span class="px-2 py-0.5 rounded bg-teal-500/15 text-teal-300 font-bold text-[10px]">${c.code}</span>
+              ${getPnlBadgeHtml(c.defaultPnl)}
+            </div>
+            <div class="font-semibold text-white mt-1.5 truncate" title="${c.title}">${c.title}</div>
+            <div class="mt-1">
+              <div class="text-sm font-bold ${sumGross > 0 ? 'text-amber-300' : 'text-slate-500'}">${fmt(sumGross)}</div>
+              <div class="text-[10px] text-slate-400">KDV Hariç Net: <strong class="text-slate-200">${fmt(sumNet)}</strong> (${cRows.length} kayıt)</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const filtered = allRows
+        .filter(r => curFilter === 'ALL' || r.codeId === curFilter)
+        .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" class="py-8 text-center text-slate-400">Seçili görünümde kayıtlı masraf hareketi bulunmuyor (0,00 ₺). Soldaki formdan veya Fatura girişinde Masraf Kodu seçerek ekleyebilirsiniz.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(r => {
+        const codeObj = codes.find(c => c.id === r.codeId);
+        const isInvRow = r.rowKind === 'INVOICE_LINE';
+        const rowAttr = isInvRow ? `data-inv-exp-row="${r.invoiceId}"` : `data-exp-row="${r.id}"`;
+        const actionCell = isInvRow
+          ? `<button type="button" data-edit-inv="${r.invoiceId}" class="px-2 py-1 rounded ${state.editUnlocked ? 'bg-sky-500/20 hover:bg-sky-500/35 text-sky-300 border border-sky-500/40' : 'bg-slate-800 text-slate-500'} font-semibold text-[11px]" title="Bağlı faturayı ve kalemlerini düzenle">✏️ Faturayı Düzenle</button>
+             ${r.contractorId ? `<button type="button" data-jump-contractor="${r.contractorId}" class="px-2 py-1 rounded bg-emerald-500/15 hover:bg-emerald-500/30 text-emerald-300 text-[11px] font-semibold" title="Cari hesabına git">🏢 Cari</button>` : ''}`
+          : `<button type="button" data-edit-expense="${r.id}" class="px-2 py-1 rounded ${state.editUnlocked ? 'bg-amber-500/20 hover:bg-amber-500/35 text-amber-300 border border-amber-500/40' : 'bg-slate-800 text-slate-500'} font-semibold text-[11px]" title="Masraf tutarını, kodunu veya ödeme hesabını düzenle">✏️ Düzenle</button>
+             <button type="button" data-del-expense="${r.id}" class="${state.editUnlocked ? 'text-rose-400 hover:text-rose-300' : 'text-slate-600'} px-1.5" title="Masrafı Sil">✕</button>`;
+
+        return `
+          <tr ${rowAttr} class="hover:bg-slate-800/45 ${state.editUnlocked ? 'cursor-pointer' : ''}" title="${state.editUnlocked ? 'Düzenlemek için tıklayın' : 'Düzenlemek için sağ üstten 🔒 Kilitli tuşunu açın'}">
+            <td class="py-2.5 px-3 text-slate-300 whitespace-nowrap">${r.date}</td>
             <td class="py-2.5 px-3">
               <span class="text-teal-300 font-bold">${codeObj ? codeObj.code : ''}</span>
               <div class="text-[11px] text-white font-medium">${codeObj ? codeObj.title : 'Masraf'}</div>
             </td>
             <td class="py-2.5 px-3">
-              <div class="text-slate-200">${e.desc}</div>
-              <div class="text-[10px] ${e.source === 'NONE_PNL_ONLY' ? 'text-amber-300' : 'text-emerald-400'}">${e.source === 'COMPANY_CARD' ? ('💳 ' + getCompanyCardLabel(e.companyCardId) + ' (Kasa Defterinde)') : (srcLabelMap[e.source] || e.source)}</div>
+              <div class="text-slate-200 font-medium">${r.desc}</div>
+              <div class="text-[10px] ${r.subToneClass}">${r.subLabel}</div>
             </td>
-            <td class="py-2.5 px-3">${getPnlBadgeHtml(e.pnlGroup)}</td>
-            <td class="py-2.5 px-3 text-right text-[11px] text-slate-300">
-              ${fmt(calc.net)} + ${fmt(calc.vat)} KDV
-              ${calc.tevkifat > 0 ? `<div class="text-purple-300">KDV-2: ${fmt(calc.tevkifat)}</div>` : ''}
+            <td class="py-2.5 px-3">${getPnlBadgeHtml(r.pnlGroup)}</td>
+            <td class="py-2.5 px-3 text-right text-[11px] text-slate-300 whitespace-nowrap">
+              ${fmt(r.net)} + ${fmt(r.vat)} KDV (%${r.vatRate})
+              ${r.tevkifat > 0 ? `<div class="text-purple-300">KDV-2: ${fmt(r.tevkifat)}</div>` : ''}
             </td>
-            <td class="py-2.5 px-3 text-right font-bold text-white">${fmt(e.amount)}</td>
-            <td class="py-2.5 px-3 text-center no-print whitespace-nowrap space-x-1">
-              <button type="button" data-edit-expense="${e.id}" class="px-2 py-1 rounded ${state.editUnlocked ? 'bg-amber-500/20 hover:bg-amber-500/35 text-amber-300 border border-amber-500/40' : 'bg-slate-800 text-slate-500'} font-semibold text-[11px]" title="Masraf tutarını, kodunu veya ödeme hesabını düzenle">✏️ Düzenle</button>
-              <button type="button" data-del-expense="${e.id}" class="${state.editUnlocked ? 'text-rose-400 hover:text-rose-300' : 'text-slate-600'} px-1.5" title="Masrafı Sil">✕</button>
-            </td>
+            <td class="py-2.5 px-3 text-right font-bold text-white whitespace-nowrap">${fmt(r.gross)}</td>
+            <td class="py-2.5 px-3 text-center no-print whitespace-nowrap space-x-1">${actionCell}</td>
           </tr>
         `;
       }).join('');
@@ -9123,16 +9424,16 @@
         showToast(linkedInvId ? '✅ Ödeme işlendi ve seçili açık fatura kapatıldı!' : 'Ödeme/Çek hem firma carisine hem Kasa Defterine işlendi.');
       });
 
-      // Cari Sekmesi İçinden Fatura Girişi (Anında Ödeme/Kapama Destekli)
+      // Cari Sekmesi İçinden Çok Satırlı + Masraf Kodlu Fatura Girişi
       document.getElementById('scInvoiceForm').addEventListener('submit', (e) => {
         e.preventDefault();
+        const built = window.collectInvoiceBuilderPayload('sci');
+        if (!built) return;
         const newInvId = 'INV_' + Date.now();
         const invDate = document.getElementById('sciDate').value;
         const vatMode = document.getElementById('sciVatMode').value;
         const vatRate = parseFloat(document.getElementById('sciVatRate').value) || 0;
         const tevkifatRate = parseFloat(document.getElementById('sciTevkifatRate').value) || 0;
-        const rawAmt = parseFloat(document.getElementById('sciAmount').value) || 0;
-        const desc = document.getElementById('sciDesc').value.trim();
         const invNo = document.getElementById('sciNo').value.trim();
         const payStatus = document.getElementById('sciPayStatus')?.value || 'ACIK';
 
@@ -9148,16 +9449,18 @@
           vatMode,
           vatRate,
           tevkifatRate,
-          amount: rawAmt,
-          pnlEffect: document.getElementById('sciPnlEffect').value,
-          desc,
+          amount: built.totalRawAmount,
+          pnlEffect: built.primaryPnlEffect,
+          expenseCodeId: built.defaultExpenseCodeId,
+          lines: built.lines,
+          desc: built.finalDesc,
           manualClosedAmount: 0,
           manualClosedNote: ''
         };
         state.invoices.push(newInv);
 
         if (payStatus === 'ODENDI') {
-          const calc = computeInvoiceAmounts(rawAmt, vatMode, vatRate, tevkifatRate);
+          const calc = getInvoiceCalc(newInv);
           const paySrc = document.getElementById('sciPaySource')?.value || 'COMPANY_BANK';
           recordUnifiedPayment({
             date: invDate,
@@ -9166,7 +9469,7 @@
             amount: calc.payableToSupplier,
             contractorId: state.activeContractorTab,
             taxStatus: vatMode === 'KDVSIZ' ? 'KDVSIZ' : 'KDVLI',
-            desc: `[Fatura Ödemesi${invNo ? ' #' + invNo : ''}] ${desc}`,
+            desc: `[Fatura Ödemesi${invNo ? ' #' + invNo : ''}] ${built.finalDesc}`,
             companyCardId: document.getElementById('sciPayCardId')?.value || '',
             linkedInvoiceId: newInvId
           });
@@ -9175,14 +9478,19 @@
         saveState();
         populateSelects();
         renderAll();
-        document.getElementById('sciAmount').value = '';
+        document.getElementById('sciAmount').value = '0';
         document.getElementById('sciDesc').value = '';
         document.getElementById('sciNo').value = '';
+        if (document.getElementById('sciExpenseCodeId')) document.getElementById('sciExpenseCodeId').value = '';
+        window.resetInvoiceLinesBuilder('sci');
         if (document.getElementById('sciPayStatus')) {
           document.getElementById('sciPayStatus').value = 'ACIK';
           document.getElementById('sciPaySourceWrap')?.classList.add('hidden');
         }
-        showToast(payStatus === 'ODENDI' ? '✅ Fatura kaydedildi, ödendi olarak kapatıldı ve kasaya işlendi!' : 'Fatura cariye ve fatura listesine açık fatura olarak işlendi.');
+        const hasExpCode = built.lines.some(l => !!l.expenseCodeId);
+        showToast(payStatus === 'ODENDI'
+          ? `✅ ${built.lines.length} kalemli fatura kaydedildi, ödendi olarak kapatıldı${hasExpCode ? ' ve Masraf Kodları/P&L ile entegre edildi' : ''}!`
+          : `🧾 ${built.lines.length} kalemli fatura cariye${hasExpCode ? ', Masraf Kodlarına ve P&L tablosuna' : ' ve faturalar sekmesine'} işlendi.`);
       });
 
       // 3. Onur Şahsi Çek Sekmesinden Doğrudan Kayıt
@@ -9245,6 +9553,9 @@
           return;
         }
 
+        const built = window.collectInvoiceBuilderPayload('ci');
+        if (!built) return;
+
         const newInvTs = Date.now();
         const newInvId = 'INV_' + newInvTs;
         const invDate = document.getElementById('ciDate').value;
@@ -9252,8 +9563,6 @@
         const vatMode = document.getElementById('ciVatMode').value;
         const vatRate = parseFloat(document.getElementById('ciVatRate').value) || 0;
         const tevkifatRate = parseFloat(document.getElementById('ciTevkifatRate').value) || 0;
-        const rawAmt = parseFloat(document.getElementById('ciAmount').value) || 0;
-        const desc = document.getElementById('ciDesc').value.trim();
         const payStatus = document.getElementById('ciPayStatus').value;
 
         const newInv = {
@@ -9268,16 +9577,18 @@
           vatMode,
           vatRate,
           tevkifatRate,
-          amount: rawAmt,
-          pnlEffect: document.getElementById('ciPnlEffect').value,
-          desc,
+          amount: built.totalRawAmount,
+          pnlEffect: built.primaryPnlEffect,
+          expenseCodeId: built.defaultExpenseCodeId,
+          lines: built.lines,
+          desc: built.finalDesc,
           manualClosedAmount: 0,
           manualClosedNote: ''
         };
         state.invoices.push(newInv);
 
         if (payStatus === 'ODENDI') {
-          const calc = computeInvoiceAmounts(rawAmt, vatMode, vatRate, tevkifatRate);
+          const calc = getInvoiceCalc(newInv);
           const paySrc = document.getElementById('ciPaySource').value;
           const paidDate = document.getElementById('ciPaidDate').value || invDate;
           const vLabel = isOneOff ? vendorName : getContractorShort(selCari);
@@ -9288,7 +9599,7 @@
             amount: calc.payableToSupplier,
             contractorId: isOneOff ? '' : selCari,
             taxStatus: vatMode === 'KDVSIZ' ? 'KDVSIZ' : 'KDVLI',
-            desc: `[Fatura Ödemesi${invNo ? ' #' + invNo : ''}] ${isOneOff ? vendorName + ' — ' : ''}${desc}`,
+            desc: `[Fatura Ödemesi${invNo ? ' #' + invNo : ''}] ${isOneOff ? vendorName + ' — ' : ''}${built.finalDesc}`,
             compLeafNo: document.getElementById('ciPayCompLeaf')?.value || '',
             compBank: state.settings?.defCheckBank || 'VakıfBank',
             compSerial: '',
@@ -9307,9 +9618,11 @@
         saveState();
         populateSelects();
         renderAll();
-        document.getElementById('ciAmount').value = '';
+        document.getElementById('ciAmount').value = '0';
         document.getElementById('ciDesc').value = '';
         document.getElementById('ciNo').value = '';
+        if (document.getElementById('ciExpenseCodeId')) document.getElementById('ciExpenseCodeId').value = '';
+        window.resetInvoiceLinesBuilder('ci');
         if (isOneOff) {
           document.getElementById('ciVendorName').value = '';
           document.getElementById('ciVendorTaxNo').value = '';
@@ -9317,7 +9630,10 @@
         document.getElementById('ciPayStatus').value = 'ACIK';
         document.getElementById('ciPayDetailsBox').classList.add('hidden');
         document.getElementById('ciDueDateWrap').classList.remove('hidden');
-        showToast(payStatus === 'ODENDI' ? '✅ Fatura kaydedildi, ödemesi seçilen hesaptan düşülerek kapatıldı!' : '🧾 Fatura açık fatura olarak kaydedildi.');
+        const hasExpCode = built.lines.some(l => !!l.expenseCodeId);
+        showToast(payStatus === 'ODENDI'
+          ? `✅ ${built.lines.length} kalemli fatura kaydedildi, ödendi olarak kapatıldı${hasExpCode ? ' ve Masraf Kodları/P&L ile entegre edildi' : ''}!`
+          : `🧾 ${built.lines.length} kalemli fatura açık fatura olarak${hasExpCode ? ' Cari, Masraf Kodları ve P&L tablosuna' : ''} kaydedildi.`);
       });
 
       // 6. Ortak Geri Ödeme Formu
@@ -9644,18 +9960,22 @@
           inv.date = document.getElementById('eimDate').value;
           inv.dueDate = document.getElementById('eimDueDate').value || '';
           inv.invoiceNo = document.getElementById('eimNo').value.trim();
+          const built = window.collectInvoiceBuilderPayload('eim');
+          if (!built) return;
           inv.vatMode = document.getElementById('eimVatMode').value;
           inv.vatRate = parseFloat(document.getElementById('eimVatRate').value) || 0;
           inv.tevkifatRate = parseFloat(document.getElementById('eimTevkifatRate').value) || 0;
-          inv.amount = parseFloat(document.getElementById('eimAmount').value) || 0;
-          inv.pnlEffect = document.getElementById('eimPnlEffect').value;
-          inv.desc = document.getElementById('eimDesc').value.trim();
+          inv.amount = built.totalRawAmount;
+          inv.pnlEffect = built.primaryPnlEffect;
+          inv.expenseCodeId = built.defaultExpenseCodeId;
+          inv.lines = built.lines;
+          inv.desc = built.finalDesc;
         }
         document.getElementById('editInvoiceModal').classList.add('hidden');
         saveState();
         populateSelects();
         renderAll();
-        showToast('Fatura bilgileri güncellendi.');
+        showToast('✅ Fatura kalemleri, Cari, Masraf Kodları ve P&L bağlantıları güncellendi.');
       });
 
       // Modalları kapatma
@@ -9813,29 +10133,7 @@
 
         const editInvBtn = e.target.closest('[data-edit-inv]');
         if (editInvBtn) {
-          if (!requireUnlock('Fatura kaydını düzenlemek')) return;
-          const iid = editInvBtn.getAttribute('data-edit-inv');
-          const inv = state.invoices.find(x => x.id === iid);
-          if (inv) {
-            populateSelects();
-            document.getElementById('eimId').value = inv.id;
-            const isOO = !inv.contractorId || inv.contractorId === '__ONEOFF__';
-            document.getElementById('eimContractorId').value = isOO ? '__ONEOFF__' : inv.contractorId;
-            document.getElementById('eimVendorName').value = inv.vendorName || '';
-            document.getElementById('eimVendorTaxNo').value = inv.vendorTaxNo || '';
-            document.getElementById('eimOneOffWrap').classList.toggle('hidden', !isOO);
-            document.getElementById('eimDate').value = inv.date || '';
-            document.getElementById('eimDueDate').value = inv.dueDate || '';
-            document.getElementById('eimNo').value = inv.invoiceNo || '';
-            document.getElementById('eimVatMode').value = inv.vatMode || 'KDVLI_DAHIL';
-            document.getElementById('eimVatRate').value = String(inv.vatRate ?? 20);
-            document.getElementById('eimTevkifatRate').value = String(inv.tevkifatRate ?? 0);
-            document.getElementById('eimTevkifatPreset').value = ['0','20','30','40','50','70','90'].includes(String(inv.tevkifatRate ?? 0)) ? String(inv.tevkifatRate ?? 0) : 'CUSTOM';
-            document.getElementById('eimAmount').value = inv.amount || 0;
-            document.getElementById('eimPnlEffect').value = inv.pnlEffect || 'CAPEX_ONLY';
-            document.getElementById('eimDesc').value = inv.desc || '';
-            document.getElementById('editInvoiceModal').classList.remove('hidden');
-          }
+          window.openEditInvoiceModalById(editInvBtn.getAttribute('data-edit-inv'));
           return;
         }
 
@@ -11619,16 +11917,21 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
       function buildInvoicesSheet() {
         return {
           name: 'Faturalar_KDV_Tevkifat',
-          headers: ['Tarih', 'Vade Tarihi', 'Fatura No', 'Firma / Tedarikçi', 'Açıklama', 'P&L Etkisi', 'KDV (%)', 'Tevkifat (%)', 'KDV Hariç Matrah (TL)', 'Hesaplanan KDV (TL)', 'KDV-2 Tevkifat (TL)', 'Ödenecek Net (TL)', 'Ödenen / Kapanan (TL)', 'Kalan Açık Bakiye (TL)', 'Kapama Durumu & Kaynak'],
+          headers: ['Tarih', 'Vade Tarihi', 'Fatura No', 'Firma / Tedarikçi', 'Genel Başlık & Kalemler', 'Bağlı Masraf Kodları', 'P&L Etkisi', 'KDV Oranları', 'Tevkifat (%)', 'KDV Hariç Matrah (TL)', 'KDV Tutarı (TL)', 'KDV-2 Tevkifat (TL)', 'Tedarikçiye Ödenecek (TL)', 'Ödenen / Kapanan (TL)', 'Kalan Açık Bakiye (TL)', 'Durum'],
           rows: state.invoices.map(inv => {
             const sttl = getInvoiceSettlementStats(inv);
             const c = sttl.calc;
             const vInfo = getInvoiceVendorInfo(inv);
-            const stLabel = sttl.status === 'KAPALI' ? `Kapandı (${sttl.sourcesLabel || 'Ödendi'})` : (sttl.status === 'KISMI' ? `Kısmi (${sttl.sourcesLabel})` : 'Açık (Ödenmedi)');
+            const stLabel = sttl.status === 'KAPALI' ? `Kapandı (${sttl.sourcesLabel || 'Ödendi'})` : (sttl.status === 'KISMI' ? `Kısmi Ödendi` : 'Açık (Ödenmedi)');
+            const effLines = c.effLines || [];
+            const linesTxt = effLines.length > 1
+              ? `${inv.desc} [${effLines.map((l, i) => `${i + 1}) ${l.desc}: ${l.calc.net.toFixed(2)} TL Matrah`).join(' | ')}]`
+              : inv.desc;
+            const expCodesTxt = Array.from(new Set(effLines.filter(l => l.codeObj).map(l => `${l.codeObj.code} ${l.codeObj.title}`))).join(', ');
+            const pnlTxt = Array.from(new Set(effLines.map(l => PNL_EFFECT_LABELS[l.pnlEffect || 'CAPEX_ONLY'] || l.pnlEffect))).join(', ');
             return [
-              inv.date, inv.dueDate || '', inv.invoiceNo || '', vInfo.exportLabel, inv.desc,
-              PNL_EFFECT_LABELS[inv.pnlEffect || 'CAPEX_ONLY'] || inv.pnlEffect,
-              Number(inv.vatRate) || 0, Number(inv.tevkifatRate) || 0,
+              inv.date, inv.dueDate || '', inv.invoiceNo || '', vInfo.exportLabel, linesTxt, expCodesTxt,
+              pnlTxt, c.vatRatesLabel, Number(inv.tevkifatRate) || 0,
               Number(c.net.toFixed(2)), Number(c.vat.toFixed(2)), Number(c.tevkifat.toFixed(2)),
               Number(c.payableToSupplier.toFixed(2)), Number(sttl.totalPaid.toFixed(2)), Number(sttl.remaining.toFixed(2)), stLabel
             ];
@@ -11662,12 +11965,25 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
       }
 
       function buildExpensesSheet() {
+        const combined = getCombinedExpenseCodeRows(false).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
         return {
           name: 'Masraf_Kodlari',
-          headers: ['Tarih', 'Masraf Kodu', 'Masraf Başlığı', 'P&L Grubu', 'Ödeme Kaynağı', 'Açıklama', 'KDV %', 'Tevkifat %', 'Tutar (TL)'],
-          rows: (state.expenseEntries || []).map(e => {
-            const c = (state.expenseCodes || []).find(x => x.id === e.codeId);
-            return [e.date, c ? c.code : '', c ? c.title : '', PNL_EFFECT_LABELS[e.pnlGroup] || e.pnlGroup, e.source, e.desc, e.vatRate, e.tevkifatRate || 0, Number(e.amount) || 0];
+          headers: ['Tarih', 'Masraf Kodu', 'Masraf Başlığı', 'P&L Grubu', 'Kaynak / Cari Fatura', 'Kalem Açıklaması', 'KDV %', 'Tevkifat %', 'KDV Hariç Net (TL)', 'KDV Tutarı (TL)', 'KDV Dahil Brüt (TL)'],
+          rows: combined.map(r => {
+            const c = (state.expenseCodes || []).find(x => x.id === r.codeId);
+            return [
+              r.date,
+              c ? c.code : '',
+              c ? c.title : '',
+              PNL_EFFECT_LABELS[r.pnlGroup] || r.pnlGroup,
+              r.exportSource || '',
+              r.desc,
+              Number(r.vatRate) || 0,
+              Number(r.tevkifatRate) || 0,
+              Number(r.net.toFixed(2)),
+              Number(r.vat.toFixed(2)),
+              Number(r.gross.toFixed(2))
+            ];
           })
         };
       }
@@ -14024,24 +14340,28 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
           });
         });
 
-        // B) Faturalar sekmesinden P&L'e yansıyan faturalar
-        (state.invoices || []).filter(inv => {
-          if (!matchPeriod(inv.date)) return false;
-          if (!inv.pnlEffect || inv.pnlEffect === 'CAPEX_ONLY') return false;
-          const mapped = invGroupMap[inv.pnlEffect] || 'OPEX';
-          return mapped === groupId;
-        }).forEach(inv => {
-          const calc = computeInvoiceAmounts(inv.amount, inv.vatMode, inv.vatRate, inv.tevkifatRate);
+        // B) Faturalar / Cari Faturalar sekmesinden P&L'e yansıyan satırlar (Masraf Kodu ile birebir entegre)
+        (state.invoices || []).filter(inv => matchPeriod(inv.date)).forEach(inv => {
           const vInfo = getInvoiceVendorInfo(inv);
-          items.push({
-            date: inv.date || '',
-            sourceBadge: `🧾 Fatura: ${vInfo.shortLabel}${inv.invoiceNo ? ' (#' + inv.invoiceNo + ')' : ''}`,
-            subBucket: `🧾 Faturalar — ${vInfo.shortLabel}`,
-            desc: inv.desc || '-',
-            net: calc.net,
-            vat: calc.vat,
-            gross: calc.gross,
-            gotoTab: 'invoices'
+          getInvoiceEffectiveLines(inv).forEach(ln => {
+            if (!ln.pnlGroup || ln.pnlGroup !== groupId) return;
+            const hasCode = !!ln.codeObj;
+            const sourceBadge = hasCode
+              ? `🧾 ${vInfo.shortLabel}${inv.invoiceNo ? ' (#' + inv.invoiceNo + ')' : ''} • 🏷️ ${ln.codeObj.code}`
+              : `🧾 Fatura: ${vInfo.shortLabel}${inv.invoiceNo ? ' (#' + inv.invoiceNo + ')' : ''}`;
+            const subBucket = hasCode
+              ? `${ln.codeObj.code} • ${ln.codeObj.title}`
+              : `🧾 Faturalar — ${vInfo.shortLabel}`;
+            items.push({
+              date: inv.date || '',
+              sourceBadge,
+              subBucket,
+              desc: ln.desc || inv.desc || '-',
+              net: ln.calc.net,
+              vat: ln.calc.vat,
+              gross: ln.calc.gross,
+              gotoTab: hasCode ? 'expenses' : 'invoices'
+            });
           });
         });
 
@@ -14832,6 +15152,441 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
       }
 
       initLiveMarketModule();
+
+      // =======================================================================
+      // ÇOK KALEMLİ FATURA OLUŞTURUCU & MASRAF KODU ENTEGRASYON MOTORU (v14)
+      // =======================================================================
+      const INV_BUILDER_CFG = {
+        ci: {
+          containerId: 'ciLinesContainer',
+          countBadgeId: 'ciLineCountBadge',
+          addBtnId: 'btnAddInvLine_ci',
+          vatModeId: 'ciVatMode',
+          vatRateId: 'ciVatRate',
+          tevRateId: 'ciTevkifatRate',
+          tevPresetId: 'ciTevkifatPreset',
+          pnlEffectId: 'ciPnlEffect',
+          expCodeId: 'ciExpenseCodeId',
+          amountId: 'ciAmount',
+          descId: 'ciDesc',
+          previewId: 'ciLiveCalcLine'
+        },
+        sci: {
+          containerId: 'sciLinesContainer',
+          countBadgeId: 'sciLineCountBadge',
+          addBtnId: 'btnAddInvLine_sci',
+          vatModeId: 'sciVatMode',
+          vatRateId: 'sciVatRate',
+          tevRateId: 'sciTevkifatRate',
+          tevPresetId: 'sciTevkifatPreset',
+          pnlEffectId: 'sciPnlEffect',
+          expCodeId: 'sciExpenseCodeId',
+          amountId: 'sciAmount',
+          descId: 'sciDesc',
+          previewId: 'sciLiveCalcLine'
+        },
+        eim: {
+          containerId: 'eimLinesContainer',
+          countBadgeId: 'eimLineCountBadge',
+          addBtnId: 'btnAddInvLine_eim',
+          vatModeId: 'eimVatMode',
+          vatRateId: 'eimVatRate',
+          tevRateId: 'eimTevkifatRate',
+          tevPresetId: 'eimTevkifatPreset',
+          pnlEffectId: 'eimPnlEffect',
+          expCodeId: 'eimExpenseCodeId',
+          amountId: 'eimAmount',
+          descId: 'eimDesc',
+          previewId: 'eimLiveCalcLine'
+        }
+      };
+
+      function buildLineExpenseCodeOptionsHtml(selectedId) {
+        const opts = [`<option value="">-- Masraf Kodu Yok (Üst P&amp;L) --</option>`];
+        (state.expenseCodes || []).forEach(ec => {
+          const sel = ec.id === selectedId ? ' selected' : '';
+          opts.push(`<option value="${ec.id}"${sel}>🏷️ ${ec.code} — ${ec.title}</option>`);
+        });
+        return opts.join('');
+      }
+
+      function refreshInvoiceLineExpenseSelects() {
+        document.querySelectorAll('[data-il-expcode]').forEach(sel => {
+          const cur = sel.value || '';
+          sel.innerHTML = buildLineExpenseCodeOptionsHtml(cur);
+          if (Array.from(sel.options).some(o => o.value === cur)) sel.value = cur;
+        });
+      }
+      window.refreshInvoiceLineExpenseSelects = refreshInvoiceLineExpenseSelects;
+
+      function addInvoiceLineRow(prefix, initData) {
+        const cfg = INV_BUILDER_CFG[prefix];
+        if (!cfg) return;
+        const container = document.getElementById(cfg.containerId);
+        if (!container) return;
+
+        const defVat = parseFloat(document.getElementById(cfg.vatRateId)?.value ?? (state.settings?.defPurchaseVat ?? 20)) || 0;
+        const defExpCode = document.getElementById(cfg.expCodeId)?.value || '';
+        const d = initData || {};
+        const useExpCode = d.expenseCodeId !== undefined ? d.expenseCodeId : defExpCode;
+        const codeObj = useExpCode ? (state.expenseCodes || []).find(c => c.id === useExpCode) : null;
+        const useVat = d.vatRate !== undefined ? d.vatRate : (codeObj ? (codeObj.defaultVat ?? defVat) : defVat);
+
+        const rowEl = document.createElement('div');
+        rowEl.setAttribute('data-inv-line-row', prefix);
+        if (d.vatTouched) rowEl.setAttribute('data-vat-touched', '1');
+        rowEl.className = 'p-2.5 rounded-xl bg-slate-900 border border-slate-800 grid grid-cols-1 lg:grid-cols-12 gap-2 items-end';
+
+        const safeDesc = String(d.desc || '').replace(/"/g, '&quot;');
+        const safeAmt = (d.amount !== undefined && d.amount !== '' && Number(d.amount) > 0) ? String(d.amount) : '';
+
+        rowEl.innerHTML = `
+          <div class="lg:col-span-4">
+            <label class="block text-[10px] text-slate-400 font-semibold mb-0.5"><span data-il-idx>1.</span> Kalem / Malzeme / Hizmet Açıklaması</label>
+            <input type="text" data-il-desc value="${safeDesc}" placeholder="Örn: Elektrik Bedeli, Su Tüketim, Atık Su..." class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white font-medium">
+          </div>
+          <div class="lg:col-span-2">
+            <label class="block text-[10px] text-amber-300 font-semibold mb-0.5">Satır Tutarı (₺)</label>
+            <input type="number" step="0.01" min="0" data-il-amount value="${safeAmt}" placeholder="0.00" class="w-full bg-slate-950 border border-amber-500/40 rounded-lg px-2.5 py-1.5 text-xs text-white font-bold">
+          </div>
+          <div class="lg:col-span-2">
+            <label class="block text-[10px] text-sky-300 font-semibold mb-0.5">KDV %</label>
+            <input type="number" step="0.01" min="0" max="100" list="vatRateSuggestionsList" data-il-vat value="${useVat}" class="w-full bg-slate-950 border border-sky-500/35 rounded-lg px-2 py-1.5 text-xs text-white font-bold">
+          </div>
+          <div class="lg:col-span-3">
+            <label class="block text-[10px] text-teal-300 font-semibold mb-0.5">🏷️ Satır Masraf Kodu (İsteğe Bağlı)</label>
+            <select data-il-expcode class="w-full bg-slate-950 border border-teal-500/35 rounded-lg px-2 py-1.5 text-[11px] text-white font-medium">
+              ${buildLineExpenseCodeOptionsHtml(useExpCode)}
+            </select>
+          </div>
+          <div class="lg:col-span-1 flex items-center justify-between lg:justify-end gap-1">
+            <span data-il-mini class="lg:hidden text-[10px] text-slate-400">0,00 ₺</span>
+            <button type="button" data-il-remove title="Bu satırı kaldır" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-500/25 text-slate-400 hover:text-rose-300 border border-slate-700 text-xs font-bold transition">✕</button>
+          </div>
+        `;
+
+        container.appendChild(rowEl);
+        syncInvoiceBuilderUI(prefix);
+      }
+
+      function syncInvoiceBuilderUI(prefix) {
+        const cfg = INV_BUILDER_CFG[prefix];
+        if (!cfg) return;
+        const container = document.getElementById(cfg.containerId);
+        if (!container) return;
+
+        const rows = Array.from(container.querySelectorAll('[data-inv-line-row]'));
+        if (rows.length === 0) {
+          addInvoiceLineRow(prefix);
+          return;
+        }
+
+        const vatMode = document.getElementById(cfg.vatModeId)?.value || 'KDVLI_DAHIL';
+        const tevRate = parseFloat(document.getElementById(cfg.tevRateId)?.value) || 0;
+
+        let sumRaw = 0, sumNet = 0, sumVat = 0, sumTev = 0, sumPayable = 0;
+
+        rows.forEach((r, idx) => {
+          const idxSpan = r.querySelector('[data-il-idx]');
+          if (idxSpan) idxSpan.textContent = `${idx + 1}.`;
+
+          const amt = parseFloat(r.querySelector('[data-il-amount]')?.value) || 0;
+          const vRate = vatMode === 'KDVSIZ' ? 0 : (parseFloat(r.querySelector('[data-il-vat]')?.value) || 0);
+          const c = computeInvoiceAmounts(amt, vatMode, vRate, tevRate);
+          sumRaw += amt;
+          sumNet += c.net;
+          sumVat += c.vat;
+          sumTev += c.tevkifat;
+          sumPayable += c.payableToSupplier;
+
+          const mini = r.querySelector('[data-il-mini]');
+          if (mini) mini.textContent = `Net: ${fmt(c.net)} • Top: ${fmt(c.payableToSupplier)}`;
+
+          const rmBtn = r.querySelector('[data-il-remove]');
+          if (rmBtn) {
+            rmBtn.title = rows.length > 1 ? 'Bu satırı kaldır' : 'Satırı temizle';
+          }
+        });
+
+        const badge = document.getElementById(cfg.countBadgeId);
+        if (badge) badge.textContent = `${rows.length} Kalem`;
+
+        const hiddenAmt = document.getElementById(cfg.amountId);
+        if (hiddenAmt) hiddenAmt.value = sumRaw > 0 ? sumRaw.toFixed(2) : '0';
+
+        const prevEl = document.getElementById(cfg.previewId);
+        if (prevEl) {
+          prevEl.innerHTML = `<strong>${rows.length} Kalem Toplamı</strong> • KDV Hariç Matrah: <strong class="text-white">${fmt(sumNet)}</strong> • Toplam KDV: <strong class="text-sky-300">${fmt(sumVat)}</strong>${sumTev > 0 ? ` • KDV-2 Tevkifat: <strong class="text-purple-300">-${fmt(sumTev)}</strong>` : ''} • Tedarikçiye Ödenecek: <strong class="text-emerald-300">${fmt(sumPayable)}</strong>`;
+        }
+      }
+
+      function resetInvoiceLinesBuilder(prefix) {
+        const cfg = INV_BUILDER_CFG[prefix];
+        if (!cfg) return;
+        const container = document.getElementById(cfg.containerId);
+        if (!container) return;
+        container.innerHTML = '';
+        addInvoiceLineRow(prefix);
+      }
+      window.resetInvoiceLinesBuilder = resetInvoiceLinesBuilder;
+
+      function loadInvoiceLinesIntoBuilder(prefix, inv) {
+        const cfg = INV_BUILDER_CFG[prefix];
+        if (!cfg) return;
+        const container = document.getElementById(cfg.containerId);
+        if (!container) return;
+        container.innerHTML = '';
+        const effLines = getInvoiceEffectiveLines(inv);
+        effLines.forEach(ln => {
+          addInvoiceLineRow(prefix, {
+            desc: ln.desc,
+            amount: ln.amount,
+            vatRate: ln.vatRate,
+            expenseCodeId: ln.expenseCodeId || '',
+            vatTouched: true
+          });
+        });
+        syncInvoiceBuilderUI(prefix);
+      }
+      window.loadInvoiceLinesIntoBuilder = loadInvoiceLinesIntoBuilder;
+
+      function collectInvoiceBuilderPayload(prefix) {
+        const cfg = INV_BUILDER_CFG[prefix];
+        if (!cfg) return null;
+        const container = document.getElementById(cfg.containerId);
+        if (!container) return null;
+
+        const vatMode = document.getElementById(cfg.vatModeId)?.value || 'KDVLI_DAHIL';
+        const formTev = parseFloat(document.getElementById(cfg.tevRateId)?.value) || 0;
+        const formPnl = document.getElementById(cfg.pnlEffectId)?.value || 'CAPEX_ONLY';
+        const defExpCode = document.getElementById(cfg.expCodeId)?.value || '';
+        const headerDesc = (document.getElementById(cfg.descId)?.value || '').trim();
+
+        const rawRows = Array.from(container.querySelectorAll('[data-inv-line-row]'));
+        const validLines = [];
+        let totalRawAmount = 0;
+
+        for (let i = 0; i < rawRows.length; i++) {
+          const r = rawRows[i];
+          const dVal = (r.querySelector('[data-il-desc]')?.value || '').trim();
+          const aVal = parseFloat(r.querySelector('[data-il-amount]')?.value) || 0;
+          const vVal = vatMode === 'KDVSIZ' ? 0 : (parseFloat(r.querySelector('[data-il-vat]')?.value) || 0);
+          const ecVal = r.querySelector('[data-il-expcode]')?.value || '';
+
+          if (aVal <= 0 && !dVal && rawRows.length > 1) continue;
+          if (aVal <= 0) {
+            showToast(`⚠️ Lütfen ${i + 1}. fatura satırının tutarını girin.`);
+            r.querySelector('[data-il-amount]')?.focus();
+            return null;
+          }
+          const lineDesc = dVal || headerDesc || `Fatura Kalemi #${i + 1}`;
+          const codeObj = ecVal ? (state.expenseCodes || []).find(c => c.id === ecVal) : null;
+          const linePnl = codeObj ? pnlGroupToInvEffect(codeObj.defaultPnl) : formPnl;
+
+          totalRawAmount += aVal;
+          validLines.push({
+            id: 'IL_' + Date.now() + '_' + i,
+            desc: lineDesc,
+            amount: Number(aVal.toFixed(2)),
+            vatRate: vVal,
+            tevkifatRate: formTev,
+            expenseCodeId: ecVal,
+            pnlEffect: linePnl
+          });
+        }
+
+        if (validLines.length === 0) {
+          showToast('⚠️ Faturayı kaydetmek için en az 1 kalem tutarı girmelisiniz.');
+          return null;
+        }
+
+        let finalDesc = headerDesc;
+        if (!finalDesc) {
+          finalDesc = validLines.map(l => l.desc).join(' + ');
+        }
+
+        // Birincil P&L etkisi (ilk P&L etkili satır veya form seçimi)
+        const firstPnlLine = validLines.find(l => l.pnlEffect && l.pnlEffect !== 'CAPEX_ONLY');
+        const primaryPnlEffect = firstPnlLine ? firstPnlLine.pnlEffect : formPnl;
+
+        return {
+          lines: validLines,
+          totalRawAmount: Number(totalRawAmount.toFixed(2)),
+          finalDesc,
+          primaryPnlEffect,
+          defaultExpenseCodeId: defExpCode
+        };
+      }
+      window.collectInvoiceBuilderPayload = collectInvoiceBuilderPayload;
+
+      function openEditInvoiceModalById(iid) {
+        if (!requireUnlock('Fatura kaydını düzenlemek')) return;
+        const inv = state.invoices.find(x => x.id === iid);
+        if (!inv) return;
+        populateSelects();
+        document.getElementById('eimId').value = inv.id;
+        const isOO = !inv.contractorId || inv.contractorId === '__ONEOFF__';
+        document.getElementById('eimContractorId').value = isOO ? '__ONEOFF__' : inv.contractorId;
+        document.getElementById('eimVendorName').value = inv.vendorName || '';
+        document.getElementById('eimVendorTaxNo').value = inv.vendorTaxNo || '';
+        document.getElementById('eimOneOffWrap').classList.toggle('hidden', !isOO);
+        document.getElementById('eimDate').value = inv.date || '';
+        document.getElementById('eimDueDate').value = inv.dueDate || '';
+        document.getElementById('eimNo').value = inv.invoiceNo || '';
+        document.getElementById('eimVatMode').value = inv.vatMode || 'KDVLI_DAHIL';
+        document.getElementById('eimVatRate').value = String(inv.vatRate ?? 20);
+        document.getElementById('eimTevkifatRate').value = String(inv.tevkifatRate ?? 0);
+        document.getElementById('eimTevkifatPreset').value = ['0','20','30','40','50','70','90'].includes(String(inv.tevkifatRate ?? 0)) ? String(inv.tevkifatRate ?? 0) : 'CUSTOM';
+        document.getElementById('eimPnlEffect').value = inv.pnlEffect || 'CAPEX_ONLY';
+        if (document.getElementById('eimExpenseCodeId')) {
+          document.getElementById('eimExpenseCodeId').value = inv.expenseCodeId || '';
+        }
+        // Eğer tek satırlı veya kalem birleşimiyle otomatik oluşmuş bir başlık ise aynen koru
+        const autoJoined = Array.isArray(inv.lines) && inv.lines.length > 0
+          ? inv.lines.map(l => l.desc).join(' + ')
+          : '';
+        document.getElementById('eimDesc').value = (inv.desc && inv.desc !== autoJoined && Array.isArray(inv.lines) && inv.lines.length > 1)
+          ? inv.desc
+          : (Array.isArray(inv.lines) && inv.lines.length > 1 ? '' : (inv.desc || ''));
+        loadInvoiceLinesIntoBuilder('eim', inv);
+        document.getElementById('editInvoiceModal').classList.remove('hidden');
+      }
+      window.openEditInvoiceModalById = openEditInvoiceModalById;
+
+      function initMultiLineInvoiceBuilders() {
+        ['ci', 'sci', 'eim'].forEach(prefix => {
+          const cfg = INV_BUILDER_CFG[prefix];
+          resetInvoiceLinesBuilder(prefix);
+
+          document.getElementById(cfg.addBtnId)?.addEventListener('click', () => {
+            addInvoiceLineRow(prefix);
+            const rows = document.querySelectorAll(`#${cfg.containerId} [data-inv-line-row]`);
+            const last = rows[rows.length - 1];
+            last?.querySelector('[data-il-desc]')?.focus();
+          });
+
+          // Üstteki Varsayılan Masraf Kodu seçilince P&L etkisini ve boş satırların masraf kodunu senkronla
+          document.getElementById(cfg.expCodeId)?.addEventListener('change', (ev) => {
+            const val = ev.target.value || '';
+            const cObj = val ? (state.expenseCodes || []).find(c => c.id === val) : null;
+            if (cObj) {
+              const pnlSel = document.getElementById(cfg.pnlEffectId);
+              if (pnlSel) pnlSel.value = pnlGroupToInvEffect(cObj.defaultPnl);
+            }
+            const container = document.getElementById(cfg.containerId);
+            if (container) {
+              container.querySelectorAll('[data-inv-line-row]').forEach(r => {
+                const lSel = r.querySelector('[data-il-expcode]');
+                if (lSel && (!lSel.value || val)) {
+                  lSel.value = val;
+                  if (cObj && !r.hasAttribute('data-vat-touched')) {
+                    const vInp = r.querySelector('[data-il-vat]');
+                    if (vInp) vInp.value = String(cObj.defaultVat ?? 20);
+                  }
+                }
+              });
+            }
+            syncInvoiceBuilderUI(prefix);
+          });
+
+          // Üst KDV % değişince elle dokunulmamış satırların KDV oranını da senkronla
+          document.getElementById(cfg.vatRateId)?.addEventListener('input', (ev) => {
+            const newV = ev.target.value;
+            const container = document.getElementById(cfg.containerId);
+            if (container) {
+              container.querySelectorAll('[data-inv-line-row]').forEach(r => {
+                if (!r.hasAttribute('data-vat-touched')) {
+                  const vInp = r.querySelector('[data-il-vat]');
+                  if (vInp) vInp.value = newV;
+                }
+              });
+            }
+            syncInvoiceBuilderUI(prefix);
+          });
+
+          [cfg.vatModeId, cfg.tevRateId, cfg.tevPresetId].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) {
+              el.addEventListener('change', () => syncInvoiceBuilderUI(prefix));
+              el.addEventListener('input', () => syncInvoiceBuilderUI(prefix));
+            }
+          });
+
+          const container = document.getElementById(cfg.containerId);
+          if (container) {
+            container.addEventListener('input', (ev) => {
+              if (ev.target.matches('[data-il-vat]')) {
+                ev.target.closest('[data-inv-line-row]')?.setAttribute('data-vat-touched', '1');
+              }
+              syncInvoiceBuilderUI(prefix);
+            });
+            container.addEventListener('change', (ev) => {
+              if (ev.target.matches('[data-il-expcode]')) {
+                const codeId = ev.target.value || '';
+                const cObj = codeId ? (state.expenseCodes || []).find(c => c.id === codeId) : null;
+                const row = ev.target.closest('[data-inv-line-row]');
+                if (cObj && row && !row.hasAttribute('data-vat-touched')) {
+                  const vInp = row.querySelector('[data-il-vat]');
+                  if (vInp) vInp.value = String(cObj.defaultVat ?? 20);
+                }
+                if (cObj) {
+                  const pnlSel = document.getElementById(cfg.pnlEffectId);
+                  if (pnlSel && pnlSel.value === 'CAPEX_ONLY') {
+                    pnlSel.value = pnlGroupToInvEffect(cObj.defaultPnl);
+                  }
+                }
+              }
+              syncInvoiceBuilderUI(prefix);
+            });
+            container.addEventListener('click', (ev) => {
+              const rm = ev.target.closest('[data-il-remove]');
+              if (!rm) return;
+              const row = rm.closest('[data-inv-line-row]');
+              const allRows = container.querySelectorAll('[data-inv-line-row]');
+              if (allRows.length > 1 && row) {
+                row.remove();
+              } else if (row) {
+                const dInp = row.querySelector('[data-il-desc]');
+                const aInp = row.querySelector('[data-il-amount]');
+                const eSel = row.querySelector('[data-il-expcode]');
+                if (dInp) dInp.value = '';
+                if (aInp) aInp.value = '';
+                if (eSel) eSel.value = '';
+                row.removeAttribute('data-vat-touched');
+              }
+              syncInvoiceBuilderUI(prefix);
+            });
+          }
+        });
+
+        // Masraf Kodları kartına tıklayınca hızlı filtrele + Fatura kaynaklı masraf satırına tıklayınca faturayı düzenle
+        document.body.addEventListener('click', (ev) => {
+          const cardFilter = ev.target.closest('[data-exp-card-filter]');
+          if (cardFilter) {
+            const cid = cardFilter.getAttribute('data-exp-card-filter');
+            const fSel = document.getElementById('exFilterCode');
+            if (fSel && cid) {
+              fSel.value = fSel.value === cid ? 'ALL' : cid;
+              renderExpensesSection();
+            }
+            return;
+          }
+          const invExpRow = ev.target.closest('[data-inv-exp-row]');
+          if (invExpRow && state.editUnlocked && !ev.target.closest('button')) {
+            openEditInvoiceModalById(invExpRow.getAttribute('data-inv-exp-row'));
+          }
+        });
+
+        document.body.addEventListener('dblclick', (ev) => {
+          const invExpRow = ev.target.closest('[data-inv-exp-row]');
+          if (invExpRow && !ev.target.closest('button')) {
+            openEditInvoiceModalById(invExpRow.getAttribute('data-inv-exp-row'));
+          }
+        });
+      }
+
+      initMultiLineInvoiceBuilders();
+      populateSelects();
     });
   </script>
   <script>
