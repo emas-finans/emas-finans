@@ -663,6 +663,9 @@
       <button data-tab="pnl" class="tab-btn px-3 py-2.5 text-xs font-medium border-b-2 border-transparent text-slate-400 hover:text-slate-200 whitespace-nowrap transition">
         📑 Tek Sayfa P&amp;L &amp; Vergi Takvimi
       </button>
+      <button data-tab="reports" class="tab-btn px-3 py-2.5 text-xs font-medium border-b-2 border-transparent text-slate-400 hover:text-slate-200 whitespace-nowrap transition">
+        📊 Raporlar Merkezi
+      </button>
     </div>
   </header>
 
@@ -1842,7 +1845,12 @@
             <input type="number" step="0.01" min="0" max="100" list="vatRateSuggestionsList" id="eimVatRate" value="20" class="w-full bg-slate-950 border border-amber-500/40 rounded-lg px-2.5 py-2 text-white font-bold">
           </div>
         </div>
-        <div class="p-3 rounded-xl bg-purple-950/25 border border-purple-500/35 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <div class="space-y-2">
+          <label class="inline-flex items-center gap-2 cursor-pointer select-none text-xs font-semibold text-purple-300">
+            <input type="checkbox" id="eimHasTevkifat" class="rounded accent-purple-500">
+            <span>➕ Tevkifatlı fatura (İsteğe bağlı KDV tevkifatı ekle)</span>
+          </label>
+          <div id="eimTevkifatBoxWrap" class="hidden p-3 rounded-xl bg-purple-950/25 border border-purple-500/35 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <div>
             <label class="block text-purple-300 font-semibold mb-1">Tevkifat Seçimi (Varsa)</label>
             <select id="eimTevkifatPreset" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-white">
@@ -1859,6 +1867,7 @@
           <div>
             <label class="block text-purple-300 font-semibold mb-1">Tevkifat Oranı (%) [Manuel]</label>
             <input type="number" step="0.01" min="0" max="100" id="eimTevkifatRate" value="0" class="w-full bg-slate-950 border border-purple-500/40 rounded-lg px-2.5 py-2 text-white font-bold">
+          </div>
           </div>
         </div>
         <input type="hidden" id="eimAmount" value="0">
@@ -2917,7 +2926,12 @@
                   <input type="number" step="0.01" min="0" max="100" list="vatRateSuggestionsList" id="sciVatRate" value="20" class="w-full bg-slate-950 border border-amber-500/40 rounded-lg px-2.5 py-2 text-white font-bold">
                 </div>
               </div>
-              <div class="p-2.5 rounded-xl bg-purple-950/25 border border-purple-500/35 grid grid-cols-2 gap-2.5">
+              <div class="space-y-2">
+                <label class="inline-flex items-center gap-2 cursor-pointer select-none text-xs font-semibold text-purple-300">
+                  <input type="checkbox" id="sciHasTevkifat" class="rounded accent-purple-500">
+                  <span>➕ Tevkifatlı fatura (İsteğe bağlı KDV tevkifatı ekle)</span>
+                </label>
+                <div id="sciTevkifatBoxWrap" class="hidden p-2.5 rounded-xl bg-purple-950/25 border border-purple-500/35 grid grid-cols-2 gap-2.5">
                 <div>
                   <label class="block text-purple-300 font-semibold mb-1">Tevkifat Seçeneği</label>
                   <select id="sciTevkifatPreset" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-white">
@@ -2934,6 +2948,7 @@
                 <div>
                   <label class="block text-purple-300 font-semibold mb-1">Tevkifat % (Manuel)</label>
                   <input type="number" step="0.01" min="0" max="100" id="sciTevkifatRate" value="0" class="w-full bg-slate-950 border border-purple-500/40 rounded-lg px-2.5 py-1.5 text-white font-bold">
+                </div>
                 </div>
               </div>
               <input type="hidden" id="sciAmount" value="0">
@@ -3411,7 +3426,12 @@
                 <input type="number" step="0.01" min="0" max="100" list="vatRateSuggestionsList" id="ciVatRate" value="20" class="w-full bg-slate-950 border border-amber-500/40 rounded-lg px-2.5 py-2 text-white font-bold">
               </div>
             </div>
-            <div class="p-2.5 rounded-xl bg-purple-950/25 border border-purple-500/35 grid grid-cols-2 gap-2">
+            <div class="space-y-2">
+              <label class="inline-flex items-center gap-2 cursor-pointer select-none text-xs font-semibold text-purple-300">
+                <input type="checkbox" id="ciHasTevkifat" class="rounded accent-purple-500">
+                <span>➕ Tevkifatlı fatura (İsteğe bağlı KDV tevkifatı ekle)</span>
+              </label>
+              <div id="ciTevkifatBoxWrap" class="hidden p-2.5 rounded-xl bg-purple-950/25 border border-purple-500/35 grid grid-cols-2 gap-2">
               <div>
                 <label class="block text-purple-300 font-semibold mb-1">Tevkifat Seçeneği</label>
                 <select id="ciTevkifatPreset" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-white">
@@ -3428,6 +3448,7 @@
               <div>
                 <label class="block text-purple-300 font-semibold mb-1">Tevkifat % (Manuel)</label>
                 <input type="number" step="0.01" min="0" max="100" id="ciTevkifatRate" value="0" class="w-full bg-slate-950 border border-purple-500/40 rounded-lg px-2.5 py-1.5 text-white font-bold">
+              </div>
               </div>
             </div>
             <input type="hidden" id="ciAmount" value="0">
@@ -3827,13 +3848,31 @@
 
         <!-- Sağ 2 Sütun: Tek Sayfa P&L Tablosu + Grafik -->
         <div class="lg:col-span-9 space-y-6" data-fold-peer="lg:col-span-9" data-fold-peer-expanded="lg:col-span-12">
+          <!-- 1. RESTORAN KRİTİK MALİYET ORAN KARTLARI (Gıda %, Personel %, Prime Cost %, Kira %) -->
+          <div id="pnlRestaurantKpiStrip" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs"></div>
+
+          <!-- 2. YAN YANA AYLIK KARŞILAŞTIRMALI P&L TABLOSU (İsteğe Bağlı Açılır) -->
+          <div id="pnlMonthlyCompWrap" class="hidden bg-slate-900 border border-sky-500/40 rounded-2xl overflow-hidden print-card">
+            <div class="p-4 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-sm font-bold text-sky-300">📅 Aylık Yan Yana Karşılaştırmalı P&amp;L Tablosu (KDV Hariç Net)</h3>
+                <p class="text-[11px] text-slate-400">Aktif ayların ciro, maliyet, kira ve EBITDA kârlılık gidişatı yan yana gösterilir.</p>
+              </div>
+              <button type="button" id="btnExportMonthlyCompPnlXlsx" class="px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 text-xs font-bold no-print">📊 Yan Yana P&amp;L Excel İndir</button>
+            </div>
+            <div id="pnlMonthlyCompTableBox" class="overflow-x-auto"></div>
+          </div>
+
           <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden print-card">
             <div class="p-4 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 class="text-base font-bold text-white print-text-dark">EMAS LOKANTA İŞLETMECİLİĞİ A.Ş. — WOKA TEMA WORLD AVM TEK SAYFA P&amp;L TABLOSU</h2>
                 <p class="text-xs text-slate-400">Herhangi bir gelir veya gider satırının <strong>üzerine tıklayarak (veya çift tıklayarak)</strong> o kalemi oluşturan tüm alt masraf ve fatura detaylarını açabilirsiniz.</p>
               </div>
-              <span class="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-300 border border-amber-500/30 text-[11px] font-semibold no-print">🔍 Satıra Tıkla → İç Detayı Gör</span>
+              <div class="flex flex-wrap items-center gap-2 no-print">
+                <button type="button" id="btnToggleMonthlyCompPnl" class="px-3 py-1.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/35 text-sky-300 border border-sky-500/40 text-xs font-bold transition">📅 Ayları Yan Yana Kıyasla ▾</button>
+                <span class="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-300 border border-amber-500/30 text-[11px] font-semibold">🔍 Satıra Tıkla → İç Detayı Gör</span>
+              </div>
             </div>
             <div class="overflow-x-auto">
               <table class="w-full text-left border-collapse text-xs sm:text-sm">
@@ -3854,6 +3893,9 @@
               <div id="pnlDirectEntriesList" class="space-y-1.5 text-xs"></div>
             </div>
           </div>
+
+          <!-- 3. P&L İŞLETME KÂRI (EBITDA) -> GERÇEK BANKA KASASI NAKİT MUTABAKAT KÖPRÜSÜ -->
+          <div id="pnlCashBridgeCard" class="bg-slate-900 border border-emerald-500/30 rounded-2xl p-4 sm:p-5 space-y-3 text-xs print-card"></div>
 
           <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 no-print">
             <h3 class="text-sm font-bold text-white mb-3">📊 İşletme Gider Dağılımı</h3>
@@ -5440,6 +5482,100 @@
       </div>
     </section>
 
+    <!-- =================================================================== -->
+    <!-- YENİ SEKME 13: RAPORLAR & YÖNETİCİ ANALİZ MERKEZİ (9 TEK TUŞ RAPOR) -->
+    <!-- =================================================================== -->
+    <section id="tab-reports" class="tab-panel hidden space-y-5">
+      <!-- Üst Rapor Başlığı & Dışa Aktarım Araçları -->
+      <div class="bg-slate-900 border border-amber-500/35 rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3 no-print">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold text-amber-300">📊 Tek Tuş Yönetici Raporları &amp; Finansal Analiz Merkezi</h2>
+          <p class="text-xs text-slate-400 mt-0.5">Ekstra veri girişi gerekmeden mevcut kayıtlarınızdan anlık üretilen 9 kapsamlı yönetim raporu</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="btnExportActiveReportXlsx" class="px-3.5 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/35 text-emerald-300 border border-emerald-500/40 text-xs font-bold transition">
+            📊 Açık Raporu Excel (.xlsx) İndir
+          </button>
+          <button type="button" id="btnExportAll9ReportsXlsx" class="px-3.5 py-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/35 text-sky-300 border border-sky-500/40 text-xs font-bold transition">
+            📚 Tüm 9 Raporu Tek Excel'de İndir
+          </button>
+          <button type="button" id="btnPrintActiveReport" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold transition">
+            🖨️ Yazdır / PDF Kaydet
+          </button>
+        </div>
+      </div>
+
+      <!-- 9 Rapor Seçici Hızlı Buton Şeridi -->
+      <div id="reportsSubNavGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs no-print">
+        <button type="button" data-rpt-key="RPT_CARI" class="rpt-tab-btn p-3 rounded-xl border text-left transition flex items-start gap-2.5">
+          <span class="text-base shrink-0">🏢</span>
+          <div>
+            <div class="font-bold">1. Tüm Cariler Borç &amp; Açık Bakiye</div>
+            <div class="text-[11px] text-slate-400">Tedarikçi borç sıralaması ve vadesi geçen faturalar</div>
+          </div>
+        </button>
+        <button type="button" data-rpt-key="RPT_CHECKS" class="rpt-tab-btn p-3 rounded-xl border text-left transition flex items-start gap-2.5">
+          <span class="text-base shrink-0">📝</span>
+          <div>
+            <div class="font-bold">2. Çek &amp; Vade Projeksiyon Raporu</div>
+            <div class="text-[11px] text-slate-400">Ay bazlı şirket/şahsi çek takvimi ve ortak payları</div>
+          </div>
+        </button>
+        <button type="button" data-rpt-key="RPT_LIQUIDITY" class="rpt-tab-btn p-3 rounded-xl border text-left transition flex items-start gap-2.5">
+          <span class="text-base shrink-0">🚨</span>
+          <div>
+            <div class="font-bold">3. 7 / 15 / 30 Gün Nakit İhtiyacı</div>
+            <div class="text-[11px] text-slate-400">Mevcut banka kasası ile yaklaşan tüm ödemelerin kıyası</div>
+          </div>
+        </button>
+        <button type="button" data-rpt-key="RPT_VAT_MISSING" class="rpt-tab-btn p-3 rounded-xl border text-left transition flex items-start gap-2.5">
+          <span class="text-base shrink-0">🧾</span>
+          <div>
+            <div class="font-bold">4. Eksik Faturalar &amp; KDV Dengesi</div>
+            <div class="text-[11px] text-slate-400">Ödemesi yapılıp faturası gelmeyen cariler ve KDV özeti</div>
+          </div>
+        </button>
+        <button type="button" data-rpt-key="RPT_EXP_TREND" class="rpt-tab-btn p-3 rounded-xl border text-left transition flex items-start gap-2.5">
+          <span class="text-base shrink-0">🏷️</span>
+          <div>
+            <div class="font-bold">5. Masraf Kodları Aylık Kıyas</div>
+            <div class="text-[11px] text-slate-400">Elektrik, su, doğalgaz, kira ve gıda aylık trendi</div>
+          </div>
+        </button>
+        <button type="button" data-rpt-key="RPT_CHANNELS" class="rpt-tab-btn p-3 rounded-xl border text-left transition flex items-start gap-2.5">
+          <span class="text-base shrink-0">🛵</span>
+          <div>
+            <div class="font-bold">6. Satış Kanalı &amp; Komisyon Özeti</div>
+            <div class="text-[11px] text-slate-400">POS ve online yemek platformları net tahsilat verimi</div>
+          </div>
+        </button>
+        <button type="button" data-rpt-key="RPT_HR" class="rpt-tab-btn p-3 rounded-xl border text-left transition flex items-start gap-2.5">
+          <span class="text-base shrink-0">👥</span>
+          <div>
+            <div class="font-bold">7. Personel Maliyet &amp; Kıdem Yükü</div>
+            <div class="text-[11px] text-slate-400">İşveren yükü, fazla mesailer ve biriken kıdem karşılığı</div>
+          </div>
+        </button>
+        <button type="button" data-rpt-key="RPT_FINANCE" class="rpt-tab-btn p-3 rounded-xl border text-left transition flex items-start gap-2.5">
+          <span class="text-base shrink-0">🏦</span>
+          <div>
+            <div class="font-bold">8. Kart, Kredi &amp; Banka / KMH Raporu</div>
+            <div class="text-[11px] text-slate-400">Kart limitleri, kalan kredi yükü, banka masrafı ve -KMH</div>
+          </div>
+        </button>
+        <button type="button" data-rpt-key="RPT_CAPEX_PARTNERS" class="rpt-tab-btn p-3 rounded-xl border text-left transition flex items-start gap-2.5">
+          <span class="text-base shrink-0">🤝</span>
+          <div>
+            <div class="font-bold">9. Kuruluş (CAPEX) &amp; 3 Ortak Özeti</div>
+            <div class="text-[11px] text-slate-400">Toplam kurulum maliyeti ve Onur–Rüstem–Kerem denkleştirme</div>
+          </div>
+        </button>
+      </div>
+
+      <!-- Seçili Raporun Çıktı Kartı -->
+      <div id="activeReportOutputContainer" class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden print-card"></div>
+    </section>
+
       </div>
     </main>
   </div>
@@ -5974,7 +6110,7 @@
 
     const ALL_MAIN_TAB_KEYS = [
       'kasadefteri', 'contractors', 'invoices', 'expenses', 'taxes', 'personnel',
-      'commissions', 'cardsloans', 'onurchecks', 'companychecks', 'partners', 'pnl'
+      'commissions', 'cardsloans', 'onurchecks', 'companychecks', 'partners', 'pnl', 'reports'
     ];
 
     const DEFAULT_BANK_SUGGESTIONS = [
@@ -6331,7 +6467,8 @@
           onurchecks: '📝 Onur Şahsi Çekleri',
           companychecks: '🏦 Şirket Çekleri (VakıfBank)',
           partners: '🤝 3 Ortak (331 Ekstre)',
-          pnl: '📑 Tek Sayfa P&L'
+          pnl: '📑 Tek Sayfa P&L',
+          reports: '📊 Raporlar Merkezi'
         }
       },
       pnlGroups: JSON.parse(JSON.stringify(DEFAULT_PNL_GROUPS)),
@@ -7945,6 +8082,7 @@
       renderPersonnelSection();
       renderCommissionsSection();
       renderCardsLoansSection();
+      if (typeof window.renderReportsCenterSection === 'function') window.renderReportsCenterSection();
       if (typeof window.syncQuickUndoButtonUI === 'function') window.syncQuickUndoButtonUI();
     }
 
@@ -9000,6 +9138,9 @@
         options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { color: '#cbd5e1', font: { size: 10 } } } } }
       });
 
+      if (typeof window.renderEnhancedPnlExtras === 'function') {
+        window.renderEnhancedPnlExtras(totals, revNet, grossProfit, opexNet, ebitda);
+      }
       return netVatStr;
     }
 
@@ -10426,6 +10567,10 @@
         document.getElementById('sciDesc').value = '';
         document.getElementById('sciNo').value = '';
         if (document.getElementById('sciExpenseCodeId')) document.getElementById('sciExpenseCodeId').value = '';
+        if (document.getElementById('sciHasTevkifat')) document.getElementById('sciHasTevkifat').checked = false;
+        document.getElementById('sciTevkifatBoxWrap')?.classList.add('hidden');
+        document.getElementById('sciTevkifatRate').value = '0';
+        document.getElementById('sciTevkifatPreset').value = '0';
         window.resetInvoiceLinesBuilder('sci');
         if (document.getElementById('sciPayStatus')) {
           document.getElementById('sciPayStatus').value = 'ACIK';
@@ -10566,6 +10711,10 @@
         document.getElementById('ciDesc').value = '';
         document.getElementById('ciNo').value = '';
         if (document.getElementById('ciExpenseCodeId')) document.getElementById('ciExpenseCodeId').value = '';
+        if (document.getElementById('ciHasTevkifat')) document.getElementById('ciHasTevkifat').checked = false;
+        document.getElementById('ciTevkifatBoxWrap')?.classList.add('hidden');
+        document.getElementById('ciTevkifatRate').value = '0';
+        document.getElementById('ciTevkifatPreset').value = '0';
         window.resetInvoiceLinesBuilder('ci');
         if (isOneOff) {
           document.getElementById('ciVendorName').value = '';
@@ -13321,7 +13470,8 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
           onurchecks: '📝',
           companychecks: '🏦',
           partners: '🤝',
-          pnl: '📑'
+          pnl: '📑',
+          reports: '📊'
         };
         const shortTitleMap = {
           kasadefteri: 'Kasa Defteri',
@@ -13335,7 +13485,8 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
           onurchecks: 'Onur Şahsi Çekleri',
           companychecks: 'Şirket Çekleri',
           partners: '3 Ortak & 331',
-          pnl: 'Tek Sayfa P&L'
+          pnl: 'Tek Sayfa P&L',
+          reports: 'Raporlar Merkezi'
         };
 
         sideBox.innerHTML = order.filter(k => !hiddenSet.has(k)).map(tKey => {
@@ -16656,8 +16807,11 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
         document.getElementById('eimNo').value = inv.invoiceNo || '';
         document.getElementById('eimVatMode').value = inv.vatMode || 'KDVLI_DAHIL';
         document.getElementById('eimVatRate').value = String(inv.vatRate ?? 20);
+        const hasTev = (Number(inv.tevkifatRate) || 0) > 0;
         document.getElementById('eimTevkifatRate').value = String(inv.tevkifatRate ?? 0);
         document.getElementById('eimTevkifatPreset').value = ['0','20','30','40','50','70','90'].includes(String(inv.tevkifatRate ?? 0)) ? String(inv.tevkifatRate ?? 0) : 'CUSTOM';
+        if (document.getElementById('eimHasTevkifat')) document.getElementById('eimHasTevkifat').checked = hasTev;
+        document.getElementById('eimTevkifatBoxWrap')?.classList.toggle('hidden', !hasTev);
         document.getElementById('eimPnlEffect').value = inv.pnlEffect || 'CAPEX_ONLY';
         if (document.getElementById('eimExpenseCodeId')) {
           document.getElementById('eimExpenseCodeId').value = inv.expenseCodeId || '';
@@ -17379,10 +17533,1105 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
         });
       }
 
+
+      // =======================================================================
+      // v19: 1) İSTEĞE BAĞLI TEVKİFAT KUTUSU
+      //      2) GELİŞMİŞ P&L (PRIME COST + YAN YANA AYLAR + KÂR->KASA KÖPRÜSÜ)
+      //      3) 9 TEK-TUŞ YÖNETİCİ RAPORU MERKEZİ (#tab-reports)
+      // =======================================================================
+      let activeReportKey = 'RPT_CARI';
+      let rptCariOnlyWithBalance = false;
+      let showMonthlySideBySidePnl = false;
+
+      function initOptionalTevkifatToggles() {
+        [
+          { chk: 'ciHasTevkifat', box: 'ciTevkifatBoxWrap', preset: 'ciTevkifatPreset', rate: 'ciTevkifatRate', prefix: 'ci' },
+          { chk: 'sciHasTevkifat', box: 'sciTevkifatBoxWrap', preset: 'sciTevkifatPreset', rate: 'sciTevkifatRate', prefix: 'sci' },
+          { chk: 'eimHasTevkifat', box: 'eimTevkifatBoxWrap', preset: 'eimTevkifatPreset', rate: 'eimTevkifatRate', prefix: 'eim' }
+        ].forEach(cfg => {
+          const chkEl = document.getElementById(cfg.chk);
+          const boxEl = document.getElementById(cfg.box);
+          const prEl = document.getElementById(cfg.preset);
+          const rtEl = document.getElementById(cfg.rate);
+          if (!chkEl || !boxEl) return;
+          chkEl.addEventListener('change', () => {
+            if (chkEl.checked) {
+              boxEl.classList.remove('hidden');
+              if (rtEl && (parseFloat(rtEl.value) || 0) === 0) {
+                rtEl.value = '20';
+                if (prEl) prEl.value = '20';
+              }
+            } else {
+              boxEl.classList.add('hidden');
+              if (rtEl) rtEl.value = '0';
+              if (prEl) prEl.value = '0';
+            }
+            syncInvoiceBuilderUI(cfg.prefix);
+          });
+        });
+      }
+
+      // Veri girilmiş tüm aktif YYYY-MM dönemlerini kronolojik listele
+      function getActiveYearMonthsList() {
+        const ymSet = new Set();
+        const addD = (d) => {
+          if (d && /^\d{4}-\d{2}/.test(d)) ymSet.add(d.slice(0, 7));
+        };
+        (state.pnlEntries || []).forEach(x => addD(x.date));
+        (state.invoices || []).forEach(x => addD(x.date));
+        (state.expenseEntries || []).forEach(x => addD(x.date));
+        (state.kasaEntries || []).forEach(x => addD(x.date));
+        const arr = Array.from(ymSet).sort();
+        if (arr.length === 0) arr.push(new Date().toISOString().slice(0, 7));
+        return arr;
+      }
+
+      function computePnlSnapshotForMonth(ymPrefix) {
+        const matchFn = (d) => !ymPrefix || ymPrefix === 'ALL' ? true : String(d || '').startsWith(ymPrefix);
+        const t = { REVENUE: 0, COGS: 0, LABOR: 0, RENT: 0, UTILITIES: 0, COMMISSIONS: 0, OPEX: 0, TAXES: 0 };
+        (state.pnlEntries || []).filter(e => matchFn(e.date)).forEach(e => {
+          const calc = computeInvoiceAmounts(e.amount, 'KDVLI_DAHIL', e.vatRate, 0);
+          if (t[e.group] !== undefined) t[e.group] += calc.net;
+        });
+        (state.invoices || []).filter(i => matchFn(i.date)).forEach(inv => {
+          getInvoiceEffectiveLines(inv).forEach(ln => {
+            if (ln.pnlGroup && t[ln.pnlGroup] !== undefined) {
+              t[ln.pnlGroup] += ln.calc.net;
+            }
+          });
+        });
+        const grossProfit = t.REVENUE - t.COGS;
+        const opexTotal = t.LABOR + t.RENT + t.UTILITIES + t.COMMISSIONS + t.OPEX + t.TAXES;
+        const ebitda = grossProfit - opexTotal;
+        return { ...t, grossProfit, opexTotal, ebitda };
+      }
+
+      function renderEnhancedPnlExtras(totals, revNet, grossProfit, opexNet, ebitda) {
+        // 1. Restoran Kritik Oran Kartları (Gıda %, Personel %, Prime Cost %, Kira %)
+        const strip = document.getElementById('pnlRestaurantKpiStrip');
+        if (strip) {
+          const cogsPct = revNet > 0 ? (totals.COGS.net / revNet) * 100 : 0;
+          const laborPct = revNet > 0 ? (totals.LABOR.net / revNet) * 100 : 0;
+          const primePct = cogsPct + laborPct;
+          const rentPct = revNet > 0 ? (totals.RENT.net / revNet) * 100 : 0;
+
+          const badgeTone = (val, goodMax, warnMax) => {
+            if (revNet <= 0) return ['bg-slate-800 text-slate-400', 'Ciro Bekleniyor'];
+            if (val <= goodMax) return ['bg-emerald-500/20 text-emerald-400 border border-emerald-500/35', '✓ Sağlıklı Aralık'];
+            if (val <= warnMax) return ['bg-amber-500/20 text-amber-300 border border-amber-500/35', '⚠️ Sınırda İzle'];
+            return ['bg-rose-500/20 text-rose-400 border border-rose-500/35', '🚨 Hedef Üstü'];
+          };
+
+          const cards = [
+            { title: '🥩 Gıda / SMM Oranı', pct: cogsPct, amt: totals.COGS.net, target: 'Hedef ≤ %32', tone: badgeTone(cogsPct, 32, 36) },
+            { title: '👥 Personel Gider Oranı', pct: laborPct, amt: totals.LABOR.net, target: 'Hedef ≤ %28', tone: badgeTone(laborPct, 28, 33) },
+            { title: '🍽️ Prime Cost (Gıda + Personel)', pct: primePct, amt: totals.COGS.net + totals.LABOR.net, target: 'Kritik Eşik ≤ %60', tone: badgeTone(primePct, 60, 65) },
+            { title: '🏢 AVM Kira & Ortak Alan Oranı', pct: rentPct, amt: totals.RENT.net, target: 'Hedef ≤ %18', tone: badgeTone(rentPct, 18, 24) }
+          ];
+
+          strip.innerHTML = cards.map(c => `
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 flex flex-col justify-between print-card">
+              <div class="flex items-center justify-between gap-1">
+                <span class="font-bold text-slate-300 text-[11px]">${c.title}</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${c.tone[0]}">${c.tone[1]}</span>
+              </div>
+              <div class="mt-2 flex items-baseline justify-between">
+                <span class="text-xl font-extrabold text-white">%${c.pct.toFixed(1)}</span>
+                <span class="text-xs font-semibold text-slate-400">${fmt(c.amt)}</span>
+              </div>
+              <div class="text-[10px] text-slate-400 mt-1">${c.target} (KDV Hariç Net Ciroya Göre)</div>
+            </div>
+          `).join('');
+        }
+
+        // 2. Yan Yana Aylık Karşılaştırmalı P&L Tablosu
+        const compWrap = document.getElementById('pnlMonthlyCompWrap');
+        const compBox = document.getElementById('pnlMonthlyCompTableBox');
+        if (compWrap && compBox) {
+          compWrap.classList.toggle('hidden', !showMonthlySideBySidePnl);
+          if (showMonthlySideBySidePnl) {
+            const months = getActiveYearMonthsList();
+            const snaps = months.map(ym => ({ ym, s: computePnlSnapshotForMonth(ym) }));
+            const allSnap = computePnlSnapshotForMonth('ALL');
+            const rowDefs = [
+              { key: 'REVENUE', label: '1. Net Satış Cirosu', cls: 'font-bold text-emerald-400' },
+              { key: 'COGS', label: '2. Satılan Malın Maliyeti (SMM / Gıda)', cls: 'text-slate-200' },
+              { key: 'grossProfit', label: '⚡ BRÜT KÂR (Ciro - SMM)', cls: 'font-bold text-amber-300 bg-slate-950/70' },
+              { key: 'LABOR', label: '3. Personel & İşçilik', cls: 'text-slate-200' },
+              { key: 'RENT', label: '4. AVM Kira & Ortak Alan', cls: 'text-slate-200' },
+              { key: 'UTILITIES', label: '5. Elektrik, Su, Doğalgaz & İnternet', cls: 'text-slate-200' },
+              { key: 'COMMISSIONS', label: '6. POS & Platform Komisyonları', cls: 'text-slate-200' },
+              { key: 'OPEX', label: '7. Genel İşletme Giderleri (OPEX)', cls: 'text-slate-200' },
+              { key: 'TAXES', label: '8. Vergi, Stopaj & Resmi Harç', cls: 'text-slate-200' },
+              { key: 'ebitda', label: '🏆 NET İŞLETME KÂRI / ZARARI (EBITDA)', cls: 'font-extrabold text-sky-400 bg-slate-950' }
+            ];
+
+            compBox.innerHTML = `
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-slate-950 text-slate-400 border-b border-slate-800 uppercase text-[11px]">
+                    <th class="py-2.5 px-3.5 min-w-[220px]">P&amp;L Kalemi (KDV Hariç Net)</th>
+                    ${snaps.map(x => `<th class="py-2.5 px-3 text-right whitespace-nowrap">${x.ym}</th>`).join('')}
+                    <th class="py-2.5 px-3.5 text-right text-amber-300 whitespace-nowrap">KÜMÜLATİF TOPLAM</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-800/70">
+                  ${rowDefs.map(rd => `
+                    <tr class="${rd.cls}">
+                      <td class="py-2.5 px-3.5">${rd.label}</td>
+                      ${snaps.map(x => `<td class="py-2.5 px-3 text-right whitespace-nowrap">${fmt(x.s[rd.key] || 0)}</td>`).join('')}
+                      <td class="py-2.5 px-3.5 text-right font-bold whitespace-nowrap">${fmt(allSnap[rd.key] || 0)}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            `;
+          }
+        }
+
+        // 3. P&L İşletme Kârı (EBITDA) -> Gerçek Banka Kasası Nakit Mutabakat Köprüsü
+        const bridgeEl = document.getElementById('pnlCashBridgeCard');
+        if (bridgeEl) {
+          const bankSources = ['COMPANY_BANK', 'ONUR_TO_BANK', 'RUSTEM_TO_BANK', 'KEREM_TO_BANK'];
+          const periodKasa = (state.kasaEntries || []).filter(k => matchPeriod(k.date) && bankSources.includes(k.source));
+          const bankInPeriod = periodKasa.filter(k => k.direction === 'IN').reduce((s, k) => s + (Number(k.amount) || 0), 0);
+          const bankOutPeriod = periodKasa.filter(k => k.direction === 'OUT').reduce((s, k) => s + (Number(k.amount) || 0), 0);
+          const capexAndCariOut = periodKasa.filter(k => k.direction === 'OUT' && !!k.contractorId).reduce((s, k) => s + (Number(k.amount) || 0), 0);
+          const unpaidOpenInvPeriod = (state.invoices || [])
+            .filter(i => matchPeriod(i.date))
+            .reduce((s, inv) => s + getInvoiceSettlementStats(inv).remaining, 0);
+          const netBankDelta = bankInPeriod - bankOutPeriod;
+
+          bridgeEl.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">
+              <div>
+                <h3 class="text-sm font-bold text-emerald-400">💰 P&amp;L İşletme Kârı (EBITDA) → Gerçek Banka Kasası Nakit Mutabakat Köprüsü</h3>
+                <p class="text-[11px] text-slate-400">Muhasebe kârı (fatura/tahakkuk bazlı) ile şirket banka hesabındaki fiili para hareketinin mutabakatı</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 pt-1">
+              <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
+                <div class="text-[10px] text-slate-400 font-semibold">1. P&amp;L İşletme Kârı (EBITDA)</div>
+                <div class="text-sm font-extrabold ${ebitda >= 0 ? 'text-sky-400' : 'text-rose-400'} mt-1">${fmt(ebitda)}</div>
+                <div class="text-[10px] text-slate-500 mt-0.5">KDV Hariç Tahakkuk Bazlı</div>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
+                <div class="text-[10px] text-slate-400 font-semibold">2. Bankaya Fiili Giren Nakit</div>
+                <div class="text-sm font-extrabold text-emerald-400 mt-1">+${fmt(bankInPeriod)}</div>
+                <div class="text-[10px] text-slate-500 mt-0.5">POS Tahsilat + Ortak/Kredi Girişi</div>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
+                <div class="text-[10px] text-slate-400 font-semibold">3. Bankadan CAPEX &amp; Cari Çıkışı</div>
+                <div class="text-sm font-extrabold text-amber-300 mt-1">-${fmt(capexAndCariOut)}</div>
+                <div class="text-[10px] text-slate-500 mt-0.5">Tedarikçi &amp; Kurulum Ödemeleri</div>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
+                <div class="text-[10px] text-slate-400 font-semibold">4. Henüz Kasadan Çıkmayan Açık Fatura</div>
+                <div class="text-sm font-extrabold text-purple-300 mt-1">${fmt(unpaidOpenInvPeriod)}</div>
+                <div class="text-[10px] text-slate-500 mt-0.5">P&amp;L'e Yansımış Vadeli Borç</div>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-950 border border-emerald-500/35">
+                <div class="text-[10px] text-emerald-300 font-bold">5. Dönem Net Banka Nakit Farkı</div>
+                <div class="text-sm font-extrabold ${netBankDelta >= 0 ? 'text-emerald-400' : 'text-rose-400'} mt-1">${netBankDelta >= 0 ? '+' : ''}${fmt(netBankDelta)}</div>
+                <div class="text-[10px] text-slate-400 mt-0.5">Toplam Çıkan: -${fmt(bankOutPeriod)}</div>
+              </div>
+            </div>
+          `;
+        }
+      }
+      window.renderEnhancedPnlExtras = renderEnhancedPnlExtras;
+
+      // =======================================================================
+      // 9 TEK-TUŞ RAPOR HESAPLAMA VE EXCEL / EKRAN ÜRETİCİ MOTORU
+      // =======================================================================
+      function computeCurrentBankBalanceValue() {
+        const openB = Number(state.openingBankBalance) || 0;
+        const bankSrc = ['COMPANY_BANK', 'ONUR_TO_BANK', 'RUSTEM_TO_BANK', 'KEREM_TO_BANK'];
+        let bIn = 0, bOut = 0;
+        (state.kasaEntries || []).forEach(k => {
+          if (!bankSrc.includes(k.source)) return;
+          if (k.direction === 'IN') bIn += Number(k.amount) || 0;
+          else bOut += Number(k.amount) || 0;
+        });
+        return openB + bIn - bOut;
+      }
+
+      function buildSingleReportData(rptKey) {
+        const todayIso = new Date().toISOString().slice(0, 10);
+        const todayMs = new Date(todayIso + 'T00:00:00').getTime();
+        const dayDiff = (iso) => {
+          if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return null;
+          return Math.round((new Date(iso + 'T00:00:00').getTime() - todayMs) / 86400000);
+        };
+
+        // RAPOR 1: TÜM CARİLER BORÇ & AÇIK BAKİYE RAPORU
+        if (rptKey === 'RPT_CARI') {
+          const allCaris = (state.contractors || []).map(c => {
+            const st = getContractorStats(c);
+            const openInvs = st.cInvoices
+              .map(inv => ({ inv, sttl: getInvoiceSettlementStats(inv) }))
+              .filter(x => x.sttl.status !== 'KAPALI' && x.sttl.remaining > 0.01);
+            const overdueAmt = openInvs
+              .filter(x => x.inv.dueDate && x.inv.dueDate < todayIso)
+              .reduce((s, x) => s + x.sttl.remaining, 0);
+            const openInvSum = openInvs.reduce((s, x) => s + x.sttl.remaining, 0);
+            return {
+              c,
+              st,
+              openInvCount: openInvs.length,
+              openInvSum,
+              overdueAmt,
+              effectiveDebt: Math.max(st.invoiceBalance, st.remByAgreement, openInvSum)
+            };
+          }).sort((a, b) => b.effectiveDebt - a.effectiveDebt);
+
+          const rows = rptCariOnlyWithBalance
+            ? allCaris.filter(x => x.st.invoiceBalance > 0.01 || x.st.remByAgreement > 0.01 || x.openInvSum > 0.01)
+            : allCaris;
+
+          const sumAgreed = rows.reduce((s, x) => s + x.st.agreedTotal, 0);
+          const sumInv = rows.reduce((s, x) => s + x.st.invTotalAll, 0);
+          const sumPaid = rows.reduce((s, x) => s + x.st.paidTotal, 0);
+          const sumInvBal = rows.reduce((s, x) => s + Math.max(0, x.st.invoiceBalance), 0);
+          const sumRemAg = rows.reduce((s, x) => s + x.st.remByAgreement, 0);
+          const sumOverdue = rows.reduce((s, x) => s + x.overdueAmt, 0);
+
+          const html = `
+            <div class="p-4 sm:p-5 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 class="text-base font-bold text-white">🏢 1. Tüm Tedarikçi Carileri Borç, Açık Fatura &amp; Bakiye Raporu</h3>
+                <p class="text-xs text-slate-400">En yüksek borç bakiyesinden en düşüğe sıralı tedarikçi hesap özeti</p>
+              </div>
+              <label class="inline-flex items-center gap-2 cursor-pointer text-xs font-bold text-amber-300 no-print">
+                <input type="checkbox" id="chkRptCariOnlyDebt" ${rptCariOnlyWithBalance ? 'checked' : ''} class="rounded accent-amber-500">
+                <span>Sadece Borcu / Açık Bakiyesi Olanları Göster</span>
+              </label>
+            </div>
+            <div class="p-4 grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs border-b border-slate-800 bg-slate-950/50">
+              <div class="p-3 rounded-xl bg-slate-900 border border-slate-800"><div class="text-slate-400">Toplam Kesilen Fatura</div><div class="text-base font-bold text-sky-400 mt-0.5">${fmt(sumInv)}</div></div>
+              <div class="p-3 rounded-xl bg-slate-900 border border-slate-800"><div class="text-slate-400">Toplam Ödenen + Çek</div><div class="text-base font-bold text-emerald-400 mt-0.5">${fmt(sumPaid)}</div></div>
+              <div class="p-3 rounded-xl bg-slate-900 border border-amber-500/35"><div class="text-amber-300 font-semibold">Faturaya Göre Net Borç</div><div class="text-base font-extrabold text-amber-300 mt-0.5">${fmt(sumInvBal)}</div></div>
+              <div class="p-3 rounded-xl bg-slate-900 border border-rose-500/35"><div class="text-rose-300 font-semibold">Vadesi Geçmiş Açık Fatura</div><div class="text-base font-extrabold text-rose-400 mt-0.5">${fmt(sumOverdue)}</div></div>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-slate-950 text-slate-400 border-b border-slate-800 uppercase text-[11px]">
+                    <th class="py-2.5 px-3.5">İş Kalemi</th>
+                    <th class="py-2.5 px-3.5">Tedarikçi Resmi Ünvanı</th>
+                    <th class="py-2.5 px-3 text-right">Anlaşılan</th>
+                    <th class="py-2.5 px-3 text-right">Gelen Fatura</th>
+                    <th class="py-2.5 px-3 text-right">Ödenen + Çek</th>
+                    <th class="py-2.5 px-3 text-right">Fatura Bakiyesi</th>
+                    <th class="py-2.5 px-3 text-right">Anlaşma Kalan</th>
+                    <th class="py-2.5 px-3 text-right">Vadesi Geçen</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-800/60">
+                  ${rows.map(r => `
+                    <tr>
+                      <td class="py-2.5 px-3.5 font-semibold text-amber-300 whitespace-nowrap">${escapeAttrText(r.c.categoryName || r.c.tabName)}</td>
+                      <td class="py-2.5 px-3.5 font-medium text-white max-w-[260px] truncate" title="${escapeAttrText(r.c.companyTitle)}">${escapeAttrText(r.c.companyTitle)}</td>
+                      <td class="py-2.5 px-3 text-right text-slate-300 whitespace-nowrap">${fmt(r.st.agreedTotal)}</td>
+                      <td class="py-2.5 px-3 text-right text-sky-400 whitespace-nowrap">${fmt(r.st.invTotalAll)}</td>
+                      <td class="py-2.5 px-3 text-right text-emerald-400 whitespace-nowrap">${fmt(r.st.paidTotal)}</td>
+                      <td class="py-2.5 px-3 text-right font-bold ${r.st.invoiceBalance > 0.01 ? 'text-rose-400' : 'text-slate-400'} whitespace-nowrap">${fmt(r.st.invoiceBalance)}</td>
+                      <td class="py-2.5 px-3 text-right font-bold ${r.st.remByAgreement > 0.01 ? 'text-amber-300' : 'text-slate-400'} whitespace-nowrap">${fmt(r.st.remByAgreement)}</td>
+                      <td class="py-2.5 px-3 text-right font-bold ${r.overdueAmt > 0.01 ? 'text-rose-400' : 'text-slate-500'} whitespace-nowrap">${r.overdueAmt > 0.01 ? fmt(r.overdueAmt) : '-'}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+                <tfoot class="bg-slate-950 border-t-2 border-amber-500/40 font-bold">
+                  <tr>
+                    <td colspan="2" class="py-3 px-3.5 text-right text-slate-200">TOPLAM (${rows.length} Cari):</td>
+                    <td class="py-3 px-3 text-right text-slate-200">${fmt(sumAgreed)}</td>
+                    <td class="py-3 px-3 text-right text-sky-400">${fmt(sumInv)}</td>
+                    <td class="py-3 px-3 text-right text-emerald-400">${fmt(sumPaid)}</td>
+                    <td class="py-3 px-3 text-right text-rose-400">${fmt(sumInvBal)}</td>
+                    <td class="py-3 px-3 text-right text-amber-300">${fmt(sumRemAg)}</td>
+                    <td class="py-3 px-3 text-right text-rose-400">${fmt(sumOverdue)}</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          `;
+          const sheet = {
+            name: '1_Cariler_Borc_Ozeti',
+            headers: ['İş Kalemi', 'Firma Ünvanı', 'Anlaşılan (TL)', 'Gelen Fatura (TL)', 'Ödenen + Çek (TL)', 'Faturaya Göre Kalan Borç (TL)', 'Anlaşmaya Göre Kalan (TL)', 'Vadesi Geçmiş Açık Fatura (TL)'],
+            rows: rows.map(r => [
+              r.c.categoryName || r.c.tabName, r.c.companyTitle,
+              Number(r.st.agreedTotal.toFixed(2)), Number(r.st.invTotalAll.toFixed(2)),
+              Number(r.st.paidTotal.toFixed(2)), Number(r.st.invoiceBalance.toFixed(2)),
+              Number(r.st.remByAgreement.toFixed(2)), Number(r.overdueAmt.toFixed(2))
+            ])
+          };
+          return { html, sheet };
+        }
+
+        // RAPOR 2: ÇEK & VADE PROJEKSİYON RAPORU (AYLIK GRUPLU)
+        if (rptKey === 'RPT_CHECKS') {
+          const allChecks = [];
+          (state.companyChecks || []).filter(c => c.status !== 'BOS').forEach(c => {
+            const sh = getCompanyCheckShareAmounts(c.amount);
+            allChecks.push({
+              kind: '🏦 Şirket Çeki',
+              bankSerial: `${c.bankName || 'VakıfBank'} #${c.leafNo} (${c.serial || ''})`,
+              issueDate: c.issueDate || '',
+              dueDate: c.dueDate || '',
+              ym: (c.dueDate || 'Belirsiz').slice(0, 7),
+              payee: c.payee || getContractorShort(c.contractorId),
+              amount: Number(c.amount) || 0,
+              onurPart: sh.onurAmt,
+              rustemPart: sh.rustemAmt,
+              isPending: c.status !== 'ODENDI',
+              statusText: c.status === 'ODENDI' ? '✓ Ödendi' : '⏳ Vadeli Bekliyor'
+            });
+          });
+          (state.onurChecks || []).forEach(oc => {
+            const amt = Number(oc.amount) || 0;
+            const isHalf = oc.status === 'YARI_RUSTEM';
+            allChecks.push({
+              kind: '📝 Onur Şahsi Çeki',
+              bankSerial: `${oc.bankName || ''} (${oc.serialNo || ''})`,
+              issueDate: oc.issueDate || '',
+              dueDate: oc.dueDate || '',
+              ym: (oc.dueDate || 'Belirsiz').slice(0, 7),
+              payee: oc.payee || getContractorShort(oc.contractorId),
+              amount: amt,
+              onurPart: isHalf ? amt * 0.5 : amt,
+              rustemPart: isHalf ? amt * 0.5 : 0,
+              isPending: oc.status === 'VADELI_BEKLIYOR',
+              statusText: oc.status === 'VADELI_BEKLIYOR' ? '⏳ Vadeli Bekliyor' : '✓ Kapandı'
+            });
+          });
+          allChecks.sort((a, b) => (a.dueDate || '').localeCompare(b.dueDate || ''));
+
+          const byMonth = {};
+          allChecks.forEach(ch => {
+            if (!byMonth[ch.ym]) byMonth[ch.ym] = { total: 0, pending: 0, onurPending: 0, rustemPending: 0, count: 0 };
+            byMonth[ch.ym].total += ch.amount;
+            byMonth[ch.ym].count += 1;
+            if (ch.isPending) {
+              byMonth[ch.ym].pending += ch.amount;
+              byMonth[ch.ym].onurPending += ch.onurPart;
+              byMonth[ch.ym].rustemPending += ch.rustemPart;
+            }
+          });
+          const monthKeys = Object.keys(byMonth).sort();
+          const totalPend = allChecks.filter(x => x.isPending).reduce((s, x) => s + x.amount, 0);
+          const pend30 = allChecks.filter(x => x.isPending && dayDiff(x.dueDate) !== null && dayDiff(x.dueDate) <= 30).reduce((s, x) => s + x.amount, 0);
+          const pend60 = allChecks.filter(x => x.isPending && dayDiff(x.dueDate) !== null && dayDiff(x.dueDate) <= 60).reduce((s, x) => s + x.amount, 0);
+
+          const html = `
+            <div class="p-4 sm:p-5 border-b border-slate-800">
+              <h3 class="text-base font-bold text-white">📝 2. Aylık Çek &amp; Vade Projeksiyon Raporu (Şirket + Şahsi Çekler)</h3>
+              <p class="text-xs text-slate-400">Ay bazında ödenecek çek yükümlülükleri ve Onur / Rüstem sorumluluk kırılımı</p>
+            </div>
+            <div class="p-4 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs border-b border-slate-800 bg-slate-950/50">
+              <div class="p-3 rounded-xl bg-slate-900 border border-amber-500/35"><div class="text-amber-300 font-semibold">İlk 30 Günde Vadesi Gelen Çekler</div><div class="text-base font-extrabold text-amber-300 mt-0.5">${fmt(pend30)}</div></div>
+              <div class="p-3 rounded-xl bg-slate-900 border border-sky-500/35"><div class="text-sky-300 font-semibold">İlk 60 Günde Vadesi Gelen Çekler</div><div class="text-base font-extrabold text-sky-400 mt-0.5">${fmt(pend60)}</div></div>
+              <div class="p-3 rounded-xl bg-slate-900 border border-slate-800"><div class="text-slate-400">Toplam Bekleyen Vadeli Çek Yükü</div><div class="text-base font-extrabold text-white mt-0.5">${fmt(totalPend)}</div></div>
+            </div>
+            <div class="p-4 border-b border-slate-800">
+              <div class="text-xs font-bold text-amber-300 mb-2">📅 Ay Bazlı Vade Yoğunluk Tablosu</div>
+              <div class="overflow-x-auto rounded-xl border border-slate-800">
+                <table class="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr class="bg-slate-950 text-slate-400 border-b border-slate-800 uppercase text-[11px]">
+                      <th class="py-2 px-3">Vade Ayı</th>
+                      <th class="py-2 px-3 text-center">Çek Adedi</th>
+                      <th class="py-2 px-3 text-right">Toplam Kesilen</th>
+                      <th class="py-2 px-3 text-right">Bekleyen (Ödenecek)</th>
+                      <th class="py-2 px-3 text-right">Bekleyen Onur Payı</th>
+                      <th class="py-2 px-3 text-right">Bekleyen Rüstem Payı</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-800/60">
+                    ${monthKeys.length === 0 ? '<tr><td colspan="6" class="py-6 text-center text-slate-400">Kayıtlı çek bulunmuyor.</td></tr>' : monthKeys.map(ym => {
+                      const m = byMonth[ym];
+                      return `<tr>
+                        <td class="py-2 px-3 font-bold text-white">${ym}</td>
+                        <td class="py-2 px-3 text-center text-slate-300">${m.count}</td>
+                        <td class="py-2 px-3 text-right text-slate-300">${fmt(m.total)}</td>
+                        <td class="py-2 px-3 text-right font-bold text-amber-300">${fmt(m.pending)}</td>
+                        <td class="py-2 px-3 text-right text-sky-300">${fmt(m.onurPending)}</td>
+                        <td class="py-2 px-3 text-right text-indigo-300">${fmt(m.rustemPending)}</td>
+                      </tr>`;
+                    }).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-slate-950 text-slate-400 border-b border-slate-800 uppercase text-[11px]">
+                    <th class="py-2.5 px-3">Vade Tarihi</th>
+                    <th class="py-2.5 px-3">Yazıldığı Tarih</th>
+                    <th class="py-2.5 px-3">Çek Türü</th>
+                    <th class="py-2.5 px-3">Banka / Seri</th>
+                    <th class="py-2.5 px-3">Lehdar / Cari</th>
+                    <th class="py-2.5 px-3 text-right">Tutar</th>
+                    <th class="py-2.5 px-3 text-center">Durum</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-800/60">
+                  ${allChecks.map(ch => `
+                    <tr>
+                      <td class="py-2 px-3 font-bold text-amber-300 whitespace-nowrap">${ch.dueDate || '-'}</td>
+                      <td class="py-2 px-3 text-slate-300 whitespace-nowrap">${ch.issueDate || '-'}</td>
+                      <td class="py-2 px-3 font-semibold text-slate-200 whitespace-nowrap">${ch.kind}</td>
+                      <td class="py-2 px-3 text-slate-300">${escapeAttrText(ch.bankSerial)}</td>
+                      <td class="py-2 px-3 font-medium text-white">${escapeAttrText(ch.payee)}</td>
+                      <td class="py-2 px-3 text-right font-bold text-white whitespace-nowrap">${fmt(ch.amount)}</td>
+                      <td class="py-2 px-3 text-center whitespace-nowrap">${ch.statusText}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          `;
+          const sheet = {
+            name: '2_Cek_Vade_Projeksiyonu',
+            headers: ['Vade Tarihi', 'Yazıldığı Tarih', 'Çek Türü', 'Banka / Yaprak / Seri', 'Lehdar / Cari', 'Tutar (TL)', 'Onur Payı (TL)', 'Rüstem Payı (TL)', 'Durum'],
+            rows: allChecks.map(ch => [
+              ch.dueDate, ch.issueDate, ch.kind, ch.bankSerial, ch.payee,
+              Number(ch.amount.toFixed(2)), Number(ch.onurPart.toFixed(2)), Number(ch.rustemPart.toFixed(2)), ch.statusText
+            ])
+          };
+          return { html, sheet };
+        }
+
+        // RAPOR 3: 7 / 15 / 30 / 60 GÜNLÜK KASA YETERLİLİK & NAKİT İHTİYACI RAPORU
+        if (rptKey === 'RPT_LIQUIDITY') {
+          const curBank = computeCurrentBankBalanceValue();
+          const obItems = [];
+
+          // 1) Vadeli Şirket Çekleri
+          (state.companyChecks || []).filter(c => c.status !== 'BOS' && c.status !== 'ODENDI' && (Number(c.amount) || 0) > 0).forEach(c => {
+            obItems.push({ dueDate: c.dueDate || todayIso, cat: '🏦 Şirket Çeki', title: `${c.bankName || 'VakıfBank'} #${c.leafNo} — ${c.payee || ''}`, amount: Number(c.amount) || 0 });
+          });
+          // 2) Vadeli Onur Şahsi Çekleri
+          (state.onurChecks || []).filter(oc => oc.status === 'VADELI_BEKLIYOR' && (Number(oc.amount) || 0) > 0).forEach(oc => {
+            obItems.push({ dueDate: oc.dueDate || todayIso, cat: '📝 Onur Şahsi Çeki', title: `${oc.bankName || ''} (${oc.serialNo || ''}) — ${oc.payee || ''}`, amount: Number(oc.amount) || 0 });
+          });
+          // 3) Açık Faturalar (Vade tarihi olanlar veya bekleyenler)
+          (state.invoices || []).forEach(inv => {
+            const sttl = getInvoiceSettlementStats(inv);
+            if (sttl.status !== 'KAPALI' && sttl.remaining > 0.01) {
+              const vInfo = getInvoiceVendorInfo(inv);
+              obItems.push({ dueDate: inv.dueDate || inv.date || todayIso, cat: '🧾 Açık Fatura', title: `${vInfo.shortLabel} ${inv.invoiceNo ? '(#' + inv.invoiceNo + ')' : ''}`, amount: sttl.remaining });
+            }
+          });
+          // 4) Ödenmemiş Vergi & SGK Tahakkukları
+          (state.taxEntries || []).filter(tx => tx.status !== 'ODENDI').forEach(tx => {
+            const { grandTotal } = getTaxEntryTotals(tx);
+            if (grandTotal > 0.01) {
+              obItems.push({ dueDate: tx.dueDate || todayIso, cat: '🏛️ Vergi / SGK', title: `[${tx.mainTaxCode || ''}] ${tx.taxType} (${tx.period || ''})`, amount: grandTotal });
+            }
+          });
+          // 5) Bekleyen Kredi Taksitleri
+          (state.bankLoans || []).forEach(ln => {
+            (ln.installments || []).filter(ins => ins.status !== 'PAID' && (Number(ins.totalPayment) || 0) > 0).forEach(ins => {
+              obItems.push({ dueDate: ins.dueDate || todayIso, cat: '🏦 Kredi Taksiti', title: `${ln.bankName} — ${ln.loanTitle} (${ins.no}. Taksit)`, amount: Number(ins.totalPayment) || 0 });
+            });
+          });
+          // 6) P&L Sabit Ödeme Takvimi
+          (state.obligations || []).filter(ob => !ob.paid && (Number(ob.amount) || 0) > 0).forEach(ob => {
+            obItems.push({ dueDate: ob.dueDate || todayIso, cat: '🗓️ Sabit Ödeme', title: ob.title || 'Planlı Ödeme', amount: Number(ob.amount) || 0 });
+          });
+
+          obItems.sort((a, b) => (a.dueDate || '').localeCompare(b.dueDate || ''));
+
+          const sumWithin = (maxDays) => obItems.filter(it => {
+            const d = dayDiff(it.dueDate);
+            return d !== null && d <= maxDays;
+          }).reduce((s, it) => s + it.amount, 0);
+
+          const need7 = sumWithin(7);
+          const need15 = sumWithin(15);
+          const need30 = sumWithin(30);
+          const gap15 = curBank - need15;
+          const gap30 = curBank - need30;
+
+          let runningCash = curBank;
+          const html = `
+            <div class="p-4 sm:p-5 border-b border-slate-800">
+              <h3 class="text-base font-bold text-white">🚨 3. 7 / 15 / 30 Günlük Kasa Yeterlilik &amp; Birleşik Nakit İhtiyacı Raporu</h3>
+              <p class="text-xs text-slate-400">Mevcut Şirket Banka Kasası (<strong>${fmt(curBank)}</strong>) ile yaklaşan tüm çek, açık fatura, vergi/SGK ve kredi ödemelerinin karşılaştırması</p>
+            </div>
+            <div class="p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs border-b border-slate-800 bg-slate-950/50">
+              <div class="p-3 rounded-xl bg-slate-900 border border-slate-800"><div class="text-slate-400">Mevcut Şirket Banka Kasası</div><div class="text-base font-extrabold ${curBank >= 0 ? 'text-emerald-400' : 'text-rose-400'} mt-0.5">${fmt(curBank)}</div></div>
+              <div class="p-3 rounded-xl bg-slate-900 border border-slate-800"><div class="text-slate-400">İlk 7 Gün Ödeme Toplamı</div><div class="text-base font-extrabold text-amber-300 mt-0.5">${fmt(need7)}</div></div>
+              <div class="p-3 rounded-xl bg-slate-900 border ${gap15 >= 0 ? 'border-emerald-500/35' : 'border-rose-500/40'}"><div class="text-slate-300 font-semibold">15 Gün Sonu Kasa Durumu</div><div class="text-base font-extrabold ${gap15 >= 0 ? 'text-emerald-400' : 'text-rose-400'} mt-0.5">${gap15 >= 0 ? '+' : ''}${fmt(gap15)}</div><div class="text-[10px] text-slate-400">15 Gün Çıkış: ${fmt(need15)}</div></div>
+              <div class="p-3 rounded-xl bg-slate-900 border ${gap30 >= 0 ? 'border-emerald-500/35' : 'border-rose-500/40'}"><div class="text-slate-300 font-semibold">30 Gün Sonu Kasa Durumu</div><div class="text-base font-extrabold ${gap30 >= 0 ? 'text-emerald-400' : 'text-rose-400'} mt-0.5">${gap30 >= 0 ? '+' : ''}${fmt(gap30)}</div><div class="text-[10px] text-slate-400">30 Gün Çıkış: ${fmt(need30)}</div></div>
+            </div>
+            <div class="overflow-x-auto max-h-[65vh] custom-scrollbar">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-slate-950 text-slate-400 border-b border-slate-800 uppercase text-[11px]">
+                    <th class="py-2.5 px-3.5">Vade Tarihi</th>
+                    <th class="py-2.5 px-3">Kalan Gün</th>
+                    <th class="py-2.5 px-3">Tür</th>
+                    <th class="py-2.5 px-3">Ödeme Detayı</th>
+                    <th class="py-2.5 px-3 text-right">Ödenecek Tutar</th>
+                    <th class="py-2.5 px-3.5 text-right">Ödeme Sonrası Tahmini Kasa</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-800/60">
+                  ${obItems.length === 0 ? '<tr><td colspan="6" class="py-8 text-center text-slate-400">Bekleyen vade veya açık ödeme bulunmuyor!</td></tr>' : obItems.slice(0, 80).map(it => {
+                    runningCash -= it.amount;
+                    const dd = dayDiff(it.dueDate);
+                    const dBadge = dd === null ? '-' : (dd < 0 ? `<span class="text-rose-400 font-bold">${Math.abs(dd)} gün geçti</span>` : (dd === 0 ? '<span class="text-amber-300 font-bold">Bugün</span>' : `${dd} gün`));
+                    return `<tr>
+                      <td class="py-2 px-3.5 font-bold text-white whitespace-nowrap">${it.dueDate}</td>
+                      <td class="py-2 px-3 whitespace-nowrap">${dBadge}</td>
+                      <td class="py-2 px-3 font-semibold text-amber-300 whitespace-nowrap">${it.cat}</td>
+                      <td class="py-2 px-3 text-slate-200">${escapeAttrText(it.title)}</td>
+                      <td class="py-2 px-3 text-right font-bold text-rose-400 whitespace-nowrap">-${fmt(it.amount)}</td>
+                      <td class="py-2 px-3.5 text-right font-bold ${runningCash >= 0 ? 'text-emerald-400' : 'text-rose-400'} whitespace-nowrap">${fmt(runningCash)}</td>
+                    </tr>`;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          `;
+          let runEx = curBank;
+          const sheet = {
+            name: '3_Nakit_Ihtiyac_Takvimi',
+            headers: ['Vade Tarihi', 'Kalan Gün', 'Kategori', 'Açıklama', 'Ödenecek Tutar (TL)', 'Ödeme Sonrası Kümülatif Kasa (TL)'],
+            rows: obItems.map(it => {
+              runEx -= it.amount;
+              return [it.dueDate, dayDiff(it.dueDate) ?? '', it.cat, it.title, Number(it.amount.toFixed(2)), Number(runEx.toFixed(2))];
+            })
+          };
+          return { html, sheet };
+        }
+
+        // RAPOR 4: FATURASI EKSİK CARİLER & KDV (%1 / %10 / %20) MUTABAKAT RAPORU
+        if (rptKey === 'RPT_VAT_MISSING') {
+          const missingInvCaris = (state.contractors || []).map(c => {
+            const st = getContractorStats(c);
+            const unbilledPaid = Math.max(0, st.paidResmi - st.invTotalAll);
+            return { c, st, unbilledPaid };
+          }).filter(x => x.unbilledPaid > 1 || x.st.remInvoiceToCut > 1)
+            .sort((a, b) => b.unbilledPaid - a.unbilledPaid);
+
+          const vatByRate = {};
+          let totalInVat = 0, totalKdv2 = 0;
+          (state.invoices || []).filter(i => matchPeriod(i.date)).forEach(inv => {
+            const calc = getInvoiceCalc(inv);
+            totalInVat += calc.vat;
+            totalKdv2 += calc.tevkifat;
+            (calc.effLines || []).forEach(ln => {
+              if (ln.calc.vat > 0.004) {
+                const rk = `%${ln.vatRate}`;
+                if (!vatByRate[rk]) vatByRate[rk] = { net: 0, vat: 0 };
+                vatByRate[rk].net += ln.calc.net;
+                vatByRate[rk].vat += ln.calc.vat;
+              }
+            });
+          });
+          (state.pnlEntries || []).filter(e => matchPeriod(e.date) && e.type === 'EXPENSE').forEach(e => {
+            const c = computeInvoiceAmounts(e.amount, 'KDVLI_DAHIL', e.vatRate, 0);
+            if (c.vat > 0.004) {
+              totalInVat += c.vat;
+              const rk = `%${e.vatRate || 0}`;
+              if (!vatByRate[rk]) vatByRate[rk] = { net: 0, vat: 0 };
+              vatByRate[rk].net += c.net;
+              vatByRate[rk].vat += c.vat;
+            }
+          });
+          (state.commissionEntries || []).filter(cm => matchPeriod(cm.date)).forEach(cm => {
+            const cv = Number(cm.commVatCredit) || 0;
+            if (cv > 0) {
+              totalInVat += cv;
+              if (!vatByRate['%20 (Komisyon)']) vatByRate['%20 (Komisyon)'] = { net: 0, vat: 0 };
+              vatByRate['%20 (Komisyon)'].vat += cv;
+            }
+          });
+
+          let totalOutVat = 0;
+          (state.pnlEntries || []).filter(e => matchPeriod(e.date) && e.type === 'INCOME').forEach(e => {
+            totalOutVat += computeInvoiceAmounts(e.amount, 'KDVLI_DAHIL', e.vatRate, 0).vat;
+          });
+          const vatNetDiff = totalOutVat - totalInVat;
+          const totalUnbilledPaid = missingInvCaris.reduce((s, x) => s + x.unbilledPaid, 0);
+
+          const html = `
+            <div class="p-4 sm:p-5 border-b border-slate-800">
+              <h3 class="text-base font-bold text-white">🧾 4. Ödemesi Yapılmış Ama Faturası Eksik Cariler &amp; KDV Mutabakat Raporu</h3>
+              <p class="text-xs text-slate-400">KDV ve vergi avantajını kaçırmamak için faturası istenmesi gereken tedarikçiler ve KDV oranı kırılımı</p>
+            </div>
+            <div class="p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs border-b border-slate-800 bg-slate-950/50">
+              <div class="p-3 rounded-xl bg-slate-900 border border-amber-500/40"><div class="text-amber-300 font-semibold">Ödemesi Yapılıp Faturası Eksik Tutar</div><div class="text-base font-extrabold text-amber-300 mt-0.5">${fmt(totalUnbilledPaid)}</div></div>
+              <div class="p-3 rounded-xl bg-slate-900 border border-slate-800"><div class="text-slate-400">Satışlardan Hesaplanan KDV</div><div class="text-base font-bold text-rose-400 mt-0.5">${fmt(totalOutVat)}</div></div>
+              <div class="p-3 rounded-xl bg-slate-900 border border-slate-800"><div class="text-slate-400">Toplam İndirilecek KDV (191)</div><div class="text-base font-bold text-emerald-400 mt-0.5">${fmt(totalInVat)}</div></div>
+              <div class="p-3 rounded-xl bg-slate-900 border border-sky-500/35"><div class="text-sky-300 font-semibold">${vatNetDiff >= 0 ? 'Tahmini Ödenecek KDV' : 'Sonraki Aya Devreden KDV'}</div><div class="text-base font-extrabold text-sky-400 mt-0.5">${fmt(Math.abs(vatNetDiff))}</div><div class="text-[10px] text-purple-300">KDV-2 Tevkifat: ${fmt(totalKdv2)}</div></div>
+            </div>
+            <div class="p-4 border-b border-slate-800 grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+              ${Object.keys(vatByRate).length === 0 ? '<div class="sm:col-span-3 text-slate-400">Seçili dönemde indirilecek KDV kaydı yok.</div>' : Object.entries(vatByRate).map(([rk, v]) => `
+                <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 flex justify-between items-center">
+                  <div><div class="font-bold text-sky-300">${rk} İndirilecek KDV</div><div class="text-[10px] text-slate-400">Matrah: ${fmt(v.net)}</div></div>
+                  <div class="font-extrabold text-white">${fmt(v.vat)}</div>
+                </div>
+              `).join('')}
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-slate-950 text-slate-400 border-b border-slate-800 uppercase text-[11px]">
+                    <th class="py-2.5 px-3.5">Tedarikçi / İş Kalemi</th>
+                    <th class="py-2.5 px-3 text-right">Resmi Ödenen + Çek</th>
+                    <th class="py-2.5 px-3 text-right">Şimdiye Kadar Gelen Fatura</th>
+                    <th class="py-2.5 px-3 text-right">Ödemeye Karşılık Eksik Fatura</th>
+                    <th class="py-2.5 px-3.5 text-right">Anlaşmaya Göre Kalan Fatura</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-800/60">
+                  ${missingInvCaris.length === 0 ? '<tr><td colspan="5" class="py-8 text-center text-emerald-400 font-semibold">🎉 Harika! Resmi ödeme yapılan tüm carilerin faturaları eksiksiz işlenmiş durumda.</td></tr>' : missingInvCaris.map(x => `
+                    <tr>
+                      <td class="py-2.5 px-3.5"><div class="font-bold text-white">${escapeAttrText(x.c.companyTitle)}</div><div class="text-[10px] text-amber-300">${escapeAttrText(x.c.categoryName || x.c.tabName)}</div></td>
+                      <td class="py-2.5 px-3 text-right text-emerald-400 font-semibold">${fmt(x.st.paidResmi)}</td>
+                      <td class="py-2.5 px-3 text-right text-sky-400">${fmt(x.st.invTotalAll)}</td>
+                      <td class="py-2.5 px-3 text-right font-extrabold text-amber-300">${fmt(x.unbilledPaid)}</td>
+                      <td class="py-2.5 px-3.5 text-right text-slate-300">${fmt(x.st.remInvoiceToCut)}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          `;
+          const sheet = {
+            name: '4_Eksik_Fatura_ve_KDV',
+            headers: ['İş Kalemi', 'Firma Ünvanı', 'Resmi Ödenen + Çek (TL)', 'Gelen Fatura (TL)', 'Ödemeye Göre Eksik Fatura (TL)', 'Anlaşmaya Göre Kesilecek Fatura (TL)'],
+            rows: missingInvCaris.map(x => [
+              x.c.categoryName || x.c.tabName, x.c.companyTitle,
+              Number(x.st.paidResmi.toFixed(2)), Number(x.st.invTotalAll.toFixed(2)),
+              Number(x.unbilledPaid.toFixed(2)), Number(x.st.remInvoiceToCut.toFixed(2))
+            ])
+          };
+          return { html, sheet };
+        }
+
+        // RAPOR 5: MASRAF KODLARI AYLIK TREND & KIYAS RAPORU
+        if (rptKey === 'RPT_EXP_TREND') {
+          const allExpRows = getCombinedExpenseCodeRows(false);
+          const ymSet = new Set();
+          allExpRows.forEach(r => { if (r.date && /^\d{4}-\d{2}/.test(r.date)) ymSet.add(r.date.slice(0, 7)); });
+          const months = Array.from(ymSet).sort();
+          if (months.length === 0) months.push(todayIso.slice(0, 7));
+          const codes = state.expenseCodes || [];
+
+          const matrix = codes.map(c => {
+            const perMonth = months.map(ym =>
+              allExpRows.filter(r => r.codeId === c.id && String(r.date || '').startsWith(ym))
+                .reduce((s, r) => s + (Number(r.net) || 0), 0)
+            );
+            const totalNet = perMonth.reduce((s, v) => s + v, 0);
+            const totalGross = allExpRows.filter(r => r.codeId === c.id).reduce((s, r) => s + (Number(r.gross) || 0), 0);
+            return { c, perMonth, totalNet, totalGross };
+          });
+
+          const html = `
+            <div class="p-4 sm:p-5 border-b border-slate-800">
+              <h3 class="text-base font-bold text-white">🏷️ 5. Masraf Kodları Aylık Trend &amp; Karşılaştırma Raporu (KDV Hariç Net)</h3>
+              <p class="text-xs text-slate-400">Elektrik, su, doğalgaz, kira, gıda ve işletme masraflarının aydan aya değişim analizi (Fatura bağlantılı masraflar dahil)</p>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-slate-950 text-slate-400 border-b border-slate-800 uppercase text-[11px]">
+                    <th class="py-2.5 px-3.5">Kod &amp; Masraf Kalemi</th>
+                    ${months.map(ym => `<th class="py-2.5 px-3 text-right whitespace-nowrap">${ym}</th>`).join('')}
+                    <th class="py-2.5 px-3 text-right text-amber-300">Toplam (Net)</th>
+                    <th class="py-2.5 px-3.5 text-right text-slate-300">Toplam (KDV Dahil)</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-800/60">
+                  ${matrix.map(m => `
+                    <tr>
+                      <td class="py-2.5 px-3.5"><span class="text-teal-300 font-bold mr-1.5">${m.c.code}</span><span class="font-medium text-white">${escapeAttrText(m.c.title)}</span></td>
+                      ${m.perMonth.map(v => `<td class="py-2.5 px-3 text-right ${v > 0 ? 'text-slate-200 font-semibold' : 'text-slate-500'} whitespace-nowrap">${v > 0 ? fmt(v) : '-'}</td>`).join('')}
+                      <td class="py-2.5 px-3 text-right font-extrabold text-amber-300 whitespace-nowrap">${fmt(m.totalNet)}</td>
+                      <td class="py-2.5 px-3.5 text-right font-semibold text-white whitespace-nowrap">${fmt(m.totalGross)}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          `;
+          const sheet = {
+            name: '5_Masraf_Kodlari_Trend',
+            headers: ['Masraf Kodu', 'Başlık', ...months.map(m => `${m} Net (TL)`), 'Toplam Net (TL)', 'Toplam KDV Dahil (TL)'],
+            rows: matrix.map(m => [
+              m.c.code, m.c.title, ...m.perMonth.map(v => Number(v.toFixed(2))),
+              Number(m.totalNet.toFixed(2)), Number(m.totalGross.toFixed(2))
+            ])
+          };
+          return { html, sheet };
+        }
+
+        // RAPOR 6: SATIŞ KANALI VERİMLİLİK & KOMİSYON KESİNTİ RAPORU
+        if (rptKey === 'RPT_CHANNELS') {
+          const entries = (state.commissionEntries || []).filter(cm => matchPeriod(cm.date));
+          const chStats = (state.salesChannels || []).map(ch => {
+            const list = entries.filter(x => x.channelId === ch.id);
+            const gross = list.reduce((s, x) => s + (Number(x.grossSales) || 0), 0);
+            const comm = list.reduce((s, x) => s + (Number(x.commAmount) || 0) + (Number(x.serviceFee) || 0), 0);
+            const netPayout = list.reduce((s, x) => s + (Number(x.netPayout) || 0), 0);
+            const effRate = gross > 0 ? (comm / gross) * 100 : 0;
+            return { ch, count: list.length, gross, comm, netPayout, effRate };
+          }).sort((a, b) => b.gross - a.gross);
+
+          const totGross = chStats.reduce((s, x) => s + x.gross, 0);
+          const totComm = chStats.reduce((s, x) => s + x.comm, 0);
+          const totNet = chStats.reduce((s, x) => s + x.netPayout, 0);
+
+          const html = `
+            <div class="p-4 sm:p-5 border-b border-slate-800">
+              <h3 class="text-base font-bold text-white">🛵 6. Satış Kanalı Verimlilik, POS &amp; Yemek Platformu Komisyon Raporu</h3>
+              <p class="text-xs text-slate-400">Hangi satış kanalından ne kadar ciro geldi, komisyona yüzde kaç gitti ve kasaya net ne kaldı?</p>
+            </div>
+            <div class="p-4 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs border-b border-slate-800 bg-slate-950/50">
+              <div class="p-3 rounded-xl bg-slate-900 border border-slate-800"><div class="text-slate-400">Toplam Brüt Kanal Cirosu</div><div class="text-base font-extrabold text-white mt-0.5">${fmt(totGross)}</div></div>
+              <div class="p-3 rounded-xl bg-slate-900 border border-rose-500/35"><div class="text-rose-300 font-semibold">Kesilen Toplam Komisyon &amp; Hizmet</div><div class="text-base font-extrabold text-rose-400 mt-0.5">-${fmt(totComm)} (${totGross > 0 ? '%' + ((totComm / totGross) * 100).toFixed(1) : '%0'})</div></div>
+              <div class="p-3 rounded-xl bg-slate-900 border border-emerald-500/35"><div class="text-emerald-300 font-semibold">Bankaya Geçen Net Tahsilat</div><div class="text-base font-extrabold text-emerald-400 mt-0.5">${fmt(totNet)}</div></div>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-slate-950 text-slate-400 border-b border-slate-800 uppercase text-[11px]">
+                    <th class="py-2.5 px-3.5">Satış Kanalı / POS</th>
+                    <th class="py-2.5 px-3 text-center">İşlem Sayısı</th>
+                    <th class="py-2.5 px-3 text-right">Brüt Satış</th>
+                    <th class="py-2.5 px-3 text-right">Kesilen Komisyon</th>
+                    <th class="py-2.5 px-3 text-right">Efektif Kesinti %</th>
+                    <th class="py-2.5 px-3.5 text-right">Kasaya Kalan Net</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-800/60">
+                  ${chStats.map(s => `
+                    <tr>
+                      <td class="py-2.5 px-3.5 font-semibold text-white">🛵 ${escapeAttrText(s.ch.name)}</td>
+                      <td class="py-2.5 px-3 text-center text-slate-300">${s.count}</td>
+                      <td class="py-2.5 px-3 text-right font-semibold text-slate-200">${fmt(s.gross)}</td>
+                      <td class="py-2.5 px-3 text-right text-rose-400">-${fmt(s.comm)}</td>
+                      <td class="py-2.5 px-3 text-right font-bold text-amber-300">%${s.effRate.toFixed(2)}</td>
+                      <td class="py-2.5 px-3.5 text-right font-extrabold text-emerald-400">${fmt(s.netPayout)}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          `;
+          const sheet = {
+            name: '6_Satis_Kanali_Komisyon',
+            headers: ['Satış Kanalı', 'Kayıt Adedi', 'Brüt Satış (TL)', 'Kesilen Komisyon (TL)', 'Efektif Kesinti (%)', 'Kasaya Kalan Net (TL)'],
+            rows: chStats.map(s => [s.ch.name, s.count, Number(s.gross.toFixed(2)), Number(s.comm.toFixed(2)), Number(s.effRate.toFixed(2)), Number(s.netPayout.toFixed(2))])
+          };
+          return { html, sheet };
+        }
+
+        // RAPOR 7: PERSONEL TOPLAM İŞVEREN YÜKÜ, MESAİ & KIDEM KARŞILIĞI RAPORU
+        if (rptKey === 'RPT_HR') {
+          const empRows = (state.employees || []).map(emp => ({ emp, st: getEmployeeStats(emp) }));
+          const activeList = empRows.filter(x => x.emp.status !== 'AYRILDI');
+          const sumMonthlyCost = activeList.reduce((s, x) => s + x.st.monthlyTotal, 0);
+          const sumOvertime = empRows.reduce((s, x) => s + x.st.overtimeTotal, 0);
+          const sumSeverance = activeList.reduce((s, x) => s + x.st.accruedSeverance, 0);
+          const sumPayableBal = empRows.reduce((s, x) => s + x.st.netBalance, 0);
+
+          const html = `
+            <div class="p-4 sm:p-5 border-b border-slate-800">
+              <h3 class="text-base font-bold text-white">👥 7. Personel Toplam İşveren Yükü, Fazla Mesai &amp; Kıdem Tazminatı Raporu</h3>
+              <p class="text-xs text-slate-400">Aylık sabit bordro maliyeti, resmi tatil/fazla mesai toplamları ve 2026 kıdem tavanına göre biriken kıdem yükü</p>
+            </div>
+            <div class="p-4 grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs border-b border-slate-800 bg-slate-950/50">
+              <div class="p-3 rounded-xl bg-slate-900 border border-slate-800"><div class="text-slate-400">Aktif Personel Aylık Maliyet</div><div class="text-base font-extrabold text-white mt-0.5">${fmt(sumMonthlyCost)}</div><div class="text-[10px] text-slate-400">${activeList.length} Aktif Çalışan</div></div>
+              <div class="p-3 rounded-xl bg-slate-900 border border-amber-500/35"><div class="text-amber-300 font-semibold">Toplam Fazla Mesai / Tatil</div><div class="text-base font-extrabold text-amber-300 mt-0.5">${fmt(sumOvertime)}</div></div>
+              <div class="p-3 rounded-xl bg-slate-900 border border-purple-500/35"><div class="text-purple-300 font-semibold">Biriken Toplam Kıdem Yükü</div><div class="text-base font-extrabold text-purple-300 mt-0.5">${fmt(sumSeverance)}</div></div>
+              <div class="p-3 rounded-xl bg-slate-900 border border-sky-500/35"><div class="text-sky-300 font-semibold">Personele Net Cari Bakiye</div><div class="text-base font-extrabold text-sky-400 mt-0.5">${fmt(sumPayableBal)}</div></div>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-slate-950 text-slate-400 border-b border-slate-800 uppercase text-[11px]">
+                    <th class="py-2.5 px-3.5">Ad Soyad / Görev</th>
+                    <th class="py-2.5 px-3 text-right">Net Maaş</th>
+                    <th class="py-2.5 px-3 text-right">SGK + Yol + Yemek</th>
+                    <th class="py-2.5 px-3 text-right">Aylık Toplam Yük</th>
+                    <th class="py-2.5 px-3 text-right">Mesai / Tatil</th>
+                    <th class="py-2.5 px-3 text-right">Kıdem Hak Edişi</th>
+                    <th class="py-2.5 px-3.5 text-right">İçerideki Bakiye</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-800/60">
+                  ${empRows.length === 0 ? '<tr><td colspan="7" class="py-8 text-center text-slate-400">Henüz kayıtlı personel kartı bulunmuyor.</td></tr>' : empRows.map(({ emp, st }) => `
+                    <tr>
+                      <td class="py-2.5 px-3.5"><div class="font-bold text-white">${escapeAttrText(emp.fullName)}</div><div class="text-[10px] text-slate-400">${escapeAttrText(emp.role || '')} • ${st.workedDays} gün</div></td>
+                      <td class="py-2.5 px-3 text-right text-slate-200">${fmt(st.netSal)}</td>
+                      <td class="py-2.5 px-3 text-right text-slate-300">${fmt(st.sgk + st.road + st.meal)}</td>
+                      <td class="py-2.5 px-3 text-right font-bold text-white">${fmt(st.monthlyTotal)}</td>
+                      <td class="py-2.5 px-3 text-right text-amber-300 font-semibold">${fmt(st.overtimeTotal)}</td>
+                      <td class="py-2.5 px-3 text-right text-purple-300 font-semibold">${fmt(st.accruedSeverance)}</td>
+                      <td class="py-2.5 px-3.5 text-right font-bold ${st.netBalance > 0 ? 'text-rose-400' : 'text-emerald-400'}">${fmt(st.netBalance)}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          `;
+          const sheet = {
+            name: '7_Personel_ve_Kidem',
+            headers: ['Ad Soyad', 'Görev', 'Durum', 'Çalışılan Gün', 'Net Maaş (TL)', 'SGK+Yol+Yemek (TL)', 'Aylık İşveren Yükü (TL)', 'Fazla Mesai/Tatil (TL)', 'Biriken Kıdem Tazminatı (TL)', 'Net Personel Bakiyesi (TL)'],
+            rows: empRows.map(({ emp, st }) => [
+              emp.fullName, emp.role || '', emp.status || 'AKTIF', st.workedDays,
+              Number(st.netSal.toFixed(2)), Number((st.sgk + st.road + st.meal).toFixed(2)),
+              Number(st.monthlyTotal.toFixed(2)), Number(st.overtimeTotal.toFixed(2)),
+              Number(st.accruedSeverance.toFixed(2)), Number(st.netBalance.toFixed(2))
+            ])
+          };
+          return { html, sheet };
+        }
+
+        // RAPOR 8: FİNANSMAN, KREDİ, KART LİMİTİ & BANKA/KMH MALİYET RAPORU
+        if (rptKey === 'RPT_FINANCE') {
+          const cards = (state.companyCards || []).map(c => {
+            const spent = (state.kasaEntries || []).filter(k => k.direction === 'OUT' && k.source === 'COMPANY_CARD' && (k.companyCardId === c.id || (!k.companyCardId && c.id === state.companyCards[0]?.id))).reduce((s, x) => s + (Number(x.amount) || 0), 0);
+            const paid = (state.cardTransactions || []).filter(t => t.cardId === c.id && t.txType === 'PAYMENT').reduce((s, x) => s + (Number(x.amount) || 0), 0);
+            const debt = Math.max(0, spent - paid);
+            const limit = Number(c.cardLimit) || 0;
+            const avail = Math.max(0, limit - debt);
+            return { c, limit, debt, avail };
+          });
+          const totCardDebt = cards.reduce((s, x) => s + x.debt, 0);
+          const totCardAvail = cards.reduce((s, x) => s + x.avail, 0);
+
+          let remLoanTotal = 0;
+          (state.bankLoans || []).forEach(ln => {
+            (ln.installments || []).filter(i => i.status !== 'PAID').forEach(i => { remLoanTotal += Number(i.totalPayment) || 0; });
+          });
+
+          const feesPeriod = (state.bankFeeEntries || []).filter(bf => matchPeriod(bf.date));
+          const totBankFees = feesPeriod.reduce((s, x) => s + (Number(x.amount) || 0), 0);
+          const kmhLogs = state.kmhUsageLogs || [];
+          const totKmhDays = kmhLogs.reduce((s, x) => s + (Number(x.days) || 0), 0);
+          const maxKmhAmt = kmhLogs.reduce((m, x) => Math.max(m, Number(x.amount) || 0), 0);
+
+          const html = `
+            <div class="p-4 sm:p-5 border-b border-slate-800">
+              <h3 class="text-base font-bold text-white">🏦 8. Şirket Kartları, Krediler, Banka Masrafları &amp; -KMH Kullanım Raporu</h3>
+              <p class="text-xs text-slate-400">Finansman borç yükü, kullanılabilir kart limitleri, ödenen EFT/KMH/POS masrafları ve bilgi amaçlı -KMH özeti</p>
+            </div>
+            <div class="p-4 grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs border-b border-slate-800 bg-slate-950/50">
+              <div class="p-3 rounded-xl bg-slate-900 border border-purple-500/35"><div class="text-purple-300 font-semibold">Şirket Kartları Güncel Borç</div><div class="text-base font-extrabold text-purple-300 mt-0.5">${fmt(totCardDebt)}</div><div class="text-[10px] text-emerald-400">Kalan Limit: ${fmt(totCardAvail)}</div></div>
+              <div class="p-3 rounded-xl bg-slate-900 border border-sky-500/35"><div class="text-sky-300 font-semibold">Kalan Toplam Kredi Taksit Yükü</div><div class="text-base font-extrabold text-sky-400 mt-0.5">${fmt(remLoanTotal)}</div></div>
+              <div class="p-3 rounded-xl bg-slate-900 border border-rose-500/35"><div class="text-rose-300 font-semibold">Ödenen Banka Masraf &amp; Faizleri</div><div class="text-base font-extrabold text-rose-400 mt-0.5">${fmt(totBankFees)}</div></div>
+              <div class="p-3 rounded-xl bg-slate-900 border border-amber-500/35"><div class="text-amber-300 font-semibold">Bilgi Amaçlı -KMH Kullanımı</div><div class="text-base font-extrabold text-amber-300 mt-0.5">${totKmhDays} Gün</div><div class="text-[10px] text-slate-400">En Yüksek: ${fmt(maxKmhAmt)}</div></div>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-slate-950 text-slate-400 border-b border-slate-800 uppercase text-[11px]">
+                    <th class="py-2.5 px-3.5">Şirket Kredi Kartı</th>
+                    <th class="py-2.5 px-3 text-right">Toplam Limit</th>
+                    <th class="py-2.5 px-3 text-right">Güncel Borç</th>
+                    <th class="py-2.5 px-3 text-right">Kullanılabilir Limit</th>
+                    <th class="py-2.5 px-3.5 text-center">Hesap Kesim / Son Ödeme</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-800/60">
+                  ${cards.map(x => `
+                    <tr>
+                      <td class="py-2.5 px-3.5 font-bold text-white">💳 ${escapeAttrText(x.c.cardName)} ${x.c.last4 ? '(*' + escapeAttrText(x.c.last4) + ')' : ''}</td>
+                      <td class="py-2.5 px-3 text-right text-slate-300">${fmt(x.limit)}</td>
+                      <td class="py-2.5 px-3 text-right font-bold text-rose-400">${fmt(x.debt)}</td>
+                      <td class="py-2.5 px-3 text-right font-bold text-emerald-400">${fmt(x.avail)}</td>
+                      <td class="py-2.5 px-3.5 text-center text-slate-300">Her ayın ${x.c.cutoffDay || 15}'i / ${x.c.dueDay || 25}'i</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          `;
+          const sheet = {
+            name: '8_Kart_Kredi_Banka_KMH',
+            headers: ['Kalem Türü', 'Ad / Banka', 'Toplam Limit / Anapara (TL)', 'Güncel Borç / Masraf (TL)', 'Kalan Limit / Detay'],
+            rows: [
+              ...cards.map(x => ['Şirket Kredi Kartı', x.c.cardName, Number(x.limit.toFixed(2)), Number(x.debt.toFixed(2)), `Kalan Limit: ${x.avail.toFixed(2)} TL`]),
+              ...(state.bankLoans || []).map(ln => {
+                const rem = (ln.installments || []).filter(i => i.status !== 'PAID').reduce((s, i) => s + (Number(i.totalPayment) || 0), 0);
+                return ['Ticari Kredi', `${ln.bankName} - ${ln.loanTitle}`, Number((Number(ln.principal) || 0).toFixed(2)), Number(rem.toFixed(2)), 'Kalan Taksit Toplamı'];
+              }),
+              ['Banka Masrafları Toplamı', 'EFT / Aidat / KMH Faizi', 0, Number(totBankFees.toFixed(2)), `${feesPeriod.length} işlem`],
+              ['Bilgi Amaçlı -KMH Özeti', 'Toplam Gün & En Yüksek Tutar', Number(maxKmhAmt.toFixed(2)), 0, `${totKmhDays} Gün Kullanıldı`]
+            ]
+          };
+          return { html, sheet };
+        }
+
+        // RAPOR 9: KURULUŞ YATIRIMI (CAPEX) & 3 ORTAK (331) HESAPLAŞMA RAPORU
+        const cap = Number(state.officialCapital) || 1000000;
+        const capexInvs = (state.invoices || []).filter(inv => {
+          const lines = getInvoiceEffectiveLines(inv);
+          return lines.some(l => !l.pnlGroup);
+        });
+        let capexOfficialGross = 0;
+        capexInvs.forEach(inv => {
+          getInvoiceEffectiveLines(inv).filter(l => !l.pnlGroup).forEach(l => { capexOfficialGross += l.calc.gross; });
+        });
+        const totalCariPaidResmi = (state.kasaEntries || []).filter(k => k.direction === 'OUT' && k.contractorId && k.taxStatus !== 'KDVSIZ').reduce((s, k) => s + (Number(k.amount) || 0), 0);
+        const totalCariPaidNoVat = (state.kasaEntries || []).filter(k => k.direction === 'OUT' && k.taxStatus === 'KDVSIZ').reduce((s, k) => s + (Number(k.amount) || 0), 0);
+
+        const pRows = calculatePartner331Rows();
+        const pSum = { P1: 0, P2: 0, P3: 0 };
+        pRows.forEach(r => {
+          if (pSum[r.partnerId] !== undefined) pSum[r.partnerId] += (Number(r.plus) || 0) - (Number(r.minus) || 0);
+        });
+        const diffOR = pSum.P1 - pSum.P2;
+        const settleText = Math.abs(diffOR) < 1
+          ? '⚖️ Onur Doğan ve Rüstem Çiftçi 331 katkıları birbirine eşit (0,00 ₺ fark).'
+          : (diffOR > 0
+            ? `⚖️ Eşitleme İçin: Onur Doğan, Rüstem Çiftçi'den +${fmt(diffOR)} daha fazla şahsi ödeme/çek koydu (%50-%50 denkleştirme farkı: ${fmt(diffOR / 2)}).`
+            : `⚖️ Eşitleme İçin: Rüstem Çiftçi, Onur Doğan'dan +${fmt(Math.abs(diffOR))} daha fazla şahsi ödeme koydu (%50-%50 denkleştirme farkı: ${fmt(Math.abs(diffOR) / 2)}).`);
+
+        const html = `
+          <div class="p-4 sm:p-5 border-b border-slate-800">
+            <h3 class="text-base font-bold text-white">🤝 9. Kuruluş Yatırımı (CAPEX) &amp; 3 Ortak (331) Hesaplaşma Özeti Raporu</h3>
+            <p class="text-xs text-slate-400">WOKA Tema World AVM toplam kurulum/tedarikçi harcaması ve ortakların 500 Sermaye + 331 Alacak tablosu</p>
+          </div>
+          <div class="p-4 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs border-b border-slate-800 bg-slate-950/50">
+            <div class="p-3 rounded-xl bg-slate-900 border border-slate-800"><div class="text-slate-400">CAPEX Yatırım Faturaları (KDV Dahil)</div><div class="text-base font-extrabold text-sky-400 mt-0.5">${fmt(capexOfficialGross)}</div></div>
+            <div class="p-3 rounded-xl bg-slate-900 border border-slate-800"><div class="text-slate-400">Carilere Ödenen (Resmi + KDV'siz)</div><div class="text-base font-extrabold text-emerald-400 mt-0.5">${fmt(totalCariPaidResmi + totalCariPaidNoVat)}</div><div class="text-[10px] text-slate-400">Resmi: ${fmt(totalCariPaidResmi)} • KDV'siz: ${fmt(totalCariPaidNoVat)}</div></div>
+            <div class="p-3 rounded-xl bg-slate-900 border border-purple-500/35"><div class="text-purple-300 font-semibold">3 Ortağın Toplam 331 Alacağı</div><div class="text-base font-extrabold text-purple-300 mt-0.5">${fmt(pSum.P1 + pSum.P2 + pSum.P3)}</div></div>
+          </div>
+          <div class="p-4 border-b border-slate-800 bg-amber-500/10 text-amber-300 font-bold text-xs">${settleText}</div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-slate-950 text-slate-400 border-b border-slate-800 uppercase text-[11px]">
+                  <th class="py-2.5 px-3.5">Ortak Adı Soyadı</th>
+                  <th class="py-2.5 px-3 text-center">Hisse Payı</th>
+                  <th class="py-2.5 px-3 text-right">Resmi Sermaye Payı (500)</th>
+                  <th class="py-2.5 px-3.5 text-right">Şirketten Net 331 Alacağı</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800/60">
+                ${(state.partners || []).map(p => `
+                  <tr>
+                    <td class="py-2.5 px-3.5"><div class="font-bold text-white">${escapeAttrText(p.name)}</div><div class="text-[10px] text-slate-400">${escapeAttrText(p.role || '')}</div></td>
+                    <td class="py-2.5 px-3 text-center font-bold text-amber-300">%${p.share}</td>
+                    <td class="py-2.5 px-3 text-right text-emerald-400 font-semibold">${fmt(cap * (p.share / 100))}</td>
+                    <td class="py-2.5 px-3.5 text-right font-extrabold text-purple-300">${fmt(pSum[p.id] || 0)}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+        const sheet = {
+          name: '9_CAPEX_ve_3_Ortak',
+          headers: ['Ortak Adı', 'Rol / Not', 'Hisse (%)', '500 Resmi Sermaye Payı (TL)', '331 Net Ortak Alacağı (TL)'],
+          rows: (state.partners || []).map(p => [
+            p.name, p.role || '', p.share, Number((cap * (p.share / 100)).toFixed(2)), Number((pSum[p.id] || 0).toFixed(2))
+          ])
+        };
+        return { html, sheet };
+      }
+
+      function renderReportsCenterSection() {
+        const outEl = document.getElementById('activeReportOutputContainer');
+        if (!outEl) return;
+
+        document.querySelectorAll('.rpt-tab-btn').forEach(btn => {
+          const isAct = btn.getAttribute('data-rpt-key') === activeReportKey;
+          btn.className = isAct
+            ? 'rpt-tab-btn p-3 rounded-xl border border-amber-400 bg-amber-500/15 text-amber-300 text-left transition flex items-start gap-2.5 shadow-md'
+            : 'rpt-tab-btn p-3 rounded-xl border border-slate-800 bg-slate-900 hover:bg-slate-800/80 text-slate-200 text-left transition flex items-start gap-2.5';
+        });
+
+        const built = buildSingleReportData(activeReportKey);
+        outEl.innerHTML = built.html;
+
+        const debtChk = document.getElementById('chkRptCariOnlyDebt');
+        if (debtChk) {
+          debtChk.addEventListener('change', (ev) => {
+            rptCariOnlyWithBalance = ev.target.checked;
+            renderReportsCenterSection();
+          });
+        }
+      }
+      window.renderReportsCenterSection = renderReportsCenterSection;
+
+      function initReportsAndPnlControls() {
+        document.getElementById('reportsSubNavGrid')?.addEventListener('click', (ev) => {
+          const btn = ev.target.closest('[data-rpt-key]');
+          if (!btn) return;
+          activeReportKey = btn.getAttribute('data-rpt-key') || 'RPT_CARI';
+          renderReportsCenterSection();
+        });
+
+        document.getElementById('btnExportActiveReportXlsx')?.addEventListener('click', () => {
+          const built = buildSingleReportData(activeReportKey);
+          exportSheetsToXlsx(`EMAS_${built.sheet.name}`, [built.sheet]);
+        });
+
+        document.getElementById('btnExportAll9ReportsXlsx')?.addEventListener('click', () => {
+          const allKeys = [
+            'RPT_CARI', 'RPT_CHECKS', 'RPT_LIQUIDITY', 'RPT_VAT_MISSING',
+            'RPT_EXP_TREND', 'RPT_CHANNELS', 'RPT_HR', 'RPT_FINANCE', 'RPT_CAPEX_PARTNERS'
+          ];
+          const sheets = allKeys.map(k => buildSingleReportData(k).sheet);
+          exportSheetsToXlsx('EMAS_Tum_Yonetici_Raporlari_9_Paket', sheets);
+        });
+
+        document.getElementById('btnPrintActiveReport')?.addEventListener('click', () => {
+          window.print();
+        });
+
+        document.getElementById('btnToggleMonthlyCompPnl')?.addEventListener('click', () => {
+          showMonthlySideBySidePnl = !showMonthlySideBySidePnl;
+          const btn = document.getElementById('btnToggleMonthlyCompPnl');
+          if (btn) btn.textContent = showMonthlySideBySidePnl ? '📅 Yan Yana Kıyası Gizle ▴' : '📅 Ayları Yan Yana Kıyasla ▾';
+          renderAll();
+        });
+
+        document.getElementById('btnExportMonthlyCompPnlXlsx')?.addEventListener('click', () => {
+          const months = getActiveYearMonthsList();
+          const snaps = months.map(ym => ({ ym, s: computePnlSnapshotForMonth(ym) }));
+          const allSnap = computePnlSnapshotForMonth('ALL');
+          const rowDefs = [
+            ['1. Net Satış Cirosu', 'REVENUE'],
+            ['2. Satılan Malın Maliyeti (SMM)', 'COGS'],
+            ['BRÜT KÂR', 'grossProfit'],
+            ['3. Personel & İşçilik', 'LABOR'],
+            ['4. AVM Kira & Ortak Alan', 'RENT'],
+            ['5. Elektrik, Su, Doğalgaz & İnternet', 'UTILITIES'],
+            ['6. POS & Platform Komisyonları', 'COMMISSIONS'],
+            ['7. Genel İşletme (OPEX)', 'OPEX'],
+            ['8. Vergi, Stopaj & Harç', 'TAXES'],
+            ['NET İŞLETME KÂRI (EBITDA)', 'ebitda']
+          ];
+          exportSheetsToXlsx('EMAS_Aylik_Karsilastirmali_PnL', [{
+            name: 'Aylik_Kiyas_PnL',
+            headers: ['P&L Kalemi (KDV Hariç Net)', ...months, 'KÜMÜLATİF TOPLAM'],
+            rows: rowDefs.map(([lbl, key]) => [
+              lbl,
+              ...snaps.map(x => Number((x.s[key] || 0).toFixed(2))),
+              Number((allSnap[key] || 0).toFixed(2))
+            ])
+          }]);
+        });
+      }
+
+      initOptionalTevkifatToggles();
+      initReportsAndPnlControls();
       initSidebarAndThemeControls();
       initStickySidebarAndUndoShortcuts();
       initChecksSortAndFilterListeners();
       populateSelects();
+      renderReportsCenterSection();
     });
   </script>
   <script>
