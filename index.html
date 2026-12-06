@@ -783,7 +783,14 @@
             </div>
 
             <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-3">
-              <div class="font-bold text-purple-300">🤝 Ortaklar, Resmi Hisse Oranları (%) ve Görev Tanımları</div>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="font-bold text-purple-300">🤝 Ortaklar, Resmi Hisse Oranları (%) ve Görev Tanımları</div>
+                <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/40 cursor-pointer select-none">
+                  <input type="checkbox" id="stgEqualThirds" checked class="rounded border-emerald-400 text-emerald-500 focus:ring-0">
+                  <span class="text-xs font-bold text-emerald-300">⚖️ Üç Ortağı Birebir Eşit Böl (1/3 – 1/3 – 1/3 • 33,34 Farkını Kaldır)</span>
+                </label>
+              </div>
+              <p class="text-[11px] text-slate-400">İşaretliyken kâr ve sermaye payları yuvarlanmış %33,34 yerine tam kesirli <strong>1/3 (Toplam ÷ 3)</strong> olarak birebir eşit hesaplanır.</p>
               <div id="stgPartnersContainer" class="space-y-2.5"></div>
             </div>
 
@@ -1491,6 +1498,14 @@
               <option value="KDVSIZ">KDV'siz / Elden</option>
             </select>
           </div>
+        </div>
+        <div id="ekmPartnerBucketWrap" class="hidden p-3 rounded-xl bg-purple-950/30 border border-purple-500/35">
+          <label class="block text-purple-300 font-semibold mb-1">🤝 Ortak Ödemesi Hangi Havuza Yazılsın?</label>
+          <select id="ekmPartnerBucket" class="w-full bg-slate-950 border border-purple-500/40 rounded-lg px-3 py-2 text-white font-semibold">
+            <option value="AUTO">🤖 Otomatik Ayır (Cari/Fatura Türüne Göre)</option>
+            <option value="EMANET">🔄 Dükkana Emanet (Et/Gıda/Ambalaj/Rutin — Kasadan İade Alınacak)</option>
+            <option value="KURULUM">🏗️ Kurulum Yatırımı (Karşılıksız Marka Bedeli — %50 Onur / %50 Rüstem)</option>
+          </select>
         </div>
         <div>
           <label class="block text-slate-300 mb-1">Açıklama</label>
@@ -2446,7 +2461,7 @@
           <div class="text-[11px] text-slate-400 mt-1">Kerem Karpuz Şahsi: <strong id="topKeremTotal" class="text-slate-200">0,00 ₺</strong></div>
         </div>
         <div class="mt-2 pt-2 border-t border-slate-800 text-[11px] text-slate-400">
-          Toplam 331 Ortak Alacağı: <strong id="topAllPartners331" class="text-white">0,00 ₺</strong>
+          Kasadan İade Edilecek Emanet: <strong id="topAllPartners331" class="text-emerald-300">0,00 ₺</strong>
         </div>
       </div>
 
@@ -2594,6 +2609,21 @@
             <div>
               <label class="block text-amber-300 font-semibold mb-1">👤 Kime Keşide Edildi?</label>
               <input type="text" id="kdOnurCheckPayee" placeholder="Firma / Kişi Adı" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white">
+            </div>
+          </div>
+
+          <!-- Koşullu Alan D: Ortak Cebinden Ödeme Seçildiyse Kurulum vs Dükkana Emanet Ayrımı -->
+          <div id="kdPartnerBucketBox" class="hidden p-3.5 rounded-xl bg-emerald-950/30 border border-emerald-500/35 grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+            <div class="sm:col-span-5">
+              <div class="font-bold text-emerald-300">🤝 Bu Şahsi Ödeme Kurulum mu, Dükkana Emanet mi?</div>
+              <div class="text-[11px] text-slate-400">Kurulum (%50-%50) kasadan geri çekilmez; Dükkana Emanet (et, süt, ambalaj, rutin gider) kâr bölünmeden önce kasadan iade alınır.</div>
+            </div>
+            <div class="sm:col-span-7">
+              <select id="kdPartnerBucket" class="w-full bg-slate-950 border border-emerald-500/40 rounded-xl px-3 py-2 text-white font-semibold">
+                <option value="AUTO">🤖 Otomatik Ayır (İşletme/Gıda Carisi ise Emanet, Şantiye Carisi ise Kurulum)</option>
+                <option value="EMANET">🔄 Dükkana Emanet (Et / Süt / Ambalaj / Rutin Gider — Kasadan İade Alınacak)</option>
+                <option value="KURULUM">🏗️ Kurulum Yatırımı (Karşılıksız Marka Bedeli — %50 Onur / %50 Rüstem)</option>
+              </select>
             </div>
           </div>
 
@@ -3649,15 +3679,19 @@
     <!-- =================================================================== -->
     <!-- SEKME 6: 3 ORTAK (ONUR, RÜSTEM, KEREM) & 1.000.000 TL RESMİ SERMAYE -->
     <!-- =================================================================== -->
-    <section id="tab-partners" class="tab-panel hidden space-y-6">
+    <section id="tab-partners" class="tab-panel hidden space-y-5">
       <div class="bg-slate-900 border border-purple-500/30 rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
         <div class="w-full space-y-1">
-          <h2 class="text-base font-bold text-white">🤝 WOKA Tema World AVM — 3 Ortak Hesabı &amp; 1.000.000 ₺ Resmi Kuruluş Sermayesi</h2>
+          <h2 class="text-base font-bold text-white">🤝 WOKA Tema World AVM — Kurulum (%50-%50), Dükkana Emanet &amp; 1/3 Eşit Kâr Hesabı</h2>
           <p class="text-xs text-slate-300">
-            Tema World AVM şubesinin kuruluş yatırımları ve başlangıç şirket çekleri <strong>Onur Doğan</strong> ve <strong>Rüstem Çiftçi</strong> tarafından karşılanır (Kerem Karpuz kuruluş yatırımından muaftır). 1.000.000 ₺ resmi sermaye dışında yaptığınız tüm kart, nakit ve şahsi çek ödemeleri <strong>331 Şirketin Ortaklara Borcu</strong> hesabında toplanır.
+            <strong>1) Kurulum Hesabı (%50 Onur – %50 Rüstem):</strong> Marka karşılığı yapılan anahtar teslim şube yatırımlarıdır; dükkan kasasından geri çekilmez.
+            <strong>2) Dükkana Emanet (Kasadan İade):</strong> Cebinizden ödenen et, süt, ambalaj ve rutin işletme giderleridir; kâr dağıtılmadan önce kasadan size iade edilir, kalan net kâr <strong>1/3 – 1/3 – 1/3 birebir eşit</strong> bölünür.
           </p>
         </div>
       </div>
+
+      <!-- İKİ KOVALI ÖZET: KURULUM (%50-%50 KARŞILIKSIZ) vs DÜKKANA EMANET & 1/3 EŞİT KÂR ŞELALESİ -->
+      <div id="partnerTwoBucketsWaterfallPanel" class="grid grid-cols-1 lg:grid-cols-2 gap-5"></div>
 
       <!-- 3 Ortak Kartları -->
       <div id="partnerCardsContainer" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
@@ -3685,10 +3719,12 @@
             </div>
             <div class="grid grid-cols-2 gap-2.5">
               <div>
-                <label class="block text-slate-400 mb-1">İşlem</label>
-                <select id="prType" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-white">
-                  <option value="REPAID">Şirketten Alacağına Mahsuben Geri Ödeme Aldı (-)</option>
-                  <option value="DIRECT_LOAN">Şirkete Ekstra Borç Verdi (+)</option>
+                <label class="block text-slate-400 mb-1">İşlem Türü</label>
+                <select id="prType" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-white font-semibold">
+                  <option value="REPAID">↩️ Kasadan Emanet İadesi Aldı (Emanet Borcundan Düşer -)</option>
+                  <option value="PROFIT_DRAW">💰 Net Kâr Payı Çekti (1/3 Eşit Kârdan Kasadan Çıkar -)</option>
+                  <option value="DIRECT_LOAN">🔄 Dükkana Emanet Mal / İşletme Parası Koydu (+)</option>
+                  <option value="DIRECT_KURULUM">🏗️ Kurulum Harcaması Yaptı (%50-%50 Karşılıksız +)</option>
                 </select>
               </div>
               <div>
@@ -3733,17 +3769,24 @@
             </div>
 
             <!-- Detay Filtre Çubuğu -->
-            <div class="grid grid-cols-1 sm:grid-cols-4 gap-2 text-xs">
-              <select id="p331KindFilter" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white">
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 text-xs">
+              <select id="p331BucketFilter" class="sm:col-span-3 bg-slate-950 border border-emerald-500/40 rounded-lg px-2.5 py-1.5 text-emerald-300 font-bold">
+                <option value="ALL">📂 Tüm Havuzlar (Emanet + Kurulum)</option>
+                <option value="EMANET">🔄 Sadece Dükkana Emanet (Kasadan İade)</option>
+                <option value="KURULUM">🏗️ Sadece Kurulum (%50-%50 Karşılıksız)</option>
+                <option value="PROFIT_DRAW">💰 Kâr Payı Çekişleri (1/3)</option>
+              </select>
+              <select id="p331KindFilter" class="sm:col-span-3 bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white">
                 <option value="ALL">Tüm Ödeme Şekilleri</option>
                 <option value="CARD_CASH">💳 Şahsi Kart / Nakit Harcaması</option>
                 <option value="BANK_TRANSFER">🏦 Şirket Bankasına Gönderilen</option>
                 <option value="ONUR_CHECK">📝 Şahsi Çek Verildi</option>
-                <option value="REPAID">↩️ Şirketten Geri Tahsilat</option>
-                <option value="LOAN">➕ Doğrudan Borç Verme</option>
+                <option value="REPAID">↩️ Kasadan Emanet İadesi</option>
+                <option value="PROFIT_DRAW">💰 Kâr Payı Çekişi</option>
+                <option value="LOAN">➕ Doğrudan Emanet / Kurulum</option>
               </select>
-              <input type="text" id="p331SearchInput" placeholder="Firma, nereye veya açıklama ara..." class="sm:col-span-2 bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white">
-              <div id="p331FilteredSumBadge" class="flex items-center justify-end font-bold text-purple-300 px-2">Net: 0,00 ₺</div>
+              <input type="text" id="p331SearchInput" placeholder="Firma, nereye veya açıklama ara..." class="sm:col-span-4 bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white">
+              <div id="p331FilteredSumBadge" class="sm:col-span-2 flex items-center justify-end font-bold text-purple-300 px-2">Net: 0,00 ₺</div>
             </div>
           </div>
           <div class="overflow-x-auto max-h-[70vh] custom-scrollbar">
@@ -3752,6 +3795,7 @@
                 <tr class="bg-slate-950 text-slate-400 border-b border-slate-800 uppercase text-[11px]">
                   <th class="py-3 px-3">Tarih</th>
                   <th class="py-3 px-3">Ortak &amp; Ödeme Şekli</th>
+                  <th class="py-3 px-3">Havuz (Tıkla Değiştir)</th>
                   <th class="py-3 px-3">Nereye Verildi? (Cari / Hesap)</th>
                   <th class="py-3 px-3">Ne İçin Verildi? (Detay &amp; Belge No)</th>
                   <th class="py-3 px-3 text-right">Verilen (+)</th>
@@ -4427,8 +4471,8 @@
       <div class="bg-slate-900 border border-amber-500/30 rounded-2xl p-5 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 class="text-base font-bold text-amber-300">👥 Personel Özlük Dosyaları, Maaş, SGK, Yol/Yemek, Avans &amp; Tazminat Yönetimi</h2>
-            <p class="text-xs text-slate-400">Her personele özel özlük kartı açın; maaş, SGK, yol, yemek, avans ve kıdem tazminatı hak edişlerini takip edip P&amp;L'e entegre edin.</p>
+            <h2 class="text-base font-bold text-amber-300">👥 Personel Özlük, Maaş, Esnek Mesai (Saat/Gün &amp; Kat) ve Yıllık İzin Planlama</h2>
+            <p class="text-xs text-slate-400">Maaş, SGK, yol/yemek, saatlik veya günlük esnek katsayılı fazla mesai/resmi tatil, yıllık izin hakedişi, kalan izin alacağı ve izin planlarını tek ekrandan yönetin.</p>
           </div>
           <div class="flex flex-wrap gap-2">
             <button type="button" id="btnExportPersonnelXlsx" class="px-3.5 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 text-xs font-bold transition">
@@ -4502,40 +4546,58 @@
       <div class="fold-window bg-slate-900 border border-sky-500/40 rounded-2xl overflow-hidden shadow-lg no-print" data-fold-card="fold-emp-overtime">
         <div class="p-4 flex items-center justify-between gap-2 cursor-pointer hover:bg-slate-800/60 transition select-none" data-fold-btn="fold-emp-overtime">
           <div>
-            <h3 class="text-sm font-bold text-sky-300">⏰ Personel Resmi Tatil &amp; Fazla Çalışma (Mesai) Girişi</h3>
-            <p class="text-[11px] text-slate-400 mt-0.5">Resmi bayram/tatil yevmiyesi veya saatlik fazla mesai ücretini otomatik hesaplayıp işlemek için tıklayın</p>
+            <h3 class="text-sm font-bold text-sky-300">⏰ Personel Fazla Mesai &amp; Resmi Tatil Girişi (Saatlik / Günlük &amp; Manuel Kat Seçimli)</h3>
+            <p class="text-[11px] text-slate-400 mt-0.5">Saatlik (örn. 2 saat) veya günlük (örn. 1 tam gün resmi tatil) seçin; 1x, 1,5x, 2x veya istediğiniz katsayıyı elle girin</p>
           </div>
           <span data-fold-badge="fold-emp-overtime" class="px-3.5 py-1.5 rounded-xl bg-sky-500/20 text-sky-300 border border-sky-500/35 text-xs font-bold whitespace-nowrap">Pencereyi Aç ▾</span>
         </div>
         <div id="fold-emp-overtime" class="fold-body hidden p-5 border-t border-slate-800">
           <form id="empOvertimeForm" class="space-y-3.5 text-xs">
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-              <div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-end">
+              <div class="lg:col-span-3">
                 <label class="block text-amber-300 font-semibold mb-1">Personel Seçin *</label>
                 <select id="otEmpId" required class="w-full bg-slate-950 border border-amber-500/40 rounded-lg px-3 py-2 text-white font-semibold"></select>
               </div>
-              <div>
-                <label class="block text-slate-300 font-semibold mb-1">Mesai / Tatil Tarihi *</label>
-                <input type="date" id="otDate" required class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white">
+              <div class="lg:col-span-2">
+                <label class="block text-slate-300 font-semibold mb-1">Mesai Tarihi *</label>
+                <input type="date" id="otDate" required class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-white">
               </div>
-              <div>
+              <div class="lg:col-span-2">
                 <label class="block text-sky-300 font-semibold mb-1">Mesai / Tatil Türü</label>
                 <select id="otKind" class="w-full bg-slate-950 border border-sky-500/40 rounded-lg px-2.5 py-2 text-white font-semibold">
-                  <option value="FAZLA_MESAI">⏰ Fazla Çalışma / Ek Mesai (Saatlik %50 Zamlı — 1,5x)</option>
-                  <option value="RESMI_TATIL">🇹🇷 Resmi / Dini Bayram Tatili Çalışması (+1 Günlük Yevmiye)</option>
-                  <option value="HAFTA_TATILI">📅 Hafta Tatili / İzin Günü Çalışması (Günlük 1,5x)</option>
-                  <option value="MANUEL_MESAI">✏️ Sabit Tutar (Manuel Mesai / Ek Ödeme Yaz)</option>
+                  <option value="FAZLA_MESAI">⏰ Fazla Mesai</option>
+                  <option value="RESMI_TATIL">🇹🇷 Resmi / Bayram Tatili</option>
+                  <option value="HAFTA_TATILI">📅 Hafta Tatili Mesaisi</option>
+                  <option value="MANUEL_MESAI">✏️ Sadece Tutar Yaz</option>
                 </select>
               </div>
-              <div class="grid grid-cols-2 gap-2">
-                <div id="otQtyWrap">
-                  <label id="otQtyLabel" class="block text-slate-300 font-semibold mb-1">Mesai Saati</label>
-                  <input type="number" step="0.5" min="0.5" id="otQty" value="2" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-amber-300 font-bold">
+              <div id="otQtyWrap" class="lg:col-span-3 grid grid-cols-12 gap-2">
+                <div class="col-span-5">
+                  <label class="block text-slate-300 font-semibold mb-1">Birim</label>
+                  <select id="otUnit" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-2 text-white font-semibold">
+                    <option value="HOUR">⏱️ Saatlik</option>
+                    <option value="DAY">📅 Günlük</option>
+                  </select>
                 </div>
-                <div>
-                  <label class="block text-emerald-300 font-semibold mb-1">Mesai Tutarı (₺) *</label>
-                  <input type="number" step="0.01" min="0.01" id="otAmount" required placeholder="0.00" class="w-full bg-slate-950 border border-emerald-500/40 rounded-lg px-2.5 py-2 text-white font-bold">
+                <div class="col-span-3">
+                  <label id="otQtyLabel" class="block text-slate-300 font-semibold mb-1">Saat</label>
+                  <input type="number" step="0.25" min="0.25" id="otQty" value="2" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-2 text-amber-300 font-bold">
                 </div>
+                <div class="col-span-4">
+                  <div class="flex items-center justify-between mb-1">
+                    <label class="text-purple-300 font-semibold">Katı (x)</label>
+                    <div class="flex gap-0.5">
+                      <button type="button" data-ot-mult="1" class="px-1 rounded bg-slate-800 hover:bg-purple-500/30 text-[10px] text-purple-200 font-bold">1x</button>
+                      <button type="button" data-ot-mult="1.5" class="px-1 rounded bg-slate-800 hover:bg-purple-500/30 text-[10px] text-purple-200 font-bold">1,5</button>
+                      <button type="button" data-ot-mult="2" class="px-1 rounded bg-slate-800 hover:bg-purple-500/30 text-[10px] text-purple-200 font-bold">2x</button>
+                    </div>
+                  </div>
+                  <input type="number" step="0.05" min="0.1" id="otMultiplier" value="1" class="w-full bg-slate-950 border border-purple-500/40 rounded-lg px-2 py-2 text-purple-300 font-bold" title="1, 1.25, 1.5, 2 gibi dilediğiniz çarpanı yazabilirsiniz">
+                </div>
+              </div>
+              <div class="lg:col-span-2">
+                <label class="block text-emerald-300 font-semibold mb-1">Mesai Tutarı (₺) *</label>
+                <input type="number" step="0.01" min="0.01" id="otAmount" required placeholder="0.00" class="w-full bg-slate-950 border border-emerald-500/40 rounded-lg px-2.5 py-2 text-white font-bold">
               </div>
             </div>
 
@@ -4611,7 +4673,8 @@
                 <th class="py-3 px-3 text-right">Net Maaş</th>
                 <th class="py-3 px-3 text-right">SGK + Yol + Yemek</th>
                 <th class="py-3 px-3 text-right">Aylık Toplam Maliyet</th>
-                <th class="py-3 px-3 text-right">Kıdem Hak Edişi</th>
+                <th class="py-3 px-3 text-right">Kıdem &amp; Mesai</th>
+                <th class="py-3 px-3 text-center">🏖️ Yıllık İzin &amp; Plan</th>
                 <th class="py-3 px-3 text-right">Cari Bakiye (Alacak/Avans)</th>
                 <th class="py-3 px-3 text-center">Kişi Kartı</th>
               </tr>
@@ -4773,6 +4836,76 @@
           </div>
 
           <div class="lg:col-span-9 space-y-5" data-fold-peer="lg:col-span-9" data-fold-peer-expanded="lg:col-span-12">
+            <!-- YILLIK İZİN HAKEDİŞ, KULLANIM, İZİN ALACAĞI VE PLANLAMA KARTI -->
+            <div class="bg-slate-900 border border-teal-500/35 rounded-2xl overflow-hidden">
+              <div class="p-4 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h4 class="text-sm font-bold text-teal-300">🏖️ Yıllık İzin Hakedişi, İzin Alacağı &amp; İzin Tarihi Planlaması</h4>
+                  <p class="text-[11px] text-slate-400">Kıdeme göre otomatik hesaplanır; dilerseniz toplam hakediş gününü elle de belirleyebilirsiniz.</p>
+                </div>
+                <div class="flex items-center gap-1.5 text-xs bg-slate-950 border border-slate-800 rounded-xl px-2.5 py-1.5">
+                  <span class="text-slate-400 whitespace-nowrap">Manuel Hakediş (Gün):</span>
+                  <input type="number" step="0.5" min="0" id="seManualLeaveInput" placeholder="Oto" class="w-16 bg-slate-900 border border-teal-500/40 rounded px-2 py-0.5 text-teal-300 font-bold text-center" title="Boş bırakırsanız işe giriş tarihine göre otomatik hesaplanır">
+                  <button type="button" id="btnSaveManualLeaveEntitled" class="px-2.5 py-0.5 rounded bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold text-[11px]">Uygula</button>
+                </div>
+              </div>
+
+              <div id="seLeaveSummaryStrip" class="p-4 grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs border-b border-slate-800 bg-slate-950/45"></div>
+
+              <form id="empLeaveForm" class="p-4 border-b border-slate-800 bg-slate-900/70 grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end text-xs">
+                <div class="sm:col-span-2">
+                  <label class="block text-teal-300 font-semibold mb-1">Durum</label>
+                  <select id="elvStatus" class="w-full bg-slate-950 border border-teal-500/40 rounded-lg px-2 py-1.5 text-white font-semibold">
+                    <option value="USED">✅ Kullanıldı</option>
+                    <option value="PLANNED">📅 Planlandı</option>
+                  </select>
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="block text-slate-300 font-semibold mb-1">İzin Türü</label>
+                  <select id="elvType" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-white">
+                    <option value="YILLIK">🏖️ Yıllık İzin</option>
+                    <option value="MAZERET">📄 Mazeret / Rapor</option>
+                    <option value="UCRETSIZ">⏸️ Ücretsiz İzin</option>
+                  </select>
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="block text-slate-300 mb-1">Başlangıç *</label>
+                  <input type="date" id="elvStart" required class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-white">
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="block text-slate-300 mb-1">Bitiş *</label>
+                  <input type="date" id="elvEnd" required class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-white">
+                </div>
+                <div class="sm:col-span-1">
+                  <label class="block text-amber-300 font-semibold mb-1">Gün *</label>
+                  <input type="number" step="0.5" min="0.5" id="elvDays" value="1" required class="w-full bg-slate-950 border border-amber-500/40 rounded-lg px-2 py-1.5 text-amber-300 font-bold text-center">
+                </div>
+                <div class="sm:col-span-3">
+                  <label class="block text-slate-300 mb-1">Not / Plan Açıklaması</label>
+                  <div class="flex gap-1.5">
+                    <input type="text" id="elvNote" placeholder="Örn: Ağustos yaz izni..." class="flex-1 min-w-0 bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white">
+                    <button type="submit" class="px-3 py-1.5 rounded-lg bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold whitespace-nowrap">+ Ekle</button>
+                  </div>
+                </div>
+              </form>
+
+              <div class="overflow-x-auto max-h-56 custom-scrollbar">
+                <table class="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr class="bg-slate-950 text-slate-400 border-b border-slate-800 uppercase text-[10px]">
+                      <th class="py-2 px-3">Durum</th>
+                      <th class="py-2 px-3">İzin Tarih Aralığı</th>
+                      <th class="py-2 px-3">Tür</th>
+                      <th class="py-2 px-3 text-center">Gün Sayısı</th>
+                      <th class="py-2 px-3">Açıklama</th>
+                      <th class="py-2 px-3 text-center no-print">İşlem</th>
+                    </tr>
+                  </thead>
+                  <tbody id="seLeaveListBody" class="divide-y divide-slate-800/60"></tbody>
+                </table>
+              </div>
+            </div>
+
             <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
               <div class="p-4 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
                 <h4 class="text-sm font-bold text-white">📒 Bu Personelin Tüm Maaş, Mesai, Resmi Tatil &amp; Avans Ekstresi</h4>
@@ -6121,6 +6254,7 @@
     const DEFAULT_SETTINGS = {
       taxOffice: '',
       taxNumber: '',
+      equalThirds: true,
       checkShareOnur: 50,
       checkShareRustem: 50,
       uiScale: 'NORMAL',
@@ -6475,9 +6609,9 @@
       kasaFilter: 'ALL',
       activeContractorTab: 'OVERVIEW',
       partners: [
-        { id: 'P1', name: 'Onur Doğan', share: 33.34, role: 'Tema World Yatırımcı Ortağı' },
-        { id: 'P2', name: 'Rüstem Çiftçi', share: 33.33, role: 'Tema World Yatırımcı Ortağı' },
-        { id: 'P3', name: 'Kerem Karpuz', share: 33.33, role: 'Kuruluş Yatırımı & Çek Muaf (0 ₺)' }
+        { id: 'P1', name: 'Onur Doğan', share: 33.33, role: 'Yatırımcı Ortak (Kurulum %50 • Kâr 1/3 Eşit)' },
+        { id: 'P2', name: 'Rüstem Çiftçi', share: 33.33, role: 'Yatırımcı Ortak (Kurulum %50 • Kâr 1/3 Eşit)' },
+        { id: 'P3', name: 'Kerem Karpuz', share: 33.33, role: 'Marka Ortağı (Kurulum Muaf • Kâr 1/3 Eşit)' }
       ],
       contractors: [
         { id: 'C_DOGRAMA', tabName: 'Doğrama & Cam', companyTitle: 'Doğrama & Cephe Sistemleri Firması (Ünvan Giriniz)', scope: 'YATIRIM', agreedVat: 0, agreedNoVat: 0, contact: '' },
@@ -6492,7 +6626,8 @@
       ],
       activeCategoryName: 'OVERVIEW',
       activeEmployeeId: 'OVERVIEW',
-      partner331Filter: { partnerId: 'ALL', kind: 'ALL', search: '' },
+      partner331Filter: { partnerId: 'ALL', bucket: 'ALL', kind: 'ALL', search: '' },
+      partnerBucketOverrides: {},
       kasaEntries: [],
       invoices: [],
       onurChecks: [],
@@ -6505,6 +6640,7 @@
       taxEntries: [],
       employees: [],
       employeeTransactions: [],
+      employeeLeaves: [],
       salesChannels: JSON.parse(JSON.stringify(DEFAULT_SALES_CHANNELS)),
       commissionEntries: [],
       companyCards: JSON.parse(JSON.stringify(DEFAULT_COMPANY_CARDS)),
@@ -6535,6 +6671,22 @@
         p.appTexts.tabs = { ...DEFAULT_STATE.appTexts.tabs, ...(p.appTexts.tabs || {}) };
       }
       if (!Array.isArray(p.partners) || p.partners.length === 0) p.partners = JSON.parse(JSON.stringify(DEFAULT_STATE.partners));
+      if (!p.partnerBucketOverrides || typeof p.partnerBucketOverrides !== 'object') p.partnerBucketOverrides = {};
+      if (!p.partner331Filter || typeof p.partner331Filter !== 'object') p.partner331Filter = { partnerId: 'ALL', bucket: 'ALL', kind: 'ALL', search: '' };
+      if (!p.partner331Filter.bucket) p.partner331Filter.bucket = 'ALL';
+      if (!p.settings) p.settings = JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
+      if (typeof p.settings.equalThirds !== 'boolean') {
+        const shs = (p.partners || []).map(x => Number(x.share) || 0);
+        const looksEqual = shs.length === 3 && shs.every(v => Math.abs(v - 33.3333) < 0.05);
+        p.settings.equalThirds = looksEqual;
+      }
+      if (p.settings.equalThirds && (p.partners || []).length === 3) {
+        p.partners.forEach(pt => {
+          if (Math.abs((Number(pt.share) || 0) - 33.34) < 0.02) pt.share = 33.33;
+          if (pt.role === 'Tema World Yatırımcı Ortağı') pt.role = 'Yatırımcı Ortak (Kurulum %50 • Kâr 1/3 Eşit)';
+          if (pt.role === 'Kuruluş Yatırımı & Çek Muaf (0 ₺)') pt.role = 'Marka Ortağı (Kurulum Muaf • Kâr 1/3 Eşit)';
+        });
+      }
       if (typeof p.officialCapital !== 'number') p.officialCapital = Number(p.officialCapital) || 1000000;
       if (!Array.isArray(p.kasaEntries)) p.kasaEntries = [];
       if (!Array.isArray(p.onurChecks)) p.onurChecks = [];
@@ -6609,6 +6761,7 @@
       });
       if (!Array.isArray(p.employees)) p.employees = [];
       if (!Array.isArray(p.employeeTransactions)) p.employeeTransactions = [];
+      if (!Array.isArray(p.employeeLeaves)) p.employeeLeaves = [];
       if (!Array.isArray(p.salesChannels) || p.salesChannels.length === 0) p.salesChannels = JSON.parse(JSON.stringify(DEFAULT_SALES_CHANNELS));
       p.salesChannels.forEach(ch => {
         if (typeof ch.valorDays !== 'number') {
@@ -7817,6 +7970,9 @@
       if (ccBox) ccBox.classList.toggle('hidden', !(dir === 'OUT' && src === 'COMPANY_CARD'));
       const openInvWrap = document.getElementById('kdOpenInvoiceWrap');
       if (openInvWrap) openInvWrap.classList.toggle('hidden', dir !== 'OUT');
+      const pbBox = document.getElementById('kdPartnerBucketBox');
+      const isPersonalSrc = ['ONUR_PERSONAL', 'ONUR_PERSONAL_CHECK', 'RUSTEM_PERSONAL', 'KEREM_PERSONAL', 'ONUR_TO_BANK', 'RUSTEM_TO_BANK', 'KEREM_TO_BANK'].includes(src);
+      if (pbBox) pbBox.classList.toggle('hidden', !isPersonalSrc);
     }
 
     function toggleScpCheckBoxes() {
@@ -7832,7 +7988,7 @@
         date, direction, source, amount, contractorId, taxStatus, desc,
         compLeafNo, compBank, compSerial, compDueDate, compPayee,
         onurBank, onurSerial, onurDueDate, onurPayee, companyCardId,
-        linkedInvoiceId, vendorName
+        linkedInvoiceId, vendorName, partnerBucket
       } = opts;
 
       const kdId = 'KD_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
@@ -7895,9 +8051,67 @@
         companyCheckLeaf: usedCompLeaf,
         onurCheckId: createdOnurCheckId,
         linkedInvoiceId: linkedInvoiceId || '',
-        vendorName: vendorName || ''
+        vendorName: vendorName || '',
+        partnerBucket: (partnerBucket && partnerBucket !== 'AUTO') ? partnerBucket : ''
       });
       return kdId;
+    }
+
+    function isEqualThirdsActive() {
+      return Boolean(state.settings && state.settings.equalThirds !== false && Array.isArray(state.partners) && state.partners.length === 3);
+    }
+
+    function getPartnerShareFraction(p) {
+      if (isEqualThirdsActive()) return 1 / 3;
+      return (Number(p && p.share) || 0) / 100;
+    }
+
+    function getPartnerShareBadgeLabel(p) {
+      if (isEqualThirdsActive()) return '1/3 Eşit Pay';
+      return '%' + (Number(p && p.share) || 0);
+    }
+
+    function resolveKasaPartnerBucket(k) {
+      if (!k) return 'EMANET';
+      const ov = state.partnerBucketOverrides && state.partnerBucketOverrides[k.id];
+      if (ov === 'KURULUM' || ov === 'EMANET') return ov;
+      if (k.partnerBucket === 'KURULUM' || k.partnerBucket === 'EMANET') return k.partnerBucket;
+
+      const kid = String(k.id || '');
+      if (kid.startsWith('EXP_') || kid.startsWith('TAX_') || kid.startsWith('EMP_') || kid.startsWith('CARD_') || k.expEntryId || k.taxEntryId || k.empTxId || k.cardTxId) {
+        return 'EMANET';
+      }
+      if (String(k.source || '').endsWith('_TO_BANK')) return 'EMANET';
+      if (k.source === 'KEREM_PERSONAL') return 'EMANET';
+
+      if (k.linkedInvoiceId) {
+        const inv = (state.invoices || []).find(i => i.id === k.linkedInvoiceId);
+        if (inv) {
+          const eff = typeof getInvoiceEffectiveLines === 'function' ? getInvoiceEffectiveLines(inv) : [];
+          if (eff.some(l => Boolean(l.pnlGroup))) return 'EMANET';
+          return 'KURULUM';
+        }
+      }
+
+      if (k.contractorId) {
+        const cObj = (state.contractors || []).find(x => x.id === k.contractorId);
+        if (cObj) return cObj.scope === 'ISLETME' ? 'EMANET' : 'KURULUM';
+      }
+
+      if (k.payTagId && String(k.payTagId).startsWith('CPAY_')) {
+        const chk = (state.companyChecks || []).find(c => c.payTagId === k.payTagId);
+        if (chk && chk.contractorId) {
+          const cObj = (state.contractors || []).find(x => x.id === chk.contractorId);
+          if (cObj && cObj.scope === 'ISLETME') return 'EMANET';
+        }
+        return 'KURULUM';
+      }
+
+      const dLow = String(k.desc || '').toLowerCase();
+      if (/(gıda|et\b|süt|tavuk|sebze|ambalaj|bardak|kutu|poşet|peçete|temizlik|deterjan|maaş|avans|sgk|vergi|kira|aidat|elektrik tüketim|su tüketim|atık su)/i.test(dLow)) {
+        return 'EMANET';
+      }
+      return 'KURULUM';
     }
 
     function calculatePartner331Rows() {
@@ -7907,45 +8121,55 @@
         const cObj = k.contractorId ? state.contractors.find(x => x.id === k.contractorId) : null;
         const linkedInv = (!cObj && k.linkedInvoiceId) ? state.invoices.find(i => i.id === k.linkedInvoiceId) : null;
         const oneOffName = k.vendorName || (linkedInv && linkedInv.vendorName) || '';
+        const bucket = resolveKasaPartnerBucket(k);
+        const cIcon = cObj ? (cObj.scope === 'ISLETME' ? '🔄' : '🏗️') : '📋';
         const whereStr = cObj
-          ? `🏗️ ${(cObj.categoryName || cObj.tabName)} › ${cObj.companyTitle}`
+          ? `${cIcon} ${(cObj.categoryName || cObj.tabName)} › ${cObj.companyTitle}`
           : oneOffName
             ? `⚡ ${oneOffName} (Tek Seferlik)`
           : (k.source.endsWith('_TO_BANK') ? '🏦 EMAS Şirket Banka Hesabı' : '📋 Genel Şirket / Masraf Ödemesi');
         const taxTag = k.taxStatus === 'KDVSIZ' ? ' [KDV\'siz/Elden]' : ' [Resmi/Faturalı]';
 
         if (k.source === 'ONUR_PERSONAL') {
-          rows.push({ date: k.date, partnerId: 'P1', kind: 'CARD_CASH', methodLabel: '💳 Şahsi Kart / Nakit', whereTo: whereStr, purpose: `${k.desc}${taxTag}`, plus: amt, minus: 0, text: `${whereStr} — ${k.desc}` });
+          rows.push({ rowKey: k.id, kasaId: k.id, bucket, date: k.date, partnerId: 'P1', kind: 'CARD_CASH', methodLabel: '💳 Şahsi Kart / Nakit', whereTo: whereStr, purpose: `${k.desc}${taxTag}`, plus: amt, minus: 0, text: `${whereStr} — ${k.desc}` });
         } else if (k.source === 'ONUR_PERSONAL_CHECK') {
           const oc = state.onurChecks.find(x => x.id === k.onurCheckId);
           const chkInfo = oc ? ` [Çek: ${oc.bankName} #${oc.serialNo} • Vade: ${oc.dueDate} • Lehdar: ${oc.payee}]` : '';
           if (!oc || oc.status !== 'SIRKET_KARSILADI') {
             if (oc && oc.status === 'YARI_RUSTEM') {
-              rows.push({ date: k.date, partnerId: 'P1', kind: 'ONUR_CHECK', methodLabel: '📝 Şahsi Çek (%50 Pay)', whereTo: whereStr, purpose: `${k.desc}${chkInfo}`, plus: amt / 2, minus: 0, text: `${whereStr} — ${k.desc}` });
-              rows.push({ date: k.date, partnerId: 'P2', kind: 'ONUR_CHECK', methodLabel: '🤝 Onur Çeki %50 Katkı', whereTo: whereStr, purpose: `${k.desc}${chkInfo}`, plus: amt / 2, minus: 0, text: `${whereStr} — ${k.desc}` });
+              rows.push({ rowKey: k.id, kasaId: k.id, bucket, date: k.date, partnerId: 'P1', kind: 'ONUR_CHECK', methodLabel: '📝 Şahsi Çek (%50 Pay)', whereTo: whereStr, purpose: `${k.desc}${chkInfo}`, plus: amt / 2, minus: 0, text: `${whereStr} — ${k.desc}` });
+              rows.push({ rowKey: k.id, kasaId: k.id, bucket, date: k.date, partnerId: 'P2', kind: 'ONUR_CHECK', methodLabel: '🤝 Onur Çeki %50 Katkı', whereTo: whereStr, purpose: `${k.desc}${chkInfo}`, plus: amt / 2, minus: 0, text: `${whereStr} — ${k.desc}` });
             } else {
-              rows.push({ date: k.date, partnerId: 'P1', kind: 'ONUR_CHECK', methodLabel: '📝 Onur Şahsi Çeki', whereTo: whereStr, purpose: `${k.desc}${chkInfo}`, plus: amt, minus: 0, text: `${whereStr} — ${k.desc}` });
+              rows.push({ rowKey: k.id, kasaId: k.id, bucket, date: k.date, partnerId: 'P1', kind: 'ONUR_CHECK', methodLabel: '📝 Onur Şahsi Çeki', whereTo: whereStr, purpose: `${k.desc}${chkInfo}`, plus: amt, minus: 0, text: `${whereStr} — ${k.desc}` });
             }
           }
         } else if (k.source === 'ONUR_TO_BANK') {
-          rows.push({ date: k.date, partnerId: 'P1', kind: 'BANK_TRANSFER', methodLabel: '🏦 Şirket Bankasına Havale/EFT', whereTo: '🏦 Şirket Banka Kasası', purpose: k.desc, plus: amt, minus: 0, text: k.desc });
+          rows.push({ rowKey: k.id, kasaId: k.id, bucket, date: k.date, partnerId: 'P1', kind: 'BANK_TRANSFER', methodLabel: '🏦 Şirket Bankasına Havale/EFT', whereTo: '🏦 Şirket Banka Kasası', purpose: k.desc, plus: amt, minus: 0, text: k.desc });
         } else if (k.source === 'RUSTEM_PERSONAL') {
-          rows.push({ date: k.date, partnerId: 'P2', kind: 'CARD_CASH', methodLabel: '💳 Şahsi Kart / Nakit', whereTo: whereStr, purpose: `${k.desc}${taxTag}`, plus: amt, minus: 0, text: `${whereStr} — ${k.desc}` });
+          rows.push({ rowKey: k.id, kasaId: k.id, bucket, date: k.date, partnerId: 'P2', kind: 'CARD_CASH', methodLabel: '💳 Şahsi Kart / Nakit', whereTo: whereStr, purpose: `${k.desc}${taxTag}`, plus: amt, minus: 0, text: `${whereStr} — ${k.desc}` });
         } else if (k.source === 'RUSTEM_TO_BANK') {
-          rows.push({ date: k.date, partnerId: 'P2', kind: 'BANK_TRANSFER', methodLabel: '🏦 Şirket Bankasına Havale/EFT', whereTo: '🏦 Şirket Banka Kasası', purpose: k.desc, plus: amt, minus: 0, text: k.desc });
+          rows.push({ rowKey: k.id, kasaId: k.id, bucket, date: k.date, partnerId: 'P2', kind: 'BANK_TRANSFER', methodLabel: '🏦 Şirket Bankasına Havale/EFT', whereTo: '🏦 Şirket Banka Kasası', purpose: k.desc, plus: amt, minus: 0, text: k.desc });
         } else if (k.source === 'KEREM_PERSONAL') {
-          rows.push({ date: k.date, partnerId: 'P3', kind: 'CARD_CASH', methodLabel: '💳 Şahsi Kart / Nakit', whereTo: whereStr, purpose: `${k.desc}${taxTag}`, plus: amt, minus: 0, text: `${whereStr} — ${k.desc}` });
+          rows.push({ rowKey: k.id, kasaId: k.id, bucket, date: k.date, partnerId: 'P3', kind: 'CARD_CASH', methodLabel: '💳 Şahsi Kart / Nakit', whereTo: whereStr, purpose: `${k.desc}${taxTag}`, plus: amt, minus: 0, text: `${whereStr} — ${k.desc}` });
         } else if (k.source === 'KEREM_TO_BANK') {
-          rows.push({ date: k.date, partnerId: 'P3', kind: 'BANK_TRANSFER', methodLabel: '🏦 Şirket Bankasına Havale/EFT', whereTo: '🏦 Şirket Banka Kasası', purpose: k.desc, plus: amt, minus: 0, text: k.desc });
+          rows.push({ rowKey: k.id, kasaId: k.id, bucket, date: k.date, partnerId: 'P3', kind: 'BANK_TRANSFER', methodLabel: '🏦 Şirket Bankasına Havale/EFT', whereTo: '🏦 Şirket Banka Kasası', purpose: k.desc, plus: amt, minus: 0, text: k.desc });
         }
       });
 
       state.partnerAdjustments.forEach(pa => {
         const amt = Number(pa.amount) || 0;
+        const ov = state.partnerBucketOverrides && state.partnerBucketOverrides[pa.id];
         if (pa.type === 'REPAID') {
-          rows.push({ paId: pa.id, date: pa.date, partnerId: pa.partnerId, kind: 'REPAID', methodLabel: '↩️ Şirketten Geri Ödeme', whereTo: '👤 Ortağın Şahsi Hesabına', purpose: pa.note, plus: 0, minus: amt, text: pa.note });
+          const b = ov || pa.partnerBucket || 'EMANET';
+          rows.push({ rowKey: pa.id, paId: pa.id, bucket: b, date: pa.date, partnerId: pa.partnerId, kind: 'REPAID', methodLabel: '↩️ Kasadan Emanet İadesi', whereTo: '👤 Ortağın Şahsi Hesabına', purpose: pa.note, plus: 0, minus: amt, text: pa.note });
+        } else if (pa.type === 'PROFIT_DRAW') {
+          rows.push({ rowKey: pa.id, paId: pa.id, bucket: 'PROFIT_DRAW', date: pa.date, partnerId: pa.partnerId, kind: 'PROFIT_DRAW', methodLabel: '💰 1/3 Net Kâr Payı Çekişi', whereTo: '👤 Ortağın Şahsi Hesabına', purpose: pa.note, plus: 0, minus: amt, text: pa.note });
+        } else if (pa.type === 'DIRECT_KURULUM') {
+          const b = ov || 'KURULUM';
+          rows.push({ rowKey: pa.id, paId: pa.id, bucket: b, date: pa.date, partnerId: pa.partnerId, kind: 'LOAN', methodLabel: '🏗️ Kurulum Harcaması', whereTo: '🏗️ WOKA Kurulum (%50-%50)', purpose: pa.note, plus: amt, minus: 0, text: pa.note });
         } else {
-          rows.push({ paId: pa.id, date: pa.date, partnerId: pa.partnerId, kind: 'LOAN', methodLabel: '➕ Ekstra Borç Verme', whereTo: '🏢 EMAS A.Ş. Cari', purpose: pa.note, plus: amt, minus: 0, text: pa.note });
+          const b = ov || pa.partnerBucket || 'EMANET';
+          rows.push({ rowKey: pa.id, paId: pa.id, bucket: b, date: pa.date, partnerId: pa.partnerId, kind: 'LOAN', methodLabel: '🔄 Dükkana Emanet Verildi', whereTo: '🏢 EMAS İşletme Kasası', purpose: pa.note, plus: amt, minus: 0, text: pa.note });
         }
       });
 
@@ -7978,22 +8202,37 @@
       });
       const currentBank = openBank + bankIn - bankOut;
 
-      // 2. Ortak 331 Hesapları
+      // 2. Ortak Hesapları (Kurulum %50-%50 Karşılıksız vs Dükkana Emanet Kasadan İade)
       const p331Rows = calculatePartner331Rows();
-      const pTotals = {
-        P1: { cardCash: 0, onurCheck: 0, plus: 0, minus: 0, net: 0 },
-        P2: { cardCash: 0, onurCheck: 0, plus: 0, minus: 0, net: 0 },
-        P3: { cardCash: 0, onurCheck: 0, plus: 0, minus: 0, net: 0 }
-      };
+      const makePTot = () => ({
+        cardCash: 0, onurCheck: 0, plus: 0, minus: 0, net: 0,
+        kurulumPlus: 0, kurulumMinus: 0, kurulumNet: 0,
+        emanetPlus: 0, emanetMinus: 0, emanetNet: 0,
+        profitDrawn: 0
+      });
+      const pTotals = { P1: makePTot(), P2: makePTot(), P3: makePTot() };
       p331Rows.forEach(r => {
         const t = pTotals[r.partnerId];
         if (!t) return;
+        if (r.bucket === 'PROFIT_DRAW') {
+          t.profitDrawn += Number(r.minus) || 0;
+          return;
+        }
         t.plus += r.plus;
         t.minus += r.minus;
         if (r.kind === 'ONUR_CHECK') t.onurCheck += r.plus;
         else t.cardCash += r.plus;
+        if (r.bucket === 'KURULUM') {
+          t.kurulumPlus += r.plus;
+          t.kurulumMinus += r.minus;
+        } else {
+          t.emanetPlus += r.plus;
+          t.emanetMinus += r.minus;
+        }
       });
       Object.keys(pTotals).forEach(pid => {
+        pTotals[pid].kurulumNet = pTotals[pid].kurulumPlus - pTotals[pid].kurulumMinus;
+        pTotals[pid].emanetNet = pTotals[pid].emanetPlus - pTotals[pid].emanetMinus;
         pTotals[pid].net = pTotals[pid].plus - pTotals[pid].minus;
       });
 
@@ -8049,16 +8288,16 @@
       document.getElementById('topBankOut').textContent = '-' + fmt(bankOut);
 
       document.getElementById('topOnurTotal').textContent = fmt(pTotals.P1.net);
-      document.getElementById('topOnurSub').textContent = `Kart/Nakit: ${fmt(pTotals.P1.cardCash - pTotals.P1.minus)} | Şahsi Çek: ${fmt(pTotals.P1.onurCheck)}`;
+      document.getElementById('topOnurSub').textContent = `🏗️ Kurulum: ${fmt(pTotals.P1.kurulumNet)} | 🔄 Emanet: ${fmt(pTotals.P1.emanetNet)}`;
 
-      const diffOR = pTotals.P1.net - pTotals.P2.net;
+      const diffOR = pTotals.P1.kurulumNet - pTotals.P2.kurulumNet;
       document.getElementById('topOnurRustemDiff').textContent = Math.abs(diffOR) < 0.01
-        ? '⚖️ Onur ile Rüstem eşit (0,00 ₺)'
-        : (diffOR > 0 ? `⚖️ Onur +${fmt(diffOR)} fazla ödedi` : `⚖️ Rüstem +${fmt(Math.abs(diffOR))} fazla ödedi`);
+        ? '⚖️ Kurulumda Onur ile Rüstem eşit (0,00 ₺)'
+        : (diffOR > 0 ? `⚖️ Kurulumda Onur +${fmt(diffOR)} fazla ödedi` : `⚖️ Kurulumda Rüstem +${fmt(Math.abs(diffOR))} fazla ödedi`);
 
       document.getElementById('topRustemTotal').textContent = fmt(pTotals.P2.net);
-      document.getElementById('topKeremTotal').textContent = fmt(pTotals.P3.net);
-      document.getElementById('topAllPartners331').textContent = fmt(pTotals.P1.net + pTotals.P2.net + pTotals.P3.net);
+      document.getElementById('topKeremTotal').textContent = fmt(pTotals.P3.emanetNet);
+      document.getElementById('topAllPartners331').textContent = fmt(pTotals.P1.emanetNet + pTotals.P2.emanetNet + pTotals.P3.emanetNet);
 
       document.getElementById('topPendingChecksAll').textContent = fmt(pendingCompChk + pendingOnurChk);
       document.getElementById('topPendingCompChk').textContent = fmt(pendingCompChk);
@@ -8899,39 +9138,143 @@
       }).join('');
     }
 
-    // --- SEKME 6 RENDER: 3 ORTAK & FİLTRELİ DETAYLI 331 HAREKET EKSTRESİ ---
+    // --- SEKME 6 RENDER: 3 ORTAK (KURULUM %50-%50 KARŞILIKSIZ vs DÜKKANA EMANET & 1/3 EŞİT KÂR) ---
     function renderPartnersSection(pTotals, p331Rows) {
       const cap = Number(state.officialCapital) || 1000000;
+
+      // İki Kovalı Sade Özet & Şelale Hesabı
+      const wfEl = document.getElementById('partnerTwoBucketsWaterfallPanel');
+      if (wfEl) {
+        const kOnur = pTotals.P1.kurulumNet;
+        const kRustem = pTotals.P2.kurulumNet;
+        const kKerem = pTotals.P3.kurulumNet;
+        const kTotal = kOnur + kRustem + kKerem;
+        const kDiff = kOnur - kRustem;
+        const kurulumEqMsg = Math.abs(kDiff) < 0.01
+          ? '✅ Onur ve Rüstem kurulum ödemelerinde birebir eşit (0,00 ₺ fark).'
+          : (kDiff > 0
+            ? `⚖️ Eşitleme: Onur +${fmt(kDiff)} fazla ödedi → Rüstem'in Onur'a ${fmt(kDiff / 2)} ödemesiyle %50-%50 eşitlenir.`
+            : `⚖️ Eşitleme: Rüstem +${fmt(Math.abs(kDiff))} fazla ödedi → Onur'un Rüstem'e ${fmt(Math.abs(kDiff) / 2)} ödemesiyle %50-%50 eşitlenir.`);
+
+        const eOnur = Math.max(0, pTotals.P1.emanetNet);
+        const eRustem = Math.max(0, pTotals.P2.emanetNet);
+        const eKerem = Math.max(0, pTotals.P3.emanetNet);
+        const eTotal = eOnur + eRustem + eKerem;
+
+        const pnlSnap = typeof window.computePnlSnapshotForPartnerWaterfall === 'function'
+          ? window.computePnlSnapshotForPartnerWaterfall(state.selectedPeriod || 'ALL')
+          : { ebitda: 0 };
+        const ebitda = Number(pnlSnap.ebitda) || 0;
+        const distributableNetProfit = Math.max(0, ebitda - eTotal);
+        const p1ShareProfit = distributableNetProfit * getPartnerShareFraction(state.partners[0]);
+        const p2ShareProfit = distributableNetProfit * getPartnerShareFraction(state.partners[1]);
+        const p3ShareProfit = distributableNetProfit * getPartnerShareFraction(state.partners[2]);
+
+        wfEl.innerHTML = `
+          <div class="bg-slate-900 border border-amber-500/35 rounded-2xl p-5 space-y-3">
+            <div class="flex items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
+              <div>
+                <h3 class="text-sm font-bold text-amber-300">🏗️ 1. Kurulum Hesabı (%50 Onur – %50 Rüstem • Karşılıksız)</h3>
+                <p class="text-[11px] text-slate-400">Anahtar teslim şube kurulumu (marka ortaklığı bedeli). Dükkan kasasından geri çekilmez.</p>
+              </div>
+              <button type="button" data-p331-bucket-jump="KURULUM" class="px-2.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 text-[11px] font-bold whitespace-nowrap">Süz →</button>
+            </div>
+            <div class="grid grid-cols-3 gap-2.5 text-xs">
+              <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800">
+                <div class="text-slate-400 text-[11px]">Onur Kurulum</div>
+                <div class="text-sm font-extrabold text-amber-300 mt-0.5">${fmt(kOnur)}</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800">
+                <div class="text-slate-400 text-[11px]">Rüstem Kurulum</div>
+                <div class="text-sm font-extrabold text-sky-300 mt-0.5">${fmt(kRustem)}</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800">
+                <div class="text-slate-400 text-[11px]">Toplam Kurulum</div>
+                <div class="text-sm font-extrabold text-white mt-0.5">${fmt(kTotal)}</div>
+              </div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/25 text-xs font-semibold text-amber-200">
+              ${kurulumEqMsg}
+            </div>
+          </div>
+
+          <div class="bg-slate-900 border border-emerald-500/35 rounded-2xl p-5 space-y-3">
+            <div class="flex items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
+              <div>
+                <h3 class="text-sm font-bold text-emerald-300">🔄 2. Dükkana Emanet &amp; 1/3 Birebir Eşit Kâr Dağıtımı</h3>
+                <p class="text-[11px] text-slate-400">Önce cepten verilen et/gıda/ambalaj/rutin emanet kasadan iade alınır, kalan net kâr 3'e eşit bölünür.</p>
+              </div>
+              <button type="button" data-p331-bucket-jump="EMANET" class="px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 text-[11px] font-bold whitespace-nowrap">Süz →</button>
+            </div>
+            <div class="grid grid-cols-3 gap-2.5 text-xs">
+              <div class="p-2.5 rounded-xl bg-slate-950 border border-emerald-500/30">
+                <div class="text-emerald-300 text-[11px] font-semibold">1. Kalan Emanet İadesi</div>
+                <div class="text-sm font-extrabold text-emerald-400 mt-0.5">${fmt(eTotal)}</div>
+                <div class="text-[10px] text-slate-400">Onur: ${fmt(eOnur)} • Rüstem: ${fmt(eRustem)}</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800">
+                <div class="text-slate-400 text-[11px]">2. Dönem İşletme Kârı</div>
+                <div class="text-sm font-extrabold ${ebitda >= 0 ? 'text-sky-300' : 'text-rose-400'} mt-0.5">${fmt(ebitda)}</div>
+                <div class="text-[10px] text-slate-400">P&amp;L Net Faaliyet Kârı</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-slate-950 border border-purple-500/30">
+                <div class="text-purple-300 text-[11px] font-semibold">3. Kişi Başı 1/3 Net Kâr</div>
+                <div class="text-sm font-extrabold text-purple-300 mt-0.5">${fmt(p3ShareProfit)}</div>
+                <div class="text-[10px] text-slate-400">Havuz: ${fmt(distributableNetProfit)} ÷ 3</div>
+              </div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-xs text-emerald-200 flex flex-wrap justify-between gap-2">
+              <span><strong>Onur (1/3):</strong> ${fmt(p1ShareProfit)} kâr + ${fmt(eOnur)} emanet</span>
+              <span><strong>Rüstem (1/3):</strong> ${fmt(p2ShareProfit)} kâr + ${fmt(eRustem)} emanet</span>
+              <span><strong>Kerem (1/3):</strong> ${fmt(p3ShareProfit)} kâr</span>
+            </div>
+          </div>
+        `;
+      }
+
       document.getElementById('partnerCardsContainer').innerHTML = state.partners.map(p => {
         const t = pTotals[p.id];
-        const capShare = cap * (p.share / 100);
+        const capShare = cap * getPartnerShareFraction(p);
+        const badgeLbl = getPartnerShareBadgeLabel(p);
         return `
           <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-3">
-            <div class="border-b border-slate-800 pb-3 flex items-start justify-between">
+            <div class="border-b border-slate-800 pb-3 flex items-start justify-between gap-2">
               <div>
                 <h3 class="text-base font-bold text-white">${p.name}</h3>
                 <div class="text-[11px] text-slate-400 mt-0.5">${p.role}</div>
               </div>
-              <span class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 text-xs font-bold">%${p.share}</span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-xs font-bold whitespace-nowrap">${badgeLbl}</span>
             </div>
-            <div class="p-2.5 rounded-xl bg-emerald-950/20 border border-emerald-500/30 flex justify-between items-center text-xs">
-              <span class="text-emerald-300 font-medium">Resmi Sermaye Payı (500):</span>
-              <strong class="text-emerald-400">${fmt(capShare)}</strong>
+            <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 flex justify-between items-center text-xs">
+              <span class="text-slate-300 font-medium">Resmi Sermaye Payı (500):</span>
+              <strong class="text-slate-200">${fmt(capShare)}</strong>
             </div>
             <div class="space-y-1.5 text-xs">
-              <div class="flex justify-between"><span class="text-slate-400">Şahsi Kart / Nakit / EFT:</span> <span class="text-white font-semibold">+${fmt(t.cardCash)}</span></div>
-              <div class="flex justify-between"><span class="text-slate-400">Verilen Şahsi Çek Katkısı:</span> <span class="text-amber-300 font-semibold">+${fmt(t.onurCheck)}</span></div>
-              <div class="flex justify-between"><span class="text-slate-400">Şirketten Geri Alınan:</span> <span class="text-rose-400 font-semibold">-${fmt(t.minus)}</span></div>
+              <div class="flex justify-between items-center p-2 rounded-lg bg-amber-500/10 border border-amber-500/20">
+                <span class="text-amber-200 font-medium">🏗️ Karşılıksız Kurulum Ödemesi:</span>
+                <span class="text-amber-300 font-bold">${fmt(t.kurulumNet)}</span>
+              </div>
+              <div class="flex justify-between items-center p-2 rounded-lg bg-emerald-500/10 border border-emerald-500/25">
+                <span class="text-emerald-200 font-semibold">🔄 Dükkana Emanet Alacağı (Kasadan İade):</span>
+                <span class="text-emerald-300 font-extrabold">${fmt(t.emanetNet)}</span>
+              </div>
+              <div class="flex justify-between px-1 text-[11px] text-slate-400">
+                <span>Emanet Verilen: +${fmt(t.emanetPlus)} | İade Alınan: -${fmt(t.emanetMinus)}</span>
+                ${t.profitDrawn > 0 ? `<span class="text-sky-300 font-semibold">Çekilen Kâr: ${fmt(t.profitDrawn)}</span>` : ''}
+              </div>
             </div>
-            <div class="pt-2.5 border-t border-slate-800 flex justify-between items-center text-xs">
-              <span class="text-purple-300 font-semibold">Net 331 Alacağı:</span>
-              <button type="button" data-p331-partner="${p.id}" class="text-base font-bold text-purple-400 hover:underline" title="Sadece bu ortağın ekstresini filtrele">${fmt(t.net)} →</button>
+            <div class="pt-2 border-t border-slate-800 flex justify-between items-center text-xs">
+              <span class="text-purple-300 font-semibold">Kasadan İade Alınacak Emanet:</span>
+              <button type="button" data-p331-partner="${p.id}" class="text-base font-bold text-emerald-400 hover:underline" title="Sadece bu ortağın ekstresini filtrele">${fmt(t.emanetNet)} →</button>
             </div>
           </div>
         `;
       }).join('');
 
-      const pf = state.partner331Filter || { partnerId: 'ALL', kind: 'ALL', search: '' };
+      const pf = state.partner331Filter || { partnerId: 'ALL', bucket: 'ALL', kind: 'ALL', search: '' };
+      const bSel = document.getElementById('p331BucketFilter');
+      if (bSel && bSel.value !== (pf.bucket || 'ALL')) bSel.value = pf.bucket || 'ALL';
+
       document.querySelectorAll('.p331-tab-btn').forEach(btn => {
         const active = btn.getAttribute('data-p331-partner') === pf.partnerId;
         btn.className = active
@@ -8940,10 +9283,10 @@
       });
 
       const q = (pf.search || '').trim().toLowerCase();
-      // Önce kronolojik (eskiden yeniye) sıralayıp yürüyen bakiye hesapla, sonra en günceli üstte göster
       const chrono = [...p331Rows].filter(r => {
         if (!matchPeriod(r.date)) return false;
         if (pf.partnerId !== 'ALL' && r.partnerId !== pf.partnerId) return false;
+        if (pf.bucket && pf.bucket !== 'ALL' && r.bucket !== pf.bucket) return false;
         if (pf.kind !== 'ALL' && r.kind !== pf.kind) return false;
         if (q) {
           const hay = `${r.whereTo || ''} ${r.purpose || ''} ${r.methodLabel || ''}`.toLowerCase();
@@ -8963,10 +9306,15 @@
 
       const pBody = document.getElementById('partner331Body');
       if (withRunning.length === 0) {
-        pBody.innerHTML = `<tr><td colspan="8" class="py-8 text-center text-slate-400">Seçili filtrede 331 ortak hareketi bulunmuyor (0,00 ₺).</td></tr>`;
+        pBody.innerHTML = `<tr><td colspan="9" class="py-8 text-center text-slate-400">Seçili filtrede ortak hareketi bulunmuyor (0,00 ₺).</td></tr>`;
       } else {
         pBody.innerHTML = withRunning.reverse().map(r => {
           const pObj = state.partners.find(x => x.id === r.partnerId);
+          const bucketBadge = r.bucket === 'PROFIT_DRAW'
+            ? `<span class="px-2 py-1 rounded-lg bg-sky-500/15 text-sky-300 border border-sky-500/30 text-[11px] font-bold whitespace-nowrap">💰 1/3 Kâr Çekişi</span>`
+            : r.bucket === 'KURULUM'
+              ? `<button type="button" data-toggle-pbucket="${r.rowKey || ''}" data-cur-bucket="KURULUM" class="px-2 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/30 text-amber-300 border border-amber-500/35 text-[11px] font-bold whitespace-nowrap transition" title="Tıklayınca Dükkana Emanet (Kasadan İade) havuzuna taşır">🏗️ Kurulum (%50-%50)</button>`
+              : `<button type="button" data-toggle-pbucket="${r.rowKey || ''}" data-cur-bucket="EMANET" class="px-2 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/35 text-[11px] font-bold whitespace-nowrap transition" title="Tıklayınca Kurulum (%50-%50 Karşılıksız) havuzuna taşır">🔄 Dükkana Emanet</button>`;
           return `
             <tr class="hover:bg-slate-800/40">
               <td class="py-2.5 px-3 text-slate-300 whitespace-nowrap">${r.date}</td>
@@ -8974,6 +9322,7 @@
                 <div class="font-bold text-white">${pObj ? pObj.name : ''}</div>
                 <div class="text-[10px] text-amber-300">${r.methodLabel || ''}</div>
               </td>
+              <td class="py-2.5 px-3 whitespace-nowrap">${bucketBadge}</td>
               <td class="py-2.5 px-3 font-medium text-emerald-300">${r.whereTo || '-'}</td>
               <td class="py-2.5 px-3 text-slate-200">${r.purpose || r.text || ''}</td>
               <td class="py-2.5 px-3 text-right font-semibold text-emerald-400 whitespace-nowrap">${r.plus > 0 ? '+' + fmt(r.plus) : '-'}</td>
@@ -9184,6 +9533,76 @@
     }
     window.computeAutoSeveranceDetails = computeAutoSeveranceDetails;
 
+    function computeAutoAnnualLeaveEntitlement(startDateStr, endDateStr) {
+      if (!startDateStr || !/^\d{4}-\d{2}-\d{2}$/.test(startDateStr)) {
+        return { completedYears: 0, autoEntitledDays: 0, nextVestingDate: '' };
+      }
+      const refIso = (endDateStr && /^\d{4}-\d{2}-\d{2}$/.test(endDateStr))
+        ? endDateStr
+        : new Date().toISOString().slice(0, 10);
+      const [sy, sm, sd] = startDateStr.split('-').map(Number);
+      const [ry, rm, rd] = refIso.split('-').map(Number);
+      let completedYears = ry - sy;
+      if (rm < sm || (rm === sm && rd < sd)) completedYears--;
+      completedYears = Math.max(0, completedYears);
+
+      let autoEntitledDays = 0;
+      for (let yr = 1; yr <= completedYears; yr++) {
+        if (yr <= 5) autoEntitledDays += 14;
+        else if (yr < 15) autoEntitledDays += 20;
+        else autoEntitledDays += 26;
+      }
+      const nextYr = sy + completedYears + 1;
+      const nextVestingDate = `${String(nextYr).padStart(4, '0')}-${String(sm).padStart(2, '0')}-${String(sd).padStart(2, '0')}`;
+      return { completedYears, autoEntitledDays, nextVestingDate };
+    }
+
+    function getEmployeeLeaveStats(emp) {
+      const endRef = (emp.status === 'AYRILDI' && emp.endDate) ? emp.endDate : '';
+      const autoInfo = computeAutoAnnualLeaveEntitlement(emp.startDate, endRef);
+      const hasManual = emp.manualLeaveEntitled !== undefined && emp.manualLeaveEntitled !== null && emp.manualLeaveEntitled !== '';
+      const entitledDays = hasManual ? (Number(emp.manualLeaveEntitled) || 0) : autoInfo.autoEntitledDays;
+
+      const leaves = (state.employeeLeaves || []).filter(lv => lv.empId === emp.id);
+      let usedAnnualDays = 0;
+      let plannedAnnualDays = 0;
+      let otherUsedDays = 0;
+      leaves.forEach(lv => {
+        const d = Number(lv.days) || 0;
+        const lType = lv.leaveType || 'YILLIK';
+        if (lv.status === 'PLANNED') {
+          if (lType === 'YILLIK') plannedAnnualDays += d;
+        } else {
+          if (lType === 'YILLIK') usedAnnualDays += d;
+          else otherUsedDays += d;
+        }
+      });
+
+      const remainingDays = entitledDays - usedAnnualDays;
+      const afterPlanDays = remainingDays - plannedAnnualDays;
+      const dailyNetWage = (Number(emp.netSalary) || 0) / 30;
+      const leaveMonetaryValue = Math.max(0, remainingDays) * dailyNetWage;
+      const upcomingPlans = leaves
+        .filter(lv => lv.status === 'PLANNED')
+        .sort((a, b) => (a.startDate || '').localeCompare(b.startDate || ''));
+
+      return {
+        completedYears: autoInfo.completedYears,
+        autoEntitledDays: autoInfo.autoEntitledDays,
+        nextVestingDate: autoInfo.nextVestingDate,
+        hasManual,
+        entitledDays,
+        usedAnnualDays,
+        plannedAnnualDays,
+        otherUsedDays,
+        remainingDays,
+        afterPlanDays,
+        leaveMonetaryValue,
+        upcomingPlans,
+        leaves
+      };
+    }
+
     function getEmployeeStats(emp) {
       const netSal = Number(emp.netSalary) || 0;
       const sgk = Number(emp.sgkCost) || 0;
@@ -9217,10 +9636,13 @@
         }
       });
 
+      const leave = getEmployeeLeaveStats(emp);
+
       return {
         netSal, sgk, road, meal, monthlyTotal,
         workedDays, grossBase, sevInfo, accruedSeverance,
         overtimeTotal,
+        leave,
         totalAccruedPayable, totalPaidOut,
         netBalance: totalAccruedPayable - totalPaidOut,
         txs
@@ -9538,7 +9960,7 @@
         singlePanel.classList.add('hidden');
         const ovBody = document.getElementById('personnelOverviewBody');
         if (emps.length === 0) {
-          ovBody.innerHTML = '<tr><td colspan="8" class="py-10 text-center text-slate-400">Henüz kayıtlı personel kişi kartı yok. Sağ üstteki <strong>"+ Yeni Personel Kişi Kartı Aç"</strong> butonuyla hemen oluşturabilirsiniz.</td></tr>';
+          ovBody.innerHTML = '<tr><td colspan="9" class="py-10 text-center text-slate-400">Henüz kayıtlı personel kişi kartı yok. Sağ üstteki <strong>"+ Yeni Personel Kişi Kartı Aç"</strong> butonuyla hemen oluşturabilirsiniz.</td></tr>';
         } else {
           ovBody.innerHTML = emps.map(emp => {
             const st = getEmployeeStats(emp);
@@ -9559,6 +9981,15 @@
                   <div class="font-semibold text-purple-300">${fmt(st.accruedSeverance)}</div>
                   <div class="text-[10px] text-slate-400">Baz: ${fmt(st.grossBase)}${st.sevInfo.isCapped ? ' (Tavan)' : ''}</div>
                   ${st.overtimeTotal > 0 ? `<div class="text-[10px] text-sky-300 font-semibold">⏰ Mesai: +${fmt(st.overtimeTotal)}</div>` : ''}
+                </td>
+                <td class="py-3 px-3 text-center">
+                  ${st.leave.remainingDays > 0
+                    ? `<span class="px-2 py-0.5 rounded-full bg-teal-500/15 text-teal-300 border border-teal-500/35 text-[11px] font-bold">${st.leave.remainingDays} Gün İzin Alacağı</span>`
+                    : st.leave.remainingDays < 0
+                      ? `<span class="px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-300 border border-rose-500/35 text-[11px] font-bold">${Math.abs(st.leave.remainingDays)}g Avans İzin</span>`
+                      : `<span class="px-2 py-0.5 rounded-full bg-slate-800 text-slate-400 text-[11px] font-semibold">İzin Alacağı Yok (0g)</span>`}
+                  <div class="text-[10px] text-slate-400 mt-0.5">Hak: ${st.leave.entitledDays}g • Kull: ${st.leave.usedAnnualDays}g</div>
+                  ${st.leave.upcomingPlans.length > 0 ? `<div class="text-[10px] text-amber-300 font-semibold mt-0.5">📅 Plan: ${st.leave.upcomingPlans[0].startDate} (${st.leave.upcomingPlans[0].days}g)</div>` : ''}
                 </td>
                 <td class="py-3 px-3 text-right font-bold ${st.netBalance >= 0 ? 'text-amber-300' : 'text-sky-400'}">
                   ${st.netBalance >= 0 ? fmt(st.netBalance) + ' Alacaklı' : fmt(Math.abs(st.netBalance)) + ' Avans Borçlu'}
@@ -9615,6 +10046,75 @@
           </div>
         `;
         if (typeof window.refreshEmployeeAutoSevPreviews === 'function') window.refreshEmployeeAutoSevPreviews();
+
+        // Yıllık İzin Hakediş, Kalan Alacak & Planlama Paneli Render
+        const manInp = document.getElementById('seManualLeaveInput');
+        if (manInp && document.activeElement !== manInp) {
+          manInp.value = st.leave.hasManual ? st.leave.entitledDays : '';
+        }
+        const lvStrip = document.getElementById('seLeaveSummaryStrip');
+        if (lvStrip) {
+          const rem = st.leave.remainingDays;
+          const remBadge = rem > 0
+            ? `<div class="text-base font-extrabold text-teal-300 mt-0.5">${rem} Gün VAR</div><div class="text-[10px] text-teal-200/80">Karşılığı: ~${fmt(st.leave.leaveMonetaryValue)}</div>`
+            : rem < 0
+              ? `<div class="text-base font-extrabold text-rose-400 mt-0.5">${Math.abs(rem)} Gün Eksi (Avans)</div><div class="text-[10px] text-slate-400">Hakedişten fazla kullanıldı</div>`
+              : `<div class="text-base font-extrabold text-slate-300 mt-0.5">0 Gün (Alacak Yok)</div><div class="text-[10px] text-slate-400">${st.leave.entitledDays > 0 ? 'Tamamı kullanıldı' : 'Hak kazanma: ' + (st.leave.nextVestingDate || '-')}</div>`;
+          lvStrip.innerHTML = `
+            <div class="p-3 rounded-xl bg-slate-900 border border-slate-800">
+              <div class="text-slate-400">Hak Edilen Yıllık İzin</div>
+              <div class="text-base font-extrabold text-white mt-0.5">${st.leave.entitledDays} Gün</div>
+              <div class="text-[10px] text-slate-400">${st.leave.hasManual ? 'Manuel tanımlandı (Oto: ' + st.leave.autoEntitledDays + 'g)' : (st.leave.completedYears + ' tam yıl kıdem (Oto)')}</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-900 border border-slate-800">
+              <div class="text-slate-400">Kullanılan Yıllık İzin</div>
+              <div class="text-base font-extrabold text-sky-300 mt-0.5">${st.leave.usedAnnualDays} Gün</div>
+              <div class="text-[10px] text-slate-400">${st.leave.otherUsedDays > 0 ? ('+ ' + st.leave.otherUsedDays + 'g mazeret/ücretsiz') : 'Kesinleşen izinler'}</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-900 border ${rem > 0 ? 'border-teal-500/45' : 'border-slate-800'}">
+              <div class="text-teal-300 font-semibold">Kalan İzin Alacağı</div>
+              ${remBadge}
+            </div>
+            <div class="p-3 rounded-xl bg-slate-900 border border-amber-500/35">
+              <div class="text-amber-300 font-semibold">Planlanan İzin</div>
+              <div class="text-base font-extrabold text-amber-300 mt-0.5">${st.leave.plannedAnnualDays} Gün</div>
+              <div class="text-[10px] text-slate-400">Plan düşülünce kalan: <strong>${st.leave.afterPlanDays}g</strong></div>
+            </div>
+          `;
+        }
+
+        const lvBody = document.getElementById('seLeaveListBody');
+        if (lvBody) {
+          const allLv = [...st.leave.leaves].sort((a, b) => (b.startDate || '').localeCompare(a.startDate || ''));
+          if (allLv.length === 0) {
+            lvBody.innerHTML = '<tr><td colspan="6" class="py-5 text-center text-slate-400">Henüz kayıtlı kullanılan izin veya ileri tarihli izin planı yok.</td></tr>';
+          } else {
+            const typeMap = {
+              'YILLIK': '🏖️ Yıllık Ücretli İzin',
+              'MAZERET': '📄 Mazeret / Raporlu',
+              'UCRETSIZ': '⏸️ Ücretsiz İzin'
+            };
+            lvBody.innerHTML = allLv.map(lv => {
+              const isPlan = lv.status === 'PLANNED';
+              const stBadge = isPlan
+                ? '<span class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/35 text-[10px] font-bold">📅 Planlandı</span>'
+                : '<span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/35 text-[10px] font-bold">✅ Kullanıldı</span>';
+              return `
+                <tr class="hover:bg-slate-800/40">
+                  <td class="py-2 px-3 whitespace-nowrap">${stBadge}</td>
+                  <td class="py-2 px-3 font-semibold text-white whitespace-nowrap">${lv.startDate || '-'} → ${lv.endDate || lv.startDate || '-'}</td>
+                  <td class="py-2 px-3 text-slate-300 whitespace-nowrap">${typeMap[lv.leaveType || 'YILLIK'] || lv.leaveType}</td>
+                  <td class="py-2 px-3 text-center font-bold text-teal-300 whitespace-nowrap">${lv.days} Gün</td>
+                  <td class="py-2 px-3 text-slate-300">${escapeAttrText(lv.note || '-')}</td>
+                  <td class="py-2 px-3 text-center whitespace-nowrap no-print space-x-1">
+                    ${isPlan ? `<button type="button" data-mark-leave-used="${lv.id}" class="px-2 py-0.5 rounded bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-[10px]" title="İzin kullanıldı olarak kesinleştir">✅ Kullandı Yap</button>` : ''}
+                    <button type="button" data-del-leave="${lv.id}" class="${state.editUnlocked ? 'text-rose-400 hover:text-rose-300' : 'text-slate-600'} px-1.5" title="Kaydı Sil">✕</button>
+                  </td>
+                </tr>
+              `;
+            }).join('');
+          }
+        }
 
         const txLabels = {
           'PAY_AVANS': '💸 Maaş Avansı Ödendi',
@@ -10378,9 +10878,11 @@
           onurPayee: document.getElementById('kdOnurCheckPayee').value.trim(),
           companyCardId: document.getElementById('kdCompanyCardId')?.value || '',
           linkedInvoiceId: linkedInvId,
-          vendorName: linkedInvObj && !linkedInvObj.contractorId ? (linkedInvObj.vendorName || '') : ''
+          vendorName: linkedInvObj && !linkedInvObj.contractorId ? (linkedInvObj.vendorName || '') : '',
+          partnerBucket: document.getElementById('kdPartnerBucket')?.value || 'AUTO'
         });
         if (document.getElementById('kdLinkedInvoiceId')) document.getElementById('kdLinkedInvoiceId').value = '';
+        if (document.getElementById('kdPartnerBucket')) document.getElementById('kdPartnerBucket').value = 'AUTO';
         saveState();
         populateSelects();
         renderAll();
@@ -10729,7 +11231,7 @@
           : `🧾 ${built.lines.length} kalemli fatura açık fatura olarak${hasExpCode ? ' Cari, Masraf Kodları ve P&L tablosuna' : ''} kaydedildi.`);
       });
 
-      // 6. Ortak Geri Ödeme Formu
+      // 6. Ortak Emanet İadesi / Kâr Payı Çekişi / Doğrudan Emanet-Kurulum Formu
       document.getElementById('partnerRepayForm').addEventListener('submit', (e) => {
         e.preventDefault();
         const pid = document.getElementById('prPartnerId').value;
@@ -10737,25 +11239,37 @@
         const date = document.getElementById('prDate').value;
         const amount = parseFloat(document.getElementById('prAmount').value) || 0;
         const note = document.getElementById('prNote').value.trim();
+        const pName = (state.partners.find(x => x.id === pid) || {}).name || (pid === 'P1' ? 'Onur Doğan' : pid === 'P2' ? 'Rüstem Çiftçi' : 'Kerem Karpuz');
+        const linkedKdId = (type === 'REPAID' || type === 'PROFIT_DRAW') ? ('KD_' + Date.now() + '_PA') : '';
 
-        state.partnerAdjustments.push({ id: 'PA_' + Date.now(), partnerId: pid, type, date, amount, note });
-        if (type === 'REPAID') {
+        state.partnerAdjustments.push({
+          id: 'PA_' + Date.now(),
+          partnerId: pid,
+          type,
+          partnerBucket: type === 'DIRECT_KURULUM' ? 'KURULUM' : (type === 'PROFIT_DRAW' ? 'PROFIT_DRAW' : 'EMANET'),
+          linkedKasaId: linkedKdId,
+          date,
+          amount,
+          note
+        });
+        if (type === 'REPAID' || type === 'PROFIT_DRAW') {
+          const prefix = type === 'PROFIT_DRAW' ? `1/3 Net Kâr Payı Çekişi (${pName})` : `Dükkana Emanet İadesi (${pName})`;
           state.kasaEntries.push({
-            id: 'KD_' + Date.now(),
+            id: linkedKdId,
             date,
             direction: 'OUT',
             source: 'COMPANY_BANK',
             amount,
             contractorId: '',
             taxStatus: 'KDVLI',
-            desc: `Ortağa Borç Geri Ödemesi (${pid === 'P1' ? 'Onur Doğan' : pid === 'P2' ? 'Rüstem Çiftçi' : 'Kerem Karpuz'}): ${note}`
+            desc: `${prefix}: ${note}`
           });
         }
         saveState();
         renderAll();
         document.getElementById('prAmount').value = '';
         document.getElementById('prNote').value = '';
-        showToast('Ortak cari hareketi kaydedildi.');
+        showToast('Ortak hareketi kaydedildi.');
       });
 
       // 7. P&L İşlem Girişi
@@ -11016,6 +11530,12 @@
           k.contractorId = document.getElementById('ekmContractorId').value;
           k.taxStatus = document.getElementById('ekmTaxStatus').value;
           k.desc = document.getElementById('ekmDesc').value.trim();
+          const ekmPb = document.getElementById('ekmPartnerBucket')?.value || 'AUTO';
+          k.partnerBucket = ekmPb === 'AUTO' ? '' : ekmPb;
+          if (state.partnerBucketOverrides && state.partnerBucketOverrides[k.id]) {
+            if (ekmPb === 'AUTO') delete state.partnerBucketOverrides[k.id];
+            else state.partnerBucketOverrides[k.id] = ekmPb;
+          }
 
           // Bağlı çek varsa tutar/cari senkronize et
           if (k.onurCheckId) {
@@ -11099,6 +11619,7 @@
         state.expenseEntries = [];
         state.taxEntries = [];
         state.employeeTransactions = [];
+        state.employeeLeaves = [];
         state.commissionEntries = [];
         state.cardTransactions = [];
         state.bankLoans = [];
@@ -11217,9 +11738,14 @@
             document.getElementById('ekmSource').value = k.source || 'COMPANY_BANK';
             document.getElementById('ekmAmount').value = k.amount || 0;
             document.getElementById('ekmContractorId').value = k.contractorId || '';
-            document.getElementById('ekmTaxStatus').value = k.taxStatus || 'KDVLI';
-            document.getElementById('ekmDesc').value = k.desc || '';
-            document.getElementById('editKasaModal').classList.remove('hidden');
+          document.getElementById('ekmTaxStatus').value = k.taxStatus || 'KDVLI';
+          document.getElementById('ekmDesc').value = k.desc || '';
+          const ekmPbWrap = document.getElementById('ekmPartnerBucketWrap');
+          const ekmPbSel = document.getElementById('ekmPartnerBucket');
+          const isPers = ['ONUR_PERSONAL', 'ONUR_PERSONAL_CHECK', 'RUSTEM_PERSONAL', 'KEREM_PERSONAL', 'ONUR_TO_BANK', 'RUSTEM_TO_BANK', 'KEREM_TO_BANK'].includes(k.source);
+          if (ekmPbWrap) ekmPbWrap.classList.toggle('hidden', !isPers);
+          if (ekmPbSel) ekmPbSel.value = (state.partnerBucketOverrides && state.partnerBucketOverrides[k.id]) || k.partnerBucket || 'AUTO';
+          document.getElementById('editKasaModal').classList.remove('hidden');
           }
           return;
         }
@@ -11243,12 +11769,48 @@
           return;
         }
 
+        const toggleBucketBtn = e.target.closest('[data-toggle-pbucket]');
+        if (toggleBucketBtn) {
+          if (!requireUnlock('Ödeme havuzunu (Kurulum / Dükkana Emanet) değiştirmek')) return;
+          const rk = toggleBucketBtn.getAttribute('data-toggle-pbucket');
+          const curB = toggleBucketBtn.getAttribute('data-cur-bucket') || 'EMANET';
+          if (rk) {
+            const nextB = curB === 'KURULUM' ? 'EMANET' : 'KURULUM';
+            recordUndoSnapshot(`Ortak Havuz Değişimi (${curB} → ${nextB})`);
+            if (!state.partnerBucketOverrides) state.partnerBucketOverrides = {};
+            state.partnerBucketOverrides[rk] = nextB;
+            const kItem = (state.kasaEntries || []).find(x => x.id === rk);
+            if (kItem) kItem.partnerBucket = nextB;
+            const paItem = (state.partnerAdjustments || []).find(x => x.id === rk);
+            if (paItem) paItem.partnerBucket = nextB;
+            saveState();
+            renderAll();
+            showToast(nextB === 'KURULUM'
+              ? '🏗️ Kayıt "Kurulum (%50-%50 Karşılıksız)" havuzuna taşındı.'
+              : '🔄 Kayıt "Dükkana Emanet (Kasadan İade)" havuzuna taşındı.');
+          }
+          return;
+        }
+
+        const bucketJumpBtn = e.target.closest('[data-p331-bucket-jump]');
+        if (bucketJumpBtn) {
+          const targetB = bucketJumpBtn.getAttribute('data-p331-bucket-jump') || 'ALL';
+          if (!state.partner331Filter) state.partner331Filter = { partnerId: 'ALL', bucket: 'ALL', kind: 'ALL', search: '' };
+          state.partner331Filter.bucket = state.partner331Filter.bucket === targetB ? 'ALL' : targetB;
+          saveState();
+          renderAll();
+          return;
+        }
+
         const delPaBtn = e.target.closest('[data-del-pa]');
         if (delPaBtn) {
           if (!requireUnlock('Ortak cari kaydını silmek')) return;
           const paid = delPaBtn.getAttribute('data-del-pa');
           const _delPa = state.partnerAdjustments.find(x => x.id === paid);
           recordUndoSnapshot(`Ortak Cari Hareketi: ${_delPa ? (_delPa.note || fmt(_delPa.amount)) : paid}`);
+          if (_delPa && _delPa.linkedKasaId) {
+            state.kasaEntries = state.kasaEntries.filter(k => k.id !== _delPa.linkedKasaId);
+          }
           state.partnerAdjustments = state.partnerAdjustments.filter(x => x.id !== paid);
           saveState();
           renderAll();
@@ -12271,8 +12833,9 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
         if (!requireUnlock('Personel kartını silmek')) return;
         const eid = state.activeEmployeeId;
         const txCnt = (state.employeeTransactions || []).filter(t => t.empId === eid).length;
-        if (txCnt > 0) {
-          showToast(`🛡️ Bu personel kartı üzerinde ${txCnt} adet maaş/avans/ödeme hareketi bulunuyor! Veri kaybını önlemek için hareket görmüş personel kartı silinemez.`);
+        const lvCnt = (state.employeeLeaves || []).filter(l => l.empId === eid).length;
+        if ((txCnt + lvCnt) > 0) {
+          showToast(`🛡️ Bu personel kartı üzerinde ${txCnt} ödeme/mesai ve ${lvCnt} yıllık izin kaydı bulunuyor! Veri kaybını önlemek için hareket görmüş personel kartı silinemez.`);
           return;
         }
         const _delEmp = state.employees.find(x => x.id === eid);
@@ -13037,12 +13600,13 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
 
       function buildPartner331Sheet(onlyFiltered) {
         const allRows = calculatePartner331Rows();
-        const pf = state.partner331Filter || { partnerId: 'ALL', kind: 'ALL', search: '' };
+        const pf = state.partner331Filter || { partnerId: 'ALL', bucket: 'ALL', kind: 'ALL', search: '' };
         const q = (pf.search || '').trim().toLowerCase();
         const filtered = allRows.filter(r => {
           if (!onlyFiltered) return true;
           if (!matchPeriod(r.date)) return false;
           if (pf.partnerId !== 'ALL' && r.partnerId !== pf.partnerId) return false;
+          if (pf.bucket && pf.bucket !== 'ALL' && r.bucket !== pf.bucket) return false;
           if (pf.kind !== 'ALL' && r.kind !== pf.kind) return false;
           if (q && !(`${r.whereTo || ''} ${r.purpose || ''} ${r.methodLabel || ''}`.toLowerCase().includes(q))) return false;
           return true;
@@ -13051,11 +13615,12 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
         let run = 0;
         return {
           name: '331_Ortak_Ekstresi',
-          headers: ['Tarih', 'Ortak Adı', 'Ödeme Yöntemi', 'Nereye Verildi (Cari / Hesap)', 'Ne İçin Verildi (Açıklama & Belge)', 'Şirkete Verilen (+ TL)', 'Şirketten Alınan (- TL)', 'Yürüyen Bakiye (TL)'],
+          headers: ['Tarih', 'Ortak Adı', 'Havuz (Kurulum / Emanet)', 'Ödeme Yöntemi', 'Nereye Verildi (Cari / Hesap)', 'Ne İçin Verildi (Açıklama & Belge)', 'Verilen (+ TL)', 'İade / Çekilen (- TL)', 'Yürüyen Bakiye (TL)'],
           rows: filtered.map(r => {
             run += (Number(r.plus) || 0) - (Number(r.minus) || 0);
             const pObj = state.partners.find(x => x.id === r.partnerId);
-            return [r.date, pObj ? pObj.name : r.partnerId, r.methodLabel || '', r.whereTo || '', r.purpose || r.text || '', Number(r.plus) || 0, Number(r.minus) || 0, Number(run.toFixed(2))];
+            const bLbl = r.bucket === 'KURULUM' ? 'Kurulum (%50-%50 Karşılıksız)' : (r.bucket === 'PROFIT_DRAW' ? '1/3 Net Kâr Payı Çekişi' : 'Dükkana Emanet (Kasadan İade)');
+            return [r.date, pObj ? pObj.name : r.partnerId, bLbl, r.methodLabel || '', r.whereTo || '', r.purpose || r.text || '', Number(r.plus) || 0, Number(r.minus) || 0, Number(run.toFixed(2))];
           })
         };
       }
@@ -13104,10 +13669,10 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
       function buildPersonnelSheets() {
         const sumSheet = {
           name: 'Personel_Ozluk_Maliyet',
-          headers: ['Ad Soyad', 'Görev', 'TC Kimlik No', 'İşe Giriş', 'Durum', 'Telefon', 'IBAN', 'Net Maaş (TL)', 'SGK Maliyeti (TL)', 'Yol (TL)', 'Yemek (TL)', 'Aylık Toplam İşveren Maliyeti (TL)', 'Kıdem Gün', 'Birikmiş Kıdem Tazminatı (TL)', 'İçerideki Bakiye (TL)'],
+          headers: ['Ad Soyad', 'Görev', 'TC Kimlik No', 'İşe Giriş', 'Durum', 'Telefon', 'IBAN', 'Net Maaş (TL)', 'SGK Maliyeti (TL)', 'Yol (TL)', 'Yemek (TL)', 'Aylık Toplam İşveren Maliyeti (TL)', 'Hak Edilen İzin (Gün)', 'Kullanılan İzin (Gün)', 'Kalan İzin Alacağı (Gün)', 'Planlanan İzin (Gün)', 'Kıdem Gün', 'Birikmiş Kıdem Tazminatı (TL)', 'İçerideki Bakiye (TL)'],
           rows: (state.employees || []).map(emp => {
             const st = getEmployeeStats(emp);
-            return [emp.fullName, emp.role, emp.tcNo || '', emp.startDate || '', emp.status, emp.phone || '', emp.iban || '', st.netSal, st.sgk, st.road, st.meal, st.monthlyTotal, st.workedDays, Number(st.accruedSeverance.toFixed(2)), Number(st.netBalance.toFixed(2))];
+            return [emp.fullName, emp.role, emp.tcNo || '', emp.startDate || '', emp.status, emp.phone || '', emp.iban || '', st.netSal, st.sgk, st.road, st.meal, st.monthlyTotal, st.leave.entitledDays, st.leave.usedAnnualDays, st.leave.remainingDays, st.leave.plannedAnnualDays, st.workedDays, Number(st.accruedSeverance.toFixed(2)), Number(st.netBalance.toFixed(2))];
           })
         };
         const txSheet = {
@@ -13118,7 +13683,23 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
             return [t.date, emp ? emp.fullName : t.empId, t.txType, t.desc || '', t.source || '', Number(t.amount) || 0];
           })
         };
-        return [sumSheet, txSheet];
+        const leaveSheet = {
+          name: 'Yillik_Izin_ve_Planlama',
+          headers: ['Personel', 'Durum', 'İzin Türü', 'Başlangıç Tarihi', 'Bitiş Tarihi', 'Gün Sayısı', 'Açıklama / Plan Notu'],
+          rows: (state.employeeLeaves || []).map(lv => {
+            const emp = (state.employees || []).find(e => e.id === lv.empId);
+            return [
+              emp ? emp.fullName : lv.empId,
+              lv.status === 'PLANNED' ? 'Planlandı' : 'Kullanıldı',
+              lv.leaveType || 'YILLIK',
+              lv.startDate || '',
+              lv.endDate || '',
+              Number(lv.days) || 0,
+              lv.note || ''
+            ];
+          })
+        };
+        return [sumSheet, txSheet, leaveSheet];
       }
 
       function buildCommissionsSheet() {
@@ -13319,7 +13900,7 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
       const UNDO_TRACKED_KEYS = [
         'contractors', 'kasaEntries', 'invoices', 'onurChecks', 'companyChecks', 'partnerAdjustments',
         'pnlEntries', 'obligations', 'expenseCodes', 'expenseEntries', 'taxEntries',
-        'employees', 'employeeTransactions', 'salesChannels', 'commissionEntries',
+        'employees', 'employeeTransactions', 'employeeLeaves', 'salesChannels', 'commissionEntries',
         'companyCards', 'cardTransactions', 'bankLoans', 'bankFeeEntries', 'kmhAccounts', 'kmhUsageLogs'
       ];
 
@@ -13329,6 +13910,7 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
         UNDO_TRACKED_KEYS.forEach(k => {
           snapData[k] = JSON.parse(JSON.stringify(state[k] || []));
         });
+        snapData._partnerBucketOverrides = JSON.parse(JSON.stringify(state.partnerBucketOverrides || {}));
         state.undoHistory.unshift({
           id: 'UNDO_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
           ts: Date.now(),
@@ -13350,6 +13932,9 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
             state[k] = JSON.parse(JSON.stringify(entry.data[k]));
           }
         });
+        if (entry.data._partnerBucketOverrides !== undefined) {
+          state.partnerBucketOverrides = JSON.parse(JSON.stringify(entry.data._partnerBucketOverrides));
+        }
         state.undoHistory = (state.undoHistory || []).filter(u => u.id !== undoId);
         saveState();
         populateSelects();
@@ -14027,6 +14612,7 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
         document.getElementById('stgTaxNumber').value = stg.taxNumber || '';
         document.getElementById('stgSubtitle').value = at.subtitle || '';
         document.getElementById('stgOfficialCapital').value = Number(state.officialCapital) || 1000000;
+        if (document.getElementById('stgEqualThirds')) document.getElementById('stgEqualThirds').checked = stg.equalThirds !== false;
         document.getElementById('stgCheckShareOnur').value = stg.checkShareOnur ?? 50;
         document.getElementById('stgCheckShareRustem').value = stg.checkShareRustem ?? 50;
 
@@ -14116,6 +14702,7 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
         stg.taxNumber = document.getElementById('stgTaxNumber').value.trim();
         state.appTexts.subtitle = document.getElementById('stgSubtitle').value.trim();
         state.officialCapital = parseFloat(document.getElementById('stgOfficialCapital').value) || 1000000;
+        stg.equalThirds = document.getElementById('stgEqualThirds') ? Boolean(document.getElementById('stgEqualThirds').checked) : true;
         stg.checkShareOnur = Math.max(0, parseFloat(document.getElementById('stgCheckShareOnur').value) || 0);
         stg.checkShareRustem = Math.max(0, parseFloat(document.getElementById('stgCheckShareRustem').value) || 0);
 
@@ -14124,7 +14711,11 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
           const sEl = document.querySelector(`[data-stg-p-share="${idx}"]`);
           const rEl = document.querySelector(`[data-stg-p-role="${idx}"]`);
           if (nEl && nEl.value.trim()) p.name = nEl.value.trim();
-          if (sEl) p.share = parseFloat(sEl.value) || 0;
+          if (stg.equalThirds && (state.partners || []).length === 3) {
+            p.share = 33.33;
+          } else if (sEl) {
+            p.share = parseFloat(sEl.value) || 0;
+          }
           if (rEl) p.role = rEl.value.trim();
         });
 
@@ -15231,6 +15822,8 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
         const empId = document.getElementById('otEmpId')?.value;
         const emp = (state.employees || []).find(e => e.id === empId);
         const kind = document.getElementById('otKind')?.value || 'FAZLA_MESAI';
+        const unitSel = document.getElementById('otUnit');
+        const multInp = document.getElementById('otMultiplier');
         const qtyWrap = document.getElementById('otQtyWrap');
         const qtyLbl = document.getElementById('otQtyLabel');
         const qtyInp = document.getElementById('otQty');
@@ -15244,32 +15837,24 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
           return;
         }
         if (qtyWrap) qtyWrap.classList.remove('hidden');
+        const unit = unitSel ? unitSel.value : 'HOUR';
         if (qtyLbl) {
-          qtyLbl.textContent = kind === 'FAZLA_MESAI' ? 'Mesai Saati' : 'Çalışılan Gün';
+          qtyLbl.textContent = unit === 'DAY' ? 'Gün' : 'Saat';
         }
 
         const qty = Math.max(0, parseFloat(qtyInp?.value) || 0);
+        const mult = Math.max(0.05, parseFloat(multInp?.value) || 1);
         const netSal = Number(emp?.netSalary) || 0;
-        const hourlyNormal = netSal / 225; // İş Kanunu aylık 225 saat bazlı
-        const dailyNormal = netSal / 30;
+        const hourlyNormal = netSal / 225; // Aylık 225 saat bazlı
+        const dailyNormal = netSal / 30;   // Aylık 30 gün bazlı
+        const baseUnitRate = unit === 'DAY' ? dailyNormal : hourlyNormal;
+        const unitWord = unit === 'DAY' ? 'Gün' : 'Saat';
+        const baseLabel = unit === 'DAY' ? '1 Günlük Normal Ücret (Maaş÷30)' : '1 Saatlik Normal Ücret (Maaş÷225)';
 
-        let suggested = 0;
-        if (kind === 'FAZLA_MESAI') {
-          suggested = hourlyNormal * 1.5 * qty;
-          hintBar.innerHTML = emp
-            ? `⏰ <strong>${emp.fullName}</strong>: Normal Saatlik <strong>${fmt(hourlyNormal)}</strong> • %50 Zamlı Saatlik (1,5x): <strong class="text-sky-300">${fmt(hourlyNormal * 1.5)}</strong> × ${qty} Saat = <strong class="text-emerald-400">${fmt(suggested)}</strong>`
-            : 'Önce personel seçin.';
-        } else if (kind === 'RESMI_TATIL') {
-          suggested = dailyNormal * 1.0 * qty;
-          hintBar.innerHTML = emp
-            ? `🇹🇷 <strong>${emp.fullName}</strong>: Resmi/Bayram Tatili Ek Yevmiyesi (Günlük Net Maaş/30): <strong class="text-sky-300">${fmt(dailyNormal)}</strong> × ${qty} Gün = <strong class="text-emerald-400">${fmt(suggested)}</strong>`
-            : 'Önce personel seçin.';
-        } else if (kind === 'HAFTA_TATILI') {
-          suggested = dailyNormal * 1.5 * qty;
-          hintBar.innerHTML = emp
-            ? `📅 <strong>${emp.fullName}</strong>: Hafta Tatili Çalışması (%50 Zamlı Günlük 1,5x): <strong class="text-sky-300">${fmt(dailyNormal * 1.5)}</strong> × ${qty} Gün = <strong class="text-emerald-400">${fmt(suggested)}</strong>`
-            : 'Önce personel seçin.';
-        }
+        const suggested = baseUnitRate * mult * qty;
+        hintBar.innerHTML = emp
+          ? `🧮 <strong>${emp.fullName}</strong>: ${baseLabel}: <strong>${fmt(baseUnitRate)}</strong> × <strong>${qty} ${unitWord}</strong> × <strong class="text-purple-300">${mult} Kat</strong> = <strong class="text-emerald-400">${fmt(suggested)}</strong> <span class="text-slate-400">(Tutarı isterseniz sağdaki kutudan elle de değiştirebilirsiniz)</span>`
+          : 'Önce personel seçin.';
 
         if ((forceOverwrite || !otAmountManuallyEdited) && suggested > 0) {
           amtInp.value = suggested.toFixed(2);
@@ -15282,11 +15867,36 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
       });
       document.getElementById('otKind')?.addEventListener('change', (e) => {
         otAmountManuallyEdited = false;
+        const kVal = e.target.value;
+        const uSel = document.getElementById('otUnit');
         const qInp = document.getElementById('otQty');
-        if (qInp) qInp.value = e.target.value === 'FAZLA_MESAI' ? '2' : '1';
+        if (kVal === 'RESMI_TATIL' || kVal === 'HAFTA_TATILI') {
+          if (uSel) uSel.value = 'DAY';
+          if (qInp) qInp.value = '1';
+        } else if (kVal === 'FAZLA_MESAI') {
+          if (uSel) uSel.value = 'HOUR';
+          if (qInp) qInp.value = '2';
+        }
+        recalcSuggestedOvertimeAmount(true);
+      });
+      document.getElementById('otUnit')?.addEventListener('change', (e) => {
+        otAmountManuallyEdited = false;
+        const qInp = document.getElementById('otQty');
+        if (qInp) qInp.value = e.target.value === 'DAY' ? '1' : '2';
         recalcSuggestedOvertimeAmount(true);
       });
       document.getElementById('otQty')?.addEventListener('input', () => recalcSuggestedOvertimeAmount(true));
+      document.getElementById('otMultiplier')?.addEventListener('input', () => recalcSuggestedOvertimeAmount(true));
+      document.querySelectorAll('[data-ot-mult]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const mInp = document.getElementById('otMultiplier');
+          if (mInp) {
+            mInp.value = btn.getAttribute('data-ot-mult') || '1';
+            otAmountManuallyEdited = false;
+            recalcSuggestedOvertimeAmount(true);
+          }
+        });
+      });
 
       document.getElementById('otPayMode')?.addEventListener('change', (e) => {
         const isPayNow = e.target.value === 'PAY_NOW';
@@ -15321,19 +15931,25 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
         }
         const date = document.getElementById('otDate').value;
         const kind = document.getElementById('otKind').value;
+        const unit = document.getElementById('otUnit')?.value || 'HOUR';
         const qty = parseFloat(document.getElementById('otQty').value) || 1;
+        const mult = parseFloat(document.getElementById('otMultiplier')?.value) || 1;
         const amount = parseFloat(document.getElementById('otAmount').value) || 0;
         const payMode = document.getElementById('otPayMode').value;
         const paySource = document.getElementById('otPaySource').value;
         const rawDesc = document.getElementById('otDesc').value.trim();
 
-        const kindTag = kind === 'RESMI_TATIL'
-          ? `Resmi Tatil Mesaisi (${qty} Gün)`
+        const unitTxt = unit === 'DAY' ? 'Gün' : 'Saat';
+        const kindBase = kind === 'RESMI_TATIL'
+          ? 'Resmi Tatil Mesaisi'
           : kind === 'HAFTA_TATILI'
-            ? `Hafta Tatili Mesaisi (${qty} Gün)`
+            ? 'Hafta Tatili Mesaisi'
             : kind === 'FAZLA_MESAI'
-              ? `Fazla Mesai (${qty} Saat)`
-              : 'Ek Mesai';
+              ? 'Fazla Mesai'
+              : 'Manuel Ek Mesai';
+        const kindTag = kind === 'MANUEL_MESAI'
+          ? kindBase
+          : `${kindBase} (${qty} ${unitTxt} × ${mult}x)`;
         const finalDesc = rawDesc ? `[${kindTag}] ${rawDesc}` : kindTag;
         const txType = kind === 'RESMI_TATIL' ? 'ACCRUAL_HOLIDAY' : 'ACCRUAL_OVERTIME';
 
@@ -18333,25 +18949,28 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
           return { html, sheet };
         }
 
-        // RAPOR 7: PERSONEL TOPLAM İŞVEREN YÜKÜ, MESAİ & KIDEM KARŞILIĞI RAPORU
+        // RAPOR 7: PERSONEL TOPLAM İŞVEREN YÜKÜ, MESAİ, YILLIK İZİN & KIDEM KARŞILIĞI RAPORU
         if (rptKey === 'RPT_HR') {
           const empRows = (state.employees || []).map(emp => ({ emp, st: getEmployeeStats(emp) }));
           const activeList = empRows.filter(x => x.emp.status !== 'AYRILDI');
           const sumMonthlyCost = activeList.reduce((s, x) => s + x.st.monthlyTotal, 0);
           const sumOvertime = empRows.reduce((s, x) => s + x.st.overtimeTotal, 0);
           const sumSeverance = activeList.reduce((s, x) => s + x.st.accruedSeverance, 0);
+          const sumRemLeaveDays = activeList.reduce((s, x) => s + Math.max(0, x.st.leave.remainingDays), 0);
+          const sumRemLeaveTL = activeList.reduce((s, x) => s + x.st.leave.leaveMonetaryValue, 0);
           const sumPayableBal = empRows.reduce((s, x) => s + x.st.netBalance, 0);
 
           const html = `
             <div class="p-4 sm:p-5 border-b border-slate-800">
-              <h3 class="text-base font-bold text-white">👥 7. Personel Toplam İşveren Yükü, Fazla Mesai &amp; Kıdem Tazminatı Raporu</h3>
-              <p class="text-xs text-slate-400">Aylık sabit bordro maliyeti, resmi tatil/fazla mesai toplamları ve 2026 kıdem tavanına göre biriken kıdem yükü</p>
+              <h3 class="text-base font-bold text-white">👥 7. Personel İşveren Yükü, Esnek Mesai, Yıllık İzin Alacağı &amp; Kıdem Raporu</h3>
+              <p class="text-xs text-slate-400">Aylık bordro maliyeti, saatlik/günlük mesai toplamları, kalan yıllık izin alacakları (gün &amp; TL) ve kıdem yükü</p>
             </div>
-            <div class="p-4 grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs border-b border-slate-800 bg-slate-950/50">
-              <div class="p-3 rounded-xl bg-slate-900 border border-slate-800"><div class="text-slate-400">Aktif Personel Aylık Maliyet</div><div class="text-base font-extrabold text-white mt-0.5">${fmt(sumMonthlyCost)}</div><div class="text-[10px] text-slate-400">${activeList.length} Aktif Çalışan</div></div>
-              <div class="p-3 rounded-xl bg-slate-900 border border-amber-500/35"><div class="text-amber-300 font-semibold">Toplam Fazla Mesai / Tatil</div><div class="text-base font-extrabold text-amber-300 mt-0.5">${fmt(sumOvertime)}</div></div>
-              <div class="p-3 rounded-xl bg-slate-900 border border-purple-500/35"><div class="text-purple-300 font-semibold">Biriken Toplam Kıdem Yükü</div><div class="text-base font-extrabold text-purple-300 mt-0.5">${fmt(sumSeverance)}</div></div>
-              <div class="p-3 rounded-xl bg-slate-900 border border-sky-500/35"><div class="text-sky-300 font-semibold">Personele Net Cari Bakiye</div><div class="text-base font-extrabold text-sky-400 mt-0.5">${fmt(sumPayableBal)}</div></div>
+            <div class="p-4 grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs border-b border-slate-800 bg-slate-950/50">
+              <div class="p-3 rounded-xl bg-slate-900 border border-slate-800"><div class="text-slate-400">Aktif Aylık Maliyet</div><div class="text-base font-extrabold text-white mt-0.5">${fmt(sumMonthlyCost)}</div><div class="text-[10px] text-slate-400">${activeList.length} Aktif Çalışan</div></div>
+              <div class="p-3 rounded-xl bg-slate-900 border border-amber-500/35"><div class="text-amber-300 font-semibold">Toplam Mesai / Tatil</div><div class="text-base font-extrabold text-amber-300 mt-0.5">${fmt(sumOvertime)}</div></div>
+              <div class="p-3 rounded-xl bg-slate-900 border border-teal-500/35"><div class="text-teal-300 font-semibold">Kalan Yıllık İzin Yükü</div><div class="text-base font-extrabold text-teal-300 mt-0.5">${sumRemLeaveDays} Gün</div><div class="text-[10px] text-slate-400">~${fmt(sumRemLeaveTL)}</div></div>
+              <div class="p-3 rounded-xl bg-slate-900 border border-purple-500/35"><div class="text-purple-300 font-semibold">Biriken Kıdem Yükü</div><div class="text-base font-extrabold text-purple-300 mt-0.5">${fmt(sumSeverance)}</div></div>
+              <div class="p-3 rounded-xl bg-slate-900 border border-sky-500/35"><div class="text-sky-300 font-semibold">Net Cari Bakiye</div><div class="text-base font-extrabold text-sky-400 mt-0.5">${fmt(sumPayableBal)}</div></div>
             </div>
             <div class="overflow-x-auto">
               <table class="w-full text-left border-collapse text-xs">
@@ -18359,9 +18978,9 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
                   <tr class="bg-slate-950 text-slate-400 border-b border-slate-800 uppercase text-[11px]">
                     <th class="py-2.5 px-3.5">Ad Soyad / Görev</th>
                     <th class="py-2.5 px-3 text-right">Net Maaş</th>
-                    <th class="py-2.5 px-3 text-right">SGK + Yol + Yemek</th>
                     <th class="py-2.5 px-3 text-right">Aylık Toplam Yük</th>
                     <th class="py-2.5 px-3 text-right">Mesai / Tatil</th>
+                    <th class="py-2.5 px-3 text-center">🏖️ Kalan İzin / Plan</th>
                     <th class="py-2.5 px-3 text-right">Kıdem Hak Edişi</th>
                     <th class="py-2.5 px-3.5 text-right">İçerideki Bakiye</th>
                   </tr>
@@ -18371,9 +18990,13 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
                     <tr>
                       <td class="py-2.5 px-3.5"><div class="font-bold text-white">${escapeAttrText(emp.fullName)}</div><div class="text-[10px] text-slate-400">${escapeAttrText(emp.role || '')} • ${st.workedDays} gün</div></td>
                       <td class="py-2.5 px-3 text-right text-slate-200">${fmt(st.netSal)}</td>
-                      <td class="py-2.5 px-3 text-right text-slate-300">${fmt(st.sgk + st.road + st.meal)}</td>
                       <td class="py-2.5 px-3 text-right font-bold text-white">${fmt(st.monthlyTotal)}</td>
                       <td class="py-2.5 px-3 text-right text-amber-300 font-semibold">${fmt(st.overtimeTotal)}</td>
+                      <td class="py-2.5 px-3 text-center">
+                        <span class="font-bold ${st.leave.remainingDays > 0 ? 'text-teal-300' : 'text-slate-400'}">${st.leave.remainingDays} Gün</span>
+                        <span class="text-[10px] text-slate-400">(${st.leave.usedAnnualDays}/${st.leave.entitledDays}g)</span>
+                        ${st.leave.plannedAnnualDays > 0 ? `<div class="text-[10px] text-amber-300">📅 Plan: ${st.leave.plannedAnnualDays}g</div>` : ''}
+                      </td>
                       <td class="py-2.5 px-3 text-right text-purple-300 font-semibold">${fmt(st.accruedSeverance)}</td>
                       <td class="py-2.5 px-3.5 text-right font-bold ${st.netBalance > 0 ? 'text-rose-400' : 'text-emerald-400'}">${fmt(st.netBalance)}</td>
                     </tr>
@@ -18383,12 +19006,13 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
             </div>
           `;
           const sheet = {
-            name: '7_Personel_ve_Kidem',
-            headers: ['Ad Soyad', 'Görev', 'Durum', 'Çalışılan Gün', 'Net Maaş (TL)', 'SGK+Yol+Yemek (TL)', 'Aylık İşveren Yükü (TL)', 'Fazla Mesai/Tatil (TL)', 'Biriken Kıdem Tazminatı (TL)', 'Net Personel Bakiyesi (TL)'],
+            name: '7_Personel_Izin_Kidem',
+            headers: ['Ad Soyad', 'Görev', 'Durum', 'Çalışılan Gün', 'Net Maaş (TL)', 'SGK+Yol+Yemek (TL)', 'Aylık İşveren Yükü (TL)', 'Fazla Mesai/Tatil (TL)', 'Hak Edilen İzin (Gün)', 'Kullanılan İzin (Gün)', 'Kalan İzin Alacağı (Gün)', 'Planlanan İzin (Gün)', 'Biriken Kıdem Tazminatı (TL)', 'Net Personel Bakiyesi (TL)'],
             rows: empRows.map(({ emp, st }) => [
               emp.fullName, emp.role || '', emp.status || 'AKTIF', st.workedDays,
               Number(st.netSal.toFixed(2)), Number((st.sgk + st.road + st.meal).toFixed(2)),
               Number(st.monthlyTotal.toFixed(2)), Number(st.overtimeTotal.toFixed(2)),
+              st.leave.entitledDays, st.leave.usedAnnualDays, st.leave.remainingDays, st.leave.plannedAnnualDays,
               Number(st.accruedSeverance.toFixed(2)), Number(st.netBalance.toFixed(2))
             ])
           };
@@ -18471,40 +19095,39 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
           return { html, sheet };
         }
 
-        // RAPOR 9: KURULUŞ YATIRIMI (CAPEX) & 3 ORTAK (331) HESAPLAŞMA RAPORU
+        // RAPOR 9: KURULUM (%50-%50 KARŞILIKSIZ), DÜKKANA EMANET & 1/3 EŞİT KÂR RAPORU
         const cap = Number(state.officialCapital) || 1000000;
-        const capexInvs = (state.invoices || []).filter(inv => {
-          const lines = getInvoiceEffectiveLines(inv);
-          return lines.some(l => !l.pnlGroup);
-        });
-        let capexOfficialGross = 0;
-        capexInvs.forEach(inv => {
-          getInvoiceEffectiveLines(inv).filter(l => !l.pnlGroup).forEach(l => { capexOfficialGross += l.calc.gross; });
-        });
-        const totalCariPaidResmi = (state.kasaEntries || []).filter(k => k.direction === 'OUT' && k.contractorId && k.taxStatus !== 'KDVSIZ').reduce((s, k) => s + (Number(k.amount) || 0), 0);
-        const totalCariPaidNoVat = (state.kasaEntries || []).filter(k => k.direction === 'OUT' && k.taxStatus === 'KDVSIZ').reduce((s, k) => s + (Number(k.amount) || 0), 0);
-
         const pRows = calculatePartner331Rows();
-        const pSum = { P1: 0, P2: 0, P3: 0 };
+        const pKurulum = { P1: 0, P2: 0, P3: 0 };
+        const pEmanet = { P1: 0, P2: 0, P3: 0 };
+        const pDraws = { P1: 0, P2: 0, P3: 0 };
         pRows.forEach(r => {
-          if (pSum[r.partnerId] !== undefined) pSum[r.partnerId] += (Number(r.plus) || 0) - (Number(r.minus) || 0);
+          if (pKurulum[r.partnerId] === undefined) return;
+          if (r.bucket === 'PROFIT_DRAW') pDraws[r.partnerId] += (Number(r.minus) || 0);
+          else if (r.bucket === 'KURULUM') pKurulum[r.partnerId] += (Number(r.plus) || 0) - (Number(r.minus) || 0);
+          else pEmanet[r.partnerId] += (Number(r.plus) || 0) - (Number(r.minus) || 0);
         });
-        const diffOR = pSum.P1 - pSum.P2;
+        const totKurulum = pKurulum.P1 + pKurulum.P2 + pKurulum.P3;
+        const totEmanet = Math.max(0, pEmanet.P1) + Math.max(0, pEmanet.P2) + Math.max(0, pEmanet.P3);
+        const snapAll = computePnlSnapshotForMonth(state.selectedPeriod || 'ALL');
+        const netDistPool = Math.max(0, (Number(snapAll.ebitda) || 0) - totEmanet);
+
+        const diffOR = pKurulum.P1 - pKurulum.P2;
         const settleText = Math.abs(diffOR) < 1
-          ? '⚖️ Onur Doğan ve Rüstem Çiftçi 331 katkıları birbirine eşit (0,00 ₺ fark).'
+          ? '⚖️ Kurulum (%50-%50 Karşılıksız): Onur Doğan ve Rüstem Çiftçi ödemeleri birbirine eşit (0,00 ₺ fark).'
           : (diffOR > 0
-            ? `⚖️ Eşitleme İçin: Onur Doğan, Rüstem Çiftçi'den +${fmt(diffOR)} daha fazla şahsi ödeme/çek koydu (%50-%50 denkleştirme farkı: ${fmt(diffOR / 2)}).`
-            : `⚖️ Eşitleme İçin: Rüstem Çiftçi, Onur Doğan'dan +${fmt(Math.abs(diffOR))} daha fazla şahsi ödeme koydu (%50-%50 denkleştirme farkı: ${fmt(Math.abs(diffOR) / 2)}).`);
+            ? `⚖️ Kurulum Eşitlemesi (%50-%50): Onur Doğan +${fmt(diffOR)} daha fazla kurulum ödemesi yaptı (Rüstem → Onur denkleştirme tutarı: ${fmt(diffOR / 2)}).`
+            : `⚖️ Kurulum Eşitlemesi (%50-%50): Rüstem Çiftçi +${fmt(Math.abs(diffOR))} daha fazla kurulum ödemesi yaptı (Onur → Rüstem denkleştirme tutarı: ${fmt(Math.abs(diffOR) / 2)}).`);
 
         const html = `
           <div class="p-4 sm:p-5 border-b border-slate-800">
-            <h3 class="text-base font-bold text-white">🤝 9. Kuruluş Yatırımı (CAPEX) &amp; 3 Ortak (331) Hesaplaşma Özeti Raporu</h3>
-            <p class="text-xs text-slate-400">WOKA Tema World AVM toplam kurulum/tedarikçi harcaması ve ortakların 500 Sermaye + 331 Alacak tablosu</p>
+            <h3 class="text-base font-bold text-white">🤝 9. Kurulum (%50-%50 Karşılıksız), Dükkana Emanet &amp; 1/3 Eşit Kâr Raporu</h3>
+            <p class="text-xs text-slate-400">Marka karşılığı geri çekilmeyecek kurulum harcamaları ile kasadan öncelikli iade alınacak işletme emanetlerinin ayrımı</p>
           </div>
           <div class="p-4 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs border-b border-slate-800 bg-slate-950/50">
-            <div class="p-3 rounded-xl bg-slate-900 border border-slate-800"><div class="text-slate-400">CAPEX Yatırım Faturaları (KDV Dahil)</div><div class="text-base font-extrabold text-sky-400 mt-0.5">${fmt(capexOfficialGross)}</div></div>
-            <div class="p-3 rounded-xl bg-slate-900 border border-slate-800"><div class="text-slate-400">Carilere Ödenen (Resmi + KDV'siz)</div><div class="text-base font-extrabold text-emerald-400 mt-0.5">${fmt(totalCariPaidResmi + totalCariPaidNoVat)}</div><div class="text-[10px] text-slate-400">Resmi: ${fmt(totalCariPaidResmi)} • KDV'siz: ${fmt(totalCariPaidNoVat)}</div></div>
-            <div class="p-3 rounded-xl bg-slate-900 border border-purple-500/35"><div class="text-purple-300 font-semibold">3 Ortağın Toplam 331 Alacağı</div><div class="text-base font-extrabold text-purple-300 mt-0.5">${fmt(pSum.P1 + pSum.P2 + pSum.P3)}</div></div>
+            <div class="p-3 rounded-xl bg-slate-900 border border-amber-500/35"><div class="text-amber-300 font-semibold">🏗️ Toplam Kurulum (%50-%50 Karşılıksız)</div><div class="text-base font-extrabold text-amber-300 mt-0.5">${fmt(totKurulum)}</div><div class="text-[10px] text-slate-400">Kasadan geri çekilmez</div></div>
+            <div class="p-3 rounded-xl bg-slate-900 border border-emerald-500/35"><div class="text-emerald-300 font-semibold">🔄 Kalan Dükkana Emanet (Kasadan İade)</div><div class="text-base font-extrabold text-emerald-400 mt-0.5">${fmt(totEmanet)}</div><div class="text-[10px] text-slate-400">Kâr bölünmeden önce iade edilir</div></div>
+            <div class="p-3 rounded-xl bg-slate-900 border border-purple-500/35"><div class="text-purple-300 font-semibold">💰 Kişi Başı 1/3 Eşit Net Kâr Payı</div><div class="text-base font-extrabold text-purple-300 mt-0.5">${fmt(netDistPool / 3)}</div><div class="text-[10px] text-slate-400">Dağıtılabilir Havuz: ${fmt(netDistPool)} ÷ 3</div></div>
           </div>
           <div class="p-4 border-b border-slate-800 bg-amber-500/10 text-amber-300 font-bold text-xs">${settleText}</div>
           <div class="overflow-x-auto">
@@ -18512,30 +19135,43 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
               <thead>
                 <tr class="bg-slate-950 text-slate-400 border-b border-slate-800 uppercase text-[11px]">
                   <th class="py-2.5 px-3.5">Ortak Adı Soyadı</th>
-                  <th class="py-2.5 px-3 text-center">Hisse Payı</th>
-                  <th class="py-2.5 px-3 text-right">Resmi Sermaye Payı (500)</th>
-                  <th class="py-2.5 px-3.5 text-right">Şirketten Net 331 Alacağı</th>
+                  <th class="py-2.5 px-3 text-center">Kâr &amp; Hisse Oranı</th>
+                  <th class="py-2.5 px-3 text-right">🏗️ Karşılıksız Kurulum</th>
+                  <th class="py-2.5 px-3 text-right">🔄 Kalan Emanet Alacağı</th>
+                  <th class="py-2.5 px-3.5 text-right">💰 1/3 Net Kâr Hakedişi</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-slate-800/60">
-                ${(state.partners || []).map(p => `
+                ${(state.partners || []).map(p => {
+                  const pShareFrac = getPartnerShareFraction(p);
+                  const badge = getPartnerShareBadgeLabel(p);
+                  return `
                   <tr>
                     <td class="py-2.5 px-3.5"><div class="font-bold text-white">${escapeAttrText(p.name)}</div><div class="text-[10px] text-slate-400">${escapeAttrText(p.role || '')}</div></td>
-                    <td class="py-2.5 px-3 text-center font-bold text-amber-300">%${p.share}</td>
-                    <td class="py-2.5 px-3 text-right text-emerald-400 font-semibold">${fmt(cap * (p.share / 100))}</td>
-                    <td class="py-2.5 px-3.5 text-right font-extrabold text-purple-300">${fmt(pSum[p.id] || 0)}</td>
+                    <td class="py-2.5 px-3 text-center font-bold text-emerald-300">${badge}</td>
+                    <td class="py-2.5 px-3 text-right text-amber-300 font-semibold">${fmt(pKurulum[p.id] || 0)}</td>
+                    <td class="py-2.5 px-3 text-right font-extrabold text-emerald-400">${fmt(pEmanet[p.id] || 0)}</td>
+                    <td class="py-2.5 px-3.5 text-right font-extrabold text-purple-300">${fmt(netDistPool * pShareFrac)}</td>
                   </tr>
-                `).join('')}
+                  `;
+                }).join('')}
               </tbody>
             </table>
           </div>
         `;
         const sheet = {
-          name: '9_CAPEX_ve_3_Ortak',
-          headers: ['Ortak Adı', 'Rol / Not', 'Hisse (%)', '500 Resmi Sermaye Payı (TL)', '331 Net Ortak Alacağı (TL)'],
-          rows: (state.partners || []).map(p => [
-            p.name, p.role || '', p.share, Number((cap * (p.share / 100)).toFixed(2)), Number((pSum[p.id] || 0).toFixed(2))
-          ])
+          name: '9_Kurulum_Emanet_3Ortak',
+          headers: ['Ortak Adı', 'Rol / Not', 'Kâr Payı Oranı', '500 Resmi Sermaye Payı (TL)', 'Karşılıksız Kurulum Ödemesi (TL)', 'Kalan Dükkana Emanet Alacağı (TL)', '1/3 Net Kâr Hakedişi (TL)'],
+          rows: (state.partners || []).map(p => {
+            const frac = getPartnerShareFraction(p);
+            return [
+              p.name, p.role || '', getPartnerShareBadgeLabel(p),
+              Number((cap * frac).toFixed(2)),
+              Number((pKurulum[p.id] || 0).toFixed(2)),
+              Number((pEmanet[p.id] || 0).toFixed(2)),
+              Number((netDistPool * frac).toFixed(2))
+            ];
+          })
         };
         return { html, sheet };
       }
@@ -18625,8 +19261,139 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
         });
       }
 
+      window.computePnlSnapshotForPartnerWaterfall = computePnlSnapshotForMonth;
       initOptionalTevkifatToggles();
       initReportsAndPnlControls();
+
+      // Yıllık İzin Tarih Aralığından Otomatik Gün Hesabı & Form Kaydı
+      const todayIsoLv = new Date().toISOString().slice(0, 10);
+      const elvStartEl = document.getElementById('elvStart');
+      const elvEndEl = document.getElementById('elvEnd');
+      const elvDaysEl = document.getElementById('elvDays');
+      if (elvStartEl && !elvStartEl.value) elvStartEl.value = todayIsoLv;
+      if (elvEndEl && !elvEndEl.value) elvEndEl.value = todayIsoLv;
+
+      function autoCalcLeaveDaysFromDates() {
+        if (!elvStartEl || !elvEndEl || !elvDaysEl) return;
+        const sVal = elvStartEl.value;
+        const eVal = elvEndEl.value;
+        if (sVal && eVal && /^\d{4}-\d{2}-\d{2}$/.test(sVal) && /^\d{4}-\d{2}-\d{2}$/.test(eVal)) {
+          if (eVal < sVal) {
+            elvEndEl.value = sVal;
+            elvDaysEl.value = '1';
+            return;
+          }
+          const diff = Math.round((new Date(eVal + 'T00:00:00').getTime() - new Date(sVal + 'T00:00:00').getTime()) / 86400000) + 1;
+          if (diff > 0) elvDaysEl.value = String(diff);
+        }
+      }
+      elvStartEl?.addEventListener('change', () => {
+        if (elvEndEl && (!elvEndEl.value || elvEndEl.value < elvStartEl.value)) elvEndEl.value = elvStartEl.value;
+        autoCalcLeaveDaysFromDates();
+      });
+      elvEndEl?.addEventListener('change', autoCalcLeaveDaysFromDates);
+
+      document.getElementById('btnSaveManualLeaveEntitled')?.addEventListener('click', () => {
+        const emp = (state.employees || []).find(x => x.id === state.activeEmployeeId);
+        if (!emp) return;
+        const raw = document.getElementById('seManualLeaveInput')?.value.trim();
+        emp.manualLeaveEntitled = raw === '' ? '' : Math.max(0, parseFloat(raw) || 0);
+        saveState();
+        renderAll();
+        showToast(raw === ''
+          ? `🏖️ ${emp.fullName} için yıllık izin hakedişi işe giriş tarihine göre otomatik hesaba döndürüldü.`
+          : `🏖️ ${emp.fullName} için toplam yıllık izin hakedişi ${emp.manualLeaveEntitled} gün olarak güncellendi.`);
+      });
+
+      document.getElementById('empLeaveForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const emp = (state.employees || []).find(x => x.id === state.activeEmployeeId);
+        if (!emp) return;
+        const status = document.getElementById('elvStatus')?.value || 'USED';
+        const leaveType = document.getElementById('elvType')?.value || 'YILLIK';
+        const startDate = document.getElementById('elvStart')?.value || todayIsoLv;
+        const endDate = document.getElementById('elvEnd')?.value || startDate;
+        const days = Math.max(0.5, parseFloat(document.getElementById('elvDays')?.value) || 1);
+        const note = (document.getElementById('elvNote')?.value || '').trim();
+
+        if (!Array.isArray(state.employeeLeaves)) state.employeeLeaves = [];
+        state.employeeLeaves.push({
+          id: 'ELV_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+          empId: emp.id,
+          status,
+          leaveType,
+          startDate,
+          endDate: endDate < startDate ? startDate : endDate,
+          days,
+          note
+        });
+        if (document.getElementById('elvNote')) document.getElementById('elvNote').value = '';
+        saveState();
+        renderAll();
+        showToast(status === 'PLANNED'
+          ? `📅 ${emp.fullName} için ${days} günlük izin planı (${startDate} → ${endDate}) kaydedildi.`
+          : `✅ ${emp.fullName} için ${days} gün kullanılan izin kaydedildi ve izin bakiyesinden düşüldü.`);
+      });
+
+      document.body.addEventListener('click', (ev) => {
+        const markBtn = ev.target.closest('[data-mark-leave-used]');
+        if (markBtn) {
+          const lid = markBtn.getAttribute('data-mark-leave-used');
+          const rec = (state.employeeLeaves || []).find(x => x.id === lid);
+          if (rec) {
+            recordUndoSnapshot('Planlanan İzni Kullanıldı Yapma');
+            rec.status = 'USED';
+            saveState();
+            renderAll();
+            showToast('✅ Planlanan izin "Kullanıldı" olarak kesinleştirildi ve kalan izin alacağından düşüldü.');
+          }
+          return;
+        }
+
+        const delLvBtn = ev.target.closest('[data-del-leave]');
+        if (delLvBtn) {
+          if (!requireUnlock('İzin / plan kaydını silmek')) return;
+          const lid = delLvBtn.getAttribute('data-del-leave');
+          const rec = (state.employeeLeaves || []).find(x => x.id === lid);
+          if (rec) {
+            recordUndoSnapshot(`Yıllık İzin Kaydı (${rec.startDate} • ${rec.days} Gün)`);
+            state.employeeLeaves = (state.employeeLeaves || []).filter(x => x.id !== lid);
+            saveState();
+            renderAll();
+            showToast('İzin kaydı silindi (Ctrl+Z ile geri alabilirsiniz).');
+          }
+        }
+      });
+
+      const pBucketFlt = document.getElementById('p331BucketFilter');
+      if (pBucketFlt && !pBucketFlt.dataset.boundBucket) {
+        pBucketFlt.dataset.boundBucket = '1';
+        pBucketFlt.addEventListener('change', () => {
+          if (!state.partner331Filter) state.partner331Filter = { partnerId: 'ALL', bucket: 'ALL', kind: 'ALL', search: '' };
+          state.partner331Filter.bucket = pBucketFlt.value || 'ALL';
+          saveState();
+          renderAll();
+        });
+      }
+
+      const ekmSrcEl = document.getElementById('ekmSource');
+      if (ekmSrcEl && !ekmSrcEl.dataset.boundPbucket) {
+        ekmSrcEl.dataset.boundPbucket = '1';
+        ekmSrcEl.addEventListener('change', () => {
+          const isP = ['ONUR_PERSONAL', 'ONUR_PERSONAL_CHECK', 'RUSTEM_PERSONAL', 'KEREM_PERSONAL', 'ONUR_TO_BANK', 'RUSTEM_TO_BANK', 'KEREM_TO_BANK'].includes(ekmSrcEl.value);
+          document.getElementById('ekmPartnerBucketWrap')?.classList.toggle('hidden', !isP);
+        });
+      }
+
+      const eqChk = document.getElementById('stgEqualThirds');
+      if (eqChk && !eqChk.dataset.boundEq3) {
+        eqChk.dataset.boundEq3 = '1';
+        eqChk.addEventListener('change', () => {
+          document.querySelectorAll('[data-stg-p-share]').forEach(inp => {
+            if (eqChk.checked) inp.value = '33.33';
+          });
+        });
+      }
       initSidebarAndThemeControls();
       initStickySidebarAndUndoShortcuts();
       initChecksSortAndFilterListeners();
