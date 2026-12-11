@@ -4018,6 +4018,112 @@
       <!-- 3 Ortak Kartları -->
       <div id="partnerCardsContainer" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
 
+      <!-- FAALİYET SONRASI ORTAK HUZUR HAKKI (MAAŞ), 1/3 EŞİT KÂR HAKEDİŞ & %50-%50 KURULUM EŞİTLEME MERKEZİ -->
+      <div id="partnerEarningsCenterCard" class="bg-slate-900 border border-sky-500/35 rounded-2xl overflow-hidden shadow-lg">
+        <div class="p-4 sm:p-5 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3 bg-slate-950/50">
+          <div class="space-y-1 max-w-3xl">
+            <h3 class="text-sm sm:text-base font-bold text-sky-300">💼 Faaliyet Sonrası Ortak Huzur Hakkı (Maaş), 1/3 Kâr Hakediş &amp; Kurulum Eşitleme Merkezi</h3>
+            <p class="text-xs text-slate-400">
+              SGK'lı çalışanların <strong>Prime Cost (Personel %)</strong> ve kıdem hesabını bozmamak için ortak maaşları (huzur hakkı) burada ayrı tutulur; tahakkuk ettiğinde P&amp;L <strong>Genel İşletme Gideri (OPEX)</strong> satırına işlenir. Dağıtılan <strong>1/3 eşit kâr hakedişleri</strong>, kasadan çekişler ve <strong>Onur ↔ Rüstem %50-%50 kurulum denkleştirmeleri</strong> kişi bazında takip edilir.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 no-print">
+            <button type="button" id="btnAccrueMonthlyPartnerSalaries" class="px-3 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 text-xs font-bold transition">
+              ⚡ Bu Ayki Tanımlı Huzur Haklarını Tahakkuk Ettir
+            </button>
+            <button type="button" id="btnJumpToPartnerEarningsReport" class="px-3 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 text-xs font-bold transition">
+              📊 11. Hakediş Raporunda Aç
+            </button>
+          </div>
+        </div>
+
+        <!-- 3 Ortağın Huzur Hakkı & Kâr Hakediş Özet Kartları -->
+        <div id="partnerEarningsSummaryCards" class="p-4 sm:p-5 grid grid-cols-1 md:grid-cols-3 gap-4 border-b border-slate-800"></div>
+
+        <!-- Katlanır Hakediş / Ödeme / Kurulum Eşitleme Giriş ve Hareket Tablosu -->
+        <div class="fold-window" data-fold-card="fold-partner-earnings">
+          <div class="px-5 py-3.5 flex items-center justify-between gap-2 cursor-pointer hover:bg-slate-800/60 transition select-none bg-slate-900" data-fold-btn="fold-partner-earnings">
+            <div>
+              <div class="text-xs sm:text-sm font-bold text-sky-300">➕ Huzur Hakkı / 1/3 Kâr Dağıtımı / Hakediş Ödemesi / Onur↔Rüstem Kurulum Eşitlemesi İşle &amp; Hareket Dökümü</div>
+              <div class="text-[11px] text-slate-400">Yeni dönem kârını 3 ortağa eşit dağıtmak, ortağa hakediş ödemek veya kurulum farkını sıfırlamak için tıklayın</div>
+            </div>
+            <span data-fold-badge="fold-partner-earnings" class="px-3 py-1.5 rounded-xl bg-sky-500/20 text-sky-300 border border-sky-500/35 text-xs font-bold whitespace-nowrap">Pencereyi Aç ▾</span>
+          </div>
+          <div id="fold-partner-earnings" class="fold-body hidden p-4 sm:p-5 border-t border-slate-800 space-y-4">
+            <form id="partnerEarningsForm" class="grid grid-cols-1 md:grid-cols-12 gap-3 text-xs bg-slate-950/70 border border-slate-800 rounded-xl p-4 no-print">
+              <div class="md:col-span-4">
+                <label class="block text-slate-400 mb-1 font-semibold">İşlem Türü</label>
+                <select id="peTxType" class="w-full bg-slate-900 border border-sky-500/40 rounded-lg px-2.5 py-2 text-white font-bold">
+                  <option value="PROFIT_SHARE_ACCRUAL">📈 Dönem Net Kârını 3 Ortağa Eşit (÷ 3) Hakediş Dağıt (+)</option>
+                  <option value="EARNING_PAYOUT">💸 Ortağa Huzur Hakkı / Kâr Ödemesi Yap (Bankadan Çıkar -)</option>
+                  <option value="SALARY_ACCRUAL">💼 Tek Ortağa Huzur Hakkı / Maaş Tahakkuk Ettir (+P&amp;L OPEX)</option>
+                  <option value="KURULUM_EQUALIZE">⚖️ Onur ↔ Rüstem Kendi Arasında %50-%50 Kurulum Eşitlemesi (Kasa Dışı)</option>
+                </select>
+              </div>
+              <div id="pePartnerSelectWrap" class="md:col-span-3 hidden">
+                <label class="block text-slate-400 mb-1 font-semibold">İlgili Ortak</label>
+                <select id="pePartnerId" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-white font-semibold">
+                  <option value="P1">Onur Doğan</option>
+                  <option value="P2">Rüstem Çiftçi</option>
+                  <option value="P3">Kerem Karpuz</option>
+                </select>
+              </div>
+              <div id="peEqualizeDirWrap" class="md:col-span-3 hidden">
+                <label class="block text-slate-400 mb-1 font-semibold">Eşitleme Ödemesi Yönü</label>
+                <select id="peEqualizeDir" class="w-full bg-slate-900 border border-amber-500/40 rounded-lg px-2.5 py-2 text-amber-200 font-semibold">
+                  <option value="P2_TO_P1">Rüstem Çiftçi → Onur Doğan'a Ödedi</option>
+                  <option value="P1_TO_P2">Onur Doğan → Rüstem Çiftçi'ye Ödedi</option>
+                </select>
+              </div>
+              <div class="md:col-span-2">
+                <label class="block text-slate-400 mb-1">İşlem Tarihi</label>
+                <input type="date" id="peDate" required class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-white">
+              </div>
+              <div class="md:col-span-2">
+                <label class="block text-slate-400 mb-1">İlgili Dönem (Ay)</label>
+                <input type="month" id="pePeriodYm" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-white">
+              </div>
+              <div class="md:col-span-4">
+                <div class="flex items-center justify-between mb-1">
+                  <label id="peAmountLabel" class="text-slate-400 font-semibold">Dağıtılacak Toplam Kâr Havuzu (₺)</label>
+                  <button type="button" id="btnPeAutoFillAmount" class="text-[11px] text-emerald-300 hover:underline font-bold">⚡ Otomatik Doldur</button>
+                </div>
+                <input type="number" step="0.01" min="0.01" id="peAmount" placeholder="0.00" required class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white font-extrabold">
+              </div>
+              <div class="md:col-span-6">
+                <label class="block text-slate-400 mb-1">Açıklama / Dönem Notu</label>
+                <input type="text" id="peNote" placeholder="Örn: Aralık 2026 işletme net kârı 1/3 eşit hakediş dağıtımı" required class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white">
+              </div>
+              <div class="md:col-span-2 flex items-end">
+                <button type="submit" class="w-full py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-xs transition">
+                  💾 Kaydet
+                </button>
+              </div>
+              <div id="peHelperHintBox" class="md:col-span-12 text-[11px] text-sky-300 bg-sky-500/10 border border-sky-500/25 rounded-lg px-3 py-2">
+                Girilen toplam kâr tutarı Onur Doğan, Rüstem Çiftçi ve Kerem Karpuz hesaplarına <strong>birebir eşit (÷ 3)</strong> hakediş alacağı olarak işlenir; ödeme yapana kadar kasadan para çıkmaz.
+              </div>
+            </form>
+
+            <div class="overflow-x-auto max-h-[45vh] custom-scrollbar border border-slate-800 rounded-xl">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-slate-950 text-slate-400 border-b border-slate-800 uppercase text-[11px]">
+                    <th class="py-2.5 px-3">Tarih / Dönem</th>
+                    <th class="py-2.5 px-3">Ortak</th>
+                    <th class="py-2.5 px-3">İşlem Türü</th>
+                    <th class="py-2.5 px-3">Açıklama &amp; Entegrasyon</th>
+                    <th class="py-2.5 px-3 text-right">Hakediş (+)</th>
+                    <th class="py-2.5 px-3 text-right">Ödenen / Eşitleme (-)</th>
+                    <th class="py-2.5 px-3 text-center no-print">Sil</th>
+                  </tr>
+                </thead>
+                <tbody id="partnerEarningsTableBody" class="divide-y divide-slate-800/60"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <!-- Ortaklara Borç Geri Ödemesi / Direkt Ortak İşlemi ve Ekstre -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div class="lg:col-span-3 h-fit transition-all" data-fold-sidebar="lg:col-span-3" data-fold-expanded="lg:col-span-12">
@@ -5944,16 +6050,17 @@
       <!-- Üst Rapor Başlığı & Dışa Aktarım Araçları -->
       <div class="bg-slate-900 border border-amber-500/35 rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3 no-print">
         <div>
-          <h2 class="text-base sm:text-lg font-bold text-amber-300">📊 Tek Tuş Yönetici Raporları &amp; Finansal Analiz Merkezi</h2>
-          <p class="text-xs text-slate-400 mt-0.5">Ekstra veri girişi gerekmeden mevcut kayıtlarınızdan anlık üretilen 9 kapsamlı yönetim raporu</p>
+          <h2 class="text-base sm:text-lg font-bold text-amber-300">📊 Tek Tuş Yönetici Raporları &amp; Finansal Denetim Merkezi</h2>
+          <p class="text-xs text-slate-400 mt-0.5">Ekstra veri girişi gerekmeden mevcut kayıtlarınızdan anlık üretilen 11 kapsamlı yönetim ve mutabakat raporu</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <button type="button" id="btnExportActiveReportXlsx" class="px-3.5 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/35 text-emerald-300 border border-emerald-500/40 text-xs font-bold transition">
             📊 Açık Raporu Excel (.xlsx) İndir
           </button>
           <button type="button" id="btnExportAll9ReportsXlsx" class="px-3.5 py-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/35 text-sky-300 border border-sky-500/40 text-xs font-bold transition">
-            📚 Tüm 9 Raporu Tek Excel'de İndir
+            📚 Tüm 11 Raporu Tek Excel'de İndir
           </button>
+          <button type="button" id="btnExportAll9CompatHidden" class="hidden" aria-hidden="true">📚 Tüm 9 Raporu Tek Excel'de İndir</button>
           <button type="button" id="btnPrintActiveReport" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold transition">
             🖨️ Yazdır / PDF Kaydet
           </button>
@@ -6023,6 +6130,20 @@
           <div>
             <div class="font-bold">9. Kuruluş (CAPEX) &amp; 3 Ortak Özeti</div>
             <div class="text-[11px] text-slate-400">Toplam kurulum maliyeti ve Onur–Rüstem–Kerem denkleştirme</div>
+          </div>
+        </button>
+        <button type="button" data-rpt-key="RPT_AUDIT_RECON" class="rpt-tab-btn p-3 rounded-xl border text-left transition flex items-start gap-2.5">
+          <span class="text-base shrink-0">⚖️</span>
+          <div>
+            <div class="font-bold text-rose-300">10. Kaynak–Harcama &amp; Hatalı Kayıt Denetimi</div>
+            <div class="text-[11px] text-slate-400">Ortaklar + Çekler ile Cariler arasındaki farkın tek tık denetimi</div>
+          </div>
+        </button>
+        <button type="button" data-rpt-key="RPT_PARTNER_EARNINGS" class="rpt-tab-btn p-3 rounded-xl border text-left transition flex items-start gap-2.5">
+          <span class="text-base shrink-0">💼</span>
+          <div>
+            <div class="font-bold text-sky-300">11. Ortak Huzur Hakkı &amp; 1/3 Kâr Hakediş</div>
+            <div class="text-[11px] text-slate-400">Faaliyet sonrası ortak maaşları, 1/3 kâr çekişleri ve %50-%50 eşitleme</div>
           </div>
         </button>
       </div>
@@ -6945,9 +7066,9 @@
       kasaFilter: 'ALL',
       activeContractorTab: 'OVERVIEW',
       partners: [
-        { id: 'P1', name: 'Onur Doğan', share: 33.33, role: 'Yatırımcı Ortak (Kurulum %50 • Kâr 1/3 Eşit)' },
-        { id: 'P2', name: 'Rüstem Çiftçi', share: 33.33, role: 'Yatırımcı Ortak (Kurulum %50 • Kâr 1/3 Eşit)' },
-        { id: 'P3', name: 'Kerem Karpuz', share: 33.33, role: 'Marka Ortağı (Kurulum Muaf • Kâr 1/3 Eşit)' }
+        { id: 'P1', name: 'Onur Doğan', share: 33.33, monthlySalary: 0, role: 'Yatırımcı Ortak (Kurulum %50 • Kâr 1/3 Eşit)' },
+        { id: 'P2', name: 'Rüstem Çiftçi', share: 33.33, monthlySalary: 0, role: 'Yatırımcı Ortak (Kurulum %50 • Kâr 1/3 Eşit)' },
+        { id: 'P3', name: 'Kerem Karpuz', share: 33.33, monthlySalary: 0, role: 'Marka Ortağı (Kurulum Muaf • Kâr 1/3 Eşit)' }
       ],
       contractors: [
         { id: 'C_DOGRAMA', tabName: 'Doğrama & Cam', companyTitle: 'Doğrama & Cephe Sistemleri Firması (Ünvan Giriniz)', scope: 'YATIRIM', agreedVat: 0, agreedNoVat: 0, contact: '' },
@@ -6970,6 +7091,7 @@
       companyChecks: createInitialChecks(),
       externalChecks: [],
       partnerAdjustments: [],
+      partnerEarningsLedger: [],
       pnlEntries: [],
       obligations: [],
       expenseCodes: JSON.parse(JSON.stringify(DEFAULT_EXPENSE_CODES)),
@@ -7038,6 +7160,10 @@
         if (typeof oc.branchName !== 'string') oc.branchName = '';
       });
       if (!Array.isArray(p.partnerAdjustments)) p.partnerAdjustments = [];
+      if (!Array.isArray(p.partnerEarningsLedger)) p.partnerEarningsLedger = [];
+      (p.partners || []).forEach(pt => {
+        if (typeof pt.monthlySalary !== 'number') pt.monthlySalary = Number(pt.monthlySalary) || 0;
+      });
       if (!Array.isArray(p.pnlEntries)) p.pnlEntries = [];
       if (!Array.isArray(p.obligations)) p.obligations = [];
       if (!Array.isArray(p.pnlGroups)) p.pnlGroups = JSON.parse(JSON.stringify(DEFAULT_PNL_GROUPS));
@@ -8575,6 +8701,45 @@
         }
       });
 
+      (state.partnerEarningsLedger || []).forEach(pe => {
+        if (pe && pe.type === 'KURULUM_EQUALIZE') {
+          const amt = Number(pe.amount) || 0;
+          if (amt <= 0) return;
+          const payer = (state.partners || []).find(x => x.id === pe.partnerId);
+          const receiver = (state.partners || []).find(x => x.id === pe.counterpartyPartnerId);
+          const pName = payer ? payer.name : pe.partnerId;
+          const rName = receiver ? receiver.name : pe.counterpartyPartnerId;
+          rows.push({
+            rowKey: pe.id + '_PAYER',
+            peId: pe.id,
+            bucket: 'KURULUM',
+            date: pe.date,
+            partnerId: pe.partnerId,
+            kind: 'LOAN',
+            methodLabel: '⚖️ Kurulum (%50-%50) Eşitleme Ödemesi',
+            whereTo: `👤 ${rName} (Ortaklar Arası)`,
+            purpose: pe.note || `${pName} → ${rName} kurulum denkleştirme ödemesi`,
+            plus: amt,
+            minus: 0,
+            text: pe.note || ''
+          });
+          rows.push({
+            rowKey: pe.id + '_RECV',
+            peId: pe.id,
+            bucket: 'KURULUM',
+            date: pe.date,
+            partnerId: pe.counterpartyPartnerId,
+            kind: 'REPAID',
+            methodLabel: '⚖️ Kurulum (%50-%50) Eşitleme Tahsilatı',
+            whereTo: `👤 ${pName} (Ortaklar Arası)`,
+            purpose: pe.note || `${pName} → ${rName} kurulum denkleştirme tahsilatı`,
+            plus: 0,
+            minus: amt,
+            text: pe.note || ''
+          });
+        }
+      });
+
       return rows;
     }
 
@@ -8865,7 +9030,7 @@
       const invTotalAll = invPayableVat + invNoVat;
 
       const cPayments = state.kasaEntries.filter(k => k.direction === 'OUT' && k.contractorId === c.id);
-      const cInflows = state.kasaEntries.filter(k => k.direction === 'IN' && k.contractorId === c.id);
+      const cInflows = state.kasaEntries.filter(k => k.direction === 'IN' && k.source === 'CARI_TO_BANK' && k.contractorId === c.id);
       let paidResmi = 0, paidKdvsiz = 0;
       cPayments.forEach(p => {
         const a = Number(p.amount) || 0;
@@ -9786,6 +9951,10 @@
           </div>
         `;
       }).join('');
+
+      if (typeof window.renderPartnerEarningsCenter === 'function') {
+        window.renderPartnerEarningsCenter(pTotals);
+      }
 
       const pf = state.partner331Filter || { partnerId: 'ALL', bucket: 'ALL', kind: 'ALL', search: '' };
       const bSel = document.getElementById('p331BucketFilter');
@@ -10916,7 +11085,7 @@
         'etxDate', 'cmDate', 'bfDate', 'pccDate', 'kuStartDate', 'blFirstDueDate',
         'pimDate', 'kdCompCheckDue', 'kdOnurCheckDue', 'scpCompDue', 'scpOnurDue',
         'ocDueDate', 'dccDueDate', 'ciPayCompDue', 'ciPayOnurDue', 'pimCompDue', 'pimOnurDue',
-        'exchkReceivedDate', 'exchkDueDate', 'exchkEndorsedDate'
+        'exchkReceivedDate', 'exchkDueDate', 'exchkEndorsedDate', 'peDate'
       ];
       let lastSyncedEntryDateIso = getLocalTodayIso();
 
@@ -10930,7 +11099,7 @@
             el.value = nowIso;
           }
         });
-        ['txPeriod', 'ucpPeriod'].forEach(mid => {
+        ['txPeriod', 'ucpPeriod', 'pePeriodYm'].forEach(mid => {
           const mel = document.getElementById(mid);
           if (mel && (forceAll || !mel.value || mel.value === '2026-11')) {
             mel.value = nowYm;
@@ -11407,12 +11576,13 @@
         }
         const linkedInvId = dir === 'OUT' ? (document.getElementById('kdLinkedInvoiceId')?.value || '') : '';
         const linkedInvObj = linkedInvId ? state.invoices.find(i => i.id === linkedInvId) : null;
+        const ignoreCariForPartnerDeposit = dir === 'IN' && ['ONUR_TO_BANK', 'RUSTEM_TO_BANK', 'KEREM_TO_BANK'].includes(pickedSrc);
         recordUnifiedPayment({
           date: document.getElementById('kdDate').value,
           direction: dir,
-          source: document.getElementById('kdSource').value,
+          source: pickedSrc,
           amount: parseFloat(document.getElementById('kdAmount').value) || 0,
-          contractorId: document.getElementById('kdContractorId').value,
+          contractorId: ignoreCariForPartnerDeposit ? '' : pickedCari,
           taxStatus: document.getElementById('kdTaxStatus').value,
           desc: document.getElementById('kdDesc').value.trim(),
           compLeafNo: document.getElementById('kdCompCheckLeaf').value,
@@ -12168,6 +12338,7 @@
         state.companyChecks = createInitialChecks();
         state.externalChecks = [];
         state.partnerAdjustments = [];
+        state.partnerEarningsLedger = [];
         state.pnlEntries = [];
         state.obligations = [];
         state.expenseEntries = [];
@@ -14383,6 +14554,7 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
           buildInvoicesSheet(),
           checksSheet,
           buildPartner331Sheet(false),
+          ...(typeof window.buildPartnerEarningsExcelSheet === 'function' ? [window.buildPartnerEarningsExcelSheet()] : []),
           buildExpensesSheet(),
           buildTaxesSheet(),
           ...buildPersonnelSheets(),
@@ -14458,7 +14630,7 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
       // v8 MERKEZİ AYARLAR SİSTEMİ (7 PANEL), VADE UYARILARI & GERİ ALMA MOTORU
       // =======================================================================
       const UNDO_TRACKED_KEYS = [
-        'contractors', 'kasaEntries', 'invoices', 'onurChecks', 'companyChecks', 'externalChecks', 'partnerAdjustments',
+        'contractors', 'kasaEntries', 'invoices', 'onurChecks', 'companyChecks', 'externalChecks', 'partnerAdjustments', 'partnerEarningsLedger',
         'pnlEntries', 'obligations', 'expenseCodes', 'expenseEntries', 'taxEntries',
         'employees', 'employeeTransactions', 'employeeLeaves', 'salesChannels', 'commissionEntries',
         'companyCards', 'cardTransactions', 'bankLoans', 'bankFeeEntries', 'kmhAccounts', 'kmhUsageLogs'
@@ -14472,6 +14644,7 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
         companyChecks: '🏦 Şirket Çek Karneleri',
         externalChecks: '🔄 Dışarıdan Gelen / Cirolu Çekler',
         partnerAdjustments: '🤝 3 Ortak Cari Hareketleri',
+        partnerEarningsLedger: '💼 Ortak Huzur Hakkı, Kâr Hakediş & Eşitleme',
         pnlEntries: '📑 P&L Tahakkuk Kayıtları',
         obligations: '📅 Planlı Ödemeler',
         expenseCodes: '🏷️ Masraf Kodu Tanımları',
@@ -19233,6 +19406,523 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
           return Math.round((new Date(iso + 'T00:00:00').getTime() - todayMs) / 86400000);
         };
 
+        // RAPOR 10: KAYNAK-HARCAMA TAM MUTABAKAT & ŞÜPHELİ / HATALI KAYIT DENETİM RAPORU
+        if (rptKey === 'RPT_AUDIT_RECON') {
+          const allCarisList = state.contractors || [];
+          const allCariIds = new Set(allCarisList.map(c => c.id));
+          const cariById = {};
+          allCarisList.forEach(c => { cariById[c.id] = c; });
+
+          const allCariPaidFull = allCarisList.reduce((s, c) => s + getContractorStats(c).paidTotal, 0);
+
+          const pRows331 = calculatePartner331Rows();
+          let p1Net = 0, p2Net = 0, p3Net = 0, pProfitDrawsOld = 0;
+          pRows331.forEach(r => {
+            if (r.bucket === 'PROFIT_DRAW') {
+              pProfitDrawsOld += Number(r.minus) || 0;
+              return;
+            }
+            const d = (Number(r.plus) || 0) - (Number(r.minus) || 0);
+            if (r.partnerId === 'P1') p1Net += d;
+            else if (r.partnerId === 'P2') p2Net += d;
+            else if (r.partnerId === 'P3') p3Net += d;
+          });
+          const partnersNetAll = p1Net + p2Net + p3Net;
+
+          const usedCompChecks = (state.companyChecks || []).filter(c => c.status !== 'BOS');
+          const pendCompChecks = usedCompChecks.filter(c => c.status === 'VADELI');
+          const paidCompChecks = usedCompChecks.filter(c => c.status === 'ODENDI');
+          const pendCompSum = pendCompChecks.reduce((s, c) => s + (Number(c.amount) || 0), 0);
+          const paidCompSum = paidCompChecks.reduce((s, c) => s + (Number(c.amount) || 0), 0);
+          const allUsedCompSum = pendCompSum + paidCompSum;
+
+          const curBankVal = computeCurrentBankBalanceValue();
+          const openBankVal = Number(state.openingBankBalance) || 0;
+
+          // Şüpheli / Kontrol Edilmesi Gereken Kayıtları Tara
+          const suspectRows = [];
+
+          // 1) Yönü IN (Kasaya Giriş) olduğu halde Cari seçilmiş (CARI_TO_BANK dışındaki) kayıtlar — Örn. 400.000 TL kaydı!
+          const outOnlySources = ['ONUR_PERSONAL', 'ONUR_PERSONAL_CHECK', 'RUSTEM_PERSONAL', 'KEREM_PERSONAL', 'COMPANY_CHECK', 'COMPANY_CARD', 'ENDORSED_CHECK', 'USTA_PAID'];
+          let wrongInWithCariSum = 0;
+          (state.kasaEntries || []).forEach(k => {
+            const amt = Number(k.amount) || 0;
+            const hasValidCari = k.contractorId && allCariIds.has(k.contractorId);
+            const hasOrphanCari = k.contractorId && !allCariIds.has(k.contractorId);
+            const cTitle = hasValidCari
+              ? `${cariById[k.contractorId].categoryName || cariById[k.contractorId].tabName} › ${cariById[k.contractorId].companyTitle}`
+              : (hasOrphanCari ? `Silinmiş Cari (${k.contractorId})` : '— Cari Yok —');
+
+            if (k.direction === 'IN' && k.contractorId && k.source !== 'CARI_TO_BANK') {
+              wrongInWithCariSum += amt;
+              suspectRows.push({
+                severity: 'CRITICAL',
+                badge: '🔴 Yön "Giriş" + Cari Seçili',
+                date: k.date || '-',
+                sourceLabel: getSourceLabelPlain(k.source),
+                cariLabel: cTitle,
+                desc: k.desc || '-',
+                amount: amt,
+                explain: 'Kayıt "Kasaya Giriş (IN)" yönünde olduğu için Tüm Cariler Ödenen toplamına DAHİL EDİLMİYOR; ancak ortak/banka toplamında görünüyor. Eğer tedarikçiye ödeme ise "Ödeme Çıkışı (OUT) Yap" tuşuna basın.',
+                kasaId: k.id,
+                canFlipOut: true,
+                canClearCari: true
+              });
+            } else if (k.direction === 'IN' && outOnlySources.includes(k.source)) {
+              suspectRows.push({
+                severity: 'CRITICAL',
+                badge: '🔴 Harcama Kaynağı "Giriş" Seçili',
+                date: k.date || '-',
+                sourceLabel: getSourceLabelPlain(k.source),
+                cariLabel: cTitle,
+                desc: k.desc || '-',
+                amount: amt,
+                explain: 'Şahsi ödeme / çek / kart kaynağı "Kasaya Giriş (IN)" yönünde kaydedilmiş. Tedarikçi veya masraf çıkışı ise yönünü OUT yapın.',
+                kasaId: k.id,
+                canFlipOut: true,
+                canClearCari: false
+              });
+            } else if (hasOrphanCari) {
+              suspectRows.push({
+                severity: 'WARN',
+                badge: '🟠 Silinmiş Cari Kart Bağlantısı',
+                date: k.date || '-',
+                sourceLabel: getSourceLabelPlain(k.source),
+                cariLabel: cTitle,
+                desc: k.desc || '-',
+                amount: amt,
+                explain: 'Bu hareketin bağlı olduğu cari kart silinmiş, bu nedenle aktif cari listesinde görünmüyor. Kaydı açıp güncel cari seçebilirsiniz.',
+                kasaId: k.id,
+                canFlipOut: false,
+                canClearCari: true
+              });
+            }
+          });
+
+          // 2) Dolu olduğu halde Cari seçilmemiş Şirket Çekleri ve Onur Şahsi Çekleri
+          let unlinkedChecksSum = 0;
+          usedCompChecks.forEach(c => {
+            const amt = Number(c.amount) || 0;
+            if (!c.contractorId || !allCariIds.has(c.contractorId)) {
+              unlinkedChecksSum += amt;
+              suspectRows.push({
+                severity: 'WARN',
+                badge: '🟡 Carisi Seçilmemiş Şirket Çeki',
+                date: c.dueDate || c.issueDate || '-',
+                sourceLabel: `${c.bankName || 'VakıfBank'} #${c.leafNo} (${c.serial || '-'}) [${c.status}]`,
+                cariLabel: '— Cari Seçilmemiş —',
+                desc: `Lehdar: ${c.payee || '-'} ${c.note ? '• ' + c.note : ''}`,
+                amount: amt,
+                explain: 'Bu çek şirket çekleri toplamında yer alıyor ancak bağlı cari seçilmediği için Tüm Cariler Ödenen + Çek toplamına yansımıyor.',
+                compCheckLeaf: c.leafNo
+              });
+            }
+          });
+          (state.onurChecks || []).filter(oc => oc.status !== 'IADE_IPTAL').forEach(oc => {
+            const amt = Number(oc.amount) || 0;
+            if (!oc.contractorId || !allCariIds.has(oc.contractorId)) {
+              unlinkedChecksSum += amt;
+              suspectRows.push({
+                severity: 'WARN',
+                badge: '🟡 Carisi Seçilmemiş Şahsi Çek',
+                date: oc.dueDate || oc.issueDate || '-',
+                sourceLabel: `Onur Çeki • ${oc.bankName || ''} (${oc.serialNo || '-'})`,
+                cariLabel: '— Cari Seçilmemiş —',
+                desc: `Lehdar: ${oc.payee || '-'} ${oc.note ? '• ' + oc.note : ''}`,
+                amount: amt,
+                explain: 'Onur şahsi çek toplamında yer alıyor ancak cari seçilmediği için Tüm Cariler Ödenen + Çek toplamına yansımıyor.',
+                onurCheckId: oc.id
+              });
+            }
+          });
+
+          // 3) Cari Seçilmeden Yapılan Manuel/Masraf/Vergi/Maaş/Tek Seferlik Kasa Çıkışları
+          const nonCariOutEntries = (state.kasaEntries || []).filter(k =>
+            k.direction === 'OUT' &&
+            (!k.contractorId || !allCariIds.has(k.contractorId)) &&
+            !(k.payTagId && String(k.payTagId).startsWith('CPAY_'))
+          );
+          const nonCariOutSum = nonCariOutEntries.reduce((s, k) => s + (Number(k.amount) || 0), 0);
+
+          // 4) Ortak cebinden çıkmadan Cariye işlenenler (Şirket Kredi Kartı, Cirolu Dış Çek, Usta Mahsubu, POS/Nakit Banka Geliri)
+          const nonPartnerCariOutSum = (state.kasaEntries || []).filter(k =>
+            k.direction === 'OUT' && k.contractorId && allCariIds.has(k.contractorId) &&
+            ['COMPANY_CARD', 'ENDORSED_CHECK', 'USTA_PAID'].includes(k.source)
+          ).reduce((s, k) => s + (Number(k.amount) || 0), 0);
+
+          const externalBankInSum = openBankVal + (state.kasaEntries || []).filter(k =>
+            k.direction === 'IN' && ['COMPANY_BANK', 'CASH_DEPOSIT_IN'].includes(k.source)
+          ).reduce((s, k) => s + (Number(k.amount) || 0), 0);
+
+          const cariRefundInSum = (state.kasaEntries || []).filter(k =>
+            k.direction === 'IN' && k.source === 'CARI_TO_BANK' && k.contractorId && allCariIds.has(k.contractorId)
+          ).reduce((s, k) => s + (Number(k.amount) || 0), 0);
+
+          // Kullanıcının Yaptığı Doğrudan Kıyas:
+          // A) Ortaklar + Sadece Vadeli Bekleyen Şirket Çekleri
+          const userFormulaPending = partnersNetAll + pendCompSum;
+          const diffPendingVsCari = userFormulaPending - allCariPaidFull;
+          // B) Ortaklar + Tüm Dolu Şirket Çekleri (Vadeli + Ödenmiş Karne Toplamı)
+          const userFormulaAllChecks = partnersNetAll + allUsedCompSum;
+          const diffAllChecksVsCari = userFormulaAllChecks - allCariPaidFull;
+
+          const html = `
+            <div class="p-4 sm:p-5 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 class="text-base font-bold text-rose-300">⚖️ 10. Kaynak–Harcama Tam Mutabakat &amp; Şüpheli Kayıt Denetim Raporu</h3>
+                <p class="text-xs text-slate-400">Ortakların verdiği paralar + şirket çekleri ile Tüm Cariler Ödenen + Çek toplamı arasındaki farkı kuruşu kuruşuna çıkaran denetim ekranı</p>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-extrabold ${suspectRows.length > 0 ? 'bg-rose-500/20 text-rose-300 border border-rose-500/40' : 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'}">
+                ${suspectRows.length > 0 ? `🚨 ${suspectRows.length} Kontrol Edilecek Kayıt Bulundu` : '✅ Yön / Cari Hatası Bulunmadı'}
+              </span>
+            </div>
+
+            <!-- ÜST KIYAS ÖZET KARTLARI -->
+            <div class="p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs border-b border-slate-800 bg-slate-950/60">
+              <div class="p-3.5 rounded-xl bg-slate-900 border border-purple-500/35">
+                <div class="text-purple-300 font-semibold">1. Ortaklar Net Katkı Toplamı</div>
+                <div class="text-base font-extrabold text-white mt-1">${fmt(partnersNetAll)}</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">Onur: ${fmt(p1Net)} • Rüstem: ${fmt(p2Net)}${Math.abs(p3Net) > 0.01 ? ' • Kerem: ' + fmt(p3Net) : ''}</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-900 border border-sky-500/35">
+                <div class="text-sky-300 font-semibold">2. Şirket Çekleri (Vadeli / Karne)</div>
+                <div class="text-base font-extrabold text-sky-300 mt-1">${fmt(pendCompSum)}</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">Ödenen Çek: ${fmt(paidCompSum)} • Tüm Dolu Karne: ${fmt(allUsedCompSum)}</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-900 border border-emerald-500/35">
+                <div class="text-emerald-300 font-semibold">3. Tüm Cariler (Ödenen + Çek)</div>
+                <div class="text-base font-extrabold text-emerald-400 mt-1">${fmt(allCariPaidFull)}</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">${allCarisList.length} tedarikçi carisine işlenen net ödeme</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-900 border border-amber-500/45">
+                <div class="text-amber-300 font-semibold">4. Kaynaklar − Cariler Farkı</div>
+                <div class="text-base font-extrabold text-amber-300 mt-1">${diffPendingVsCari >= 0 ? '+' : ''}${fmt(diffPendingVsCari)}</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">(Ortaklar + Vadeli Çek: ${fmt(userFormulaPending)}) − Cariler</div>
+              </div>
+            </div>
+
+            <!-- FARKIN KURUŞU KURUŞUNA AÇIKLAMA KÖPRÜSÜ -->
+            <div class="p-4 sm:p-5 border-b border-slate-800 bg-slate-900/70 space-y-3 text-xs">
+              <div class="font-bold text-amber-300 text-sm">🧭 Fark Nereden Çıkıyor? (Kalem Kalem Kuruş Mutabakatı)</div>
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                <div class="p-3 rounded-xl bg-slate-950 border ${wrongInWithCariSum > 0 ? 'border-rose-500/60' : 'border-slate-800'}">
+                  <div class="flex items-center justify-between">
+                    <span class="font-bold ${wrongInWithCariSum > 0 ? 'text-rose-300' : 'text-slate-400'}">🔴 Yönü "Giriş (IN)" Kalan Cari Kayıtlar</span>
+                    <span class="font-extrabold ${wrongInWithCariSum > 0 ? 'text-rose-400' : 'text-slate-400'}">${fmt(wrongInWithCariSum)}</span>
+                  </div>
+                  <div class="text-[11px] text-slate-400 mt-1">Ortak/Banka girişinde seçildiği için kaynakta var ama yönü Çıkış (OUT) olmadığı için Cari Ödenen'de yok.</div>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-950 border ${unlinkedChecksSum > 0 ? 'border-amber-500/50' : 'border-slate-800'}">
+                  <div class="flex items-center justify-between">
+                    <span class="font-bold ${unlinkedChecksSum > 0 ? 'text-amber-300' : 'text-slate-400'}">🟡 Carisi Boş Bırakılan Çekler</span>
+                    <span class="font-extrabold ${unlinkedChecksSum > 0 ? 'text-amber-300' : 'text-slate-400'}">${fmt(unlinkedChecksSum)}</span>
+                  </div>
+                  <div class="text-[11px] text-slate-400 mt-1">Çek tutarı çek toplamında sayılıyor ancak henüz bir tedarikçi carisine bağlanmamış.</div>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
+                  <div class="flex items-center justify-between">
+                    <span class="font-bold text-sky-300">🔵 Cari Seçilmeden Yapılan Harcamalar</span>
+                    <span class="font-extrabold text-sky-300">${fmt(nonCariOutSum)}</span>
+                  </div>
+                  <div class="text-[11px] text-slate-400 mt-1">${nonCariOutEntries.length} adet masraf kodu, tek seferlik fatura, vergi/SGK, maaş veya genel kasa çıkışı.</div>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
+                  <div class="flex items-center justify-between">
+                    <span class="font-bold text-emerald-300">🏦 Şirket Banka Kasasında Duran Nakit</span>
+                    <span class="font-extrabold ${curBankVal >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${fmt(curBankVal)}</span>
+                  </div>
+                  <div class="text-[11px] text-slate-400 mt-1">Bankaya yatırılıp henüz hiçbir cariye veya masrafa harcanmamış mevcut kasa bakiyesi.</div>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
+                  <div class="flex items-center justify-between">
+                    <span class="font-bold text-purple-300">🟣 Ödenmiş (ODENDI) Şirket Çekleri</span>
+                    <span class="font-extrabold text-purple-300">${fmt(paidCompSum)}</span>
+                  </div>
+                  <div class="text-[11px] text-slate-400 mt-1">Çek karnesini toplarken ödenmiş çekleri de dahil ederseniz (${fmt(userFormulaAllChecks)}), fark ${fmt(diffAllChecksVsCari)} görünür (mükerrer sayım).</div>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
+                  <div class="flex items-center justify-between">
+                    <span class="font-bold text-slate-300">💳 Şirket Kartı / Ciro / Dış Gelir Etkisi</span>
+                    <span class="font-extrabold text-slate-200">Kart/Ciro: ${fmt(nonPartnerCariOutSum)}</span>
+                  </div>
+                  <div class="text-[11px] text-slate-400 mt-1">Banka satış/nakit girişi: ${fmt(externalBankInSum)} • Cariden iade: ${fmt(cariRefundInSum)}</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 1. ŞÜPHELİ / KONTROL EDİLECEK KAYITLAR TABLOSU (TEK TIK DÜZELTME) -->
+            <div class="p-4 sm:p-5 border-b border-slate-800 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h4 class="text-sm font-bold text-rose-300">🔍 A) Öncelikli Kontrol Listesi: Yönü "Giriş" Kalan Cari Kayıtlar &amp; Carisiz Çekler (${suspectRows.length} Kayıt)</h4>
+                  <p class="text-[11px] text-slate-400">Tedarikçiye ödeme olduğu halde yanlışlıkla "Giriş" seçilen kaydı tek tıkla <strong>Ödeme Çıkışı (OUT)</strong> yapabilir veya <strong>Kaydı Aç</strong> ile inceleyebilirsiniz (Kilit açıkken çalışır ve Geri Al kaydı tutar).</p>
+                </div>
+              </div>
+              ${suspectRows.length === 0 ? `
+                <div class="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-bold">
+                  ✅ Harika! Sistemde yönü yanlış ("Giriş" seçili) cari hareketi veya carisi boş bırakılmış çek yaprağı bulunmuyor.
+                </div>
+              ` : `
+                <div class="overflow-x-auto border border-rose-500/30 rounded-xl">
+                  <table class="w-full text-left border-collapse text-xs">
+                    <thead>
+                      <tr class="bg-slate-950 text-slate-400 border-b border-slate-800 uppercase text-[11px]">
+                        <th class="py-2.5 px-3">Teşhis</th>
+                        <th class="py-2.5 px-3">Tarih</th>
+                        <th class="py-2.5 px-3">Kaynak / Çek</th>
+                        <th class="py-2.5 px-3">Seçili Cari</th>
+                        <th class="py-2.5 px-3">Açıklama &amp; Neden Fark Yaratıyor?</th>
+                        <th class="py-2.5 px-3 text-right">Tutar</th>
+                        <th class="py-2.5 px-3 text-center no-print">Tek Tık Düzeltme</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-800/70">
+                      ${suspectRows.map(sr => `
+                        <tr class="bg-rose-950/15 hover:bg-slate-800/50">
+                          <td class="py-2.5 px-3 font-bold whitespace-nowrap ${sr.severity === 'CRITICAL' ? 'text-rose-300' : 'text-amber-300'}">${sr.badge}</td>
+                          <td class="py-2.5 px-3 whitespace-nowrap text-slate-300">${escapeAttrText(sr.date)}</td>
+                          <td class="py-2.5 px-3 font-semibold text-white">${escapeAttrText(sr.sourceLabel)}</td>
+                          <td class="py-2.5 px-3 text-amber-200 font-semibold">${escapeAttrText(sr.cariLabel)}</td>
+                          <td class="py-2.5 px-3">
+                            <div class="font-semibold text-white">${escapeAttrText(sr.desc)}</div>
+                            <div class="text-[11px] text-slate-400 mt-0.5">${escapeAttrText(sr.explain)}</div>
+                          </td>
+                          <td class="py-2.5 px-3 text-right font-extrabold text-rose-300 whitespace-nowrap">${fmt(sr.amount)}</td>
+                          <td class="py-2.5 px-3 text-center whitespace-nowrap space-y-1 no-print">
+                            ${sr.kasaId ? `
+                              <div class="flex flex-wrap items-center justify-center gap-1">
+                                ${sr.canFlipOut ? `<button type="button" data-audit-flip-out="${sr.kasaId}" class="px-2.5 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-[11px]" title="Bu kaydı tedarikçiye Ödeme Çıkışı (OUT) olarak düzelt">🔄 Çıkış (OUT) Yap</button>` : ''}
+                                ${sr.canClearCari ? `<button type="button" data-audit-clear-cari="${sr.kasaId}" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/30 font-bold text-[11px]" title="Sadece bankaya para girişiyse cari seçimini kaldır">🧹 Cariyi Kaldır</button>` : ''}
+                                <button type="button" data-edit-kasa="${sr.kasaId}" class="px-2 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-500/40 font-bold text-[11px]">✏️ Kaydı Aç</button>
+                              </div>
+                            ` : ''}
+                            ${sr.compCheckLeaf !== undefined ? `
+                              <button type="button" data-edit-compchk="${sr.compCheckLeaf}" class="px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-[11px]">✏️ Çeki Aç &amp; Cari Seç</button>
+                            ` : ''}
+                            ${sr.onurCheckId ? `
+                              <button type="button" data-edit-onurchk="${sr.onurCheckId}" class="px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-[11px]">✏️ Çeki Aç &amp; Cari Seç</button>
+                            ` : ''}
+                          </td>
+                        </tr>
+                      `).join('')}
+                    </tbody>
+                  </table>
+                </div>
+              `}
+            </div>
+
+            <!-- 2. CARİ SEÇİLMEDEN YAPILAN HARCAMALAR LİSTESİ -->
+            <div class="p-4 sm:p-5 border-b border-slate-800 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h4 class="text-sm font-bold text-sky-300">🔵 B) Cari Kart Seçilmeden Yapılan Harcamalar Dökümü (${nonCariOutEntries.length} Kayıt — Toplam: ${fmt(nonCariOutSum)})</h4>
+                  <p class="text-[11px] text-slate-400">Masraf kodları, vergi/SGK, personel, banka masrafı veya cari seçilmeden girilen ödemelerdir. İçlerinde bir tedarikçi carisine ait olan varsa <strong>✏️ Kaydı Aç</strong> ile cari bağlayabilirsiniz.</p>
+                </div>
+              </div>
+              <div class="overflow-x-auto max-h-[38vh] custom-scrollbar border border-slate-800 rounded-xl">
+                <table class="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr class="bg-slate-950 text-slate-400 border-b border-slate-800 uppercase text-[11px]">
+                      <th class="py-2 px-3">Tarih</th>
+                      <th class="py-2 px-3">Nereden Ödendi?</th>
+                      <th class="py-2 px-3">Açıklama / Masraf Kalemi</th>
+                      <th class="py-2 px-3 text-right">Tutar</th>
+                      <th class="py-2 px-3 text-center no-print">İncele / Cari Bağla</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-800/60">
+                    ${nonCariOutEntries.length === 0
+                      ? '<tr><td colspan="5" class="py-5 text-center text-slate-400">Cari seçilmeden yapılmış kasa çıkışı bulunmuyor (0,00 ₺).</td></tr>'
+                      : [...nonCariOutEntries].sort((a, b) => (b.amount || 0) - (a.amount || 0)).map(k => `
+                        <tr class="hover:bg-slate-800/40">
+                          <td class="py-2 px-3 whitespace-nowrap text-slate-300">${escapeAttrText(k.date || '-')}</td>
+                          <td class="py-2 px-3 font-semibold text-slate-200">${escapeAttrText(getSourceLabelPlain(k.source))}</td>
+                          <td class="py-2 px-3 text-white">${escapeAttrText(k.desc || '-')}</td>
+                          <td class="py-2 px-3 text-right font-bold text-amber-300 whitespace-nowrap">${fmt(k.amount)}</td>
+                          <td class="py-2 px-3 text-center no-print">
+                            <button type="button" data-edit-kasa="${k.id}" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 font-bold text-[11px]">✏️ Kaydı Aç</button>
+                          </td>
+                        </tr>
+                      `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- 3. ÖDENMİŞ (ODENDI) ŞİRKET ÇEKLERİ BİLGİ LİSTESİ -->
+            <div class="p-4 sm:p-5 space-y-2">
+              <h4 class="text-sm font-bold text-purple-300">🟣 C) Ödenmiş / Kapatılmış Şirket Çekleri Bilgi Listesi (${paidCompChecks.length} Çek — Toplam: ${fmt(paidCompSum)})</h4>
+              <p class="text-[11px] text-slate-400">Ödenmiş bir şirket çeki kapandığında ödemeyi yapan kaynağa (Şirket Bankası veya Ortak Şahsi Hesabı) işlenir; bu yüzden çekin ayrıca "Bekleyen Vadeli Çek" gibi tekrar toplanmaması gerekir.</p>
+              ${paidCompChecks.length === 0
+                ? '<div class="text-xs text-slate-500">Henüz ödendi olarak kapatılmış şirket çeki yok.</div>'
+                : `<div class="overflow-x-auto border border-slate-800 rounded-xl">
+                    <table class="w-full text-left border-collapse text-xs">
+                      <thead>
+                        <tr class="bg-slate-950 text-slate-400 border-b border-slate-800 uppercase text-[11px]">
+                          <th class="py-2 px-3">Yaprak / Seri</th>
+                          <th class="py-2 px-3">Vade</th>
+                          <th class="py-2 px-3">Lehdar &amp; Cari</th>
+                          <th class="py-2 px-3">Nasıl Kapatıldı?</th>
+                          <th class="py-2 px-3 text-right">Tutar</th>
+                        </tr>
+                      </thead>
+                      <tbody class="divide-y divide-slate-800/60">
+                        ${paidCompChecks.map(c => `
+                          <tr>
+                            <td class="py-2 px-3 font-bold text-white">#${c.leafNo} (${escapeAttrText(c.serial || '-')})</td>
+                            <td class="py-2 px-3 text-slate-300">${escapeAttrText(c.dueDate || '-')}</td>
+                            <td class="py-2 px-3 text-slate-200">${escapeAttrText(c.payee || '-')} <span class="text-slate-400">(${escapeAttrText(getContractorShort(c.contractorId))})</span></td>
+                            <td class="py-2 px-3 text-purple-300 font-semibold">${escapeAttrText(c.paidByLabel || 'Ödendi')}</td>
+                            <td class="py-2 px-3 text-right font-bold text-emerald-400">${fmt(c.amount)}</td>
+                          </tr>
+                        `).join('')}
+                      </tbody>
+                    </table>
+                  </div>`}
+            </div>
+          `;
+
+          const sheetRows = [
+            ['ÖZET MUTABAKAT KALEMİ', '-', '-', 'Onur Doğan Net Katkı', Number(p1Net.toFixed(2)), 'Kurulum + Emanet'],
+            ['ÖZET MUTABAKAT KALEMİ', '-', '-', 'Rüstem Çiftçi Net Katkı', Number(p2Net.toFixed(2)), 'Kurulum + Emanet'],
+            ['ÖZET MUTABAKAT KALEMİ', '-', '-', 'Kerem Karpuz Net Katkı', Number(p3Net.toFixed(2)), 'Emanet'],
+            ['ÖZET MUTABAKAT KALEMİ', '-', '-', 'Vadeli Bekleyen Şirket Çekleri (VADELI)', Number(pendCompSum.toFixed(2)), 'Ödenmiş çekler: ' + paidCompSum.toFixed(2)],
+            ['ÖZET MUTABAKAT KALEMİ', '-', '-', 'Tüm Cariler Ödenen + Çek Toplamı', Number(allCariPaidFull.toFixed(2)), 'Aktif tüm tedarikçi carileri'],
+            ['ÖZET MUTABAKAT KALEMİ', '-', '-', '(Ortaklar + Vadeli Çek) - Cariler Farkı', Number(diffPendingVsCari.toFixed(2)), 'Aşağıdaki kalemlerin toplamı'],
+            ['FARK AÇIKLAMASI', '-', '-', 'Yönü Giriş (IN) Kalan Cari Kayıtlar', Number(wrongInWithCariSum.toFixed(2)), 'Ödeme ise OUT yapılmalı'],
+            ['FARK AÇIKLAMASI', '-', '-', 'Carisi Seçilmemiş Dolu Çekler', Number(unlinkedChecksSum.toFixed(2)), 'Cari seçilmeli'],
+            ['FARK AÇIKLAMASI', '-', '-', 'Cari Seçilmeden Yapılan Kasa Çıkışları', Number(nonCariOutSum.toFixed(2)), 'Masraf/Vergi/Maaş/Tek Seferlik'],
+            ['FARK AÇIKLAMASI', '-', '-', 'Şirket Banka Kasasında Duran Nakit', Number(curBankVal.toFixed(2)), 'Mevcut banka bakiyesi'],
+            ...suspectRows.map(sr => [sr.badge, sr.date, sr.sourceLabel, `${sr.cariLabel} | ${sr.desc}`, Number((sr.amount || 0).toFixed(2)), sr.explain]),
+            ...nonCariOutEntries.map(k => ['Cari Seçilmeyen Çıkış', k.date || '', getSourceLabelPlain(k.source), k.desc || '', Number((Number(k.amount) || 0).toFixed(2)), 'Cari dışı kasa harcaması'])
+          ];
+
+          const sheet = {
+            name: '10_Kaynak_Harcama_Denetim',
+            headers: ['Kategori / Teşhis', 'Tarih', 'Kaynak / Çek', 'Cari / Açıklama', 'Tutar (TL)', 'Denetim Notu'],
+            rows: sheetRows
+          };
+          return { html, sheet };
+        }
+
+        // RAPOR 11: FAALİYET SONRASI ORTAK HUZUR HAKKI (MAAŞ), 1/3 KÂR HAKEDİŞ & KURULUM EŞİTLEME RAPORU
+        if (rptKey === 'RPT_PARTNER_EARNINGS') {
+          const stats = computePartnerEarningsStats();
+          const pRows331 = calculatePartner331Rows();
+          let kOnur = 0, kRustem = 0, eOnur = 0, eRustem = 0, eKerem = 0;
+          pRows331.forEach(r => {
+            if (r.bucket === 'PROFIT_DRAW') return;
+            const d = (Number(r.plus) || 0) - (Number(r.minus) || 0);
+            if (r.bucket === 'KURULUM') {
+              if (r.partnerId === 'P1') kOnur += d;
+              else if (r.partnerId === 'P2') kRustem += d;
+            } else {
+              if (r.partnerId === 'P1') eOnur += d;
+              else if (r.partnerId === 'P2') eRustem += d;
+              else if (r.partnerId === 'P3') eKerem += d;
+            }
+          });
+          const kDiff = kOnur - kRustem;
+          const kMsg = Math.abs(kDiff) < 0.01
+            ? '✅ Onur Doğan ve Rüstem Çiftçi karşılıksız kurulum harcamalarında birebir eşitlendi (0,00 ₺ fark).'
+            : (kDiff > 0
+              ? `⚖️ Kurulum Eşitlemesi (%50-%50): Onur +${fmt(kDiff)} fazla ödedi → Rüstem'in Onur'a kasa dışından ${fmt(kDiff / 2)} ödemesiyle sıfırlanır.`
+              : `⚖️ Kurulum Eşitlemesi (%50-%50): Rüstem +${fmt(Math.abs(kDiff))} fazla ödedi → Onur'un Rüstem'e kasa dışından ${fmt(Math.abs(kDiff) / 2)} ödemesiyle sıfırlanır.`);
+
+          const led = [...(state.partnerEarningsLedger || [])].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+          const html = `
+            <div class="p-4 sm:p-5 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 class="text-base font-bold text-sky-300">💼 11. Ortak Huzur Hakkı (Maaş), 1/3 Kâr Hakediş &amp; Kurulum Eşitleme Raporu</h3>
+                <p class="text-xs text-slate-400">Faaliyet sonrası tanımlı ortak huzur hakları, 1/3 eşit kâr dağıtımları, kasadan çekişler ve kalan hakediş alacakları</p>
+              </div>
+            </div>
+            <div class="p-4 grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs border-b border-slate-800 bg-slate-950/60">
+              <div class="p-3 rounded-xl bg-slate-900 border border-slate-800">
+                <div class="text-slate-400">Toplam Huzur Hakkı Tahakkuku</div>
+                <div class="text-base font-bold text-sky-300 mt-0.5">${fmt(stats.totals.salaryAccrued)}</div>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-900 border border-slate-800">
+                <div class="text-slate-400">Dağıtılan 1/3 Kâr Hakedişi</div>
+                <div class="text-base font-bold text-purple-300 mt-0.5">${fmt(stats.totals.profitAccrued)}</div>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-900 border border-slate-800">
+                <div class="text-slate-400">Kasadan Çekilen (Maaş + Kâr)</div>
+                <div class="text-base font-bold text-amber-300 mt-0.5">${fmt(stats.totals.totalPaid)}</div>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-900 border border-emerald-500/35">
+                <div class="text-emerald-300 font-semibold">İçeride Kalan Net Hakediş</div>
+                <div class="text-base font-extrabold text-emerald-400 mt-0.5">${fmt(stats.totals.netRemaining)}</div>
+              </div>
+            </div>
+            <div class="px-4 py-3 border-b border-slate-800 bg-amber-500/10 text-amber-200 text-xs font-bold">${kMsg}</div>
+            <div class="overflow-x-auto border-b border-slate-800">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-slate-950 text-slate-400 border-b border-slate-800 uppercase text-[11px]">
+                    <th class="py-2.5 px-3.5">Ortak</th>
+                    <th class="py-2.5 px-3 text-right">Aylık Huzur Hakkı</th>
+                    <th class="py-2.5 px-3 text-right">Huzur Hakkı (+)</th>
+                    <th class="py-2.5 px-3 text-right">1/3 Kâr Payı (+)</th>
+                    <th class="py-2.5 px-3 text-right">Kasadan Çekilen (-)</th>
+                    <th class="py-2.5 px-3 text-right">Kalan Hakediş Alacağı</th>
+                    <th class="py-2.5 px-3.5 text-right">Kalan Emanet Alacağı</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-800/60">
+                  ${(state.partners || []).map(p => {
+                    const st = stats.byPartner[p.id];
+                    const em = p.id === 'P1' ? eOnur : (p.id === 'P2' ? eRustem : eKerem);
+                    return `
+                      <tr>
+                        <td class="py-2.5 px-3.5 font-bold text-white">${escapeAttrText(p.name)}</td>
+                        <td class="py-2.5 px-3 text-right text-slate-300">${fmt(p.monthlySalary || 0)}</td>
+                        <td class="py-2.5 px-3 text-right text-sky-300 font-semibold">${fmt(st.salaryAccrued)}</td>
+                        <td class="py-2.5 px-3 text-right text-purple-300 font-semibold">${fmt(st.profitAccrued)}</td>
+                        <td class="py-2.5 px-3 text-right text-amber-300 font-semibold">${fmt(st.totalPaid)}</td>
+                        <td class="py-2.5 px-3 text-right font-extrabold ${st.netRemaining >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${fmt(st.netRemaining)}</td>
+                        <td class="py-2.5 px-3.5 text-right font-bold text-emerald-300">${fmt(Math.max(0, em))}</td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+            <div class="p-4 text-xs">
+              <div class="font-bold text-slate-300 mb-2">Son Huzur Hakkı, Kâr Dağıtımı &amp; Eşitleme Hareketleri (${led.length} Kayıt)</div>
+              ${led.length === 0
+                ? '<div class="text-slate-500">Henüz faaliyet sonrası huzur hakkı veya kâr hakediş hareketi girilmedi. 3 Ortak sekmesinden ekleyebilirsiniz.</div>'
+                : `<div class="overflow-x-auto border border-slate-800 rounded-xl">
+                    <table class="w-full text-left border-collapse text-xs">
+                      <thead>
+                        <tr class="bg-slate-950 text-slate-400 border-b border-slate-800 uppercase text-[11px]">
+                          <th class="py-2 px-3">Tarih</th>
+                          <th class="py-2 px-3">Ortak</th>
+                          <th class="py-2 px-3">Tür</th>
+                          <th class="py-2 px-3">Açıklama</th>
+                          <th class="py-2 px-3 text-right">Tutar</th>
+                        </tr>
+                      </thead>
+                      <tbody class="divide-y divide-slate-800/60">
+                        ${led.slice(0, 50).map(pe => `
+                          <tr>
+                            <td class="py-2 px-3 text-slate-300">${escapeAttrText(pe.date || '-')}</td>
+                            <td class="py-2 px-3 font-bold text-white">${escapeAttrText(getPartnerNameById(pe.partnerId))}${pe.counterpartyPartnerId ? ' → ' + escapeAttrText(getPartnerNameById(pe.counterpartyPartnerId)) : ''}</td>
+                            <td class="py-2 px-3 text-sky-300 font-semibold">${escapeAttrText(getPartnerEarningTypeLabel(pe.type))}</td>
+                            <td class="py-2 px-3 text-slate-200">${escapeAttrText(pe.note || '-')}</td>
+                            <td class="py-2 px-3 text-right font-bold text-white">${fmt(pe.amount)}</td>
+                          </tr>
+                        `).join('')}
+                      </tbody>
+                    </table>
+                  </div>`}
+            </div>
+          `;
+
+          const sheet = buildPartnerEarningsExcelSheet();
+          return { html, sheet };
+        }
+
         // RAPOR 1: TÜM CARİLER BORÇ & AÇIK BAKİYE RAPORU
         if (rptKey === 'RPT_CARI') {
           const allCaris = (state.contractors || []).map(c => {
@@ -19276,12 +19966,81 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
                 <span>Sadece Borcu / Açık Bakiyesi Olanları Göster</span>
               </label>
             </div>
-            <div class="p-4 grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs border-b border-slate-800 bg-slate-950/50">
-              <div class="p-3 rounded-xl bg-slate-900 border border-slate-800"><div class="text-slate-400">Toplam Kesilen Fatura</div><div class="text-base font-bold text-sky-400 mt-0.5">${fmt(sumInv)}</div></div>
-              <div class="p-3 rounded-xl bg-slate-900 border border-slate-800"><div class="text-slate-400">Toplam Ödenen + Çek</div><div class="text-base font-bold text-emerald-400 mt-0.5">${fmt(sumPaid)}</div></div>
-              <div class="p-3 rounded-xl bg-slate-900 border border-amber-500/35"><div class="text-amber-300 font-semibold">Faturaya Göre Net Borç</div><div class="text-base font-extrabold text-amber-300 mt-0.5">${fmt(sumInvBal)}</div></div>
-              <div class="p-3 rounded-xl bg-slate-900 border border-rose-500/35"><div class="text-rose-300 font-semibold">Vadesi Geçmiş Açık Fatura</div><div class="text-base font-extrabold text-rose-400 mt-0.5">${fmt(sumOverdue)}</div></div>
-            </div>
+            ${(() => {
+              // Kaynaklar (Ortaklar + Bekleyen Şirket Çekleri) <-> Tüm Carilere Ödenen Mutabakat Analizi
+              const allCariIds = new Set((state.contractors || []).map(c => c.id));
+              const allCariPaidFull = allCaris.reduce((s, x) => s + x.st.paidTotal, 0);
+              const pRowsAll = calculatePartner331Rows().filter(r => r.bucket !== 'PROFIT_DRAW');
+              let p1Net = 0, p2Net = 0, p3Net = 0;
+              pRowsAll.forEach(r => {
+                const d = (Number(r.plus) || 0) - (Number(r.minus) || 0);
+                if (r.partnerId === 'P1') p1Net += d;
+                else if (r.partnerId === 'P2') p2Net += d;
+                else if (r.partnerId === 'P3') p3Net += d;
+              });
+              const pendCompChks = (state.companyChecks || []).filter(c => c.status === 'VADELI').reduce((s, c) => s + (Number(c.amount) || 0), 0);
+              const paidCompChks = (state.companyChecks || []).filter(c => c.status === 'ODENDI').reduce((s, c) => s + (Number(c.amount) || 0), 0);
+              const unlinkedCompChks = (state.companyChecks || []).filter(c => c.status !== 'BOS' && (!c.contractorId || !allCariIds.has(c.contractorId))).reduce((s, c) => s + (Number(c.amount) || 0), 0);
+
+              const nonCariOutList = (state.kasaEntries || []).filter(k =>
+                k.direction === 'OUT' &&
+                (!k.contractorId || !allCariIds.has(k.contractorId)) &&
+                !(k.payTagId && String(k.payTagId).startsWith('CPAY_'))
+              );
+              const nonCariOutSum = nonCariOutList.reduce((s, k) => s + (Number(k.amount) || 0), 0);
+
+              const cariPaidViaCardOrEndorsed = (state.kasaEntries || []).filter(k =>
+                k.direction === 'OUT' && k.contractorId && allCariIds.has(k.contractorId) &&
+                ['COMPANY_CARD', 'ENDORSED_CHECK', 'USTA_PAID'].includes(k.source)
+              ).reduce((s, k) => s + (Number(k.amount) || 0), 0);
+
+              const curBankVal = computeCurrentBankBalanceValue();
+              const combinedSources = p1Net + p2Net + p3Net + pendCompChks;
+              const diffFromCaris = combinedSources - allCariPaidFull;
+
+              return `
+                <div class="p-4 grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs border-b border-slate-800 bg-slate-950/50">
+                  <div class="p-3 rounded-xl bg-slate-900 border border-slate-800"><div class="text-slate-400">Toplam Kesilen Fatura</div><div class="text-base font-bold text-sky-400 mt-0.5">${fmt(sumInv)}</div></div>
+                  <div class="p-3 rounded-xl bg-slate-900 border border-slate-800"><div class="text-slate-400">Toplam Ödenen + Çek</div><div class="text-base font-bold text-emerald-400 mt-0.5">${fmt(sumPaid)}</div></div>
+                  <div class="p-3 rounded-xl bg-slate-900 border border-amber-500/35"><div class="text-amber-300 font-semibold">Faturaya Göre Net Borç</div><div class="text-base font-extrabold text-amber-300 mt-0.5">${fmt(sumInvBal)}</div></div>
+                  <div class="p-3 rounded-xl bg-slate-900 border border-rose-500/35"><div class="text-rose-300 font-semibold">Vadesi Geçmiş Açık Fatura</div><div class="text-base font-extrabold text-rose-400 mt-0.5">${fmt(sumOverdue)}</div></div>
+                </div>
+                <details class="border-b border-slate-800 bg-slate-900/60 text-xs no-print">
+                  <summary class="px-4 py-2.5 cursor-pointer select-none flex flex-wrap items-center justify-between gap-2 hover:bg-slate-800/50">
+                    <span class="font-bold text-purple-300">⚖️ Ortaklar + Bekleyen Şirket Çekleri (${fmt(combinedSources)}) ile Carilere Ödenen (${fmt(allCariPaidFull)}) Arasındaki Fark Analizi: <strong class="text-amber-300">${diffFromCaris >= 0 ? '+' : ''}${fmt(diffFromCaris)}</strong></span>
+                    <span class="text-[11px] text-sky-300 font-semibold">Kalem Kalem Gör ▾</span>
+                  </summary>
+                  <div class="p-4 pt-2 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 bg-slate-950/60">
+                    <div class="p-2.5 rounded-xl bg-slate-900 border border-slate-800">
+                      <div class="text-[11px] text-slate-400">1. Cari Kart Seçilmeden Yapılan Giderler</div>
+                      <div class="text-sm font-bold text-amber-300 mt-0.5">${fmt(nonCariOutSum)}</div>
+                      <div class="text-[10px] text-slate-500">${nonCariOutList.length} kayıt (Masraf kodu, tek seferlik, vergi, maaş, genel kasa)</div>
+                    </div>
+                    <div class="p-2.5 rounded-xl bg-slate-900 border border-slate-800">
+                      <div class="text-[11px] text-slate-400">2. Şirket Banka Kasasında Duran Bakiye</div>
+                      <div class="text-sm font-bold ${curBankVal >= 0 ? 'text-emerald-400' : 'text-rose-400'} mt-0.5">${fmt(curBankVal)}</div>
+                      <div class="text-[10px] text-slate-500">Bankaya yatırılıp henüz harcanmayan nakit</div>
+                    </div>
+                    <div class="p-2.5 rounded-xl bg-slate-900 border border-slate-800">
+                      <div class="text-[11px] text-slate-400">3. Carisi Seçilmemiş Şirket Çekleri</div>
+                      <div class="text-sm font-bold ${unlinkedCompChks > 0 ? 'text-rose-300' : 'text-slate-400'} mt-0.5">${fmt(unlinkedCompChks)}</div>
+                      <div class="text-[10px] text-slate-500">Ödenmiş şirket çekleri toplamı: ${fmt(paidCompChks)}</div>
+                    </div>
+                    <div class="p-2.5 rounded-xl bg-slate-900 border border-slate-800">
+                      <div class="text-[11px] text-slate-400">4. Şirket Kartı / Ciro / Mahsup Cari Ödemesi</div>
+                      <div class="text-sm font-bold text-sky-300 mt-0.5">${fmt(cariPaidViaCardOrEndorsed)}</div>
+                      <div class="text-[10px] text-slate-500">Ortak cebinden çıkmadan cariye işlenenler</div>
+                    </div>
+                    <div class="sm:col-span-2 lg:col-span-4 flex flex-wrap items-center justify-between gap-2 pt-1">
+                      <span class="text-[11px] text-slate-400">Hangi kaydın bu farka yol açtığını (yönü Giriş kalan cari kayıtları, carisiz çekleri veya masrafları) tek tek görmek ve düzeltmek için:</span>
+                      <button type="button" data-open-rpt-key="RPT_AUDIT_RECON" class="px-3.5 py-1.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/40 font-bold text-xs transition">
+                        ⚖️ 10. Kaynak–Harcama &amp; Şüpheli Kayıt Denetim Raporunu Aç →
+                      </button>
+                    </div>
+                  </div>
+                </details>
+              `;
+            })()}
             <div class="overflow-x-auto">
               <table class="w-full text-left border-collapse text-xs">
                 <thead>
@@ -20085,14 +20844,17 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
           exportSheetsToXlsx(`EMAS_${built.sheet.name}`, [built.sheet]);
         });
 
-        document.getElementById('btnExportAll9ReportsXlsx')?.addEventListener('click', () => {
+        const exportAllManagerReportsFn = () => {
           const allKeys = [
             'RPT_CARI', 'RPT_CHECKS', 'RPT_LIQUIDITY', 'RPT_VAT_MISSING',
-            'RPT_EXP_TREND', 'RPT_CHANNELS', 'RPT_HR', 'RPT_FINANCE', 'RPT_CAPEX_PARTNERS'
+            'RPT_EXP_TREND', 'RPT_CHANNELS', 'RPT_HR', 'RPT_FINANCE',
+            'RPT_CAPEX_PARTNERS', 'RPT_AUDIT_RECON', 'RPT_PARTNER_EARNINGS'
           ];
           const sheets = allKeys.map(k => buildSingleReportData(k).sheet);
-          exportSheetsToXlsx('EMAS_Tum_Yonetici_Raporlari_9_Paket', sheets);
-        });
+          exportSheetsToXlsx('EMAS_Tum_Yonetici_Raporlari_11_Paket', sheets);
+        };
+        document.getElementById('btnExportAll9ReportsXlsx')?.addEventListener('click', exportAllManagerReportsFn);
+        document.getElementById('btnExportAll9CompatHidden')?.addEventListener('click', exportAllManagerReportsFn);
 
         document.getElementById('btnPrintActiveReport')?.addEventListener('click', () => {
           window.print();
@@ -20686,6 +21448,573 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
             renderAll();
             showToast('Dış / cirolu çek kaydı kaldırıldı.');
           }
+        }
+      });
+
+      // =====================================================================
+      // v27: ORTAK HUZUR HAKKI (MAAŞ), 1/3 KÂR HAKEDİŞ, KURULUM EŞİTLEME VE DENETİM DÜZELTMELERİ
+      // =====================================================================
+      function getPartnerNameById(pid) {
+        const p = (state.partners || []).find(x => x.id === pid);
+        return p ? p.name : (pid || '-');
+      }
+      window.getPartnerNameById = getPartnerNameById;
+
+      function getSourceLabelPlain(src) {
+        const map = {
+          COMPANY_BANK: 'Şirket Bankası / Kasa',
+          CASH_DEPOSIT_IN: 'Kasaya Nakit Yatan',
+          CARI_TO_BANK: 'Cariden Gelen Para / İade',
+          ONUR_PERSONAL: 'Onur Doğan Şahsi (Kart/Nakit)',
+          ONUR_PERSONAL_CHECK: 'Onur Doğan Şahsi Çek',
+          ONUR_TO_BANK: 'Onur → Şirket Bankasına Havale',
+          RUSTEM_PERSONAL: 'Rüstem Çiftçi Şahsi (Kart/Nakit)',
+          RUSTEM_TO_BANK: 'Rüstem → Şirket Bankasına Havale',
+          KEREM_PERSONAL: 'Kerem Karpuz Şahsi (Kart/Nakit)',
+          KEREM_TO_BANK: 'Kerem → Şirket Bankasına Havale',
+          COMPANY_CHECK: 'Şirket Çek Karnesi',
+          COMPANY_CARD: 'Şirket Kredi Kartı',
+          ENDORSED_CHECK: 'Cirolu Dış Çek',
+          USTA_PAID: 'Usta / Mahsup'
+        };
+        return map[src] || src || '-';
+      }
+      window.getSourceLabelPlain = getSourceLabelPlain;
+
+      function getPartnerEarningTypeLabel(tp) {
+        if (tp === 'SALARY_ACCRUAL') return '💼 Huzur Hakkı (Maaş) Tahakkuku';
+        if (tp === 'PROFIT_SHARE_ACCRUAL') return '📈 1/3 Eşit Net Kâr Hakedişi';
+        if (tp === 'EARNING_PAYOUT') return '💸 Kasadan Hakediş Ödemesi';
+        if (tp === 'KURULUM_EQUALIZE') return '⚖️ %50-%50 Kurulum Eşitlemesi';
+        return tp || '-';
+      }
+      window.getPartnerEarningTypeLabel = getPartnerEarningTypeLabel;
+
+      function computePartnerEarningsStats() {
+        const byPartner = {};
+        (state.partners || []).forEach(p => {
+          byPartner[p.id] = {
+            salaryAccrued: 0,
+            profitAccrued: 0,
+            payoutPaid: 0,
+            legacyProfitDrawn: 0,
+            totalEarned: 0,
+            totalPaid: 0,
+            netRemaining: 0,
+            kurulumEqPaid: 0,
+            kurulumEqReceived: 0
+          };
+        });
+        (state.partnerAdjustments || []).forEach(pa => {
+          if (pa && pa.type === 'PROFIT_DRAW' && byPartner[pa.partnerId]) {
+            byPartner[pa.partnerId].legacyProfitDrawn += Number(pa.amount) || 0;
+          }
+        });
+        (state.partnerEarningsLedger || []).forEach(pe => {
+          if (!pe) return;
+          const amt = Number(pe.amount) || 0;
+          if (pe.type === 'SALARY_ACCRUAL' && byPartner[pe.partnerId]) {
+            byPartner[pe.partnerId].salaryAccrued += amt;
+          } else if (pe.type === 'PROFIT_SHARE_ACCRUAL' && byPartner[pe.partnerId]) {
+            byPartner[pe.partnerId].profitAccrued += amt;
+          } else if (pe.type === 'EARNING_PAYOUT' && byPartner[pe.partnerId]) {
+            byPartner[pe.partnerId].payoutPaid += amt;
+          } else if (pe.type === 'KURULUM_EQUALIZE') {
+            if (byPartner[pe.partnerId]) byPartner[pe.partnerId].kurulumEqPaid += amt;
+            if (byPartner[pe.counterpartyPartnerId]) byPartner[pe.counterpartyPartnerId].kurulumEqReceived += amt;
+          }
+        });
+        const totals = { salaryAccrued: 0, profitAccrued: 0, totalEarned: 0, totalPaid: 0, netRemaining: 0 };
+        Object.keys(byPartner).forEach(pid => {
+          const b = byPartner[pid];
+          b.totalEarned = b.salaryAccrued + b.profitAccrued;
+          b.totalPaid = b.payoutPaid + b.legacyProfitDrawn;
+          b.netRemaining = b.totalEarned - b.totalPaid;
+          totals.salaryAccrued += b.salaryAccrued;
+          totals.profitAccrued += b.profitAccrued;
+          totals.totalEarned += b.totalEarned;
+          totals.totalPaid += b.totalPaid;
+          totals.netRemaining += b.netRemaining;
+        });
+        return { byPartner, totals };
+      }
+      window.computePartnerEarningsStats = computePartnerEarningsStats;
+
+      function buildPartnerEarningsExcelSheet() {
+        const stats = computePartnerEarningsStats();
+        const summaryRows = (state.partners || []).map(p => {
+          const st = stats.byPartner[p.id];
+          return [
+            'ÖZET BAKİYE',
+            '-',
+            p.name,
+            `Aylık Huzur Hakkı Tanımı: ${(Number(p.monthlySalary) || 0).toFixed(2)} TL`,
+            Number(st.totalEarned.toFixed(2)),
+            Number(st.totalPaid.toFixed(2)),
+            Number(st.netRemaining.toFixed(2))
+          ];
+        });
+        const detailRows = [...(state.partnerEarningsLedger || [])]
+          .sort((a, b) => (a.date || '').localeCompare(b.date || ''))
+          .map(pe => {
+            const isPlus = pe.type === 'SALARY_ACCRUAL' || pe.type === 'PROFIT_SHARE_ACCRUAL';
+            const pLbl = pe.counterpartyPartnerId
+              ? `${getPartnerNameById(pe.partnerId)} -> ${getPartnerNameById(pe.counterpartyPartnerId)}`
+              : getPartnerNameById(pe.partnerId);
+            return [
+              getPartnerEarningTypeLabel(pe.type),
+              pe.date || '',
+              pLbl,
+              pe.note || '',
+              isPlus ? Number((Number(pe.amount) || 0).toFixed(2)) : 0,
+              !isPlus ? Number((Number(pe.amount) || 0).toFixed(2)) : 0,
+              0
+            ];
+          });
+        return {
+          name: '11_Ortak_HuzurHakki_Hakedis',
+          headers: ['Kayıt Tipi', 'Tarih', 'Ortak', 'Açıklama', 'Kazanılan Hakediş (+)', 'Ödenen / Eşitleme (-)', 'Net Kalan Hakediş (TL)'],
+          rows: [...summaryRows, ...detailRows]
+        };
+      }
+      window.buildPartnerEarningsExcelSheet = buildPartnerEarningsExcelSheet;
+
+      function syncPartnerEarningsFormFields() {
+        const tp = document.getElementById('peTxType')?.value || 'PROFIT_SHARE_ACCRUAL';
+        const pWrap = document.getElementById('pePartnerSelectWrap');
+        const eqWrap = document.getElementById('peEqualizeDirWrap');
+        const amtLbl = document.getElementById('peAmountLabel');
+        const hintEl = document.getElementById('peHelperHintBox');
+        const noteEl = document.getElementById('peNote');
+        const ym = document.getElementById('pePeriodYm')?.value || getLocalTodayMonthIso();
+
+        if (pWrap) pWrap.classList.toggle('hidden', !(tp === 'EARNING_PAYOUT' || tp === 'SALARY_ACCRUAL'));
+        if (eqWrap) eqWrap.classList.toggle('hidden', tp !== 'KURULUM_EQUALIZE');
+
+        if (tp === 'PROFIT_SHARE_ACCRUAL') {
+          if (amtLbl) amtLbl.textContent = 'Dağıtılacak Toplam Net Kâr Havuzu (₺)';
+          if (noteEl) noteEl.placeholder = `Örn: ${ym} dönemi işletme net kârı 1/3 eşit hakediş dağıtımı`;
+          if (hintEl) hintEl.innerHTML = 'Girilen toplam kâr tutarı Onur Doğan, Rüstem Çiftçi ve Kerem Karpuz hesaplarına <strong>birebir eşit (÷ 3)</strong> hakediş alacağı olarak işlenir; ödeme yapılana kadar kasadan para çıkmaz.';
+        } else if (tp === 'EARNING_PAYOUT') {
+          if (amtLbl) amtLbl.textContent = 'Ortağa Ödenecek Tutar (₺)';
+          if (noteEl) noteEl.placeholder = `Örn: ${ym} huzur hakkı / kâr hakediş ödemesi`;
+          if (hintEl) hintEl.innerHTML = 'Seçili ortağın içerideki hakediş alacağından düşer ve <strong>Şirket Banka Kasasından (COMPANY_BANK OUT)</strong> otomatik çıkış kaydı oluşturur.';
+        } else if (tp === 'SALARY_ACCRUAL') {
+          if (amtLbl) amtLbl.textContent = 'Tahakkuk Edecek Huzur Hakkı / Maaş (₺)';
+          if (noteEl) noteEl.placeholder = `Örn: ${ym} ayı ortak huzur hakkı tahakkuku`;
+          if (hintEl) hintEl.innerHTML = 'Seçili ortağa huzur hakkı alacağı ekler ve P&amp;L tablosunda <strong>7. Genel İşletme Giderleri (OPEX)</strong> altına işler (Personel Prime Cost oranını bozmaz).';
+        } else if (tp === 'KURULUM_EQUALIZE') {
+          if (amtLbl) amtLbl.textContent = 'Ortaklar Arası Eşitleme Ödemesi (₺)';
+          if (noteEl) noteEl.placeholder = 'Örn: Onur ↔ Rüstem %50-%50 kurulum farkı şahsi denkleştirme ödemesi';
+          if (hintEl) hintEl.innerHTML = 'Şirket banka kasasına <strong>dokunmaz (0 ₺)</strong>. Ödeyen ortağın Kurulum toplamını artırır, alan ortağın Kurulum toplamını azaltarak ikisini <strong>%50-%50 (0,00 ₺ fark)</strong> noktasına eşitler.';
+        }
+      }
+
+      function renderPartnerEarningsCenter(pTotals) {
+        const cardsBox = document.getElementById('partnerEarningsSummaryCards');
+        const tbody = document.getElementById('partnerEarningsTableBody');
+        if (!cardsBox || !tbody) return;
+
+        const stats = computePartnerEarningsStats();
+        cardsBox.innerHTML = (state.partners || []).map(p => {
+          const st = stats.byPartner[p.id];
+          const mSal = Number(p.monthlySalary) || 0;
+          return `
+            <div class="bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-2.5 text-xs">
+              <div class="flex items-center justify-between gap-2 border-b border-slate-800 pb-2">
+                <div>
+                  <div class="font-bold text-white text-sm">${escapeAttrText(p.name)}</div>
+                  <div class="text-[10px] text-slate-400">Faaliyet Sonrası Maaş &amp; 1/3 Kâr Hesabı</div>
+                </div>
+                <span class="px-2 py-0.5 rounded-lg bg-sky-500/15 text-sky-300 border border-sky-500/30 font-bold text-[11px]">1/3 Kâr</span>
+              </div>
+
+              <div class="p-2 rounded-lg bg-slate-900 border border-slate-800 space-y-1 no-print">
+                <label class="block text-[10px] text-slate-400">Aylık Sabit Huzur Hakkı / Maaş Tanımı (0 = Yok)</label>
+                <div class="flex items-center gap-1.5">
+                  <input type="number" step="100" min="0" data-psalary-input="${p.id}" value="${mSal}" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1 text-white font-bold text-xs">
+                  <button type="button" data-save-psalary="${p.id}" class="px-2.5 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/35 text-sky-300 border border-sky-500/40 font-bold text-[11px] whitespace-nowrap">Kaydet</button>
+                </div>
+              </div>
+
+              <div class="space-y-1 pt-0.5">
+                <div class="flex justify-between text-slate-300">
+                  <span>💼 Huzur Hakkı Alacağı (+):</span>
+                  <strong class="text-sky-300">${fmt(st.salaryAccrued)}</strong>
+                </div>
+                <div class="flex justify-between text-slate-300">
+                  <span>📈 1/3 Kâr Payı Hakedişi (+):</span>
+                  <strong class="text-purple-300">${fmt(st.profitAccrued)}</strong>
+                </div>
+                <div class="flex justify-between text-slate-400">
+                  <span>💸 Kasadan Çekilen (-):</span>
+                  <strong class="text-amber-300">${fmt(st.totalPaid)}</strong>
+                </div>
+              </div>
+
+              <div class="pt-2 border-t border-slate-800 flex items-center justify-between gap-2">
+                <div>
+                  <div class="text-[10px] text-slate-400">İçeride Kalan Net Hakediş</div>
+                  <div class="text-sm font-extrabold ${st.netRemaining > 0.005 ? 'text-emerald-400' : (st.netRemaining < -0.005 ? 'text-rose-400' : 'text-slate-300')}">${fmt(st.netRemaining)}</div>
+                </div>
+                ${st.netRemaining > 0.01 ? `<button type="button" data-quick-pay-partner="${p.id}" class="px-2.5 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-[11px] no-print">💸 Öde</button>` : ''}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        const led = [...(state.partnerEarningsLedger || [])].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+        if (led.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="7" class="py-5 text-center text-slate-400">Henüz huzur hakkı, 1/3 kâr dağıtımı veya %50-%50 kurulum eşitleme kaydı girilmedi.</td></tr>';
+        } else {
+          tbody.innerHTML = led.map(pe => {
+            const isPlus = pe.type === 'SALARY_ACCRUAL' || pe.type === 'PROFIT_SHARE_ACCRUAL';
+            const pText = pe.counterpartyPartnerId
+              ? `${escapeAttrText(getPartnerNameById(pe.partnerId))} → ${escapeAttrText(getPartnerNameById(pe.counterpartyPartnerId))}`
+              : escapeAttrText(getPartnerNameById(pe.partnerId));
+            const syncBadge = pe.linkedPnlId
+              ? '<span class="ml-1 px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300 text-[10px]">P&amp;L OPEX</span>'
+              : (pe.linkedKasaId
+                ? '<span class="ml-1 px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 text-[10px]">Banka Çıkışı</span>'
+                : (pe.type === 'KURULUM_EQUALIZE' ? '<span class="ml-1 px-1.5 py-0.5 rounded bg-purple-500/15 text-purple-300 text-[10px]">Kasa Dışı %50-%50</span>' : ''));
+            return `
+              <tr class="hover:bg-slate-800/40">
+                <td class="py-2 px-3 whitespace-nowrap text-slate-300">${escapeAttrText(pe.date || '-')} ${pe.periodYm ? `<span class="text-[10px] text-slate-500">(${escapeAttrText(pe.periodYm)})</span>` : ''}</td>
+                <td class="py-2 px-3 font-bold text-white">${pText}</td>
+                <td class="py-2 px-3 font-semibold text-sky-300">${getPartnerEarningTypeLabel(pe.type)}</td>
+                <td class="py-2 px-3 text-slate-200">${escapeAttrText(pe.note || '-')}${syncBadge}</td>
+                <td class="py-2 px-3 text-right font-bold text-emerald-400">${isPlus ? '+' + fmt(pe.amount) : '-'}</td>
+                <td class="py-2 px-3 text-right font-bold text-amber-300">${!isPlus ? '-' + fmt(pe.amount) : '-'}</td>
+                <td class="py-2 px-3 text-center no-print">
+                  <button type="button" data-del-pe="${pe.id}" class="${state.editUnlocked ? 'text-rose-400 hover:text-rose-300 font-bold' : 'text-slate-600'} px-1.5" title="Kaydı sil">✕</button>
+                </td>
+              </tr>
+            `;
+          }).join('');
+        }
+      }
+      window.renderPartnerEarningsCenter = renderPartnerEarningsCenter;
+
+      document.getElementById('peTxType')?.addEventListener('change', syncPartnerEarningsFormFields);
+      document.getElementById('pePeriodYm')?.addEventListener('change', syncPartnerEarningsFormFields);
+      syncPartnerEarningsFormFields();
+
+      document.getElementById('btnJumpToPartnerEarningsReport')?.addEventListener('click', () => {
+        activeReportKey = 'RPT_PARTNER_EARNINGS';
+        switchTab('reports');
+        renderReportsCenterSection();
+      });
+
+      document.getElementById('btnAccrueMonthlyPartnerSalaries')?.addEventListener('click', () => {
+        const ym = document.getElementById('pePeriodYm')?.value || getLocalTodayMonthIso();
+        const todayStr = getLocalTodayIso();
+        const activePartners = (state.partners || []).filter(p => (Number(p.monthlySalary) || 0) > 0);
+        if (activePartners.length === 0) {
+          showToast('⚠️ Önce aşağıda en az bir ortak için Aylık Sabit Huzur Hakkı (Maaş) tutarı tanımlayıp Kaydet tuşuna basın.');
+          return;
+        }
+        const toAccrue = activePartners.filter(p =>
+          !(state.partnerEarningsLedger || []).some(pe => pe.type === 'SALARY_ACCRUAL' && pe.partnerId === p.id && pe.periodYm === ym)
+        );
+        if (toAccrue.length === 0) {
+          showToast(`ℹ️ ${ym} dönemi için tanımlı ortak huzur hakları zaten tahakkuk ettirilmiş.`);
+          return;
+        }
+        recordUndoSnapshot(`${ym} Ortak Huzur Hakkı Tahakkuku`);
+        toAccrue.forEach((p, idx) => {
+          const amt = Number(p.monthlySalary) || 0;
+          const pnlId = 'PT_PSAL_' + Date.now() + '_' + idx;
+          const peId = 'PE_SAL_' + Date.now() + '_' + idx;
+          const desc = `[Ortak Huzur Hakkı] ${p.name} (${ym} Aylık Tahakkuk)`;
+          state.pnlEntries.push({
+            id: pnlId,
+            type: 'EXPENSE',
+            date: todayStr,
+            group: 'OPEX',
+            amount: amt,
+            vatRate: 0,
+            desc
+          });
+          state.partnerEarningsLedger.push({
+            id: peId,
+            date: todayStr,
+            periodYm: ym,
+            partnerId: p.id,
+            type: 'SALARY_ACCRUAL',
+            amount: amt,
+            note: `${ym} ayı ortak huzur hakkı tahakkuku`,
+            linkedPnlId: pnlId
+          });
+        });
+        saveState();
+        renderAll();
+        showToast(`✅ ${toAccrue.length} ortak için ${ym} huzur hakkı tahakkuk ettirildi ve P&L Genel İşletme giderine işlendi.`);
+      });
+
+      document.getElementById('btnPeAutoFillAmount')?.addEventListener('click', () => {
+        const tp = document.getElementById('peTxType')?.value || 'PROFIT_SHARE_ACCRUAL';
+        const amtInput = document.getElementById('peAmount');
+        if (!amtInput) return;
+
+        if (tp === 'PROFIT_SHARE_ACCRUAL') {
+          const pRows = calculatePartner331Rows().filter(r => r.bucket !== 'PROFIT_DRAW' && r.bucket !== 'KURULUM');
+          let eTot = 0;
+          ['P1', 'P2', 'P3'].forEach(pid => {
+            const netE = pRows.filter(r => r.partnerId === pid).reduce((s, r) => s + (Number(r.plus) || 0) - (Number(r.minus) || 0), 0);
+            eTot += Math.max(0, netE);
+          });
+          const snap = computePnlSnapshotForMonth(state.selectedPeriod || 'ALL');
+          const distPool = Math.max(0, (Number(snap.ebitda) || 0) - eTot);
+          if (distPool <= 0.01) {
+            showToast('ℹ️ Seçili dönemde emanetler düşüldükten sonra dağıtılabilir pozitif net kâr görünmüyor; tutarı manuel girebilirsiniz.');
+            return;
+          }
+          amtInput.value = distPool.toFixed(2);
+          showToast(`⚡ Dağıtılabilir net kâr havuzu (${fmt(distPool)}) dolduruldu.`);
+        } else if (tp === 'EARNING_PAYOUT') {
+          const pid = document.getElementById('pePartnerId')?.value || 'P1';
+          const st = computePartnerEarningsStats().byPartner[pid];
+          const rem = Math.max(0, st ? st.netRemaining : 0);
+          amtInput.value = rem > 0 ? rem.toFixed(2) : '';
+          showToast(rem > 0 ? `⚡ Ortağın kalan hakediş alacağı (${fmt(rem)}) dolduruldu.` : 'ℹ️ Bu ortağın içeride bekleyen hakediş alacağı bulunmuyor.');
+        } else if (tp === 'SALARY_ACCRUAL') {
+          const pid = document.getElementById('pePartnerId')?.value || 'P1';
+          const p = (state.partners || []).find(x => x.id === pid);
+          const sal = Number(p && p.monthlySalary) || 0;
+          amtInput.value = sal > 0 ? sal.toFixed(2) : '';
+        } else if (tp === 'KURULUM_EQUALIZE') {
+          const kRows = calculatePartner331Rows().filter(r => r.bucket === 'KURULUM');
+          const k1 = kRows.filter(r => r.partnerId === 'P1').reduce((s, r) => s + (Number(r.plus) || 0) - (Number(r.minus) || 0), 0);
+          const k2 = kRows.filter(r => r.partnerId === 'P2').reduce((s, r) => s + (Number(r.plus) || 0) - (Number(r.minus) || 0), 0);
+          const diff = k1 - k2;
+          if (Math.abs(diff) < 0.01) {
+            showToast('✅ Onur ve Rüstem kurulum harcamaları zaten birebir eşit (0,00 ₺ fark).');
+            return;
+          }
+          const dirSel = document.getElementById('peEqualizeDir');
+          if (dirSel) dirSel.value = diff > 0 ? 'P2_TO_P1' : 'P1_TO_P2';
+          const half = Math.abs(diff) / 2;
+          amtInput.value = half.toFixed(2);
+          const noteEl = document.getElementById('peNote');
+          if (noteEl && !noteEl.value.trim()) {
+            noteEl.value = diff > 0
+              ? 'Rüstem Çiftçi → Onur Doğan %50-%50 kurulum denkleştirme ödemesi'
+              : 'Onur Doğan → Rüstem Çiftçi %50-%50 kurulum denkleştirme ödemesi';
+          }
+          showToast(`⚡ %50-%50 eşitleme tutarı (${fmt(half)}) otomatik hesaplandı.`);
+        }
+      });
+
+      document.getElementById('partnerEarningsForm')?.addEventListener('submit', (ev) => {
+        ev.preventDefault();
+        const tp = document.getElementById('peTxType').value;
+        const date = document.getElementById('peDate').value || getLocalTodayIso();
+        const periodYm = document.getElementById('pePeriodYm').value || date.slice(0, 7);
+        const amount = parseFloat(document.getElementById('peAmount').value) || 0;
+        const note = document.getElementById('peNote').value.trim();
+        if (amount <= 0) return;
+
+        recordUndoSnapshot(`Ortak Hakediş İşlemi (${getPartnerEarningTypeLabel(tp)})`);
+
+        if (tp === 'PROFIT_SHARE_ACCRUAL') {
+          const perPartner = Number((amount / 3).toFixed(2));
+          const batchId = 'PBATCH_' + Date.now();
+          (state.partners || []).forEach((p, idx) => {
+            // Son ortağa kuruş yuvarlama farkını ver ki toplam kuruşu kuruşuna tutsun
+            const shareAmt = idx === 2 ? Number((amount - perPartner * 2).toFixed(2)) : perPartner;
+            state.partnerEarningsLedger.push({
+              id: 'PE_PRF_' + Date.now() + '_' + idx,
+              batchId,
+              date,
+              periodYm,
+              partnerId: p.id,
+              type: 'PROFIT_SHARE_ACCRUAL',
+              amount: shareAmt,
+              note: `${note} (Toplam ${fmt(amount)} ÷ 3 eşit pay)`
+            });
+          });
+          showToast(`✅ ${fmt(amount)} net kâr 3 ortağa birebir eşit (${fmt(perPartner)}) hakediş olarak dağıtıldı.`);
+        } else if (tp === 'EARNING_PAYOUT') {
+          const pid = document.getElementById('pePartnerId').value;
+          const pName = getPartnerNameById(pid);
+          const kid = 'KD_PE_' + Date.now();
+          state.kasaEntries.push({
+            id: kid,
+            date,
+            direction: 'OUT',
+            source: 'COMPANY_BANK',
+            amount,
+            contractorId: '',
+            taxStatus: 'KDVSIZ',
+            desc: `[Ortak Hakediş / Huzur Hakkı Ödemesi — ${pName}] ${note}`
+          });
+          state.partnerEarningsLedger.push({
+            id: 'PE_PAY_' + Date.now(),
+            date,
+            periodYm,
+            partnerId: pid,
+            type: 'EARNING_PAYOUT',
+            amount,
+            note,
+            linkedKasaId: kid
+          });
+          showToast(`💸 ${pName} hesabına ${fmt(amount)} hakediş ödemesi işlendi ve Şirket Bankasından düşüldü.`);
+        } else if (tp === 'SALARY_ACCRUAL') {
+          const pid = document.getElementById('pePartnerId').value;
+          const pName = getPartnerNameById(pid);
+          const pnlId = 'PT_PSAL_' + Date.now();
+          state.pnlEntries.push({
+            id: pnlId,
+            type: 'EXPENSE',
+            date,
+            group: 'OPEX',
+            amount,
+            vatRate: 0,
+            desc: `[Ortak Huzur Hakkı — ${pName}] ${note}`
+          });
+          state.partnerEarningsLedger.push({
+            id: 'PE_SAL_' + Date.now(),
+            date,
+            periodYm,
+            partnerId: pid,
+            type: 'SALARY_ACCRUAL',
+            amount,
+            note,
+            linkedPnlId: pnlId
+          });
+          showToast(`💼 ${pName} için ${fmt(amount)} huzur hakkı tahakkuk ettirildi (+P&L OPEX).`);
+        } else if (tp === 'KURULUM_EQUALIZE') {
+          const dir = document.getElementById('peEqualizeDir').value;
+          const payerId = dir === 'P1_TO_P2' ? 'P1' : 'P2';
+          const recvId = dir === 'P1_TO_P2' ? 'P2' : 'P1';
+          state.partnerEarningsLedger.push({
+            id: 'PE_KEQ_' + Date.now(),
+            date,
+            periodYm,
+            partnerId: payerId,
+            counterpartyPartnerId: recvId,
+            type: 'KURULUM_EQUALIZE',
+            amount,
+            note
+          });
+          showToast(`⚖️ ${getPartnerNameById(payerId)} → ${getPartnerNameById(recvId)} (${fmt(amount)}) kurulum eşitlemesi işlendi.`);
+        }
+
+        document.getElementById('peAmount').value = '';
+        document.getElementById('peNote').value = '';
+        saveState();
+        renderAll();
+      });
+
+      document.body.addEventListener('click', (ev) => {
+        // Rapor 1'den veya herhangi bir yerden belirli raporu aç
+        const openRptBtn = ev.target.closest('[data-open-rpt-key]');
+        if (openRptBtn) {
+          activeReportKey = openRptBtn.getAttribute('data-open-rpt-key') || 'RPT_AUDIT_RECON';
+          switchTab('reports');
+          renderReportsCenterSection();
+          return;
+        }
+
+        // Ortak Aylık Sabit Huzur Hakkı Kaydet
+        const saveSalBtn = ev.target.closest('[data-save-psalary]');
+        if (saveSalBtn) {
+          const pid = saveSalBtn.getAttribute('data-save-psalary');
+          const inp = document.querySelector(`[data-psalary-input="${pid}"]`);
+          const p = (state.partners || []).find(x => x.id === pid);
+          if (p && inp) {
+            const nextSal = Math.max(0, parseFloat(inp.value) || 0);
+            if (Math.abs((Number(p.monthlySalary) || 0) - nextSal) > 0.005 && (Number(p.monthlySalary) || 0) > 0) {
+              if (!requireUnlock('Tanımlı aylık huzur hakkı tutarını değiştirmek')) return;
+            }
+            p.monthlySalary = nextSal;
+            saveState();
+            renderAll();
+            showToast(`✅ ${p.name} aylık huzur hakkı tanımı ${fmt(nextSal)} olarak kaydedildi.`);
+          }
+          return;
+        }
+
+        // Ortak Hakediş Kartından Tek Tık Ödeme Formunu Aç
+        const quickPayBtn = ev.target.closest('[data-quick-pay-partner]');
+        if (quickPayBtn) {
+          const pid = quickPayBtn.getAttribute('data-quick-pay-partner');
+          const foldBody = document.getElementById('fold-partner-earnings');
+          if (foldBody && foldBody.classList.contains('hidden')) {
+            document.querySelector('[data-fold-btn="fold-partner-earnings"]')?.click();
+          }
+          const tpSel = document.getElementById('peTxType');
+          const pSel = document.getElementById('pePartnerId');
+          if (tpSel && pSel) {
+            tpSel.value = 'EARNING_PAYOUT';
+            pSel.value = pid;
+            syncPartnerEarningsFormFields();
+            const st = computePartnerEarningsStats().byPartner[pid];
+            if (st && st.netRemaining > 0) {
+              document.getElementById('peAmount').value = st.netRemaining.toFixed(2);
+              document.getElementById('peNote').value = `${getPartnerNameById(pid)} hakediş / huzur hakkı ödemesi`;
+            }
+            document.getElementById('peAmount')?.focus();
+          }
+          return;
+        }
+
+        // Ortak Hakediş Kaydını Sil
+        const delPeBtn = ev.target.closest('[data-del-pe]');
+        if (delPeBtn) {
+          if (!requireUnlock('Ortak hakediş / eşitleme kaydını silmek')) return;
+          const peId = delPeBtn.getAttribute('data-del-pe');
+          const pe = (state.partnerEarningsLedger || []).find(x => x.id === peId);
+          if (pe) {
+            recordUndoSnapshot(`Ortak Hakediş Kaydı Silindi (${getPartnerNameById(pe.partnerId)} • ${fmt(pe.amount)})`);
+            if (pe.linkedPnlId) {
+              state.pnlEntries = (state.pnlEntries || []).filter(x => x.id !== pe.linkedPnlId);
+            }
+            if (pe.linkedKasaId) {
+              state.kasaEntries = (state.kasaEntries || []).filter(x => x.id !== pe.linkedKasaId);
+            }
+            state.partnerEarningsLedger = (state.partnerEarningsLedger || []).filter(x => x.id !== peId);
+            saveState();
+            renderAll();
+            showToast('Hakediş kaydı ve bağlı P&L/Kasa hareketi kaldırıldı.');
+          }
+          return;
+        }
+
+        // Rapor 10 Tek Tık Düzeltme 1: Yanlışlıkla Giriş (IN) Seçilen Cari Kaydını Ödeme Çıkışı (OUT) Yap
+        const flipOutBtn = ev.target.closest('[data-audit-flip-out]');
+        if (flipOutBtn) {
+          if (!requireUnlock('Şüpheli kasa kaydının yönünü Ödeme Çıkışı (OUT) olarak düzeltmek')) return;
+          const kid = flipOutBtn.getAttribute('data-audit-flip-out');
+          const k = (state.kasaEntries || []).find(x => x.id === kid);
+          if (k) {
+            recordUndoSnapshot(`Denetim Düzeltmesi: ${fmt(k.amount)} Yön IN → OUT`);
+            k.direction = 'OUT';
+            if (k.source === 'ONUR_TO_BANK') k.source = 'ONUR_PERSONAL';
+            else if (k.source === 'RUSTEM_TO_BANK') k.source = 'RUSTEM_PERSONAL';
+            else if (k.source === 'KEREM_TO_BANK') k.source = 'KEREM_PERSONAL';
+            else if (k.source === 'CASH_DEPOSIT_IN' || k.source === 'CARI_TO_BANK') k.source = 'COMPANY_BANK';
+            saveState();
+            renderAll();
+            showToast(`✅ ${fmt(k.amount)} tutarındaki kayıt "Ödeme Çıkışı (OUT)" olarak düzeltildi ve cari ödemelere eklendi!`);
+          }
+          return;
+        }
+
+        // Rapor 10 Tek Tık Düzeltme 2: Bankaya Para Girişinde Yanlışlıkla Seçilen Cari Bağını Temizle
+        const clearCariBtn = ev.target.closest('[data-audit-clear-cari]');
+        if (clearCariBtn) {
+          if (!requireUnlock('Kasa giriş kaydındaki cari bağlantısını kaldırmak')) return;
+          const kid = clearCariBtn.getAttribute('data-audit-clear-cari');
+          const k = (state.kasaEntries || []).find(x => x.id === kid);
+          if (k) {
+            recordUndoSnapshot(`Denetim Düzeltmesi: ${fmt(k.amount)} Cari Bağı Kaldırıldı`);
+            k.contractorId = '';
+            saveState();
+            renderAll();
+            showToast(`🧹 ${fmt(k.amount)} tutarındaki giriş kaydından cari bağlantısı temizlendi.`);
+          }
+          return;
         }
       });
 
