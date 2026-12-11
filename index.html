@@ -3,6 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#081226">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
   <title>EMAS Finans | Kurumsal Kasa, Sekmeli Cari, Çek &amp; P&amp;L Yönetimi</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
@@ -380,9 +384,6 @@
     }
   </style>
   <meta name="theme-color" content="#081226">
-  <link rel="manifest" href="manifest.json">
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-  <link rel="apple-touch-icon" href="icon-192.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="EMAS Finans">
@@ -2166,8 +2167,9 @@
               <option value="PNL_RENT">🏢 4. AVM Kira &amp; Ortak Alan</option>
               <option value="PNL_UTILITIES">⚡ 5. Elektrik, Su, Doğalgaz &amp; İnternet</option>
               <option value="PNL_COMMISSIONS">🛵 6. POS &amp; Platform Komisyon</option>
-              <option value="PNL_OPEX">🛠️ 7. Genel İşletme &amp; Bakım (OPEX)</option>
-              <option value="PNL_TAXES">🏛️ 8. Vergi, Stopaj &amp; Resmi Harç</option>
+              <option value="PNL_MARKETING">📢 7. Reklam, PR &amp; Ajans Gideri</option>
+              <option value="PNL_OPEX">🛠️ 8. Genel İşletme &amp; Bakım (OPEX)</option>
+              <option value="PNL_TAXES">🏛️ 9. Vergi, Stopaj &amp; Resmi Harç</option>
             </select>
           </div>
           <div>
@@ -3270,8 +3272,9 @@
                     <option value="PNL_RENT">🏢 4. AVM Kira &amp; Ortak Alan</option>
                     <option value="PNL_UTILITIES">⚡ 5. Elektrik/Su/Doğalgaz</option>
                     <option value="PNL_COMMISSIONS">🛵 6. POS &amp; Komisyon</option>
-                    <option value="PNL_OPEX">🛠️ 7. Genel İşletme (OPEX)</option>
-                    <option value="PNL_TAXES">🏛️ 8. Vergi &amp; Harç</option>
+                    <option value="PNL_MARKETING">📢 7. Reklam, PR &amp; Ajans</option>
+                    <option value="PNL_OPEX">🛠️ 8. Genel İşletme (OPEX)</option>
+                    <option value="PNL_TAXES">🏛️ 9. Vergi &amp; Harç</option>
                   </select>
                 </div>
                 <div>
@@ -3814,8 +3817,9 @@
                   <option value="PNL_RENT">🏢 4. AVM Kira &amp; Ortak Alan</option>
                   <option value="PNL_UTILITIES">⚡ 5. Elektrik/Su/Doğalgaz</option>
                   <option value="PNL_COMMISSIONS">🛵 6. POS &amp; Komisyon</option>
-                  <option value="PNL_OPEX">🛠️ 7. Genel İşletme (OPEX)</option>
-                  <option value="PNL_TAXES">🏛️ 8. Vergi &amp; Harç</option>
+                  <option value="PNL_MARKETING">📢 7. Reklam, PR &amp; Ajans</option>
+                  <option value="PNL_OPEX">🛠️ 8. Genel İşletme (OPEX)</option>
+                  <option value="PNL_TAXES">🏛️ 9. Vergi &amp; Harç</option>
                 </select>
               </div>
               <div>
@@ -4403,6 +4407,8 @@
                   <option value="TAXES">KDV / Stopaj / Vergi</option>
                   <option value="RENT">AVM Kira &amp; Aidat</option>
                   <option value="UTILITIES">Elektrik / Su / Doğalgaz</option>
+                  <option value="MARKETING">Reklam, PR &amp; Ajans</option>
+                  <option value="OPEX">Genel İşletme (OPEX)</option>
                 </select>
               </div>
               <div>
@@ -6631,8 +6637,9 @@
       { id: 'RENT', title: '4. TEMA WORLD AVM KİRA, ORTAK ALAN & REKLAM PAYI', type: 'EXPENSE' },
       { id: 'UTILITIES', title: '5. ELEKTRİK, SU, DOĞALGAZ (WOK OCAK) & İNTERNET', type: 'EXPENSE' },
       { id: 'COMMISSIONS', title: '6. BANKA POS, YEMEK KARTI & ONLINE PLATFORM KOMİSYONLARI', type: 'EXPENSE' },
-      { id: 'OPEX', title: '7. GENEL İŞLETME, DAVLUMBAZ/BACA BAKIM, MUHASEBE, İSG & DİĞER', type: 'EXPENSE' },
-      { id: 'TAXES', title: '8. VERGİ, STOPAJ, DAMGA & RESMİ HARÇLAR', type: 'EXPENSE' }
+      { id: 'MARKETING', title: '7. REKLAM, PR & AJANS GİDERLERİ', type: 'EXPENSE' },
+      { id: 'OPEX', title: '8. GENEL İŞLETME, DAVLUMBAZ/BACA BAKIM, MUHASEBE, İSG & DİĞER', type: 'EXPENSE' },
+      { id: 'TAXES', title: '9. VERGİ, STOPAJ, DAMGA & RESMİ HARÇLAR', type: 'EXPENSE' }
     ];
 
     const TR_MONTHS = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
@@ -6684,7 +6691,8 @@
       { id: 'MSF_06', code: 'MSF-06', title: 'Tema World AVM Kira, Ortak Alan & Reklam', defaultPnl: 'RENT', defaultVat: 20 },
       { id: 'MSF_07', code: 'MSF-07', title: 'Mutfak Gıda, İçecek & Ambalaj Alımı', defaultPnl: 'COGS', defaultVat: 10 },
       { id: 'MSF_08', code: 'MSF-08', title: 'Temizlik, İlaçlama, Baca & Bakım', defaultPnl: 'OPEX', defaultVat: 20 },
-      { id: 'MSF_09', code: 'MSF-09', title: 'SMMM, İSG, Noter & Resmi Giderler', defaultPnl: 'OPEX', defaultVat: 20 }
+      { id: 'MSF_09', code: 'MSF-09', title: 'SMMM, İSG, Noter & Resmi Giderler', defaultPnl: 'OPEX', defaultVat: 20 },
+      { id: 'MSF_10', code: 'MSF-10', title: 'Reklam, PR & Ajans Gideri', defaultPnl: 'MARKETING', defaultVat: 20 }
     ];
 
     const DEFAULT_SALES_CHANNELS = [
@@ -6770,10 +6778,12 @@
       'UTILITIES': '⚡ 5. Elektrik/Su/Doğalgaz/İnt.',
       'PNL_COMMISSIONS': '🛵 6. POS & Platform Komisyon',
       'COMMISSIONS': '🛵 6. POS & Platform Komisyon',
-      'PNL_OPEX': '🛠️ 7. Genel İşletme (OPEX)',
-      'OPEX': '🛠️ 7. Genel İşletme (OPEX)',
-      'PNL_TAXES': '🏛️ 8. Vergi, Stopaj & Harç',
-      'TAXES': '🏛️ 8. Vergi, Stopaj & Harç',
+      'PNL_MARKETING': '📢 7. Reklam, PR & Ajans',
+      'MARKETING': '📢 7. Reklam, PR & Ajans',
+      'PNL_OPEX': '🛠️ 8. Genel İşletme (OPEX)',
+      'OPEX': '🛠️ 8. Genel İşletme (OPEX)',
+      'PNL_TAXES': '🏛️ 9. Vergi, Stopaj & Harç',
+      'TAXES': '🏛️ 9. Vergi, Stopaj & Harç',
       'REVENUE': '💰 1. Brüt Satış Cirosu',
       'NONE': '⚪ P&L Dışı (Mahsup)'
     };
@@ -7166,7 +7176,22 @@
       });
       if (!Array.isArray(p.pnlEntries)) p.pnlEntries = [];
       if (!Array.isArray(p.obligations)) p.obligations = [];
-      if (!Array.isArray(p.pnlGroups)) p.pnlGroups = JSON.parse(JSON.stringify(DEFAULT_PNL_GROUPS));
+      if (!Array.isArray(p.pnlGroups) || p.pnlGroups.length === 0) {
+        p.pnlGroups = JSON.parse(JSON.stringify(DEFAULT_PNL_GROUPS));
+      } else if (!p.pnlGroups.some(g => g && g.id === 'MARKETING')) {
+        const mktGrp = { id: 'MARKETING', title: '7. REKLAM, PR & AJANS GİDERLERİ', type: 'EXPENSE' };
+        const commIdx = p.pnlGroups.findIndex(g => g && g.id === 'COMMISSIONS');
+        if (commIdx >= 0) p.pnlGroups.splice(commIdx + 1, 0, mktGrp);
+        else p.pnlGroups.push(mktGrp);
+        p.pnlGroups.forEach(g => {
+          if (g && g.id === 'OPEX' && String(g.title || '').startsWith('7. ')) {
+            g.title = '8. ' + g.title.slice(3);
+          }
+          if (g && g.id === 'TAXES' && String(g.title || '').startsWith('8. ')) {
+            g.title = '9. ' + g.title.slice(3);
+          }
+        });
+      }
       p.contractors.forEach(c => {
         if (!c.categoryName) c.categoryName = (c.tabName || 'Genel Yatırım').trim();
       });
@@ -7192,7 +7217,11 @@
           if (!c.taxStatus) c.taxStatus = 'KDVLI';
         });
       }
-      if (!Array.isArray(p.expenseCodes) || p.expenseCodes.length === 0) p.expenseCodes = JSON.parse(JSON.stringify(DEFAULT_EXPENSE_CODES));
+      if (!Array.isArray(p.expenseCodes) || p.expenseCodes.length === 0) {
+        p.expenseCodes = JSON.parse(JSON.stringify(DEFAULT_EXPENSE_CODES));
+      } else if (!p.expenseCodes.some(c => c && (c.id === 'MSF_10' || c.code === 'MSF-10' || c.defaultPnl === 'MARKETING'))) {
+        p.expenseCodes.push({ id: 'MSF_10', code: 'MSF-10', title: 'Reklam, PR & Ajans Gideri', defaultPnl: 'MARKETING', defaultVat: 20 });
+      }
       if (!Array.isArray(p.expenseEntries)) p.expenseEntries = [];
       // Tüm ödenmiş Masraf Kodu hareketlerinin Kasa Defterinde görünmesini garanti altına al (eksik olanları onar)
       p.expenseEntries.forEach(ex => {
@@ -7516,14 +7545,56 @@
       return await res.json();
     }
 
+    let pendingCloudPush = false;
+    let lastKnownRemoteTs = 0;
+
     async function pushToCloud(isManual) {
       if (!activeAuthSession.unlocked) return;
       const endpoint = buildCloudEndpoint(cloudConfig);
       if (!endpoint || (!cloudConfig.enabled && !isManual)) return;
-      if (cloudSyncInFlight) return;
+      if (cloudSyncInFlight) {
+        // Arka planda okuma/yazma sürerken yapılan kaydı ASLA düşürme; kuyruğa al!
+        pendingCloudPush = true;
+        return;
+      }
       cloudSyncInFlight = true;
       updateCloudBadgeUI('SYNCING');
       try {
+        // Çakışma Koruması: Bulutta bu sekmenin bildiğinden daha yeni bir kayıt varsa ezmeden önce iç yedeğe (undoHistory) al!
+        if (!isManual && activeAuthSession.masterKeyB64) {
+          try {
+            const remoteCheck = await fetchRemoteVaultRaw();
+            if (remoteCheck && remoteCheck.vaultFormat === 'EMAS_ENCRYPTED_VAULT_V1' && remoteCheck.encryptedState) {
+              const rTs = Number(remoteCheck.updatedAt) || 0;
+              if (rTs > 0 && lastKnownRemoteTs > 0 && rTs > lastKnownRemoteTs) {
+                const rawMaster = b64ToBytes(activeAuthSession.masterKeyB64);
+                const rJson = await decryptWithRawKey(rawMaster, remoteCheck.encryptedState);
+                const rState = normalizeStateObj(JSON.parse(rJson));
+                const snapData = {};
+                [
+                  'contractors', 'kasaEntries', 'invoices', 'onurChecks', 'companyChecks', 'externalChecks',
+                  'partnerAdjustments', 'partnerEarningsLedger', 'pnlEntries', 'obligations', 'expenseCodes',
+                  'expenseEntries', 'taxEntries', 'employees', 'employeeTransactions', 'employeeLeaves',
+                  'salesChannels', 'commissionEntries', 'companyCards', 'cardTransactions', 'bankLoans',
+                  'bankFeeEntries', 'kmhAccounts', 'kmhUsageLogs'
+                ].forEach(k => {
+                  if (rState[k] !== undefined) snapData[k] = JSON.parse(JSON.stringify(rState[k]));
+                });
+                if (!Array.isArray(state.undoHistory)) state.undoHistory = [];
+                state.undoHistory.unshift({
+                  id: 'UNDO_CONFLICT_' + Date.now(),
+                  at: new Date(rTs).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' }),
+                  label: `🛡️ Bulut Çakışma Koruması Yedeği (${remoteCheck.updatedBy || 'Diğer Sekme/Cihaz'})`,
+                  data: snapData
+                });
+                state.undoHistory = state.undoHistory.slice(0, 20);
+              }
+            }
+          } catch (chkErr) {
+            console.warn('Ön çakışma kontrolü atlandı:', chkErr);
+          }
+        }
+
         const vaultPayload = await persistStateToEncryptedVault();
         if (!vaultPayload) throw new Error('Şifreli kasa bulunamadı');
         const res = await fetch(endpoint, {
@@ -7532,6 +7603,7 @@
           body: JSON.stringify(vaultPayload)
         });
         if (!res.ok) throw new Error('HTTP ' + res.status);
+        lastKnownRemoteTs = Math.max(lastKnownRemoteTs, Number(vaultPayload.updatedAt) || 0);
         const nowStr = new Date().toLocaleTimeString('tr-TR');
         updateCloudBadgeUI('OK', `Son şifreli gönderim: ${nowStr} (${vaultPayload.updatedBy})`);
         if (isManual) showToast('☁️ Tüm verileriniz AES-256 şifreli olarak buluta gönderildi.');
@@ -7540,6 +7612,10 @@
         if (isManual) showToast('🔴 Buluta gönderilemedi. Firebase Realtime Database adresinizi kontrol edin.');
       } finally {
         cloudSyncInFlight = false;
+        if (pendingCloudPush) {
+          pendingCloudPush = false;
+          setTimeout(() => pushToCloud(false), 120);
+        }
       }
     }
 
@@ -7563,6 +7639,7 @@
         if (remote.vaultFormat === 'EMAS_ENCRYPTED_VAULT_V1' && remote.encryptedState) {
           const remoteTs = Number(remote.updatedAt) || 0;
           const localTs = Number(state.updatedAt) || 0;
+          lastKnownRemoteTs = Math.max(lastKnownRemoteTs, remoteTs);
           const localVault = readLocalVault();
 
           // Kullanıcı listesi güncellemelerini her zaman senkronize tut
@@ -7586,6 +7663,9 @@
             } else if (isManual) {
               showToast('☁️ Buluttaki en güncel şifreli veriler bu cihaza çekildi.');
             }
+          } else if (localTs > remoteTs && !pendingCloudPush) {
+            // Yerel kasa buluttan daha yeniyse (önceki gönderim yarım kaldıysa) bulutu yerel ile güncelle!
+            pendingCloudPush = true;
           }
           updateCloudBadgeUI('OK', `Son kontrol: ${nowStr} ${remote.updatedBy ? '• Son işlem: ' + remote.updatedBy : ''}`);
         } else if (Array.isArray(remote.contractors)) {
@@ -7612,6 +7692,10 @@
         if (isManual) showToast('🔴 Buluttan veri çekilemedi veya farklı şifreli kasa algılandı.');
       } finally {
         cloudSyncInFlight = false;
+        if (pendingCloudPush) {
+          pendingCloudPush = false;
+          setTimeout(() => pushToCloud(false), 120);
+        }
       }
     }
 
@@ -7879,14 +7963,22 @@
     }
 
     async function bootAuthGate() {
-      // Eğer bulut aktifse ve bu cihazda henüz şifreli kasa yoksa buluttan çekmeyi dene
+      // Başlangıçta bulut aktifse her zaman en güncel kasayı kontrol et (eski sekme/cihaz yerel verisinin bulutu ezmesini önler!)
       let localVault = readLocalVault();
-      if (!localVault && cloudConfig.enabled && cloudConfig.dbUrl) {
+      if (cloudConfig.enabled && cloudConfig.dbUrl) {
         try {
           const remote = await fetchRemoteVaultRaw();
-          if (remote && remote.vaultFormat === 'EMAS_ENCRYPTED_VAULT_V1' && Array.isArray(remote.users)) {
-            writeLocalVault(remote);
-            localVault = remote;
+          if (remote && remote.vaultFormat === 'EMAS_ENCRYPTED_VAULT_V1' && Array.isArray(remote.users) && remote.encryptedState) {
+            const rTs = Number(remote.updatedAt) || 0;
+            const lTs = Number(localVault && localVault.updatedAt) || 0;
+            lastKnownRemoteTs = Math.max(lastKnownRemoteTs, rTs);
+            if (!localVault || rTs > lTs) {
+              writeLocalVault(remote);
+              localVault = remote;
+            } else if (localVault && Array.isArray(remote.users) && remote.users.length > 0) {
+              localVault.users = remote.users;
+              writeLocalVault(localVault);
+            }
           }
         } catch (e) {
           console.warn('Başlangıçta bulut kasası kontrol edilemedi:', e);
@@ -8023,6 +8115,7 @@
         RENT: 'PNL_RENT',
         UTILITIES: 'PNL_UTILITIES',
         COMMISSIONS: 'PNL_COMMISSIONS',
+        MARKETING: 'PNL_MARKETING',
         OPEX: 'PNL_OPEX',
         TAXES: 'PNL_TAXES'
       };
@@ -8037,6 +8130,7 @@
         PNL_RENT: 'RENT',
         PNL_UTILITIES: 'UTILITIES',
         PNL_COMMISSIONS: 'COMMISSIONS',
+        PNL_MARKETING: 'MARKETING',
         PNL_OPEX: 'OPEX',
         PNL_TAXES: 'TAXES',
         COGS: 'COGS',
@@ -8044,6 +8138,7 @@
         RENT: 'RENT',
         UTILITIES: 'UTILITIES',
         COMMISSIONS: 'COMMISSIONS',
+        MARKETING: 'MARKETING',
         OPEX: 'OPEX',
         TAXES: 'TAXES'
       };
@@ -10042,6 +10137,7 @@
         'PNL_RENT': 'RENT',
         'PNL_UTILITIES': 'UTILITIES',
         'PNL_COMMISSIONS': 'COMMISSIONS',
+        'PNL_MARKETING': 'MARKETING',
         'PNL_OPEX': 'OPEX',
         'PNL_TAXES': 'TAXES'
       };
@@ -10057,9 +10153,10 @@
         });
       });
 
+      if (!totals.MARKETING) totals.MARKETING = { net: 0, vat: 0, gross: 0 };
       const revNet = totals.REVENUE.net;
       const grossProfit = revNet - totals.COGS.net;
-      const opexNet = totals.LABOR.net + totals.RENT.net + totals.UTILITIES.net + totals.COMMISSIONS.net + totals.OPEX.net + totals.TAXES.net;
+      const opexNet = totals.LABOR.net + totals.RENT.net + totals.UTILITIES.net + totals.COMMISSIONS.net + totals.MARKETING.net + totals.OPEX.net + totals.TAXES.net;
       const ebitda = grossProfit - opexNet;
 
       const pct = (v) => revNet > 0 ? ((v / revNet) * 100).toFixed(1) + '%' : '0.0%';
@@ -10155,16 +10252,16 @@
       }
 
       const ctx = document.getElementById('pnlChart').getContext('2d');
-      const vals = ['COGS', 'LABOR', 'RENT', 'UTILITIES', 'COMMISSIONS', 'OPEX', 'TAXES'].map(k => Math.round(totals[k].net));
+      const vals = ['COGS', 'LABOR', 'RENT', 'UTILITIES', 'COMMISSIONS', 'MARKETING', 'OPEX', 'TAXES'].map(k => Math.round((totals[k] && totals[k].net) || 0));
       const allZero = vals.every(v => v === 0);
       if (pnlChartInstance) pnlChartInstance.destroy();
       if (typeof Chart !== 'undefined' && ctx) pnlChartInstance = new Chart(ctx, {
         type: 'doughnut',
         data: {
-          labels: allZero ? ['Henüz İşletme Gideri Girilmedi (0 ₺)'] : ['SMM/Gıda', 'Personel', 'AVM Kira', 'Enerji', 'Komisyon', 'İşletme', 'Vergi'],
+          labels: allZero ? ['Henüz İşletme Gideri Girilmedi (0 ₺)'] : ['SMM/Gıda', 'Personel', 'AVM Kira', 'Enerji', 'Komisyon', 'Reklam/PR', 'İşletme', 'Vergi'],
           datasets: [{
             data: allZero ? [1] : vals,
-            backgroundColor: allZero ? ['#334155'] : ['#f43f5e', '#f59e0b', '#8b5cf6', '#06b6d4', '#ec4899', '#10b981', '#64748b'],
+            backgroundColor: allZero ? ['#334155'] : ['#f43f5e', '#f59e0b', '#8b5cf6', '#06b6d4', '#ec4899', '#3b82f6', '#10b981', '#64748b'],
             borderWidth: 1,
             borderColor: '#0f172a'
           }]
@@ -11147,7 +11244,38 @@
           if (typeof window.syncEntryDateInputsToCurrentDay === 'function' && getLocalTodayIso() !== lastSyncedEntryDateIso) {
             window.syncEntryDateInputsToCurrentDay(false);
           }
-          if (activeAuthSession.unlocked) touchSessionActivity(true);
+          if (activeAuthSession.unlocked) {
+            touchSessionActivity(true);
+            if (cloudConfig.enabled && cloudConfig.dbUrl) pullFromCloud(false);
+          }
+        }
+      });
+
+      window.addEventListener('focus', () => {
+        if (activeAuthSession.unlocked && cloudConfig.enabled && cloudConfig.dbUrl) {
+          pullFromCloud(false);
+        }
+      });
+
+      // Aynı tarayıcıda açık iki sekme arasında 0 gecikmeli anlık yerel kasa eşitlemesi (eski sekmenin yeni sekmeyi ezmesini %100 engeller)
+      window.addEventListener('storage', async (ev) => {
+        if (ev.key === VAULT_STORAGE_KEY && ev.newValue && activeAuthSession.unlocked && activeAuthSession.masterKeyB64) {
+          try {
+            const incomingVault = JSON.parse(ev.newValue);
+            const inTs = Number(incomingVault && incomingVault.updatedAt) || 0;
+            const curTs = Number(state && state.updatedAt) || 0;
+            if (incomingVault && incomingVault.encryptedState && inTs > curTs) {
+              const rawMaster = b64ToBytes(activeAuthSession.masterKeyB64);
+              const decStr = await decryptWithRawKey(rawMaster, incomingVault.encryptedState);
+              const keepLock = state.editUnlocked;
+              state = normalizeStateObj(JSON.parse(decStr));
+              state.editUnlocked = keepLock;
+              populateSelects();
+              renderAll();
+            }
+          } catch (stErr) {
+            console.warn('Sekmeler arası eşitleme hatası:', stErr);
+          }
         }
       });
 
@@ -11298,13 +11426,23 @@
         const pwd = document.getElementById('loginPassword').value;
 
         let vault = readLocalVault();
-        // Bulut aktifse en güncel şifre/kullanıcı listesini önce buluttan tazele
+        let localIsNewerThanRemote = false;
+        // Bulut aktifse zaman damgasını karşılaştır; yerel kasa daha yeniyse ASLA eski bulut verisiyle ezme!
         if (cloudConfig.enabled && cloudConfig.dbUrl) {
           try {
             const remote = await fetchRemoteVaultRaw();
-            if (remote && remote.vaultFormat === 'EMAS_ENCRYPTED_VAULT_V1' && Array.isArray(remote.users)) {
-              writeLocalVault(remote);
-              vault = remote;
+            if (remote && remote.vaultFormat === 'EMAS_ENCRYPTED_VAULT_V1' && Array.isArray(remote.users) && remote.encryptedState) {
+              const rTs = Number(remote.updatedAt) || 0;
+              const lTs = Number(vault && vault.updatedAt) || 0;
+              lastKnownRemoteTs = Math.max(lastKnownRemoteTs, rTs);
+              if (!vault || rTs >= lTs) {
+                writeLocalVault(remote);
+                vault = remote;
+              } else {
+                localIsNewerThanRemote = true;
+                vault.users = remote.users;
+                writeLocalVault(vault);
+              }
             }
           } catch (err) {}
         }
@@ -11325,6 +11463,9 @@
           const decryptedStr = await decryptWithRawKey(b64ToBytes(masterKeyB64), vault.encryptedState);
           const parsedState = JSON.parse(decryptedStr);
           unlockAndEnterApp(parsedState, masterKeyB64, userRec);
+          if (localIsNewerThanRemote && cloudConfig.enabled && cloudConfig.dbUrl) {
+            pushToCloud(false);
+          }
           showToast(`🔓 Hoş geldiniz, ${userRec.displayName}!`);
         } catch (err) {
           showAuthError('❌ Hatalı kullanıcı adı veya şifre!');
@@ -11537,15 +11678,13 @@
 
       document.getElementById('periodSelect').addEventListener('change', renderAll);
 
-      // Rehber aç/kapat
+      // Rehber aç/kapat (Salt görünüm değişikliği; bulut veritabanını ezmemesi için saveState çağırmaz)
       document.getElementById('btnToggleGuide').addEventListener('click', () => {
         state.guideVisible = !state.guideVisible;
-        saveState();
         renderAll();
       });
       document.getElementById('btnHideGuideInside').addEventListener('click', () => {
         state.guideVisible = false;
-        saveState();
         renderAll();
       });
 
@@ -12025,10 +12164,9 @@
         showToast('Ödeme takvime eklendi.');
       });
 
-      // SAĞ ÜST KİLİT İKONU AÇ / KAPAT
+      // SAĞ ÜST KİLİT İKONU AÇ / KAPAT (Salt yerel oturum kilidi; bulut kasasını eski sekmeden ezmemesi için saveState çağırmaz)
       document.getElementById('btnEditLock').addEventListener('click', () => {
         state.editUnlocked = !state.editUnlocked;
-        saveState();
         renderAll();
         if (state.editUnlocked) {
           showToast('🔓 Kilit Açıldı! Tüm çek detaylarına, sekme isimlerine ve kayıtlara müdahale edebilirsiniz.');
@@ -12526,7 +12664,6 @@
           const targetB = bucketJumpBtn.getAttribute('data-p331-bucket-jump') || 'ALL';
           if (!state.partner331Filter) state.partner331Filter = { partnerId: 'ALL', bucket: 'ALL', kind: 'ALL', search: '' };
           state.partner331Filter.bucket = state.partner331Filter.bucket === targetB ? 'ALL' : targetB;
-          saveState();
           renderAll();
           return;
         }
@@ -12549,7 +12686,6 @@
         const kdFilterBtn = e.target.closest('[data-kd-filter]');
         if (kdFilterBtn) {
           state.kasaFilter = kdFilterBtn.getAttribute('data-kd-filter');
-          saveState();
           renderKasaTable();
           return;
         }
@@ -12557,7 +12693,6 @@
         const cTabBtn = e.target.closest('[data-ctab]');
         if (cTabBtn) {
           state.activeContractorTab = cTabBtn.getAttribute('data-ctab');
-          saveState();
           renderContractorsSection();
           return;
         }
@@ -12565,7 +12700,6 @@
         const jumpC = e.target.closest('[data-jump-contractor]');
         if (jumpC) {
           state.activeContractorTab = jumpC.getAttribute('data-jump-contractor');
-          saveState();
           switchTab('contractors');
           renderContractorsSection();
           return;
@@ -12605,7 +12739,7 @@
           const ob = (state.obligations || []).find(x => x.id === oid);
           if (ob && !ob.paid) {
             ob.paid = true;
-            const vatR = (ob.group === 'RENT' || ob.group === 'UTILITIES') ? 20 : 0;
+            const vatR = (ob.group === 'RENT' || ob.group === 'UTILITIES' || ob.group === 'MARKETING' || ob.group === 'OPEX') ? 20 : 0;
             state.pnlEntries.push({ id: 'PT_' + Date.now(), type: 'EXPENSE', date: ob.dueDate, group: ob.group, amount: ob.amount, vatRate: vatR, desc: ob.title });
             state.kasaEntries.push({ id: 'KD_' + Date.now(), date: ob.dueDate, direction: 'OUT', source: 'COMPANY_BANK', amount: ob.amount, contractorId: '', taxStatus: 'KDVLI', desc: `[Takvim Ödemesi] ${ob.title}` });
             saveState();
@@ -13901,7 +14035,6 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
               state.activeCategoryName = catVal;
             }
           }
-          saveState();
           renderContractorsSection();
           return;
         }
@@ -13930,7 +14063,6 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
         const empTabBtn = e.target.closest('[data-emptab]');
         if (empTabBtn) {
           state.activeEmployeeId = empTabBtn.getAttribute('data-emptab');
-          saveState();
           renderPersonnelSection();
           return;
         }
@@ -17105,6 +17237,7 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
           'PNL_RENT': 'RENT',
           'PNL_UTILITIES': 'UTILITIES',
           'PNL_COMMISSIONS': 'COMMISSIONS',
+          'PNL_MARKETING': 'MARKETING',
           'PNL_OPEX': 'OPEX',
           'PNL_TAXES': 'TAXES'
         };
@@ -18750,7 +18883,6 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
           if (!state.settings) state.settings = JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
           state.settings.sidebarCollapsed = !state.settings.sidebarCollapsed;
           applySettingsToRuntime(false);
-          saveState();
         });
 
         // Sol menü altından doğrudan Ayarlar -> 2. Görünüm & Tema aç
@@ -19230,7 +19362,7 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
 
       function computePnlSnapshotForMonth(ymPrefix) {
         const matchFn = (d) => !ymPrefix || ymPrefix === 'ALL' ? true : String(d || '').startsWith(ymPrefix);
-        const t = { REVENUE: 0, COGS: 0, LABOR: 0, RENT: 0, UTILITIES: 0, COMMISSIONS: 0, OPEX: 0, TAXES: 0 };
+        const t = { REVENUE: 0, COGS: 0, LABOR: 0, RENT: 0, UTILITIES: 0, COMMISSIONS: 0, MARKETING: 0, OPEX: 0, TAXES: 0 };
         (state.pnlEntries || []).filter(e => matchFn(e.date)).forEach(e => {
           const calc = computeInvoiceAmounts(e.amount, 'KDVLI_DAHIL', e.vatRate, 0);
           if (t[e.group] !== undefined) t[e.group] += calc.net;
@@ -19243,7 +19375,7 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
           });
         });
         const grossProfit = t.REVENUE - t.COGS;
-        const opexTotal = t.LABOR + t.RENT + t.UTILITIES + t.COMMISSIONS + t.OPEX + t.TAXES;
+        const opexTotal = t.LABOR + t.RENT + t.UTILITIES + t.COMMISSIONS + t.MARKETING + t.OPEX + t.TAXES;
         const ebitda = grossProfit - opexTotal;
         return { ...t, grossProfit, opexTotal, ebitda };
       }
@@ -19303,8 +19435,9 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
               { key: 'RENT', label: '4. AVM Kira & Ortak Alan', cls: 'text-slate-200' },
               { key: 'UTILITIES', label: '5. Elektrik, Su, Doğalgaz & İnternet', cls: 'text-slate-200' },
               { key: 'COMMISSIONS', label: '6. POS & Platform Komisyonları', cls: 'text-slate-200' },
-              { key: 'OPEX', label: '7. Genel İşletme Giderleri (OPEX)', cls: 'text-slate-200' },
-              { key: 'TAXES', label: '8. Vergi, Stopaj & Resmi Harç', cls: 'text-slate-200' },
+              { key: 'MARKETING', label: '7. Reklam, PR & Ajans Giderleri', cls: 'text-slate-200' },
+              { key: 'OPEX', label: '8. Genel İşletme Giderleri (OPEX)', cls: 'text-slate-200' },
+              { key: 'TAXES', label: '9. Vergi, Stopaj & Resmi Harç', cls: 'text-slate-200' },
               { key: 'ebitda', label: '🏆 NET İŞLETME KÂRI / ZARARI (EBITDA)', cls: 'font-extrabold text-sky-400 bg-slate-950' }
             ];
 
@@ -19576,6 +19709,9 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
                 ${suspectRows.length > 0 ? `🚨 ${suspectRows.length} Kontrol Edilecek Kayıt Bulundu` : '✅ Yön / Cari Hatası Bulunmadı'}
               </span>
             </div>
+
+            <!-- SON KAYIT ZAMAN ÇİZELGESİ & İÇ YEDEK (UNDO/REDO) KAYIP VERİ TARAYICISI -->
+            ${buildRecentActivityAndSnapshotRecoveryHtml()}
 
             <!-- ÜST KIYAS ÖZET KARTLARI -->
             <div class="p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs border-b border-slate-800 bg-slate-950/60">
@@ -20879,8 +21015,9 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
             ['4. AVM Kira & Ortak Alan', 'RENT'],
             ['5. Elektrik, Su, Doğalgaz & İnternet', 'UTILITIES'],
             ['6. POS & Platform Komisyonları', 'COMMISSIONS'],
-            ['7. Genel İşletme (OPEX)', 'OPEX'],
-            ['8. Vergi, Stopaj & Harç', 'TAXES'],
+            ['7. Reklam, PR & Ajans Giderleri', 'MARKETING'],
+            ['8. Genel İşletme (OPEX)', 'OPEX'],
+            ['9. Vergi, Stopaj & Harç', 'TAXES'],
             ['NET İŞLETME KÂRI (EBITDA)', 'ebitda']
           ];
           exportSheetsToXlsx('EMAS_Aylik_Karsilastirmali_PnL', [{
@@ -21005,7 +21142,6 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
         pBucketFlt.addEventListener('change', () => {
           if (!state.partner331Filter) state.partner331Filter = { partnerId: 'ALL', bucket: 'ALL', kind: 'ALL', search: '' };
           state.partner331Filter.bucket = pBucketFlt.value || 'ALL';
-          saveState();
           renderAll();
         });
       }
@@ -21452,6 +21588,261 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
       });
 
       // =====================================================================
+      // v28: İÇ YEDEK KAYIP VERİ TARAYICISI & SON KAYDEDİLEN 15 İŞLEM ZAMAN ÇİZELGESİ
+      // =====================================================================
+      function extractCreationMsFromId(idStr) {
+        if (!idStr) return 0;
+        const m = String(idStr).match(/(17\d{11})/);
+        return m ? Number(m[1]) : 0;
+      }
+
+      function scanSnapshotsForMissingRecords() {
+        const snaps = [
+          ...((state.undoHistory || []).map(u => ({ src: 'Geri Al Yedeği', snapId: u.id, label: u.label || '', at: u.at || '', data: u.data || {} }))),
+          ...((state.redoHistory || []).map(r => ({ src: 'İleri Al Yedeği', snapId: r.id, label: r.label || '', at: r.at || '', data: r.data || {} })))
+        ];
+        const curCheckSerials = new Set((state.companyChecks || []).map(c => String(c.serial || '').trim().toLowerCase()));
+        const curUsedSerials = new Set((state.companyChecks || []).filter(c => c.status !== 'BOS').map(c => String(c.serial || '').trim().toLowerCase()));
+        const curKasaIds = new Set((state.kasaEntries || []).map(k => k.id));
+        const curInvIds = new Set((state.invoices || []).map(i => i.id));
+        const curOnurChkIds = new Set((state.onurChecks || []).map(o => o.id));
+        const curExtChkIds = new Set((state.externalChecks || []).map(e => e.id));
+
+        const recoverable = [];
+        const seenKeys = new Set();
+
+        snaps.forEach((sn, sIdx) => {
+          const d = sn.data || {};
+          // 1) Eksik çek yaprakları veya dolu iken boşalmış çek yaprakları
+          (d.companyChecks || []).forEach(chk => {
+            const sr = String(chk.serial || '').trim();
+            const srKey = sr.toLowerCase();
+            if (!sr) return;
+            const missingLeaf = !curCheckSerials.has(srKey);
+            const filledInSnapButEmptyNow = (chk.status !== 'BOS' && (Number(chk.amount) || 0) > 0 && !curUsedSerials.has(srKey));
+            if (missingLeaf || filledInSnapButEmptyNow) {
+              const uKey = 'CHK_' + srKey + '_' + (chk.status || '') + '_' + (chk.amount || 0);
+              if (seenKeys.has(uKey)) return;
+              seenKeys.add(uKey);
+              recoverable.push({
+                recKey: `SNAP_${sIdx}_CHK_${sr}`,
+                snapIdx: sIdx,
+                kind: 'COMPANY_CHECK',
+                serial: sr,
+                title: `🏦 Şirket Çeki Yaprak #${chk.leafNo} (${chk.bankName || 'VakıfBank'} • Seri: ${sr})`,
+                detail: chk.status === 'BOS'
+                  ? `Boş Karne Yaprağı (${chk.bookName || 'Karne'})`
+                  : `Dolu Çek: ${chk.payee || '-'} • Vade: ${chk.dueDate || '-'} • ${fmt(chk.amount)}`,
+                amount: Number(chk.amount) || 0,
+                foundIn: `${sn.src}: ${sn.label} (${sn.at})`,
+                payload: chk
+              });
+            }
+          });
+          // 2) Eksik kasa hareketleri
+          (d.kasaEntries || []).forEach(k => {
+            if (k && k.id && !curKasaIds.has(k.id) && !seenKeys.has('KASA_' + k.id)) {
+              seenKeys.add('KASA_' + k.id);
+              recoverable.push({
+                recKey: `SNAP_${sIdx}_KASA_${k.id}`,
+                kind: 'KASA',
+                itemId: k.id,
+                title: `📒 Kasa Hareketi (${k.date || '-'} • ${getSourceLabelPlain(k.source)})`,
+                detail: k.desc || '-',
+                amount: Number(k.amount) || 0,
+                foundIn: `${sn.src}: ${sn.label} (${sn.at})`,
+                payload: k
+              });
+            }
+          });
+          // 3) Eksik faturalar
+          (d.invoices || []).forEach(inv => {
+            if (inv && inv.id && !curInvIds.has(inv.id) && !seenKeys.has('INV_' + inv.id)) {
+              seenKeys.add('INV_' + inv.id);
+              recoverable.push({
+                recKey: `SNAP_${sIdx}_INV_${inv.id}`,
+                kind: 'INVOICE',
+                itemId: inv.id,
+                title: `🧾 Fatura (${inv.date || '-'} • #${inv.invoiceNo || '-'})`,
+                detail: inv.desc || inv.vendorName || '-',
+                amount: Number(inv.amount) || 0,
+                foundIn: `${sn.src}: ${sn.label} (${sn.at})`,
+                payload: inv
+              });
+            }
+          });
+          // 4) Eksik şahsi / dış çekler
+          (d.onurChecks || []).forEach(oc => {
+            if (oc && oc.id && !curOnurChkIds.has(oc.id) && !seenKeys.has('OC_' + oc.id)) {
+              seenKeys.add('OC_' + oc.id);
+              recoverable.push({
+                recKey: `SNAP_${sIdx}_OC_${oc.id}`,
+                kind: 'ONUR_CHECK',
+                itemId: oc.id,
+                title: `📝 Onur Şahsi Çeki (${oc.bankName || ''} • #${oc.serialNo || ''})`,
+                detail: `${oc.payee || '-'} • Vade: ${oc.dueDate || '-'}`,
+                amount: Number(oc.amount) || 0,
+                foundIn: `${sn.src}: ${sn.label} (${sn.at})`,
+                payload: oc
+              });
+            }
+          });
+          (d.externalChecks || []).forEach(ec => {
+            if (ec && ec.id && !curExtChkIds.has(ec.id) && !seenKeys.has('EC_' + ec.id)) {
+              seenKeys.add('EC_' + ec.id);
+              recoverable.push({
+                recKey: `SNAP_${sIdx}_EC_${ec.id}`,
+                kind: 'EXT_CHECK',
+                itemId: ec.id,
+                title: `🔄 Dış / Cirolu Çek (${ec.bankName || ''} • #${ec.serial || ''})`,
+                detail: `${ec.drawerName || '-'} → ${ec.endorsedPayee || 'Portföyde'}`,
+                amount: Number(ec.amount) || 0,
+                foundIn: `${sn.src}: ${sn.label} (${sn.at})`,
+                payload: ec
+              });
+            }
+          });
+        });
+
+        window.__latestRecoverableItems = recoverable;
+        return recoverable;
+      }
+      window.scanSnapshotsForMissingRecords = scanSnapshotsForMissingRecords;
+
+      function buildRecentActivityAndSnapshotRecoveryHtml() {
+        const recoverable = scanSnapshotsForMissingRecords();
+        const lastUpdMs = Number(state.updatedAt) || 0;
+        const lastUpdStr = lastUpdMs > 0
+          ? new Date(lastUpdMs).toLocaleString('tr-TR')
+          : 'Belirtilmedi';
+        const lastBy = state.updatedBy || 'Onur Doğan';
+
+        // Son kaydedilen işlemleri ID zaman damgasına göre topla
+        const timeline = [];
+        (state.kasaEntries || []).forEach(k => {
+          timeline.push({
+            ms: extractCreationMsFromId(k.id),
+            txDate: k.date || '-',
+            module: '📒 Kasa',
+            summary: `${k.direction === 'IN' ? '⬆️ Giriş' : '⬇️ Çıkış'} • ${getSourceLabelPlain(k.source)} — ${k.desc || '-'}`,
+            amount: Number(k.amount) || 0
+          });
+        });
+        (state.invoices || []).forEach(inv => {
+          timeline.push({
+            ms: extractCreationMsFromId(inv.id),
+            txDate: inv.date || '-',
+            module: '🧾 Fatura',
+            summary: `${inv.invoiceNo ? '#' + inv.invoiceNo + ' • ' : ''}${inv.vendorName || getContractorShort(inv.contractorId)} — ${inv.desc || '-'}`,
+            amount: Number(inv.amount) || 0
+          });
+        });
+        (state.onurChecks || []).forEach(oc => {
+          timeline.push({
+            ms: extractCreationMsFromId(oc.id),
+            txDate: oc.issueDate || oc.dueDate || '-',
+            module: '📝 Şahsi Çek',
+            summary: `${oc.bankName || ''} #${oc.serialNo || ''} → ${oc.payee || '-'}`,
+            amount: Number(oc.amount) || 0
+          });
+        });
+        (state.externalChecks || []).forEach(ec => {
+          timeline.push({
+            ms: extractCreationMsFromId(ec.id),
+            txDate: ec.receivedDate || ec.dueDate || '-',
+            module: '🔄 Dış Çek',
+            summary: `${ec.drawerName || ''} (${ec.bankName || ''} #${ec.serial || ''})`,
+            amount: Number(ec.amount) || 0
+          });
+        });
+        timeline.sort((a, b) => (b.ms - a.ms) || String(b.txDate).localeCompare(String(a.txDate)));
+        const recent15 = timeline.slice(0, 15);
+
+        const totalLeaves = (state.companyChecks || []).length;
+        const usedLeaves = (state.companyChecks || []).filter(c => c.status !== 'BOS').length;
+
+        return `
+          <div class="p-4 sm:p-5 border-b border-slate-800 bg-slate-950/75 space-y-3 text-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h4 class="text-sm font-bold text-emerald-300">🛡️ Veri Bütünlüğü, Son Kayıt Zamanı &amp; İç Yedek Kurtarma Kontrolü</h4>
+                <p class="text-[11px] text-slate-400">
+                  Son Kasa Kaydı: <strong class="text-white">${escapeAttrText(lastUpdStr)}</strong> (${escapeAttrText(lastBy)}) •
+                  Aktif Kayıt Sayıları: <strong class="text-sky-300">${(state.kasaEntries || []).length} Kasa</strong>,
+                  <strong class="text-sky-300">${(state.contractors || []).length} Cari</strong>,
+                  <strong class="text-sky-300">${(state.invoices || []).length} Fatura</strong>,
+                  <strong class="text-amber-300">${usedLeaves} Dolu / ${totalLeaves} Toplam Şirket Çek Yaprağı</strong>,
+                  <strong class="text-sky-300">${(state.onurChecks || []).length} Şahsi Çek</strong>
+                </p>
+              </div>
+            </div>
+
+            ${recoverable.length > 0 ? `
+              <div class="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/40 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="font-bold text-emerald-300">🛟 İç Yedeklerde (Geri Al / Çakışma Koruması) Aktif Listede Olmayan ${recoverable.length} Kayıt Bulundu!</div>
+                  <button type="button" id="btnRecoverAllMissingCheckLeaves" class="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-[11px] no-print">
+                    ♻️ Bulunan Tüm Eksik Çek Yapraklarını Geri Yükle
+                  </button>
+                </div>
+                <div class="max-h-44 overflow-y-auto custom-scrollbar divide-y divide-slate-800/70 border border-slate-800 rounded-lg bg-slate-950">
+                  ${recoverable.map((r, idx) => `
+                    <div class="p-2.5 flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <div class="font-bold text-white">${escapeAttrText(r.title)} ${r.amount > 0 ? `<span class="text-amber-300">(${fmt(r.amount)})</span>` : ''}</div>
+                        <div class="text-[11px] text-slate-400">${escapeAttrText(r.detail)} • <span class="text-sky-300">${escapeAttrText(r.foundIn)}</span></div>
+                      </div>
+                      <button type="button" data-recover-single-idx="${idx}" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/35 text-emerald-300 border border-emerald-500/40 font-bold text-[11px] no-print">
+                        ♻️ Mevcut Verilere Ekle
+                      </button>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            ` : `
+              <div class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 text-[11px] text-slate-300">
+                ℹ️ İç Geri Al / İleri Al yedeklerinde aktif listenizden farklı eksik bir kayıt bulunmadı. Farklı bir sekme veya cihazdan giriş yaptıysanız aşağıdaki <strong>En Son Kaydedilen 15 İşlem</strong> listesinden en son hangi işlemin kasaya yazıldığını kontrol edebilirsiniz.
+              </div>
+            `}
+
+            <details class="rounded-xl bg-slate-900 border border-slate-800 overflow-hidden">
+              <summary class="px-3.5 py-2.5 cursor-pointer select-none font-bold text-sky-300 hover:bg-slate-800/60 flex items-center justify-between">
+                <span>🕒 Sistemde En Son Kaydedilen 15 İşlem (Tam Kayıt Saatleriyle Kontrol Et)</span>
+                <span class="text-[11px] text-slate-400">Listeyi Aç ▾</span>
+              </summary>
+              <div class="overflow-x-auto border-t border-slate-800 max-h-64 custom-scrollbar">
+                <table class="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr class="bg-slate-950 text-slate-400 border-b border-slate-800 uppercase text-[10px]">
+                      <th class="py-2 px-3">Sisteme Giriş Saati</th>
+                      <th class="py-2 px-3">İşlem Tarihi</th>
+                      <th class="py-2 px-3">Modül</th>
+                      <th class="py-2 px-3">Detay</th>
+                      <th class="py-2 px-3 text-right">Tutar</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-800/60">
+                    ${recent15.length === 0
+                      ? '<tr><td colspan="5" class="py-4 text-center text-slate-400">Henüz kayıt bulunmuyor.</td></tr>'
+                      : recent15.map(item => `
+                        <tr>
+                          <td class="py-2 px-3 whitespace-nowrap text-emerald-300 font-mono">${item.ms > 0 ? new Date(item.ms).toLocaleString('tr-TR') : 'İlk Kayıtlar'}</td>
+                          <td class="py-2 px-3 whitespace-nowrap text-slate-300">${escapeAttrText(item.txDate)}</td>
+                          <td class="py-2 px-3 whitespace-nowrap font-bold text-sky-300">${item.module}</td>
+                          <td class="py-2 px-3 text-white">${escapeAttrText(item.summary)}</td>
+                          <td class="py-2 px-3 text-right font-bold text-amber-300 whitespace-nowrap">${fmt(item.amount)}</td>
+                        </tr>
+                      `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </details>
+          </div>
+        `;
+      }
+      window.buildRecentActivityAndSnapshotRecoveryHtml = buildRecentActivityAndSnapshotRecoveryHtml;
+
+      // =====================================================================
       // v27: ORTAK HUZUR HAKKI (MAAŞ), 1/3 KÂR HAKEDİŞ, KURULUM EŞİTLEME VE DENETİM DÜZELTMELERİ
       // =====================================================================
       function getPartnerNameById(pid) {
@@ -21602,7 +21993,7 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
         } else if (tp === 'SALARY_ACCRUAL') {
           if (amtLbl) amtLbl.textContent = 'Tahakkuk Edecek Huzur Hakkı / Maaş (₺)';
           if (noteEl) noteEl.placeholder = `Örn: ${ym} ayı ortak huzur hakkı tahakkuku`;
-          if (hintEl) hintEl.innerHTML = 'Seçili ortağa huzur hakkı alacağı ekler ve P&amp;L tablosunda <strong>7. Genel İşletme Giderleri (OPEX)</strong> altına işler (Personel Prime Cost oranını bozmaz).';
+          if (hintEl) hintEl.innerHTML = 'Seçili ortağa huzur hakkı alacağı ekler ve P&amp;L tablosunda <strong>8. Genel İşletme Giderleri (OPEX)</strong> altına işler (Personel Prime Cost oranını bozmaz).';
         } else if (tp === 'KURULUM_EQUALIZE') {
           if (amtLbl) amtLbl.textContent = 'Ortaklar Arası Eşitleme Ödemesi (₺)';
           if (noteEl) noteEl.placeholder = 'Örn: Onur ↔ Rüstem %50-%50 kurulum farkı şahsi denkleştirme ödemesi';
@@ -22013,6 +22404,71 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
             saveState();
             renderAll();
             showToast(`🧹 ${fmt(k.amount)} tutarındaki giriş kaydından cari bağlantısı temizlendi.`);
+          }
+          return;
+        }
+
+        // İç Yedekten Tekil Kayıt Kurtarma
+        const recSingleBtn = ev.target.closest('[data-recover-single-idx]');
+        if (recSingleBtn) {
+          const idx = parseInt(recSingleBtn.getAttribute('data-recover-single-idx'), 10);
+          const list = window.__latestRecoverableItems || [];
+          const item = list[idx];
+          if (item && item.payload) {
+            recordUndoSnapshot(`İç Yedekten Kayıt Kurtarma (${item.title})`);
+            const clone = JSON.parse(JSON.stringify(item.payload));
+            if (item.kind === 'COMPANY_CHECK') {
+              const srKey = String(clone.serial || '').trim().toLowerCase();
+              const existing = (state.companyChecks || []).find(c => String(c.serial || '').trim().toLowerCase() === srKey);
+              if (existing) {
+                Object.assign(existing, clone, { leafNo: existing.leafNo });
+              } else {
+                const maxLeaf = (state.companyChecks || []).reduce((m, c) => Math.max(m, Number(c.leafNo) || 0), 0);
+                clone.leafNo = maxLeaf + 1;
+                state.companyChecks.push(clone);
+              }
+            } else if (item.kind === 'KASA') {
+              state.kasaEntries.push(clone);
+            } else if (item.kind === 'INVOICE') {
+              state.invoices.push(clone);
+            } else if (item.kind === 'ONUR_CHECK') {
+              state.onurChecks.push(clone);
+            } else if (item.kind === 'EXT_CHECK') {
+              state.externalChecks.push(clone);
+            }
+            saveState();
+            populateSelects();
+            renderAll();
+            showToast(`♻️ "${item.title}" mevcut verilerinize geri eklendi!`);
+          }
+          return;
+        }
+
+        // İç Yedekteki Tüm Eksik Çek Yapraklarını Tek Tuşla Geri Yükle
+        if (ev.target.closest('#btnRecoverAllMissingCheckLeaves')) {
+          const list = (window.__latestRecoverableItems || []).filter(x => x.kind === 'COMPANY_CHECK' || x.kind === 'KASA');
+          if (list.length > 0) {
+            recordUndoSnapshot('İç Yedekten Eksik Çek Karnesi / Kasa Kurtarma');
+            let maxLeaf = (state.companyChecks || []).reduce((m, c) => Math.max(m, Number(c.leafNo) || 0), 0);
+            list.forEach(item => {
+              const clone = JSON.parse(JSON.stringify(item.payload));
+              if (item.kind === 'COMPANY_CHECK') {
+                const srKey = String(clone.serial || '').trim().toLowerCase();
+                const existing = (state.companyChecks || []).find(c => String(c.serial || '').trim().toLowerCase() === srKey);
+                if (existing) {
+                  Object.assign(existing, clone, { leafNo: existing.leafNo });
+                } else {
+                  clone.leafNo = ++maxLeaf;
+                  state.companyChecks.push(clone);
+                }
+              } else if (item.kind === 'KASA' && !(state.kasaEntries || []).some(k => k.id === clone.id)) {
+                state.kasaEntries.push(clone);
+              }
+            });
+            saveState();
+            populateSelects();
+            renderAll();
+            showToast(`♻️ ${list.length} eksik çek / kasa kaydı mevcut verilerinize geri yüklendi!`);
           }
           return;
         }
