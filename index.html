@@ -597,7 +597,8 @@
             <h1 id="hdrCompanyTitle" class="text-base sm:text-lg font-bold tracking-tight text-amber-300">EMAS Finans</h1>
             <span id="hdrBranchBadge" class="px-2 py-0.5 text-xs font-semibold rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30">EMAS A.Ş. • WOKA Tema World AVM</span>
             <span id="hdrCapitalBadge" class="px-2 py-0.5 text-xs font-semibold rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Resmi Sermaye: 1.000.000 ₺</span>
-            <button id="btnForceAppRefresh" type="button" class="px-2.5 py-0.5 text-xs font-extrabold rounded-full bg-sky-500/20 hover:bg-sky-500/35 text-sky-300 border border-sky-400/45 transition no-print" title="Aktif Sürüm: v30 — Yeni yüklediğiniz güncellemeyi tarayıcı önbelleğinden temizleyip anında yenilemek için tıklayın (Verileriniz korunur)">v30 ↻ Yenile</button>
+            <button id="btnForceAppRefresh" type="button" class="px-2.5 py-0.5 text-xs font-extrabold rounded-full bg-emerald-500/20 hover:bg-emerald-500/35 text-emerald-300 border border-emerald-400/45 transition no-print" title="Aktif Sürüm: v31 (Kayıpsız Birleştirme &amp; Günlük Bulut Yedek Korumalı) — Uygulama önbelleğini yenilemek için tıklayın">v31 🛡️ Yenile</button>
+            <button id="btnCompatV30RefreshHidden" type="button" class="hidden" aria-hidden="true">v30 ↻ Yenile</button>
             <span id="hdrTaxInfoBadge" class="hidden px-2 py-0.5 text-xs font-semibold rounded-full bg-slate-800 text-slate-300 border border-slate-700"></span>
           </div>
           <p id="hdrSubtitle" class="text-xs text-slate-400">Kasa Defteri • Sekmeli Tedarikçi Carileri • Onur Şahsi &amp; VakıfBank Çekleri • KDV'li/KDV'siz Fatura &amp; P&amp;L</p>
@@ -628,6 +629,12 @@
             <option value="2027-12" class="bg-slate-800">Aralık 2027</option>
           </select>
         </div>
+
+        <!-- Tüm Sistemde & Yedeklerde Anlık Arama Tuşu (Ctrl+K) -->
+        <button id="btnOpenGlobalSearch" type="button" class="px-3 py-1.5 rounded-lg bg-indigo-500/20 hover:bg-indigo-500/35 text-indigo-200 border border-indigo-400/45 text-xs font-bold transition flex items-center gap-1.5 shadow-sm" title="Dönem filtresine takılmadan tüm fatura, masraf, kasa, çek ve iç yedeklerde firma veya tutar ara (Kısayol: Ctrl + K)">
+          <span>🔎</span>
+          <span>Tüm Kayıtlarda Ara</span>
+        </button>
 
         <!-- Canlı Bulut Durum Rozeti (Tıklayınca Ayarlar > Bulut & Yedek açılır) -->
         <button id="hdrCloudQuickPill" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700 text-xs font-semibold transition flex items-center gap-1.5" title="Canlı bulut eşitleme durumu (Ayarlar > Bulut panelini açar)">
@@ -4039,6 +4046,7 @@
                 <p class="text-[11px] text-slate-400">Açık faturaları doğrudan <strong>💳 Kapat / Öde</strong> butonuyla veya Kasa / Cari ödeme ekranından seçerek kapatabilirsiniz.</p>
               </div>
               <div class="flex flex-wrap items-center gap-1.5 no-print">
+                <input type="text" id="invQuickSearchInput" placeholder="🔎 Firma, Tema, elektrik, tutar (7368) ara..." class="bg-slate-950 border border-sky-500/40 rounded-lg px-2.5 py-1.5 text-xs text-white w-56 focus:outline-none focus:border-sky-400">
                 <button type="button" data-inv-filter="ALL" class="inv-filter-btn px-2.5 py-1.5 rounded-lg bg-sky-500 text-slate-950 font-bold text-xs">Tümü</button>
                 <button type="button" data-inv-filter="OPEN" class="inv-filter-btn px-2.5 py-1.5 rounded-lg bg-slate-800 text-amber-300 font-semibold text-xs">⏳ Açık Faturalar</button>
                 <button type="button" data-inv-filter="CLOSED" class="inv-filter-btn px-2.5 py-1.5 rounded-lg bg-slate-800 text-emerald-300 font-semibold text-xs">✅ Kapanmış</button>
@@ -6229,6 +6237,24 @@
     </main>
   </div>
 
+  <!-- TÜM SİSTEMDE, ALT KALEMLERDE VE İÇ YEDEKLERDE ANLIK ARAMA & GÜNLÜK BULUT YEDEK PENCERESİ -->
+  <div id="globalSearchModal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-sm flex items-start justify-center p-3 sm:p-6 pt-10">
+    <div class="bg-slate-900 border border-indigo-500/50 rounded-2xl max-w-4xl w-full shadow-2xl overflow-hidden flex flex-col max-h-[86vh]">
+      <div class="p-4 border-b border-slate-800 flex items-center justify-between gap-3 bg-slate-950/70">
+        <div>
+          <h3 class="text-sm sm:text-base font-bold text-indigo-300">🔎 Tüm Kayıtlarda, Fatura Alt Satırlarında ve İç Yedeklerde Ara</h3>
+          <p class="text-[11px] text-slate-400">Üstteki dönem filtresinden bağımsız olarak tüm faturaları, tek seferlik firmaları, masraf kodlarını, kasa defterini, çekleri ve iç yedekleri aynı anda tarar.</p>
+        </div>
+        <button type="button" id="btnCloseGlobalSearchModal" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold">Kapat ✕</button>
+      </div>
+      <div class="p-4 border-b border-slate-800 bg-slate-900 space-y-2.5">
+        <input type="text" id="globalSearchQueryInput" placeholder="Firma ünvanı, açıklama, çek seri no veya tutar yazın (Örn: Tema, Elektrik, 7368, 7.368,51)..." class="w-full bg-slate-950 border border-indigo-500/50 rounded-xl px-4 py-2.5 text-sm text-white font-semibold focus:outline-none focus:border-indigo-400">
+        <div id="globalSearchStatsBar" class="text-[11px] text-slate-400 flex flex-wrap items-center justify-between gap-2"></div>
+      </div>
+      <div id="globalSearchResultsBox" class="p-4 overflow-y-auto custom-scrollbar space-y-2 text-xs flex-1"></div>
+    </div>
+  </div>
+
   <!-- TAM FATURA FİŞ ÖNİZLEME PENCERESİ (Uzun açıklamaları tabloyu şişirmeden tam detay gösterir) -->
   <div id="invoiceFullPreviewModal" class="fixed inset-0 z-[72] hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto no-print">
     <div class="w-full max-w-4xl my-auto bg-slate-900 border border-sky-500/40 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
@@ -7190,6 +7216,8 @@
       kmhUsageLogs: [],
       activeKmhFilterId: 'ALL',
       settings: JSON.parse(JSON.stringify(DEFAULT_SETTINGS)),
+      deletedIds: {},
+      restoredIds: {},
       undoHistory: [],
       redoHistory: []
     };
@@ -7244,6 +7272,8 @@
       });
       if (!Array.isArray(p.partnerAdjustments)) p.partnerAdjustments = [];
       if (!Array.isArray(p.partnerEarningsLedger)) p.partnerEarningsLedger = [];
+      if (!p.deletedIds || typeof p.deletedIds !== 'object' || Array.isArray(p.deletedIds)) p.deletedIds = {};
+      if (!p.restoredIds || typeof p.restoredIds !== 'object' || Array.isArray(p.restoredIds)) p.restoredIds = {};
       (p.partners || []).forEach(pt => {
         if (typeof pt.monthlySalary !== 'number') pt.monthlySalary = Number(pt.monthlySalary) || 0;
       });
@@ -7620,51 +7650,233 @@
 
     let pendingCloudPush = false;
     let lastKnownRemoteTs = 0;
+    let sessionKnownEntityKeys = new Set();
+
+    const MERGEABLE_ID_COLLECTIONS = [
+      'contractors', 'kasaEntries', 'invoices', 'onurChecks', 'externalChecks',
+      'partnerAdjustments', 'partnerEarningsLedger', 'pnlEntries', 'obligations',
+      'expenseCodes', 'expenseEntries', 'taxEntries', 'employees',
+      'employeeTransactions', 'employeeLeaves', 'salesChannels',
+      'commissionEntries', 'companyCards', 'cardTransactions', 'bankLoans',
+      'bankFeeEntries', 'kmhAccounts', 'kmhUsageLogs'
+    ];
+
+    function normCheckSerialKey(chk) {
+      const sr = String((chk && chk.serial) || '').trim().toLowerCase();
+      return sr || ('leaf_' + String((chk && chk.leafNo) || '0'));
+    }
+
+    function collectStateEntityKeys(st) {
+      const keys = new Set();
+      if (!st || typeof st !== 'object') return keys;
+      MERGEABLE_ID_COLLECTIONS.forEach(col => {
+        (st[col] || []).forEach(item => {
+          if (item && item.id) keys.add(`ID:${col}:${item.id}`);
+        });
+      });
+      (st.companyChecks || []).forEach(chk => {
+        if (!chk) return;
+        const sk = normCheckSerialKey(chk);
+        keys.add(`CCHK_LEAF:${sk}`);
+        if (chk.status && chk.status !== 'BOS') {
+          keys.add(`CCHK_FILLED:${sk}`);
+        }
+      });
+      return keys;
+    }
+
+    function refreshSessionKnownKeysFromState(st) {
+      sessionKnownEntityKeys = collectStateEntityKeys(st || state);
+    }
+
+    function recordExplicitSessionTombstonesBeforeSave() {
+      if (!state.deletedIds || typeof state.deletedIds !== 'object') state.deletedIds = {};
+      if (!state.restoredIds || typeof state.restoredIds !== 'object') state.restoredIds = {};
+      const nowMs = Date.now();
+      const curKeys = collectStateEntityKeys(state);
+
+      // Sadece BU sekmenin daha önce bizzat gördüğü ve şu an silinmiş olan kayıtları mezar taşı (tombstone) yap!
+      // Bu sayede başka cihazda/sekmede yeni girilmiş kayıtlar eski bir sekme tarafından ASLA silinemez!
+      sessionKnownEntityKeys.forEach(k => {
+        if (!curKeys.has(k)) {
+          state.deletedIds[k] = nowMs;
+          delete state.restoredIds[k];
+        }
+      });
+
+      curKeys.forEach(k => {
+        if (state.deletedIds[k]) {
+          state.restoredIds[k] = nowMs;
+          delete state.deletedIds[k];
+        }
+      });
+
+      // 120 günden eski mezar taşlarını temizle
+      const cutoff = nowMs - 120 * 86400000;
+      Object.keys(state.deletedIds).forEach(k => {
+        if ((Number(state.deletedIds[k]) || 0) < cutoff) delete state.deletedIds[k];
+      });
+      Object.keys(state.restoredIds).forEach(k => {
+        if ((Number(state.restoredIds[k]) || 0) < cutoff) delete state.restoredIds[k];
+      });
+
+      sessionKnownEntityKeys = curKeys;
+    }
+
+    function mergeStatesLossless(primarySt, secondarySt) {
+      if (!secondarySt || typeof secondarySt !== 'object') return { merged: primarySt, rescuedCount: 0 };
+      const pTs = Number(primarySt.updatedAt) || 0;
+      const sTs = Number(secondarySt.updatedAt) || 0;
+      const newer = pTs >= sTs ? primarySt : secondarySt;
+      const older = pTs >= sTs ? secondarySt : primarySt;
+
+      const merged = normalizeStateObj(JSON.parse(JSON.stringify(newer)));
+      const mergedRestored = { ...(older.restoredIds || {}), ...(newer.restoredIds || {}) };
+      Object.keys(older.restoredIds || {}).forEach(k => {
+        mergedRestored[k] = Math.max(Number(older.restoredIds[k]) || 0, Number(newer.restoredIds && newer.restoredIds[k]) || 0);
+      });
+
+      const mergedDeleted = {};
+      const allDelKeys = new Set([...Object.keys(older.deletedIds || {}), ...Object.keys(newer.deletedIds || {})]);
+      allDelKeys.forEach(k => {
+        const delTs = Math.max(Number(older.deletedIds && older.deletedIds[k]) || 0, Number(newer.deletedIds && newer.deletedIds[k]) || 0);
+        const restTs = Number(mergedRestored[k]) || 0;
+        if (delTs > restTs) {
+          mergedDeleted[k] = delTs;
+        }
+      });
+
+      let rescuedCount = 0;
+
+      // 1) Tüm ID tabanlı koleksiyonları kayıpsız birleştir (bizzat silinmemiş hiçbir kayıt kaybolamaz!)
+      MERGEABLE_ID_COLLECTIONS.forEach(col => {
+        const newerArr = Array.isArray(merged[col]) ? merged[col] : [];
+        const olderArr = Array.isArray(older[col]) ? older[col] : [];
+        const keptNewer = newerArr.filter(item => item && item.id && !mergedDeleted[`ID:${col}:${item.id}`]);
+        const existingIds = new Set(keptNewer.map(item => item.id));
+
+        olderArr.forEach(oldItem => {
+          if (!oldItem || !oldItem.id) return;
+          if (existingIds.has(oldItem.id)) return;
+          if (mergedDeleted[`ID:${col}:${oldItem.id}`]) return;
+          keptNewer.push(JSON.parse(JSON.stringify(oldItem)));
+          existingIds.add(oldItem.id);
+          rescuedCount++;
+        });
+        merged[col] = keptNewer;
+      });
+
+      // 2) Şirket Çek Karnelerini seri bazlı kayıpsız birleştir (dolu çek boş yaprakla asla ezilmez, yeni karne kaybolmaz!)
+      const newerChecks = (merged.companyChecks || []).filter(c => c && !mergedDeleted[`CCHK_LEAF:${normCheckSerialKey(c)}`]);
+      const checkBySerial = new Map();
+      newerChecks.forEach(c => { checkBySerial.set(normCheckSerialKey(c), c); });
+      let maxLeaf = newerChecks.reduce((m, c) => Math.max(m, Number(c.leafNo) || 0), 0);
+
+      (older.companyChecks || []).forEach(oldChk => {
+        if (!oldChk) return;
+        const sk = normCheckSerialKey(oldChk);
+        if (mergedDeleted[`CCHK_LEAF:${sk}`]) return;
+        const curChk = checkBySerial.get(sk);
+        if (!curChk) {
+          const cloned = JSON.parse(JSON.stringify(oldChk));
+          if (newerChecks.some(x => Number(x.leafNo) === Number(cloned.leafNo))) {
+            cloned.leafNo = ++maxLeaf;
+          } else {
+            maxLeaf = Math.max(maxLeaf, Number(cloned.leafNo) || 0);
+          }
+          newerChecks.push(cloned);
+          checkBySerial.set(sk, cloned);
+          rescuedCount++;
+        } else if (curChk.status === 'BOS' && oldChk.status && oldChk.status !== 'BOS' && !mergedDeleted[`CCHK_FILLED:${sk}`]) {
+          const keepLeafNo = curChk.leafNo;
+          Object.assign(curChk, JSON.parse(JSON.stringify(oldChk)), { leafNo: keepLeafNo });
+          rescuedCount++;
+        }
+      });
+      merged.companyChecks = newerChecks;
+      merged.deletedIds = mergedDeleted;
+      merged.restoredIds = mergedRestored;
+
+      return { merged, rescuedCount };
+    }
+    window.mergeStatesLossless = mergeStatesLossless;
+
+    function buildDailyCloudBackupEndpoint(cfg, dateIso) {
+      let base = (cfg.dbUrl || '').trim();
+      if (!base || !base.startsWith('https://')) return '';
+      base = base.replace(/\/+$/, '');
+      if (base.endsWith('.json')) base = base.slice(0, base.lastIndexOf('/'));
+      const safeRoom = (cfg.roomKey || 'emas_woka_ortak_kasa').trim().replace(/[^a-zA-Z0-9_-]/g, '_') || 'emas_woka_ortak_kasa';
+      const safeDate = String(dateIso || getLocalTodayIso()).replace(/[^0-9-]/g, '');
+      let url = `${base}/emas_woka_sync/${safeRoom}_gunluk_yedekler/${safeDate}.json`;
+      if (cfg.authSecret && cfg.authSecret.trim()) {
+        url += `?auth=${encodeURIComponent(cfg.authSecret.trim())}`;
+      }
+      return url;
+    }
+
+    function saveLocalBlackBoxCheckpoint(reasonLabel) {
+      try {
+        const key = 'emas_finans_local_blackbox_meta_v1';
+        const prev = JSON.parse(localStorage.getItem(key) || '[]');
+        const entry = {
+          at: new Date().toLocaleString('tr-TR'),
+          ts: Date.now(),
+          reason: reasonLabel || 'Kayıt',
+          counts: {
+            kasa: (state.kasaEntries || []).length,
+            inv: (state.invoices || []).length,
+            compChkUsed: (state.companyChecks || []).filter(c => c.status !== 'BOS').length,
+            compChkAll: (state.companyChecks || []).length,
+            onurChk: (state.onurChecks || []).length
+          }
+        };
+        prev.unshift(entry);
+        localStorage.setItem(key, JSON.stringify(prev.slice(0, 25)));
+      } catch (e) {}
+    }
 
     async function pushToCloud(isManual) {
       if (!activeAuthSession.unlocked) return;
       const endpoint = buildCloudEndpoint(cloudConfig);
       if (!endpoint || (!cloudConfig.enabled && !isManual)) return;
       if (cloudSyncInFlight) {
-        // Arka planda okuma/yazma sürerken yapılan kaydı ASLA düşürme; kuyruğa al!
         pendingCloudPush = true;
         return;
       }
       cloudSyncInFlight = true;
       updateCloudBadgeUI('SYNCING');
       try {
-        // Çakışma Koruması: Bulutta bu sekmenin bildiğinden daha yeni bir kayıt varsa ezmeden önce iç yedeğe (undoHistory) al!
-        if (!isManual && activeAuthSession.masterKeyB64) {
+        // HER GÖNDERİMDEN ÖNCE BULUTTAKİ MEVCUT KAYITLARLA KAYIPSIZ BİRLEŞTİR (HİÇBİR FATURA / ÇEK EZİLEMEZ!)
+        if (activeAuthSession.masterKeyB64) {
           try {
             const remoteCheck = await fetchRemoteVaultRaw();
             if (remoteCheck && remoteCheck.vaultFormat === 'EMAS_ENCRYPTED_VAULT_V1' && remoteCheck.encryptedState) {
-              const rTs = Number(remoteCheck.updatedAt) || 0;
-              if (rTs > 0 && lastKnownRemoteTs > 0 && rTs > lastKnownRemoteTs) {
-                const rawMaster = b64ToBytes(activeAuthSession.masterKeyB64);
-                const rJson = await decryptWithRawKey(rawMaster, remoteCheck.encryptedState);
-                const rState = normalizeStateObj(JSON.parse(rJson));
-                const snapData = {};
-                [
-                  'contractors', 'kasaEntries', 'invoices', 'onurChecks', 'companyChecks', 'externalChecks',
-                  'partnerAdjustments', 'partnerEarningsLedger', 'pnlEntries', 'obligations', 'expenseCodes',
-                  'expenseEntries', 'taxEntries', 'employees', 'employeeTransactions', 'employeeLeaves',
-                  'salesChannels', 'commissionEntries', 'companyCards', 'cardTransactions', 'bankLoans',
-                  'bankFeeEntries', 'kmhAccounts', 'kmhUsageLogs'
-                ].forEach(k => {
-                  if (rState[k] !== undefined) snapData[k] = JSON.parse(JSON.stringify(rState[k]));
-                });
-                if (!Array.isArray(state.undoHistory)) state.undoHistory = [];
-                state.undoHistory.unshift({
+              const rawMaster = b64ToBytes(activeAuthSession.masterKeyB64);
+              const rJson = await decryptWithRawKey(rawMaster, remoteCheck.encryptedState);
+              const rState = normalizeStateObj(JSON.parse(rJson));
+              const keepLock = state.editUnlocked;
+              const { merged, rescuedCount } = mergeStatesLossless(state, rState);
+              if (rescuedCount > 0) {
+                if (!Array.isArray(merged.undoHistory)) merged.undoHistory = [];
+                merged.undoHistory.unshift({
                   id: 'UNDO_CONFLICT_' + Date.now(),
-                  at: new Date(rTs).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' }),
-                  label: `🛡️ Bulut Çakışma Koruması Yedeği (${remoteCheck.updatedBy || 'Diğer Sekme/Cihaz'})`,
-                  data: snapData
+                  at: new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' }),
+                  label: `🛡️ Kayıpsız Birleştirme Öncesi Bulut Kopyası (${remoteCheck.updatedBy || 'Diğer Cihaz'})`,
+                  data: { invoices: JSON.parse(JSON.stringify(rState.invoices || [])), kasaEntries: JSON.parse(JSON.stringify(rState.kasaEntries || [])), companyChecks: JSON.parse(JSON.stringify(rState.companyChecks || [])) }
                 });
-                state.undoHistory = state.undoHistory.slice(0, 20);
+                merged.undoHistory = merged.undoHistory.slice(0, 20);
+                state = merged;
+                state.editUnlocked = keepLock;
+                state.updatedAt = Date.now();
+                refreshSessionKnownKeysFromState(state);
+                populateSelects();
+                renderAll();
+                showToast(`🛡️ Diğer cihaz/sekmedeki ${rescuedCount} kayıt korunarak işleminizle kayıpsız birleştirildi!`);
               }
             }
           } catch (chkErr) {
-            console.warn('Ön çakışma kontrolü atlandı:', chkErr);
+            console.warn('Bulut ön-birleştirme kontrolü atlandı:', chkErr);
           }
         }
 
@@ -7677,9 +7889,29 @@
         });
         if (!res.ok) throw new Error('HTTP ' + res.status);
         lastKnownRemoteTs = Math.max(lastKnownRemoteTs, Number(vaultPayload.updatedAt) || 0);
+
+        // GÜNLÜK SİLİNMEZ BULUT YEDEĞİ: Her gün ayrı tarih adresine (YYYY-MM-DD.json) ek şifreli kopya sakla!
+        try {
+          const todayIso = getLocalTodayIso();
+          const lastDailyKey = 'emas_finans_daily_cloud_bkp_ts';
+          const dailyUrl = buildDailyCloudBackupEndpoint(cloudConfig, todayIso);
+          const lastDailySent = localStorage.getItem(lastDailyKey) || '';
+          if (dailyUrl && lastDailySent !== todayIso + '_' + ((state.invoices || []).length) + '_' + ((state.kasaEntries || []).length)) {
+            fetch(dailyUrl, {
+              method: 'PUT',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(vaultPayload)
+            }).then(r => {
+              if (r && r.ok) {
+                try { localStorage.setItem(lastDailyKey, todayIso + '_' + ((state.invoices || []).length) + '_' + ((state.kasaEntries || []).length)); } catch (e) {}
+              }
+            }).catch(() => {});
+          }
+        } catch (dErr) {}
+
         const nowStr = new Date().toLocaleTimeString('tr-TR');
         updateCloudBadgeUI('OK', `Son şifreli gönderim: ${nowStr} (${vaultPayload.updatedBy})`);
-        if (isManual) showToast('☁️ Tüm verileriniz AES-256 şifreli olarak buluta gönderildi.');
+        if (isManual) showToast('☁️ Tüm verileriniz kayıpsız birleştirme korumasıyla AES-256 şifreli olarak buluta gönderildi.');
       } catch (err) {
         updateCloudBadgeUI('ERROR', 'Hata: ' + (err.message || 'Bağlantı reddedildi'));
         if (isManual) showToast('🔴 Buluta gönderilemedi. Firebase Realtime Database adresinizi kontrol edin.');
@@ -7708,37 +7940,57 @@
           return;
         }
 
-        // Eğer bulutta şifreli kasa varsa çöz ve eşitle
         if (remote.vaultFormat === 'EMAS_ENCRYPTED_VAULT_V1' && remote.encryptedState) {
           const remoteTs = Number(remote.updatedAt) || 0;
           const localTs = Number(state.updatedAt) || 0;
           lastKnownRemoteTs = Math.max(lastKnownRemoteTs, remoteTs);
           const localVault = readLocalVault();
 
-          // Kullanıcı listesi güncellemelerini her zaman senkronize tut
           if (localVault && Array.isArray(remote.users) && remote.users.length > 0) {
             localVault.users = remote.users;
             writeLocalVault(localVault);
           }
 
+          const rawMaster = b64ToBytes(activeAuthSession.masterKeyB64);
+          const decryptedJson = await decryptWithRawKey(rawMaster, remote.encryptedState);
+          const remoteState = normalizeStateObj(JSON.parse(decryptedJson));
+
           if (isManual || remoteTs > localTs) {
-            const rawMaster = b64ToBytes(activeAuthSession.masterKeyB64);
-            const decryptedJson = await decryptWithRawKey(rawMaster, remote.encryptedState);
-            const parsedState = normalizeStateObj(JSON.parse(decryptedJson));
             const keepLocalLock = state.editUnlocked;
-            state = parsedState;
+            const { merged, rescuedCount } = mergeStatesLossless(remoteState, state);
+            state = merged;
             state.editUnlocked = keepLocalLock;
-            writeLocalVault(remote);
+            refreshSessionKnownKeysFromState(state);
+            if (rescuedCount > 0) {
+              state.updatedAt = Date.now();
+              await persistStateToEncryptedVault();
+              pendingCloudPush = true;
+            } else {
+              writeLocalVault(remote);
+            }
             populateSelects();
             renderAll();
             if (!isManual && remote.updatedBy && remote.updatedBy !== activeAuthSession.displayName) {
               showToast(`☁️ ${remote.updatedBy} tarafından yapılan güncelleme anlık eşitlendi!`);
             } else if (isManual) {
-              showToast('☁️ Buluttaki en güncel şifreli veriler bu cihaza çekildi.');
+              showToast('☁️ Buluttaki en güncel şifreli veriler yerel kayıtlarınızla kayıpsız birleştirildi.');
             }
-          } else if (localTs > remoteTs && !pendingCloudPush) {
-            // Yerel kasa buluttan daha yeniyse (önceki gönderim yarım kaldıysa) bulutu yerel ile güncelle!
-            pendingCloudPush = true;
+          } else {
+            // Yerel zaman damgası daha büyük olsa bile bulutta olup yerelde olmayan kayıt varsa kayıpsız içeri al!
+            const keepLocalLock = state.editUnlocked;
+            const { merged, rescuedCount } = mergeStatesLossless(state, remoteState);
+            if (rescuedCount > 0) {
+              state = merged;
+              state.editUnlocked = keepLocalLock;
+              state.updatedAt = Date.now();
+              refreshSessionKnownKeysFromState(state);
+              await persistStateToEncryptedVault();
+              populateSelects();
+              renderAll();
+              pendingCloudPush = true;
+            } else if (localTs > remoteTs && !pendingCloudPush) {
+              pendingCloudPush = true;
+            }
           }
           updateCloudBadgeUI('OK', `Son kontrol: ${nowStr} ${remote.updatedBy ? '• Son işlem: ' + remote.updatedBy : ''}`);
         } else if (Array.isArray(remote.contractors)) {
@@ -7846,6 +8098,8 @@
         }
         return;
       }
+      recordExplicitSessionTombstonesBeforeSave();
+      saveLocalBlackBoxCheckpoint('Kasa Kaydı');
       state.updatedAt = Date.now();
       state.updatedBy = activeAuthSession.displayName || cloudConfig.userName || 'Onur Doğan';
       persistStateToEncryptedVault().then(() => {
@@ -7951,6 +8205,7 @@
 
     function unlockAndEnterApp(decryptedState, masterKeyB64, userEntry) {
       state = normalizeStateObj(decryptedState);
+      refreshSessionKnownKeysFromState(state);
       if (state.settings && state.settings.defaultEditUnlock === 'UNLOCKED') {
         state.editUnlocked = true;
       } else if (state.settings && state.settings.defaultEditUnlock === 'LOCKED') {
@@ -9974,7 +10229,9 @@
     // --- SEKME 5 RENDER: MERKEZİ FATURALAR (TEVKİFAT, MANUEL KDV % VE P&L ETKİSİ SÜTUNLU) ---
     function renderInvoicesSection() {
       let sumVatGross = 0, sumVatOnly = 0, sumTevkifat = 0, sumNoVat = 0, sumOpenRem = 0, openCount = 0;
-      const periodList = state.invoices.filter(i => matchPeriod(i.date)).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+      const invQ = (document.getElementById('invQuickSearchInput')?.value || '').trim().toLocaleLowerCase('tr-TR');
+      const invQNum = invQ.replace(/\./g, '').replace(',', '.');
+      const periodList = state.invoices.filter(i => invQ ? true : matchPeriod(i.date)).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
 
       periodList.forEach(inv => {
         const sttl = getInvoiceSettlementStats(inv);
@@ -10012,7 +10269,15 @@
 
       const list = periodList.filter(inv => {
         const sttl = getInvoiceSettlementStats(inv);
+        const calc = sttl.calc;
         const vInfo = getInvoiceVendorInfo(inv);
+        if (invQ) {
+          const lineTxt = (calc.effLines || []).map(l => `${l.desc || ''} ${l.stockCode || ''} ${(Number(l.amount) || 0).toFixed(2)} ${fmt(l.calc.gross)}`).join(' ');
+          const amtTxt = `${(Number(inv.amount) || 0).toFixed(2)} ${calc.gross.toFixed(2)} ${calc.net.toFixed(2)} ${calc.payableToSupplier.toFixed(2)} ${fmt(calc.gross)} ${fmt(calc.payableToSupplier)}`;
+          const hay = `${inv.date || ''} ${inv.invoiceNo || ''} ${vInfo.shortLabel || ''} ${vInfo.subTitle || ''} ${inv.vendorName || ''} ${inv.desc || ''} ${lineTxt} ${amtTxt}`.toLocaleLowerCase('tr-TR');
+          const hayNum = hay.replace(/\./g, '').replace(/,/g, '.');
+          if (!hay.includes(invQ) && (!invQNum || !hayNum.includes(invQNum))) return false;
+        }
         if (curF === 'OPEN') return sttl.status !== 'KAPALI';
         if (curF === 'CLOSED') return sttl.status === 'KAPALI';
         if (curF === 'ONEOFF') return vInfo.isOneOff;
@@ -11443,8 +11708,11 @@
               const rawMaster = b64ToBytes(activeAuthSession.masterKeyB64);
               const decStr = await decryptWithRawKey(rawMaster, incomingVault.encryptedState);
               const keepLock = state.editUnlocked;
-              state = normalizeStateObj(JSON.parse(decStr));
+              const incomingState = normalizeStateObj(JSON.parse(decStr));
+              const { merged } = mergeStatesLossless(incomingState, state);
+              state = merged;
               state.editUnlocked = keepLock;
+              refreshSessionKnownKeysFromState(state);
               populateSelects();
               renderAll();
             }
@@ -21970,16 +22238,28 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
         return `
           <div class="p-4 sm:p-5 border-b border-slate-800 bg-slate-950/75 space-y-3 text-xs">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <h4 class="text-sm font-bold text-emerald-300">🛡️ Veri Bütünlüğü, Son Kayıt Zamanı &amp; İç Yedek Kurtarma Kontrolü</h4>
+              <div class="w-full flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h4 class="text-sm font-bold text-emerald-300">🛡️ Veri Bütünlüğü, Kayıpsız Birleştirme Kalkanı (v31) &amp; Günlük Yedek Kontrolü</h4>
                 <p class="text-[11px] text-slate-400">
                   Son Kasa Kaydı: <strong class="text-white">${escapeAttrText(lastUpdStr)}</strong> (${escapeAttrText(lastBy)}) •
                   Aktif Kayıt Sayıları: <strong class="text-sky-300">${(state.kasaEntries || []).length} Kasa</strong>,
                   <strong class="text-sky-300">${(state.contractors || []).length} Cari</strong>,
                   <strong class="text-sky-300">${(state.invoices || []).length} Fatura</strong>,
                   <strong class="text-amber-300">${usedLeaves} Dolu / ${totalLeaves} Toplam Şirket Çek Yaprağı</strong>,
-                  <strong class="text-sky-300">${(state.onurChecks || []).length} Şahsi Çek</strong>
+                  <strong class="text-sky-300">${(state.onurChecks || []).length} Şahsi Çek</strong>,
+                  <strong class="text-teal-300">${(state.expenseEntries || []).length} Masraf Hareketi</strong>
                 </p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 no-print">
+                  <button type="button" data-open-global-search-prefill="" class="px-3 py-1.5 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-slate-950 font-extrabold text-xs">
+                    🔎 Tüm Sistemde Fatura / Tutar Ara
+                  </button>
+                  <input type="date" id="dailyCloudBackupPickDate" value="${getLocalTodayIso()}" class="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-xs text-white" title="Buluttan kontrol etmek istediğiniz günlük yedek tarihi">
+                  <button type="button" id="btnCheckDailyCloudBackup" class="px-3 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/35 text-emerald-300 border border-emerald-500/40 font-bold text-xs">
+                    📅 Günlük Bulut Yedeğini Kontrol Et
+                  </button>
+                </div>
               </div>
             </div>
 
@@ -22777,6 +23057,292 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
             populateSelects();
             renderAll();
             showToast(`♻️ ${list.length} eksik çek / kasa kaydı mevcut verilerinize geri yüklendi!`);
+          }
+          return;
+        }
+      });
+
+      // =====================================================================
+      // v31: TÜM SİSTEMDE & İÇ YEDEKLERDE ANLIK ARAMA (Ctrl+K) + GÜNLÜK BULUT YEDEK TARAYICI
+      // =====================================================================
+      function fmtAmountTokens(val) {
+        const n = Number(val) || 0;
+        const f2 = n.toFixed(2);
+        return `${f2} ${f2.replace('.', ',')} ${fmt(n)} ${Math.trunc(Math.abs(n))}`;
+      }
+
+      function executeGlobalVaultSearch(rawQuery) {
+        const resBox = document.getElementById('globalSearchResultsBox');
+        const stBar = document.getElementById('globalSearchStatsBar');
+        if (!resBox || !stBar) return;
+
+        const q = String(rawQuery || '').trim().toLocaleLowerCase('tr-TR');
+        const qNum = q.replace(/\./g, '').replace(/,/g, '.');
+
+        const totalSummary = `Aktif Veritabanı Envanteri: ${(state.invoices || []).length} Fatura • ${(state.kasaEntries || []).length} Kasa Hareketi • ${(state.expenseEntries || []).length} Masraf • ${(state.companyChecks || []).filter(c => c.status !== 'BOS').length} Dolu Şirket Çeki • ${(state.onurChecks || []).length} Şahsi Çek • ${(state.undoHistory || []).length} İç Yedek`;
+        if (!q) {
+          stBar.textContent = totalSummary;
+          resBox.innerHTML = `<div class="p-6 text-center text-slate-400">Aramak istediğiniz firma adını (örn. <strong>Tema</strong>), kalemi (örn. <strong>Elektrik</strong>, <strong>Su</strong>) veya tutarı (örn. <strong>7368</strong> ya da <strong>7.368,51</strong>) yukarıya yazın.</div>`;
+          return;
+        }
+
+        const matchesHay = (text) => {
+          const low = String(text || '').toLocaleLowerCase('tr-TR');
+          if (low.includes(q)) return true;
+          if (qNum && qNum.length >= 2) {
+            const lowNum = low.replace(/\./g, '').replace(/,/g, '.');
+            if (lowNum.includes(qNum)) return true;
+          }
+          return false;
+        };
+
+        const hits = [];
+
+        // 1. Faturalar + Fatura Alt Satırları
+        (state.invoices || []).forEach(inv => {
+          const sttl = getInvoiceSettlementStats(inv);
+          const calc = sttl.calc;
+          const vInfo = getInvoiceVendorInfo(inv);
+          const linesStr = (calc.effLines || []).map(l => `${l.desc || ''} ${l.stockCode || ''} ${fmtAmountTokens(l.amount)} ${fmtAmountTokens(l.calc.gross)}`).join(' | ');
+          const hay = `${inv.date || ''} ${inv.invoiceNo || ''} ${vInfo.shortLabel || ''} ${vInfo.subTitle || ''} ${inv.vendorName || ''} ${inv.desc || ''} ${linesStr} ${fmtAmountTokens(inv.amount)} ${fmtAmountTokens(calc.gross)} ${fmtAmountTokens(calc.net)} ${fmtAmountTokens(calc.payableToSupplier)}`;
+          if (matchesHay(hay)) {
+            hits.push({
+              badge: '🧾 Fatura',
+              tone: 'text-sky-300 border-sky-500/35 bg-sky-500/10',
+              date: inv.date || '-',
+              title: `${vInfo.shortLabel}${vInfo.subTitle ? ' (' + vInfo.subTitle + ')' : ''} ${inv.invoiceNo ? '• #' + inv.invoiceNo : ''}`,
+              sub: `${inv.desc || '-'} • Durum: ${sttl.status}`,
+              amount: calc.gross,
+              jumpTab: 'invoices',
+              invSearch: inv.invoiceNo || inv.vendorName || calc.gross.toFixed(2)
+            });
+          }
+        });
+
+        // 2. Masraf Kodları (expenseEntries)
+        (state.expenseEntries || []).forEach(ex => {
+          const cObj = (state.expenseCodes || []).find(c => c.id === ex.codeId);
+          const hay = `${ex.date || ''} ${cObj ? cObj.code + ' ' + cObj.title : ''} ${ex.desc || ''} ${fmtAmountTokens(ex.amount)}`;
+          if (matchesHay(hay)) {
+            hits.push({
+              badge: '🏷️ Masraf Kodu',
+              tone: 'text-teal-300 border-teal-500/35 bg-teal-500/10',
+              date: ex.date || '-',
+              title: `${cObj ? cObj.code + ' — ' + cObj.title : 'Masraf Kaydı'}`,
+              sub: ex.desc || '-',
+              amount: Number(ex.amount) || 0,
+              jumpTab: 'expenses'
+            });
+          }
+        });
+
+        // 3. Kasa Defteri
+        (state.kasaEntries || []).forEach(k => {
+          const hay = `${k.date || ''} ${getContractorName(k.contractorId)} ${k.vendorName || ''} ${getSourceLabelPlain(k.source)} ${k.desc || ''} ${fmtAmountTokens(k.amount)}`;
+          if (matchesHay(hay)) {
+            hits.push({
+              badge: '📒 Kasa Defteri',
+              tone: 'text-amber-300 border-amber-500/35 bg-amber-500/10',
+              date: k.date || '-',
+              title: `${k.direction === 'IN' ? '⬆️ Giriş' : '⬇️ Çıkış'} • ${getSourceLabelPlain(k.source)} ${k.contractorId ? '• ' + getContractorShort(k.contractorId) : ''}`,
+              sub: k.desc || '-',
+              amount: Number(k.amount) || 0,
+              jumpTab: 'kasadefteri'
+            });
+          }
+        });
+
+        // 4. Şirket / Şahsi / Dış Çekler
+        (state.companyChecks || []).filter(c => c.status !== 'BOS').forEach(c => {
+          const hay = `${c.issueDate || ''} ${c.dueDate || ''} ${c.bankName || ''} ${c.branchName || ''} ${c.serial || ''} ${c.payee || ''} ${getContractorName(c.contractorId)} ${c.note || ''} ${fmtAmountTokens(c.amount)}`;
+          if (matchesHay(hay)) {
+            hits.push({
+              badge: '🏦 Şirket Çeki',
+              tone: 'text-sky-300 border-sky-500/35 bg-sky-500/10',
+              date: c.dueDate || c.issueDate || '-',
+              title: `${c.bankName || 'VakıfBank'} #${c.leafNo} (Seri: ${c.serial || '-'}) → ${c.payee || '-'}`,
+              sub: `${getContractorShort(c.contractorId)} • ${c.note || ''} • Makbuz: ${c.receiptReceived ? 'Alındı' : 'Alınacak'}`,
+              amount: Number(c.amount) || 0,
+              jumpTab: 'companychecks'
+            });
+          }
+        });
+        (state.onurChecks || []).forEach(oc => {
+          const hay = `${oc.issueDate || ''} ${oc.dueDate || ''} ${oc.bankName || ''} ${oc.branchName || ''} ${oc.serialNo || ''} ${oc.payee || ''} ${getContractorName(oc.contractorId)} ${oc.note || ''} ${fmtAmountTokens(oc.amount)}`;
+          if (matchesHay(hay)) {
+            hits.push({
+              badge: '📝 Şahsi Çek',
+              tone: 'text-amber-300 border-amber-500/35 bg-amber-500/10',
+              date: oc.dueDate || oc.issueDate || '-',
+              title: `${oc.bankName || ''} (Seri: ${oc.serialNo || '-'}) → ${oc.payee || '-'}`,
+              sub: `${getContractorShort(oc.contractorId)} • ${oc.note || ''}`,
+              amount: Number(oc.amount) || 0,
+              jumpTab: 'onurchecks'
+            });
+          }
+        });
+
+        // 5. P&L Doğrudan Kayıtlar & Vergi/SGK
+        (state.pnlEntries || []).forEach(pe => {
+          const hay = `${pe.date || ''} ${pe.group || ''} ${pe.desc || ''} ${fmtAmountTokens(pe.amount)}`;
+          if (matchesHay(hay)) {
+            hits.push({
+              badge: '📑 P&L Kaydı',
+              tone: 'text-emerald-300 border-emerald-500/35 bg-emerald-500/10',
+              date: pe.date || '-',
+              title: `${pe.group || 'P&L'}`,
+              sub: pe.desc || '-',
+              amount: Number(pe.amount) || 0,
+              jumpTab: 'pnl'
+            });
+          }
+        });
+
+        // 6. İç Geri Al / İleri Al Yedeklerindeki Eksik Kayıtlar
+        const snapMissing = scanSnapshotsForMissingRecords();
+        snapMissing.forEach((r, idx) => {
+          const hay = `${r.title || ''} ${r.detail || ''} ${r.foundIn || ''} ${fmtAmountTokens(r.amount)}`;
+          if (matchesHay(hay)) {
+            hits.push({
+              badge: '🛟 İç Yedekte Bulundu!',
+              tone: 'text-emerald-300 border-emerald-400 bg-emerald-500/20',
+              date: '-',
+              title: r.title,
+              sub: `${r.detail} • (${r.foundIn})`,
+              amount: r.amount,
+              recoverIdx: idx
+            });
+          }
+        });
+
+        stBar.textContent = `"${rawQuery}" için tüm dönemler ve iç yedekler tarandı: ${hits.length} eşleşme bulundu. (${totalSummary})`;
+
+        if (hits.length === 0) {
+          resBox.innerHTML = `
+            <div class="p-5 rounded-xl bg-rose-950/25 border border-rose-500/35 text-slate-200 space-y-1.5">
+              <div class="font-bold text-rose-300">❌ "${escapeAttrText(rawQuery)}" ile eşleşen aktif veya iç yedek kaydı bulunamadı.</div>
+              <div class="text-[11px] text-slate-400">Tüm dönemler (Ağustos 2026–Aralık 2027), tek seferlik faturalar, fatura alt satırları, masraf kodları, kasa defteri, çekler ve iç Geri Al yedekleri tarandı. Bu kayıt v28 öncesi açık kalan eski sekme/cihaz ezmesi sırasında kaybolmuşsa yeniden girdiğinizde yeni <strong>v31 Kayıpsız Birleştirme Kalkanı</strong> sayesinde artık hiçbir eski sekme veya cihaz tarafından silinemez.</div>
+            </div>
+          `;
+          return;
+        }
+
+        resBox.innerHTML = hits.slice(0, 60).map(h => `
+          <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 hover:border-indigo-500/40 flex flex-wrap items-center justify-between gap-3">
+            <div class="space-y-0.5 max-w-2xl">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-lg border text-[10px] font-bold ${h.tone}">${h.badge}</span>
+                <span class="text-[11px] text-slate-400">${escapeAttrText(h.date)}</span>
+              </div>
+              <div class="font-bold text-white">${escapeAttrText(h.title)}</div>
+              <div class="text-[11px] text-slate-400">${escapeAttrText(h.sub)}</div>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <span class="font-extrabold text-amber-300 text-sm whitespace-nowrap">${fmt(h.amount)}</span>
+              ${h.recoverIdx !== undefined
+                ? `<button type="button" data-recover-single-idx="${h.recoverIdx}" class="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs">♻️ Geri Yükle</button>`
+                : `<button type="button" data-gsearch-goto="${h.jumpTab}" data-gsearch-inv="${escapeAttrText(h.invSearch || '')}" class="px-3 py-1.5 rounded-lg bg-indigo-500 hover:bg-indigo-400 text-slate-950 font-extrabold text-xs">Sekmeye Git →</button>`}
+            </div>
+          </div>
+        `).join('');
+      }
+
+      function openGlobalSearchModal(prefillText) {
+        const modal = document.getElementById('globalSearchModal');
+        const inp = document.getElementById('globalSearchQueryInput');
+        if (!modal || !inp) return;
+        modal.classList.remove('hidden');
+        if (typeof prefillText === 'string') inp.value = prefillText;
+        executeGlobalVaultSearch(inp.value);
+        setTimeout(() => inp.focus(), 50);
+      }
+      window.openGlobalSearchModal = openGlobalSearchModal;
+
+      document.getElementById('btnOpenGlobalSearch')?.addEventListener('click', () => openGlobalSearchModal());
+      document.getElementById('btnCloseGlobalSearchModal')?.addEventListener('click', () => {
+        document.getElementById('globalSearchModal')?.classList.add('hidden');
+      });
+      document.getElementById('globalSearchQueryInput')?.addEventListener('input', (ev) => {
+        executeGlobalVaultSearch(ev.target.value);
+      });
+      document.getElementById('invQuickSearchInput')?.addEventListener('input', () => {
+        renderInvoicesSection();
+      });
+      document.getElementById('btnCompatV30RefreshHidden')?.addEventListener('click', () => {
+        document.getElementById('btnForceAppRefresh')?.click();
+      });
+
+      document.addEventListener('keydown', (ev) => {
+        if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'k') {
+          if (activeAuthSession.unlocked) {
+            ev.preventDefault();
+            openGlobalSearchModal();
+          }
+        }
+      });
+
+      document.body.addEventListener('click', async (ev) => {
+        const preBtn = ev.target.closest('[data-open-global-search-prefill]');
+        if (preBtn) {
+          openGlobalSearchModal(preBtn.getAttribute('data-open-global-search-prefill') || '');
+          return;
+        }
+        const gotoBtn = ev.target.closest('[data-gsearch-goto]');
+        if (gotoBtn) {
+          const tab = gotoBtn.getAttribute('data-gsearch-goto') || 'invoices';
+          const invPref = gotoBtn.getAttribute('data-gsearch-inv') || '';
+          document.getElementById('globalSearchModal')?.classList.add('hidden');
+          const perSel = document.getElementById('periodSelect');
+          if (perSel && perSel.value !== 'ALL') {
+            perSel.value = 'ALL';
+            renderAll();
+          }
+          switchTab(tab);
+          if (tab === 'invoices' && invPref) {
+            const qInp = document.getElementById('invQuickSearchInput');
+            if (qInp) {
+              qInp.value = invPref;
+              renderInvoicesSection();
+            }
+          }
+          return;
+        }
+
+        // Günlük Bulut Yedeğini Kontrol Et & Eksik Kayıt Varsa Kayıpsız Birleştir
+        if (ev.target.closest('#btnCheckDailyCloudBackup')) {
+          if (!cloudConfig.enabled || !cloudConfig.dbUrl || !activeAuthSession.masterKeyB64) {
+            showToast('⚠️ Günlük bulut yedeği kontrolü için Firebase bulut bağlantısı aktif olmalıdır.');
+            return;
+          }
+          const pickDate = document.getElementById('dailyCloudBackupPickDate')?.value || getLocalTodayIso();
+          const url = buildDailyCloudBackupEndpoint(cloudConfig, pickDate);
+          try {
+            const res = await fetch(url, { method: 'GET', cache: 'no-store' });
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            const snap = await res.json();
+            if (!snap || !snap.encryptedState) {
+              showToast(`ℹ️ ${pickDate} tarihine ait günlük bulut yedeği henüz oluşturulmamış (v31 ile bugünden itibaren her gün otomatik saklanır).`);
+              return;
+            }
+            const rawMaster = b64ToBytes(activeAuthSession.masterKeyB64);
+            const dec = await decryptWithRawKey(rawMaster, snap.encryptedState);
+            const dayState = normalizeStateObj(JSON.parse(dec));
+            const keepLock = state.editUnlocked;
+            const { merged, rescuedCount } = mergeStatesLossless(state, dayState);
+            if (rescuedCount > 0) {
+              recordUndoSnapshot(`${pickDate} Günlük Bulut Yedeği Birleştirme`);
+              state = merged;
+              state.editUnlocked = keepLock;
+              refreshSessionKnownKeysFromState(state);
+              saveState();
+              populateSelects();
+              renderAll();
+              showToast(`♻️ ${pickDate} günlük bulut yedeğinde bulunan ${rescuedCount} eksik kayıt mevcut verilerinize eklendi!`);
+            } else {
+              showToast(`✅ ${pickDate} günlük bulut yedeği kontrol edildi (${(dayState.invoices || []).length} fatura, ${(dayState.kasaEntries || []).length} kasa); aktif listenizde eksik kayıt yok.`);
+            }
+          } catch (err) {
+            showToast('🔴 Günlük bulut yedeği okunamadı: ' + (err.message || 'Bağlantı hatası'));
           }
           return;
         }
