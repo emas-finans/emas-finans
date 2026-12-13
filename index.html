@@ -12,6 +12,7 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
     body {
@@ -597,7 +598,8 @@
             <h1 id="hdrCompanyTitle" class="text-base sm:text-lg font-bold tracking-tight text-amber-300">EMAS Finans</h1>
             <span id="hdrBranchBadge" class="px-2 py-0.5 text-xs font-semibold rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30">EMAS A.Ş. • WOKA Tema World AVM</span>
             <span id="hdrCapitalBadge" class="px-2 py-0.5 text-xs font-semibold rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Resmi Sermaye: 1.000.000 ₺</span>
-            <button id="btnForceAppRefresh" type="button" class="px-2.5 py-0.5 text-xs font-extrabold rounded-full bg-emerald-500/20 hover:bg-emerald-500/35 text-emerald-300 border border-emerald-400/45 transition no-print" title="Aktif Sürüm: v31 (Kayıpsız Birleştirme &amp; Günlük Bulut Yedek Korumalı) — Uygulama önbelleğini yenilemek için tıklayın">v31 🛡️ Yenile</button>
+            <button id="btnOpenSafetyShield" type="button" class="px-2.5 py-0.5 text-xs font-extrabold rounded-full bg-emerald-500/20 hover:bg-emerald-500/35 text-emerald-300 border border-emerald-400/45 transition no-print" title="Aktif Sürüm: v32 — Veri Güvenlik Özeti, Anlık Yedek ve Önbellek Yenileme Kalkanını Aç">v32 🛡️ Veri Kalkanı</button>
+            <button id="btnCompatV31RefreshHidden" type="button" class="hidden" aria-hidden="true">v31 🛡️ Yenile</button>
             <button id="btnCompatV30RefreshHidden" type="button" class="hidden" aria-hidden="true">v30 ↻ Yenile</button>
             <span id="hdrTaxInfoBadge" class="hidden px-2 py-0.5 text-xs font-semibold rounded-full bg-slate-800 text-slate-300 border border-slate-700"></span>
           </div>
@@ -3245,6 +3247,17 @@
             </div>
             <div id="fold-sc-inv" class="fold-body hidden p-5 border-t border-slate-800">
             <form id="scInvoiceForm" class="space-y-3 text-xs">
+              <div class="p-3 rounded-xl bg-indigo-950/35 border border-indigo-500/40 flex flex-wrap items-center justify-between gap-2 no-print">
+                <div>
+                  <div class="font-bold text-indigo-200 text-xs">📸 Fatura Fotoğrafı Çek veya PDF / XML Yükle</div>
+                  <div class="text-[11px] text-slate-400">Görüntüyü yapay zeka + GİB karekod ile okuyup bu carinin faturasına otomatik dizer.</div>
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <button type="button" id="btnScScanCamera" class="px-2.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-[11px]">📸 Kamera</button>
+                  <button type="button" id="btnScScanFile" class="px-2.5 py-1.5 rounded-lg bg-indigo-500 hover:bg-indigo-400 text-slate-950 font-extrabold text-[11px]">📄 Fotoğraf / PDF Seç</button>
+                </div>
+              </div>
+              <div id="sciScanStatusBox" class="hidden p-2.5 rounded-xl border text-xs"></div>
               <div class="grid grid-cols-2 gap-3">
                 <div>
                   <label class="block text-slate-400 mb-1">Fatura / Belge Tarihi</label>
@@ -3797,7 +3810,34 @@
     <!-- =================================================================== -->
     <!-- SEKME 5: FATURALAR (KDV'Lİ / KDV'SİZ TÜM ALIM VE YATIRIM FATURALARI)-->
     <!-- =================================================================== -->
-    <section id="tab-invoices" class="tab-panel hidden space-y-6">
+    <section id="tab-invoices" class="tab-panel hidden space-y-5">
+      <!-- AKILLI FATURA & FİŞ TARAYICI (KAMERA FOTOĞRAFI + HER TASARIMDA PDF + GİB KAREKOD + UBL XML) -->
+      <div id="smartInvoiceScannerHero" class="bg-gradient-to-r from-slate-900 via-indigo-950/40 to-slate-900 border border-indigo-500/45 rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4 shadow-lg no-print">
+        <div class="space-y-1 max-w-2xl">
+          <div class="flex flex-wrap items-center gap-2">
+            <h2 class="text-sm sm:text-base font-bold text-indigo-200">📸 Akıllı Fatura &amp; Fiş Okuyucu (Fotoğraf Çek • Galeri • PDF • GİB XML)</h2>
+            <button type="button" id="btnOpenAiKeySetup" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border transition bg-amber-500/15 text-amber-300 border-amber-500/40">🔑 AI Anahtarı Ayarla</button>
+          </div>
+          <p class="text-xs text-slate-300">
+            Fatura şablonu ne olursa olsun <strong>telefon kamerasıyla çektiğiniz fotoğrafı</strong>, WhatsApp/e-posta <strong>PDF faturasını</strong> veya <strong>GİB .xml</strong> dosyasını yükleyin; sistem <strong>Yapay Zeka Görsel Okuma + GİB Karekod (QR)</strong> ile ünvanı, tarihi, fatura numarasını, kalemleri ve KDV oranlarını otomatik doldurup onayınıza sunar.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <input type="file" id="invScanCameraInput" accept="image/*" capture="environment" class="hidden">
+          <input type="file" id="invScanFileInput" accept="image/*,application/pdf,.pdf,.xml,text/xml,application/xml" class="hidden">
+          <button type="button" id="btnTriggerInvCamera" class="px-3.5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs transition shadow flex items-center gap-1.5">
+            <span>📸</span>
+            <span>Fotoğraf Çek</span>
+          </button>
+          <button type="button" id="btnTriggerInvFile" class="px-4 py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-slate-950 font-extrabold text-xs transition shadow flex items-center gap-1.5">
+            <span>📄</span>
+            <span>Fotoğraf / PDF / XML Yükle</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="ciScanStatusBox" class="hidden p-3.5 rounded-2xl border text-xs no-print"></div>
+
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <!-- Sol: Merkezi Fatura Giriş Penceresi (Tıklayınca Açılır & Genişler) -->
         <div class="lg:col-span-3 h-fit transition-all" data-fold-sidebar="lg:col-span-3" data-fold-expanded="lg:col-span-12">
@@ -6237,6 +6277,66 @@
     </main>
   </div>
 
+  <!-- VERİ GÜVENLİK KALKANI, CANLI KAYIT SAYISI DOĞRULAMA & ANLIK YEDEK PENCERESİ (v32) -->
+  <div id="updateSafetyShieldModal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-emerald-500/50 rounded-2xl max-w-xl w-full p-5 sm:p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <div>
+          <h3 class="text-base font-bold text-emerald-300">🛡️ EMAS Finans v32 — Veri Güvenlik &amp; Kayıt Doğrulama Kalkanı</h3>
+          <p class="text-[11px] text-slate-400">Kayıt bazlı kayıpsız birleştirme (CRDT) ve günlük tarihli bulut yedek koruması aktif.</p>
+        </div>
+        <button type="button" id="btnCloseSafetyShieldModal" class="text-slate-400 hover:text-white text-sm px-2">✕</button>
+      </div>
+      <div id="safetyShieldCountsBox" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs"></div>
+      <div class="p-3 rounded-xl bg-emerald-950/25 border border-emerald-500/30 text-[11px] text-slate-300 space-y-1">
+        <div class="font-bold text-emerald-300">🔒 Sıfır Veri Kaybı Güvencesi Nasıl Çalışır?</div>
+        <div>• <strong>Kayıpsız Birleştirme:</strong> Eski bir sekme veya ikinci bir cihaz bağlansa bile mevcut faturaları/çekleri silemez; yalnızca kilidi açıp bizzat <strong>✕ Sil</strong> dediğiniz kayıtlar silinir.</div>
+        <div>• <strong>Günlük Tarihli Bulut Yedeği:</strong> Her gün Firebase üzerinde ayrı tarihli şifreli yedek otomatik saklanır.</div>
+        <div>• <strong>İçinizin %100 Rahat Olması İçin:</strong> Herhangi bir güncelleme öncesi veya sonrası aşağıdaki 1. tuşla tüm kasanızı 1 saniyede bilgisayarınıza/telefonunuza yedekleyebilirsiniz.</div>
+      </div>
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 pt-2 border-t border-slate-800">
+        <button type="button" id="btnShieldInstantJsonBackup" class="flex-1 py-2.5 px-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs transition">
+          💾 1. Tek Tıkla Tam Yedek İndir (.json)
+        </button>
+        <button type="button" id="btnForceAppRefresh" class="flex-1 py-2.5 px-3.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/35 text-sky-300 border border-sky-400/45 font-extrabold text-xs transition">
+          🔄 2. Önbelleği Yenile (Veriler Korunur)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- YAPAY ZEKA GÖRSEL FATURA OKUMA (GEMINI VISION) ŞİFRELİ ANAHTAR AYAR PENCERESİ -->
+  <div id="aiKeySetupModal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-indigo-500/50 rounded-2xl max-w-lg w-full p-5 sm:p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <div>
+          <h3 class="text-base font-bold text-indigo-300">🔑 Yapay Zeka Görsel Fatura &amp; Fotoğraf Okuma Ayarı</h3>
+          <p class="text-[11px] text-slate-400">Anahtarınız GitHub koduna yazılmaz; yalnızca sizin AES-256 şifreli kasanızın içinde gizli saklanır.</p>
+        </div>
+        <button type="button" id="btnCloseAiKeySetupModal" class="text-slate-400 hover:text-white text-sm px-2">✕</button>
+      </div>
+      <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-300 space-y-1.5">
+        <div class="font-bold text-amber-300">📌 Kamera Fotoğraflarını ve Her Tasarımdaki Faturayı Okumak İçin (1 Kerelik Kurulum):</div>
+        <div>1. <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="text-sky-400 underline font-semibold">Google AI Studio (aistudio.google.com/apikey)</a> sayfasını açıp Google hesabınızla <strong>"Create API Key"</strong> tuşuna basın (ücretsizdir).</div>
+        <div>2. Verilen <code class="text-amber-300">AIza...</code> ile başlayan anahtarı aşağıdaki kutuya yapıştırıp kaydedin.</div>
+        <div class="text-[11px] text-slate-400 pt-1">Not: Anahtar girmeden de <strong>GİB Karekodlu (QR)</strong> e-Faturalar, <strong>dijital PDF</strong> faturalar ve <strong>GİB .xml</strong> dosyaları yerel motorla okunur; ancak telefon kamerasıyla çekilen kağıt fatura/fiş fotoğrafları ve karmaşık tasarımlı alt kalemler için bu anahtar gereklidir.</div>
+      </div>
+      <form id="aiKeySetupForm" class="space-y-3 text-xs">
+        <div>
+          <label class="block text-slate-300 font-semibold mb-1">Google Gemini API Anahtarı (AES-256 Şifreli Kasada Saklanır)</label>
+          <input type="password" id="aiGeminiApiKeyInput" placeholder="AIzaSy..." autocomplete="off" class="w-full bg-slate-950 border border-indigo-500/45 rounded-xl px-3.5 py-2.5 text-white font-mono">
+        </div>
+        <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-800">
+          <button type="button" id="btnClearAiGeminiKey" class="px-3 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 font-bold">Anahtarı Temizle</button>
+          <div class="flex items-center gap-2">
+            <button type="button" id="btnCancelAiKeySetup" class="px-3.5 py-2 rounded-xl bg-slate-800 text-slate-300 font-semibold">Vazgeç</button>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-slate-950 font-extrabold">💾 Şifreli Kasaya Kaydet</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- TÜM SİSTEMDE, ALT KALEMLERDE VE İÇ YEDEKLERDE ANLIK ARAMA & GÜNLÜK BULUT YEDEK PENCERESİ -->
   <div id="globalSearchModal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-sm flex items-start justify-center p-3 sm:p-6 pt-10">
     <div class="bg-slate-900 border border-indigo-500/50 rounded-2xl max-w-4xl w-full shadow-2xl overflow-hidden flex flex-col max-h-[86vh]">
@@ -6845,7 +6945,8 @@
       alertsEnabled: true,
       alertCheckDays: 5,
       alertTaxCardDays: 3,
-      askFolderOnSave: true
+      askFolderOnSave: true,
+      geminiApiKey: ''
     };
 
     const DEFAULT_COMPANY_CARDS = [
@@ -7241,6 +7342,7 @@
       if (!p.partner331Filter || typeof p.partner331Filter !== 'object') p.partner331Filter = { partnerId: 'ALL', bucket: 'ALL', kind: 'ALL', search: '' };
       if (!p.partner331Filter.bucket) p.partner331Filter.bucket = 'ALL';
       if (!p.settings) p.settings = JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
+      if (typeof p.settings.geminiApiKey !== 'string') p.settings.geminiApiKey = '';
       if (typeof p.settings.equalThirds !== 'boolean') {
         const shs = (p.partners || []).map(x => Number(x.share) || 0);
         const looksEqual = shs.length === 3 && shs.every(v => Math.abs(v - 33.3333) < 0.05);
@@ -23348,6 +23450,881 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
         }
       });
 
+      // =====================================================================
+      // v32: 1) VERİ GÜVENLİK & KAYIT DOĞRULAMA KALKANI
+      //      2) AKILLI FATURA/FİŞ OKUYUCU (FOTOĞRAF + PDF + GİB QR + UBL XML + GEMINI VISION AI)
+      // =====================================================================
+      function refreshAiKeyBadgeUI() {
+        const btn = document.getElementById('btnOpenAiKeySetup');
+        if (!btn) return;
+        const hasKey = Boolean(state.settings && state.settings.geminiApiKey && state.settings.geminiApiKey.trim().length > 12);
+        if (hasKey) {
+          btn.textContent = '🟢 Yapay Zeka + GİB QR Aktif';
+          btn.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold border transition bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border-emerald-500/45';
+        } else {
+          btn.textContent = '🔑 Fotoğraf AI Anahtarı Ayarla';
+          btn.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold border transition bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border-amber-500/40';
+        }
+      }
+
+      function openUpdateSafetyShieldModal() {
+        const box = document.getElementById('safetyShieldCountsBox');
+        const modal = document.getElementById('updateSafetyShieldModal');
+        if (!box || !modal) return;
+        const invSum = (state.invoices || []).reduce((s, i) => s + getInvoiceCalc(i).gross, 0);
+        const kasaOutSum = (state.kasaEntries || []).filter(k => k.direction === 'OUT').reduce((s, k) => s + (Number(k.amount) || 0), 0);
+        const usedComp = (state.companyChecks || []).filter(c => c.status !== 'BOS');
+        const compSum = usedComp.reduce((s, c) => s + (Number(c.amount) || 0), 0);
+        const onurSum = (state.onurChecks || []).reduce((s, o) => s + (Number(o.amount) || 0), 0);
+        const lastSaved = state.updatedAt ? new Date(state.updatedAt).toLocaleString('tr-TR') : 'Mevcut Oturum';
+
+        const cards = [
+          { lbl: '🧾 Kayıtlı Faturalar', val: `${(state.invoices || []).length} Adet`, sub: fmt(invSum) },
+          { lbl: '📒 Kasa Hareketleri', val: `${(state.kasaEntries || []).length} Kayıt`, sub: `Çıkış: ${fmt(kasaOutSum)}` },
+          { lbl: '🏗️ Tedarikçi Carileri', val: `${(state.contractors || []).length} Cari`, sub: `${(state.expenseEntries || []).length} Masraf Kaydı` },
+          { lbl: '🏦 Şirket Çek Karnesi', val: `${usedComp.length} Dolu / ${(state.companyChecks || []).length} Yaprak`, sub: fmt(compSum) },
+          { lbl: '📝 Şahsi & Dış Çekler', val: `${(state.onurChecks || []).length} Şahsi / ${(state.externalChecks || []).length} Dış`, sub: fmt(onurSum) },
+          { lbl: '🕒 Son Kayıt Zamanı', val: lastSaved.split(' ')[0] || '-', sub: `${lastSaved.split(' ')[1] || ''} • ${state.updatedBy || 'Onur'}` }
+        ];
+        box.innerHTML = cards.map(c => `
+          <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800">
+            <div class="text-[10px] text-slate-400 font-semibold">${c.lbl}</div>
+            <div class="text-sm font-extrabold text-white mt-0.5">${escapeAttrText(c.val)}</div>
+            <div class="text-[10px] text-emerald-300 truncate">${escapeAttrText(c.sub)}</div>
+          </div>
+        `).join('');
+        modal.classList.remove('hidden');
+      }
+
+      document.getElementById('btnOpenSafetyShield')?.addEventListener('click', openUpdateSafetyShieldModal);
+      document.getElementById('btnCompatV31RefreshHidden')?.addEventListener('click', openUpdateSafetyShieldModal);
+      document.getElementById('btnCloseSafetyShieldModal')?.addEventListener('click', () => {
+        document.getElementById('updateSafetyShieldModal')?.classList.add('hidden');
+      });
+      document.getElementById('btnShieldInstantJsonBackup')?.addEventListener('click', () => {
+        document.getElementById('btnBackupJson')?.click();
+      });
+
+      // AI Anahtar Kurulum Penceresi
+      function openAiKeyModal() {
+        refreshAiKeyBadgeUI();
+        const inp = document.getElementById('aiGeminiApiKeyInput');
+        if (inp) inp.value = (state.settings && state.settings.geminiApiKey) || '';
+        document.getElementById('aiKeySetupModal')?.classList.remove('hidden');
+        setTimeout(() => inp?.focus(), 50);
+      }
+      document.getElementById('btnOpenAiKeySetup')?.addEventListener('click', openAiKeyModal);
+      document.getElementById('btnCloseAiKeySetupModal')?.addEventListener('click', () => document.getElementById('aiKeySetupModal')?.classList.add('hidden'));
+      document.getElementById('btnCancelAiKeySetup')?.addEventListener('click', () => document.getElementById('aiKeySetupModal')?.classList.add('hidden'));
+      document.getElementById('btnClearAiGeminiKey')?.addEventListener('click', () => {
+        if (!state.settings) state.settings = JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
+        state.settings.geminiApiKey = '';
+        if (document.getElementById('aiGeminiApiKeyInput')) document.getElementById('aiGeminiApiKeyInput').value = '';
+        saveState();
+        refreshAiKeyBadgeUI();
+        document.getElementById('aiKeySetupModal')?.classList.add('hidden');
+        showToast('🔑 Yapay zeka API anahtarı temizlendi.');
+      });
+      document.getElementById('aiKeySetupForm')?.addEventListener('submit', (ev) => {
+        ev.preventDefault();
+        const keyVal = (document.getElementById('aiGeminiApiKeyInput')?.value || '').trim();
+        if (!keyVal) {
+          showToast('⚠️ Lütfen Google AI Studio anahtarınızı yapıştırın.');
+          return;
+        }
+        if (!state.settings) state.settings = JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
+        state.settings.geminiApiKey = keyVal;
+        saveState();
+        refreshAiKeyBadgeUI();
+        document.getElementById('aiKeySetupModal')?.classList.add('hidden');
+        showToast('🛡️ Yapay zeka anahtarınız AES-256 şifreli kasanıza güvenle kaydedildi!');
+      });
+
+      // --- AKILLI FATURA OKUMA YARDIMCILARI ---
+      const OUR_OWN_VKNS = new Set(['3341270878']);
+      function isOurOwnCompanyText(str) {
+        const s = String(str || '').toLocaleLowerCase('tr-TR');
+        return s.includes('emas lokanta') || s.includes('3341270878');
+      }
+
+      function normalizeTrDateToIso(raw) {
+        if (!raw) return '';
+        const s = String(raw).trim();
+        const isoM = s.match(/(\d{4})[-./](\d{1,2})[-./](\d{1,2})/);
+        if (isoM) {
+          return `${isoM[1]}-${isoM[2].padStart(2, '0')}-${isoM[3].padStart(2, '0')}`;
+        }
+        const trM = s.match(/(\d{1,2})[-./](\d{1,2})[-./](\d{4})/);
+        if (trM) {
+          return `${trM[3]}-${trM[2].padStart(2, '0')}-${trM[1].padStart(2, '0')}`;
+        }
+        return '';
+      }
+
+      function parseFlexibleNumber(val) {
+        if (typeof val === 'number') return isFinite(val) ? val : 0;
+        let s = String(val || '').trim().replace(/[^0-9.,-]/g, '');
+        if (!s) return 0;
+        const lastComma = s.lastIndexOf(',');
+        const lastDot = s.lastIndexOf('.');
+        if (lastComma > lastDot) {
+          s = s.replace(/\./g, '').replace(',', '.');
+        } else if (lastDot > lastComma && lastComma >= 0) {
+          s = s.replace(/,/g, '');
+        }
+        const n = parseFloat(s);
+        return isFinite(n) ? n : 0;
+      }
+
+      function guessExpenseCodeIdFromText(descText, vatRateHint) {
+        const t = String(descText || '').toLocaleLowerCase('tr-TR');
+        const codes = state.expenseCodes || [];
+        const findByPrefix = (codeStr) => {
+          const found = codes.find(c => String(c.code || '').toUpperCase() === codeStr);
+          return found ? found.id : '';
+        };
+        if (/(elektrik|enerji|aktif\s*tüketim|kwh|boğaziçi|tedaş|epdk)/.test(t)) return findByPrefix('MSF-01');
+        if (/(^|\s)(su|iski|atık\s*su|atıksu|m3\s*su)(\s|$)/.test(t) || (t.includes('su bedeli') || t.includes('su tüketim'))) return findByPrefix('MSF-02');
+        if (/(doğalgaz|dogalgaz|igdaş|gaz\s*tüketim)/.test(t)) return findByPrefix('MSF-03');
+        if (/(internet|fiber|telekom|turkcell|vodafone|superonline|gsm)/.test(t)) return findByPrefix('MSF-04');
+        if (/(yakıt|motorin|benzin|akaryakıt|hgs|otoyol|opet|shell|petrol)/.test(t)) return findByPrefix('MSF-05');
+        if (/(kira|ortak\s*alan|aidat|avm\s*yönetim|ciro\s*kirası)/.test(t)) return findByPrefix('MSF-06');
+        if (/(reklam|ajans|pr\s|sosyal\s*medya|sponsorlu|meta\s*ads|google\s*ads|tanıtım|influencer)/.test(t)) return findByPrefix('MSF-10');
+        if (/(mali\s*müşavir|muhasebe|smmm|noter|isg|iş\s*güvenliği|ticaret\s*sicil)/.test(t)) return findByPrefix('MSF-09');
+        if (/(temizlik|ilaçlama|deterjan|kimyasal|baca|davlumbaz|bakım|onarım|servis)/.test(t)) return findByPrefix('MSF-08');
+        if (/(gıda|et\s|tavuk|dana|sebze|meyve|içecek|sos|noodle|pirinç|yağ|süt|ambalaj|kutu|peçete|bardak)/.test(t) || vatRateHint === 10) return findByPrefix('MSF-07');
+        return '';
+      }
+
+      function matchExistingContractorByVendor(vendorName, vendorTaxNo) {
+        const vClean = String(vendorName || '').toLocaleLowerCase('tr-TR').trim();
+        const tClean = String(vendorTaxNo || '').trim();
+        if (!vClean && !tClean) return null;
+        if (isOurOwnCompanyText(vClean) || OUR_OWN_VKNS.has(tClean)) return null;
+
+        for (const c of (state.contractors || [])) {
+          if (tClean && tClean.length >= 10 && String(c.contact || '').includes(tClean)) {
+            return c;
+          }
+        }
+        const stopWords = new Set(['anonim', 'şirketi', 'sirketi', 'limited', 'ltd', 'şti', 'sti', 'sanayi', 'san', 'ticaret', 'tic', 'turizm', 'inşaat', 'insaat', 'gıda', 'gida', 've', 'a.ş.', 'aş', 'as', 'sistemleri', 'firması']);
+        const vTokens = vClean.split(/[^a-z0-9çğıöşü]+/).filter(w => w.length >= 4 && !stopWords.has(w));
+        if (vTokens.length === 0) return null;
+
+        let best = null;
+        let bestScore = 0;
+        for (const c of (state.contractors || [])) {
+          const hay = `${c.companyTitle || ''} ${c.tabName || ''}`.toLocaleLowerCase('tr-TR');
+          if (hay.includes('ünvan giriniz')) continue;
+          let score = 0;
+          vTokens.forEach(tok => {
+            if (hay.includes(tok)) score += tok.length;
+          });
+          if (score > bestScore && score >= 5) {
+            bestScore = score;
+            best = c;
+          }
+        }
+        return best;
+      }
+
+      // 1) GİB UBL-TR XML Okuyucu (%100 Kesin Resmi Veri)
+      function parseGibUblXmlInvoice(xmlText) {
+        const doc = new DOMParser().parseFromString(xmlText, 'application/xml');
+        if (doc.querySelector('parsererror')) throw new Error('Geçersiz XML dosyası');
+        const byLocal = (root, localName) => {
+          const all = root.getElementsByTagName('*');
+          const out = [];
+          for (let i = 0; i < all.length; i++) {
+            if (all[i].localName === localName) out.push(all[i]);
+          }
+          return out;
+        };
+        const firstText = (root, localName) => {
+          const el = byLocal(root, localName)[0];
+          return el ? (el.textContent || '').trim() : '';
+        };
+
+        const invoiceNo = firstText(doc, 'ID');
+        const invoiceDate = normalizeTrDateToIso(firstText(doc, 'IssueDate'));
+        const supParty = byLocal(doc, 'AccountingSupplierParty')[0] || doc;
+        let vendorName = firstText(supParty, 'Name');
+        if (!vendorName) {
+          const fn = firstText(supParty, 'FirstName');
+          const ln = firstText(supParty, 'FamilyName');
+          vendorName = `${fn} ${ln}`.trim();
+        }
+        let vendorTaxNo = '';
+        byLocal(supParty, 'ID').forEach(idEl => {
+          const sch = (idEl.getAttribute('schemeID') || '').toUpperCase();
+          const val = (idEl.textContent || '').trim();
+          if ((sch === 'VKN' || sch === 'TCKN' || /^\d{10,11}$/.test(val)) && !OUR_OWN_VKNS.has(val)) {
+            if (!vendorTaxNo) vendorTaxNo = val;
+          }
+        });
+
+        let tevkifatPct = 0;
+        const wTax = byLocal(doc, 'WithholdingTaxTotal')[0];
+        if (wTax) {
+          const p = parseFlexibleNumber(firstText(wTax, 'Percent'));
+          if (p > 0) tevkifatPct = p;
+        }
+
+        const monetary = byLocal(doc, 'LegalMonetaryTotal')[0] || doc;
+        const payableTotal = parseFlexibleNumber(firstText(monetary, 'PayableAmount')) || parseFlexibleNumber(firstText(monetary, 'TaxInclusiveAmount'));
+
+        const xmlLines = byLocal(doc, 'InvoiceLine');
+        const lines = [];
+        xmlLines.forEach((lnEl, idx) => {
+          const itemEl = byLocal(lnEl, 'Item')[0] || lnEl;
+          const desc = firstText(itemEl, 'Name') || firstText(itemEl, 'Description') || `Kalem #${idx + 1}`;
+          const qty = parseFlexibleNumber(firstText(lnEl, 'InvoicedQuantity')) || 1;
+          const lineNet = parseFlexibleNumber(firstText(lnEl, 'LineExtensionAmount'));
+          const taxSub = byLocal(lnEl, 'TaxSubtotal')[0] || lnEl;
+          const vatRate = parseFlexibleNumber(firstText(taxSub, 'Percent'));
+          if (lineNet > 0) {
+            lines.push({
+              stockCode: '',
+              desc,
+              qty: qty > 0 ? qty : 1,
+              unitPrice: qty > 0 ? lineNet / qty : lineNet,
+              amount: lineNet,
+              vatRate
+            });
+          }
+        });
+
+        return {
+          methodBadge: '🏛️ GİB UBL-TR Resmi XML (%100 Kesin Veri)',
+          vendorName,
+          vendorTaxNo,
+          invoiceNo,
+          invoiceDate,
+          dueDate: '',
+          vatMode: 'KDVLI_HARIC',
+          tevkifatPct,
+          payableTotal,
+          lines
+        };
+      }
+
+      // 2) GİB Karekod (QR) Okuyucu (Canvas Üzerinden Tam Sayfa + Üst Köşeler Yüksek Çözünürlüklü Tarama)
+      function scanCanvasForGibQr(canvas) {
+        if (typeof jsQR !== 'function' || !canvas) return null;
+        const ctx = canvas.getContext('2d');
+        const w = canvas.width;
+        const h = canvas.height;
+        if (w < 20 || h < 20) return null;
+
+        const regions = [
+          [0, 0, w, h],
+          [Math.floor(w * 0.45), 0, Math.floor(w * 0.55), Math.floor(h * 0.42)],
+          [0, 0, Math.floor(w * 0.55), Math.floor(h * 0.42)],
+          [Math.floor(w * 0.62), 0, Math.floor(w * 0.38), Math.floor(h * 0.32)],
+          [0, 0, Math.floor(w * 0.38), Math.floor(h * 0.32)],
+          [0, Math.floor(h * 0.58), w, Math.floor(h * 0.42)]
+        ];
+
+        for (const [rx, ry, rw, rh] of regions) {
+          if (rw < 20 || rh < 20) continue;
+          try {
+            const imgData = ctx.getImageData(rx, ry, rw, rh);
+            const code = jsQR(imgData.data, rw, rh, { inversionAttempts: 'attemptBoth' });
+            if (code && code.data && code.data.trim()) {
+              try {
+                const parsed = JSON.parse(code.data.trim());
+                if (parsed && typeof parsed === 'object') return parsed;
+              } catch (e) {
+                const mJson = code.data.match(/\{[\s\S]*\}/);
+                if (mJson) {
+                  try { return JSON.parse(mJson[0]); } catch (e2) {}
+                }
+              }
+            }
+          } catch (err) {}
+        }
+        return null;
+      }
+
+      function convertGibQrToExtracted(qrObj) {
+        if (!qrObj || typeof qrObj !== 'object') return null;
+        const vkno = String(qrObj.vkno || qrObj.VKN || qrObj.tckn || '').trim();
+        const vendorTaxNo = OUR_OWN_VKNS.has(vkno) ? '' : vkno;
+        const invoiceNo = String(qrObj.no || qrObj.faturaNo || qrObj.belgeNo || '').trim();
+        const invoiceDate = normalizeTrDateToIso(qrObj.tarih || qrObj.date || '');
+        const payableTotal = parseFlexibleNumber(qrObj.odenecek ?? qrObj.vergilerdahil ?? qrObj.malhizmettoplam);
+
+        const lines = [];
+        Object.keys(qrObj).forEach(k => {
+          const m = k.match(/^kdvmatrah\((\d+(?:[.,]\d+)?)\)$/i);
+          if (m) {
+            const rate = parseFlexibleNumber(m[1]);
+            const matrah = parseFlexibleNumber(qrObj[k]);
+            if (matrah > 0) {
+              lines.push({
+                stockCode: '',
+                desc: `Fatura Kalemi (%${rate} KDV Matrahı)`,
+                qty: 1,
+                unitPrice: matrah,
+                amount: matrah,
+                vatRate: rate
+              });
+            }
+          }
+        });
+        if (lines.length === 0 && payableTotal > 0) {
+          const net = parseFlexibleNumber(qrObj.malhizmettoplam);
+          const vatAmt = parseFlexibleNumber(qrObj.hesaplanankdv);
+          const guessedRate = (net > 0 && vatAmt > 0) ? Math.round((vatAmt / net) * 100) : 20;
+          lines.push({
+            stockCode: '',
+            desc: 'e-Fatura Mal / Hizmet Bedeli',
+            qty: 1,
+            unitPrice: net > 0 ? net : payableTotal,
+            amount: net > 0 ? net : payableTotal,
+            vatRate: [0, 1, 10, 20].includes(guessedRate) ? guessedRate : 20
+          });
+        }
+        return {
+          methodBadge: '📱 GİB Resmi Karekod (QR) Verisi',
+          vendorName: '',
+          vendorTaxNo,
+          invoiceNo,
+          invoiceDate,
+          dueDate: '',
+          vatMode: lines.length > 0 && parseFlexibleNumber(qrObj.malhizmettoplam) > 0 ? 'KDVLI_HARIC' : 'KDVLI_DAHIL',
+          tevkifatPct: 0,
+          payableTotal,
+          lines
+        };
+      }
+
+      // 3) PDF veya Görseli Canvas + JPEG Base64 + Metin Katmanına Dönüştür
+      async function prepareFileForInvoiceScan(file) {
+        const nameLow = (file.name || '').toLowerCase();
+        const isPdf = file.type === 'application/pdf' || nameLow.endsWith('.pdf');
+        const canvases = [];
+        const base64Images = [];
+        let pdfText = '';
+
+        const canvasToJpegBase64 = (srcCanvas) => {
+          const maxDim = 1800;
+          let tw = srcCanvas.width;
+          let th = srcCanvas.height;
+          if (tw > maxDim || th > maxDim) {
+            const ratio = Math.min(maxDim / tw, maxDim / th);
+            tw = Math.round(tw * ratio);
+            th = Math.round(th * ratio);
+          }
+          const outC = document.createElement('canvas');
+          outC.width = tw;
+          outC.height = th;
+          const oCtx = outC.getContext('2d');
+          oCtx.fillStyle = '#ffffff';
+          oCtx.fillRect(0, 0, tw, th);
+          oCtx.drawImage(srcCanvas, 0, 0, tw, th);
+          const dataUrl = outC.toDataURL('image/jpeg', 0.86);
+          return dataUrl.split(',')[1] || '';
+        };
+
+        if (isPdf) {
+          if (typeof pdfjsLib === 'undefined') throw new Error('PDF okuyucu kütüphanesi henüz yüklenmedi.');
+          if (!pdfjsLib.GlobalWorkerOptions.workerSrc) {
+            pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+          }
+          const arrBuf = await file.arrayBuffer();
+          const pdfDoc = await pdfjsLib.getDocument({ data: arrBuf }).promise;
+          const maxPages = Math.min(pdfDoc.numPages, 2);
+          const textLines = [];
+          for (let p = 1; p <= pdfDoc.numPages; p++) {
+            const page = await pdfDoc.getPage(p);
+            const tc = await page.getTextContent();
+            let lastY = null;
+            let curLine = [];
+            tc.items.forEach(it => {
+              const y = it.transform ? Math.round(it.transform[5]) : 0;
+              if (lastY !== null && Math.abs(y - lastY) > 4) {
+                if (curLine.length) textLines.push(curLine.join(' '));
+                curLine = [];
+              }
+              if (it.str && it.str.trim()) curLine.push(it.str.trim());
+              lastY = y;
+            });
+            if (curLine.length) textLines.push(curLine.join(' '));
+
+            if (p <= maxPages) {
+              const vp = page.getViewport({ scale: 2.2 });
+              const cnv = document.createElement('canvas');
+              cnv.width = vp.width;
+              cnv.height = vp.height;
+              const ctx = cnv.getContext('2d');
+              ctx.fillStyle = '#ffffff';
+              ctx.fillRect(0, 0, cnv.width, cnv.height);
+              await page.render({ canvasContext: ctx, viewport: vp }).promise;
+              canvases.push(cnv);
+              base64Images.push({ mimeType: 'image/jpeg', data: canvasToJpegBase64(cnv) });
+            }
+          }
+          pdfText = textLines.join('\n');
+        } else {
+          const dataUrl = await new Promise((resolve, reject) => {
+            const fr = new FileReader();
+            fr.onload = () => resolve(fr.result);
+            fr.onerror = () => reject(new Error('Görsel dosyası okunamadı'));
+            fr.readAsDataURL(file);
+          });
+          const img = await new Promise((resolve, reject) => {
+            const im = new Image();
+            im.onload = () => resolve(im);
+            im.onerror = () => reject(new Error('Fotoğraf formatı açılamadı (JPG/PNG kullanın)'));
+            im.src = dataUrl;
+          });
+          const cnv = document.createElement('canvas');
+          cnv.width = img.naturalWidth || img.width;
+          cnv.height = img.naturalHeight || img.height;
+          const ctx = cnv.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, cnv.width, cnv.height);
+          ctx.drawImage(img, 0, 0);
+          canvases.push(cnv);
+          base64Images.push({ mimeType: 'image/jpeg', data: canvasToJpegBase64(cnv) });
+        }
+
+        let qrData = null;
+        for (const cnv of canvases) {
+          qrData = scanCanvasForGibQr(cnv);
+          if (qrData) break;
+        }
+        return { isPdf, pdfText, base64Images, qrData };
+      }
+
+      // 4) Gemini Vision AI Görsel + Metin + QR Birleşik Fatura Okuyucu
+      async function extractInvoiceViaGeminiVision(apiKey, prepared) {
+        const promptText = `Sen Türkiye muhasebe ve GİB e-Fatura / e-Arşiv / Perakende Fiş uzmanısın.
+Ekteki fatura veya fiş görüntüsünü (ve varsa yardımcı metin/QR verisini) inceleyip aşağıdaki JSON şemasında eksiksiz çıkar:
+ÖNEMLİ KURALLAR:
+1. ALICI BİZİZ: "EMAS Lokanta İşletmeciliği A.Ş." (WOKA Tema World, VKN: 3341270878). Bizi ASLA satıcı (vendorName) olarak yazma! Faturayı KESEN / SATICI firmanın tam ünvanını vendorName alanına, satıcının VKN/TCKN numarasını vendorTaxNo alanına yaz.
+2. invoiceDate ve varsa dueDate alanlarını YYYY-MM-DD formatında ver.
+3. vatMode alanı:
+   - Eğer e-Fatura/e-Arşiv tablosunda satır tutarları (Mal Hizmet Tutarı) KDV HARİÇ net matrah ise "KDVLI_HARIC" yaz ve her satırın amount değerine KDV HARİÇ net satır tutarını yaz.
+   - Eğer yazar kasa fişi veya KDV DAHİL satırlı belge ise "KDVLI_DAHIL" yaz ve satırın KDV dahil tutarını yaz.
+   - Hiç KDV yoksa "KDVSIZ" yaz.
+4. Birden fazla kalem veya farklı KDV oranları varsa (örneğin %20 Elektrik + %1 Su gibi) her kalemi ayrı bir lines elemanı olarak kendi vatRate (0, 1, 10, 20) değeriyle çıkar! İskonto düşülmüş net satır matrahını baz al.
+5. Tevkifat varsa tevkifatPct alanına yüzde olarak yaz (örn: 4/10 -> 40, 5/10 -> 50, 9/10 -> 90; yoksa 0).
+6. payableTotal alanına faturanın en altındaki Ödenecek Tutar (Vergiler Dahil / Tevkifat Düşülmüş Ödenecek Net Toplam) sayısını yaz.
+
+${prepared.qrData ? 'GİB KAREKOD DOĞRULAMA VERİSİ: ' + JSON.stringify(prepared.qrData) : ''}
+${prepared.pdfText ? 'PDF METİN KATMANI (İlk 3500 karakter):\n' + prepared.pdfText.slice(0, 3500) : ''}
+
+ Sadece geçerli JSON döndür:
+{
+  "vendorName": "Satıcı Firma Tam Ünvanı",
+  "vendorTaxNo": "1234567890",
+  "invoiceNo": "GIB2026000000001",
+  "invoiceDate": "2026-12-10",
+  "dueDate": "",
+  "vatMode": "KDVLI_HARIC",
+  "tevkifatPct": 0,
+  "payableTotal": 7368.51,
+  "lines": [
+    { "stockCode": "", "desc": "Kalem açıklaması", "qty": 1, "unitPrice": 1000.00, "amount": 1000.00, "vatRate": 20 }
+  ]
+}`;
+
+        const parts = [{ text: promptText }];
+        (prepared.base64Images || []).forEach(img => {
+          if (img && img.data) {
+            parts.push({ inline_data: { mime_type: img.mimeType || 'image/jpeg', data: img.data } });
+          }
+        });
+
+        const modelsToTry = ['gemini-2.5-flash', 'gemini-2.0-flash'];
+        let lastErr = null;
+        for (const modelName of modelsToTry) {
+          try {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(apiKey.trim())}`;
+            const res = await fetch(url, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                contents: [{ parts }],
+                generationConfig: {
+                  temperature: 0.1,
+                  responseMimeType: 'application/json'
+                }
+              })
+            });
+            if (!res.ok) {
+              const errTxt = await res.text();
+              throw new Error(`API ${res.status}: ${errTxt.slice(0, 140)}`);
+            }
+            const data = await res.json();
+            const rawTxt = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+            if (!rawTxt) throw new Error('Boş yanıt döndü');
+            const cleanJson = rawTxt.replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim();
+            const parsed = JSON.parse(cleanJson);
+            return {
+              methodBadge: prepared.qrData ? '🤖 Yapay Zeka Görsel Okuma + 📱 GİB QR Doğrulamalı' : '🤖 Yapay Zeka Görsel Okuma (Gemini Vision)',
+              vendorName: String(parsed.vendorName || '').trim(),
+              vendorTaxNo: String(parsed.vendorTaxNo || '').trim(),
+              invoiceNo: String(parsed.invoiceNo || '').trim(),
+              invoiceDate: normalizeTrDateToIso(parsed.invoiceDate) || '',
+              dueDate: normalizeTrDateToIso(parsed.dueDate) || '',
+              vatMode: ['KDVLI_HARIC', 'KDVLI_DAHIL', 'KDVSIZ'].includes(parsed.vatMode) ? parsed.vatMode : 'KDVLI_HARIC',
+              tevkifatPct: parseFlexibleNumber(parsed.tevkifatPct),
+              payableTotal: parseFlexibleNumber(parsed.payableTotal),
+              lines: Array.isArray(parsed.lines) ? parsed.lines.map(l => ({
+                stockCode: String(l.stockCode || '').trim(),
+                desc: String(l.desc || '').trim(),
+                qty: parseFlexibleNumber(l.qty) || 1,
+                unitPrice: parseFlexibleNumber(l.unitPrice),
+                amount: parseFlexibleNumber(l.amount),
+                vatRate: parseFlexibleNumber(l.vatRate)
+              })).filter(l => l.amount > 0 || l.unitPrice > 0) : []
+            };
+          } catch (err) {
+            lastErr = err;
+          }
+        }
+        throw lastErr || new Error('Yapay zeka servisine ulaşılamadı');
+      }
+
+      // 5) Yedek Dijital PDF Metin Katmanı Okuyucu (API Anahtarı Yokken Dijital e-Fatura PDF'leri İçin)
+      function parseDigitalPdfTextFallback(pdfText, qrExtracted) {
+        const text = String(pdfText || '');
+        const linesRaw = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+
+        // Satıcı Ünvanı (EMAS olmayan A.Ş. / LTD. satırı)
+        let vendorName = (qrExtracted && qrExtracted.vendorName) || '';
+        if (!vendorName) {
+          const corpLine = linesRaw.find(l =>
+            /(anonim\s+şirketi|a\.ş\.|limited\s+şirketi|ltd\.\s*şti|san\.|tic\.)/i.test(l) &&
+            !isOurOwnCompanyText(l) &&
+            l.length <= 120
+          );
+          if (corpLine) vendorName = corpLine;
+        }
+
+        // VKN
+        let vendorTaxNo = (qrExtracted && qrExtracted.vendorTaxNo) || '';
+        if (!vendorTaxNo) {
+          const vknMatches = [...text.matchAll(/(?:VKN|Vergi\s*No|TCKN)\s*[:.]?\s*(\d{10,11})/gi)];
+          for (const m of vknMatches) {
+            if (!OUR_OWN_VKNS.has(m[1])) { vendorTaxNo = m[1]; break; }
+          }
+        }
+
+        // Fatura No
+        let invoiceNo = (qrExtracted && qrExtracted.invoiceNo) || '';
+        if (!invoiceNo) {
+          const noM = text.match(/\b([A-Z0-9]{3}202\d{9,11})\b/);
+          if (noM) invoiceNo = noM[1];
+        }
+
+        // Fatura Tarihi
+        let invoiceDate = (qrExtracted && qrExtracted.invoiceDate) || '';
+        if (!invoiceDate) {
+          const dM = text.match(/(?:Fatura\s*Tarihi|Düzenleme\s*Tarihi)\s*[:.]?\s*(\d{2}[./-]\d{2}[./-]\d{4}|\d{4}-\d{2}-\d{2})/i);
+          if (dM) invoiceDate = normalizeTrDateToIso(dM[1]);
+        }
+
+        // Ödenecek Tutar
+        let payableTotal = (qrExtracted && qrExtracted.payableTotal) || 0;
+        if (payableTotal <= 0) {
+          const payM = text.match(/(?:Ödenecek\s*Tutar|Vergiler\s*Dahil\s*Toplam\s*Tutar)\s*[:.]?\s*([0-9.,]+)\s*(?:TL|TRY|₺)?/i);
+          if (payM) payableTotal = parseFlexibleNumber(payM[1]);
+        }
+
+        const outLines = (qrExtracted && qrExtracted.lines && qrExtracted.lines.length > 0)
+          ? qrExtracted.lines
+          : (payableTotal > 0 ? [{
+              stockCode: '',
+              desc: vendorName ? `${vendorName} Fatura Bedeli` : 'e-Fatura Bedeli',
+              qty: 1,
+              unitPrice: payableTotal,
+              amount: payableTotal,
+              vatRate: 20
+            }] : []);
+
+        return {
+          methodBadge: qrExtracted ? '📱 GİB Karekod + 📄 Dijital PDF Metni' : '📄 Dijital PDF Metin Okuyucu',
+          vendorName,
+          vendorTaxNo,
+          invoiceNo,
+          invoiceDate,
+          dueDate: '',
+          vatMode: qrExtracted ? qrExtracted.vatMode : 'KDVLI_DAHIL',
+          tevkifatPct: 0,
+          payableTotal,
+          lines: outLines
+        };
+      }
+
+      // 6) Okunan Fatura Verisini Forma, Cariye ve Çok Satırlı Tabloya Yerleştir
+      function populateExtractedInvoiceIntoForm(prefix, extracted, fileName) {
+        const statusBox = document.getElementById(prefix === 'sci' ? 'sciScanStatusBox' : 'ciScanStatusBox');
+        if (prefix === 'ci') {
+          const foldBody = document.getElementById('fold-central-inv');
+          if (foldBody && foldBody.classList.contains('hidden')) {
+            document.querySelector('[data-fold-btn="fold-central-inv"]')?.click();
+          }
+        } else if (prefix === 'sci') {
+          const foldBody = document.getElementById('fold-sc-inv');
+          if (foldBody && foldBody.classList.contains('hidden')) {
+            document.querySelector('[data-fold-btn="fold-sc-inv"]')?.click();
+          }
+        }
+
+        // Satıcı Cari Eşleştirme veya Tek Seferlik Firma Seçimi (ci formu için)
+        let matchedCari = null;
+        if (prefix === 'ci') {
+          matchedCari = matchExistingContractorByVendor(extracted.vendorName, extracted.vendorTaxNo);
+          const cSel = document.getElementById('ciContractorId');
+          const oneWrap = document.getElementById('ciOneOffVendorWrap');
+          if (matchedCari && cSel) {
+            cSel.value = matchedCari.id;
+            oneWrap?.classList.add('hidden');
+          } else if (cSel) {
+            cSel.value = '__ONEOFF__';
+            oneWrap?.classList.remove('hidden');
+            if (document.getElementById('ciVendorName')) {
+              document.getElementById('ciVendorName').value = (!isOurOwnCompanyText(extracted.vendorName) && extracted.vendorName) ? extracted.vendorName : 'Fatura Satıcısı (Ünvanı Kontrol Edin)';
+            }
+            if (document.getElementById('ciVendorTaxNo')) {
+              document.getElementById('ciVendorTaxNo').value = extracted.vendorTaxNo ? `VKN: ${extracted.vendorTaxNo}` : '';
+            }
+          }
+        }
+
+        // Tarih, Vade, Fatura No, KDV Modu, Tevkifat
+        const dateEl = document.getElementById(prefix + 'Date');
+        if (dateEl && extracted.invoiceDate) dateEl.value = extracted.invoiceDate;
+        const dueEl = document.getElementById(prefix + 'DueDate');
+        if (dueEl && extracted.dueDate) dueEl.value = extracted.dueDate;
+        const noEl = document.getElementById(prefix + 'No');
+        if (noEl && extracted.invoiceNo) noEl.value = extracted.invoiceNo;
+        const vmEl = document.getElementById(prefix + 'VatMode');
+        if (vmEl && extracted.vatMode) vmEl.value = extracted.vatMode;
+
+        const tevPct = Math.round(Number(extracted.tevkifatPct) || 0);
+        const tevChk = document.getElementById(prefix + 'HasTevkifat');
+        const tevWrap = document.getElementById(prefix + 'TevkifatBoxWrap');
+        const tevInp = document.getElementById(prefix + 'TevkifatRate');
+        if (tevChk && tevWrap && tevInp) {
+          if (tevPct > 0) {
+            tevChk.checked = true;
+            tevWrap.classList.remove('hidden');
+            tevInp.value = String(tevPct);
+          } else {
+            tevChk.checked = false;
+            tevWrap.classList.add('hidden');
+            tevInp.value = '0';
+          }
+        }
+
+        // Fatura Satırlarını ve Masraf Kodlarını Otomatik Eşleştir
+        const preparedLines = (extracted.lines && extracted.lines.length > 0 ? extracted.lines : [{
+          stockCode: '',
+          desc: extracted.vendorName || 'Fatura Kalemi',
+          qty: 1,
+          unitPrice: extracted.payableTotal || 0,
+          amount: extracted.payableTotal || 0,
+          vatRate: 20
+        }]).map(ln => {
+          const amt = ln.amount > 0 ? ln.amount : ((ln.qty || 1) * (ln.unitPrice || 0));
+          const qty = ln.qty > 0 ? ln.qty : 1;
+          const up = ln.unitPrice > 0 ? ln.unitPrice : (amt / qty);
+          const vRate = isFinite(ln.vatRate) ? ln.vatRate : 20;
+          const expId = guessExpenseCodeIdFromText(`${ln.desc || ''} ${extracted.vendorName || ''}`, vRate);
+          return {
+            stockCode: ln.stockCode || '',
+            desc: ln.desc || 'Mal / Hizmet Kalemi',
+            qty,
+            unitPrice: up,
+            amount: amt,
+            vatRate: vRate,
+            expenseCodeId: expId
+          };
+        });
+
+        // Varsayılan P&L Etkisini ilk eşleşen masraf kodundan veya cari kapsamından ayarla
+        const firstWithExp = preparedLines.find(l => !!l.expenseCodeId);
+        if (firstWithExp) {
+          const cObj = (state.expenseCodes || []).find(c => c.id === firstWithExp.expenseCodeId);
+          const pnlSel = document.getElementById(prefix + 'PnlEffect');
+          if (cObj && pnlSel) pnlSel.value = pnlGroupToInvEffect(cObj.defaultPnl);
+        }
+
+        const descEl = document.getElementById(prefix + 'Desc');
+        if (descEl) {
+          descEl.value = preparedLines.map(l => l.desc).slice(0, 3).join(' + ');
+        }
+
+        if (typeof window.loadInvoiceLinesIntoBuilder === 'function') {
+          window.loadInvoiceLinesIntoBuilder(prefix, {
+            vatMode: extracted.vatMode || 'KDVLI_HARIC',
+            vatRate: preparedLines[0]?.vatRate ?? 20,
+            tevkifatRate: tevPct,
+            lines: preparedLines
+          });
+        }
+
+        // Mükerrer Fatura Numarası Kontrolü
+        const dupInv = extracted.invoiceNo
+          ? (state.invoices || []).find(i => String(i.invoiceNo || '').trim().toUpperCase() === extracted.invoiceNo.toUpperCase())
+          : null;
+
+        if (statusBox) {
+          statusBox.classList.remove('hidden');
+          if (dupInv) {
+            statusBox.className = 'p-3.5 rounded-2xl border border-rose-500/60 bg-rose-950/35 text-xs text-rose-200 space-y-1 no-print';
+            statusBox.innerHTML = `
+              <div class="font-extrabold text-rose-300">⚠️ MÜKERRER FATURA UYARISI: "${escapeAttrText(extracted.invoiceNo)}" numaralı fatura sistemde zaten kayıtlı!</div>
+              <div>Mevcut Kayıt Tarihi: <strong>${escapeAttrText(dupInv.date)}</strong> • Tutarı: <strong>${fmt(getInvoiceCalc(dupInv).gross)}</strong>. Çift kayıt olmaması için kaydetmeden önce kontrol edin.</div>
+            `;
+          } else {
+            statusBox.className = 'p-3.5 rounded-2xl border border-emerald-500/45 bg-emerald-950/25 text-xs text-slate-200 space-y-1 no-print';
+            statusBox.innerHTML = `
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="font-extrabold text-emerald-300">✅ Fatura Okundu ve Aşağıdaki Forma Otomatik Dolduruldu (${escapeAttrText(extracted.methodBadge)})</span>
+                <span class="text-[11px] text-slate-400">${escapeAttrText(fileName || '')}</span>
+              </div>
+              <div>
+                Satıcı: <strong class="text-white">${escapeAttrText(matchedCari ? matchedCari.companyTitle + ' (Cari Eşleşti ✓)' : (extracted.vendorName || 'Tek Seferlik Firma'))}</strong>
+                ${extracted.invoiceNo ? ` • Belge No: <strong class="text-amber-300">${escapeAttrText(extracted.invoiceNo)}</strong>` : ''}
+                ${extracted.invoiceDate ? ` • Tarih: <strong>${escapeAttrText(extracted.invoiceDate)}</strong>` : ''}
+                • Kalem Sayısı: <strong class="text-sky-300">${preparedLines.length} Satır</strong>
+                ${extracted.payableTotal > 0 ? ` • Okunan Dip Toplam: <strong class="text-emerald-300">${fmt(extracted.payableTotal)}</strong>` : ''}
+              </div>
+              <div class="text-[11px] text-amber-200">👉 Lütfen satırları ve ödeme durumunu (Açık / Ödendi) göz ucuyla kontrol edip formun altındaki <strong>Kaydet</strong> tuşuna basın.</div>
+            `;
+          }
+          statusBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      }
+
+      let activeInvoiceScanTargetPrefix = 'ci';
+
+      async function handleInvoiceFileScan(file, targetPrefix) {
+        if (!file) return;
+        const prefix = targetPrefix || 'ci';
+        const statusBox = document.getElementById(prefix === 'sci' ? 'sciScanStatusBox' : 'ciScanStatusBox');
+        if (statusBox) {
+          statusBox.classList.remove('hidden');
+          statusBox.className = 'p-3.5 rounded-2xl border border-indigo-500/45 bg-indigo-950/30 text-xs text-indigo-200 font-semibold no-print';
+          statusBox.textContent = `⏳ "${file.name}" okunuyor (GİB Karekod + Görsel Yapay Zeka taranıyor)...`;
+        }
+
+        try {
+          const nameLow = (file.name || '').toLowerCase();
+          // Durum A: GİB Resmi UBL-TR .xml Dosyası
+          if (nameLow.endsWith('.xml') || file.type === 'text/xml' || file.type === 'application/xml') {
+            const xmlText = await file.text();
+            const extracted = parseGibUblXmlInvoice(xmlText);
+            populateExtractedInvoiceIntoForm(prefix, extracted, file.name);
+            showToast('✅ GİB e-Fatura XML dosyası %100 kesinlikle okundu ve forma dizildi!');
+            return;
+          }
+
+          // Durum B: Fotoğraf (Kamera/Galeri) veya PDF
+          const prepared = await prepareFileForInvoiceScan(file);
+          const apiKey = (state.settings && state.settings.geminiApiKey || '').trim();
+          const qrExtracted = prepared.qrData ? convertGibQrToExtracted(prepared.qrData) : null;
+
+          if (apiKey.length > 12) {
+            const aiExtracted = await extractInvoiceViaGeminiVision(apiKey, prepared);
+            // Eğer GİB QR kodu da okunduysa Fatura No ve Tarihi QR ile kesinleştir
+            if (qrExtracted) {
+              if (!aiExtracted.invoiceNo && qrExtracted.invoiceNo) aiExtracted.invoiceNo = qrExtracted.invoiceNo;
+              if (!aiExtracted.invoiceDate && qrExtracted.invoiceDate) aiExtracted.invoiceDate = qrExtracted.invoiceDate;
+              if (!aiExtracted.vendorTaxNo && qrExtracted.vendorTaxNo) aiExtracted.vendorTaxNo = qrExtracted.vendorTaxNo;
+            }
+            populateExtractedInvoiceIntoForm(prefix, aiExtracted, file.name);
+            showToast('✅ Fatura görüntüsü yapay zeka ile okundu ve tüm kalemler dolduruldu!');
+            return;
+          }
+
+          // API Anahtarı henüz girilmemişse: Dijital PDF veya GİB QR varsa yine de doldur!
+          if (prepared.isPdf && prepared.pdfText && prepared.pdfText.trim().length > 20) {
+            const pdfExtracted = parseDigitalPdfTextFallback(prepared.pdfText, qrExtracted);
+            populateExtractedInvoiceIntoForm(prefix, pdfExtracted, file.name);
+            showToast('📄 Dijital PDF metin/karekod verisi okundu. (Tam satır ve fotoğraf okuma için üstten AI Anahtarı tanımlayabilirsiniz)');
+            return;
+          }
+
+          if (qrExtracted) {
+            populateExtractedInvoiceIntoForm(prefix, qrExtracted, file.name);
+            showToast('📱 Fotoğraftaki GİB Karekodu okundu ve tutar/KDV kırılımı dolduruldu!');
+            return;
+          }
+
+          // Fotoğrafta QR yoksa ve henüz AI anahtarı girilmemişse kullanıcıya anahtar penceresini aç
+          if (statusBox) {
+            statusBox.className = 'p-3.5 rounded-2xl border border-amber-500/50 bg-amber-950/30 text-xs text-amber-200 no-print';
+            statusBox.innerHTML = '🔑 Kamera fotoğraflarını ve karekodsuz kağıt fişleri okumak için bir kez ücretsiz <strong>Google Gemini AI Anahtarı</strong> tanımlamanız yeterlidir. Açılan pencereden kaydedip fotoğrafı tekrar seçebilirsiniz.';
+          }
+          openAiKeyModal();
+        } catch (err) {
+          if (statusBox) {
+            statusBox.className = 'p-3.5 rounded-2xl border border-rose-500/50 bg-rose-950/30 text-xs text-rose-200 no-print';
+            statusBox.textContent = '🔴 Fatura okunamadı: ' + (err.message || 'Dosya formatını veya API anahtarınızı kontrol edin.');
+          }
+          showToast('🔴 Fatura okunurken hata oluştu: ' + (err.message || ''));
+        }
+      }
+
+      document.getElementById('btnTriggerInvCamera')?.addEventListener('click', () => {
+        activeInvoiceScanTargetPrefix = 'ci';
+        const inp = document.getElementById('invScanCameraInput');
+        if (inp) { inp.value = ''; inp.click(); }
+      });
+      document.getElementById('btnTriggerInvFile')?.addEventListener('click', () => {
+        activeInvoiceScanTargetPrefix = 'ci';
+        const inp = document.getElementById('invScanFileInput');
+        if (inp) { inp.value = ''; inp.click(); }
+      });
+      document.getElementById('btnScScanCamera')?.addEventListener('click', () => {
+        activeInvoiceScanTargetPrefix = 'sci';
+        const inp = document.getElementById('invScanCameraInput');
+        if (inp) { inp.value = ''; inp.click(); }
+      });
+      document.getElementById('btnScScanFile')?.addEventListener('click', () => {
+        activeInvoiceScanTargetPrefix = 'sci';
+        const inp = document.getElementById('invScanFileInput');
+        if (inp) { inp.value = ''; inp.click(); }
+      });
+
+      document.getElementById('invScanCameraInput')?.addEventListener('change', (ev) => {
+        const f = ev.target.files && ev.target.files[0];
+        if (f) handleInvoiceFileScan(f, activeInvoiceScanTargetPrefix);
+      });
+      document.getElementById('invScanFileInput')?.addEventListener('change', (ev) => {
+        const f = ev.target.files && ev.target.files[0];
+        if (f) handleInvoiceFileScan(f, activeInvoiceScanTargetPrefix);
+      });
+
+      // Sürükle-Bırak (Drag & Drop) Desteği (#smartInvoiceScannerHero üzerine PDF/Fotoğraf bırakma)
+      const heroDrop = document.getElementById('smartInvoiceScannerHero');
+      if (heroDrop) {
+        ['dragenter', 'dragover'].forEach(evName => {
+          heroDrop.addEventListener(evName, (ev) => {
+            ev.preventDefault();
+            heroDrop.classList.add('ring-2', 'ring-indigo-400');
+          });
+        });
+        ['dragleave', 'drop'].forEach(evName => {
+          heroDrop.addEventListener(evName, (ev) => {
+            ev.preventDefault();
+            heroDrop.classList.remove('ring-2', 'ring-indigo-400');
+          });
+        });
+        heroDrop.addEventListener('drop', (ev) => {
+          const f = ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files[0];
+          if (f) handleInvoiceFileScan(f, 'ci');
+        });
+      }
+
+      refreshAiKeyBadgeUI();
       populateSelects();
       renderReportsCenterSection();
     });
