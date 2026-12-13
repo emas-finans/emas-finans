@@ -1,4 +1,4 @@
-const CACHE_NAME = 'emas-finans-pwa-v29';
+const CACHE_NAME = 'emas-finans-pwa-v30';
 const ASSETS = [
   './',
   './index.html',
@@ -10,7 +10,15 @@ const ASSETS = [
 self.addEventListener('install', (event) => {
   self.skipWaiting();
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))
+    caches.open(CACHE_NAME).then((cache) =>
+      Promise.all(
+        ASSETS.map((url) =>
+          fetch(new Request(url, { cache: 'reload' }))
+            .then((res) => (res.ok ? cache.put(url, res) : null))
+            .catch(() => {})
+        )
+      )
+    )
   );
 });
 
@@ -28,7 +36,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
   event.respondWith(
-    fetch(event.request, { cache: 'no-cache' })
+    fetch(event.request, { cache: 'no-store' })
       .then((response) => {
         const copy = response.clone();
         caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy)).catch(() => {});

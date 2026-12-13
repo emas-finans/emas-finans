@@ -597,6 +597,7 @@
             <h1 id="hdrCompanyTitle" class="text-base sm:text-lg font-bold tracking-tight text-amber-300">EMAS Finans</h1>
             <span id="hdrBranchBadge" class="px-2 py-0.5 text-xs font-semibold rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30">EMAS A.Ş. • WOKA Tema World AVM</span>
             <span id="hdrCapitalBadge" class="px-2 py-0.5 text-xs font-semibold rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Resmi Sermaye: 1.000.000 ₺</span>
+            <button id="btnForceAppRefresh" type="button" class="px-2.5 py-0.5 text-xs font-extrabold rounded-full bg-sky-500/20 hover:bg-sky-500/35 text-sky-300 border border-sky-400/45 transition no-print" title="Aktif Sürüm: v30 — Yeni yüklediğiniz güncellemeyi tarayıcı önbelleğinden temizleyip anında yenilemek için tıklayın (Verileriniz korunur)">v30 ↻ Yenile</button>
             <span id="hdrTaxInfoBadge" class="hidden px-2 py-0.5 text-xs font-semibold rounded-full bg-slate-800 text-slate-300 border border-slate-700"></span>
           </div>
           <p id="hdrSubtitle" class="text-xs text-slate-400">Kasa Defteri • Sekmeli Tedarikçi Carileri • Onur Şahsi &amp; VakıfBank Çekleri • KDV'li/KDV'siz Fatura &amp; P&amp;L</p>
@@ -2876,6 +2877,10 @@
               <label class="block text-sky-300 font-semibold mb-1">👤 Lehdar (Kime?)</label>
               <input type="text" id="kdCompCheckPayee" placeholder="Firma / Kişi" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-white">
             </div>
+            <label class="sm:col-span-6 inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-950 border border-emerald-500/35 cursor-pointer select-none w-fit">
+              <input type="checkbox" id="kdCompCheckReceipt" class="rounded accent-emerald-500 w-4 h-4">
+              <span class="text-xs text-emerald-200 font-semibold">🧾 Çek teslim / tahsilat makbuzu alındı <span class="text-slate-400 font-normal">(İşaretlenmezse Makbuz Alınacaklar sekmesine düşer)</span></span>
+            </label>
           </div>
 
           <!-- Koşullu Alan B: Onur Doğan Şahsi Çeki Seçildiyse -->
@@ -2900,6 +2905,10 @@
               <label class="block text-amber-300 font-semibold mb-1">👤 Kime Keşide Edildi?</label>
               <input type="text" id="kdOnurCheckPayee" placeholder="Firma / Kişi Adı" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white">
             </div>
+            <label class="sm:col-span-5 inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-950 border border-emerald-500/35 cursor-pointer select-none w-fit">
+              <input type="checkbox" id="kdOnurCheckReceipt" class="rounded accent-emerald-500 w-4 h-4">
+              <span class="text-xs text-emerald-200 font-semibold">🧾 Çek teslim / tahsilat makbuzu alındı <span class="text-slate-400 font-normal">(İşaretlenmezse Makbuz Alınacaklar sekmesine düşer)</span></span>
+            </label>
           </div>
 
           <!-- Koşullu Alan D: Ortak Cebinden Ödeme Seçildiyse Kurulum vs Dükkana Emanet Ayrımı -->
@@ -3175,6 +3184,10 @@
                   <label class="block text-sky-300 text-[11px] mb-1">Vade Tarihi</label>
                   <input type="date" id="scpCompDue" class="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1.5 text-white">
                 </div>
+                <label class="col-span-2 sm:col-span-4 inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-slate-950 border border-emerald-500/35 cursor-pointer select-none w-fit">
+                  <input type="checkbox" id="scpCompReceipt" class="rounded accent-emerald-500 w-3.5 h-3.5">
+                  <span class="text-[11px] text-emerald-200 font-semibold">🧾 Teslim / tahsilat makbuzu alındı</span>
+                </label>
               </div>
 
               <!-- Cari İçinden Onur Şahsi Çeki Seçildiyse -->
@@ -3191,6 +3204,10 @@
                   <label class="block text-amber-300 text-[11px] mb-1">Vade Tarihi</label>
                   <input type="date" id="scpOnurDue" class="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1.5 text-white">
                 </div>
+                <label class="col-span-3 inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-slate-950 border border-emerald-500/35 cursor-pointer select-none w-fit">
+                  <input type="checkbox" id="scpOnurReceipt" class="rounded accent-emerald-500 w-3.5 h-3.5">
+                  <span class="text-[11px] text-emerald-200 font-semibold">🧾 Teslim / tahsilat makbuzu alındı</span>
+                </label>
               </div>
 
               <!-- Cari İçinden Şirket Kredi Kartı Seçildiyse -->
@@ -3485,12 +3502,15 @@
 
         <!-- Sağ: Onur Şahsi Çekleri Tablosu -->
         <div class="lg:col-span-9 bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden" data-fold-peer="lg:col-span-9" data-fold-peer-expanded="lg:col-span-12">
-          <div class="p-4 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h3 class="text-base font-bold text-white">📋 Onur Doğan Şahsi Çek Kayıt &amp; Vade Takip Listesi</h3>
-              <p class="text-xs text-slate-400">Şirket tedarikçilerine verilen şahsi çek yapraklarınız, vadeleri ve kapanış şekilleri</p>
+          <div class="p-4 border-b border-slate-800 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-base font-bold text-white">📋 Onur Doğan Şahsi Çek Kayıt, Vade &amp; Makbuz Takip Listesi</h3>
+                <p class="text-xs text-slate-400">Şirket tedarikçilerine verilen şahsi çek yapraklarınız, vadeleri ve makbuz onay durumları</p>
+              </div>
+              <span id="onurChecksBadge" class="px-3 py-1 rounded-lg bg-amber-500/15 text-amber-300 text-xs font-bold">Toplam: 0,00 ₺</span>
             </div>
-            <span id="onurChecksBadge" class="px-3 py-1 rounded-lg bg-amber-500/15 text-amber-300 text-xs font-bold">Toplam: 0,00 ₺</span>
+            <div id="onurChecksMakbuzTabs" class="flex flex-wrap items-center gap-2 pt-1 no-print"></div>
           </div>
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs">
@@ -3511,11 +3531,11 @@
                   <th data-ochk-sort="amount" class="py-3 px-3 text-right cursor-pointer hover:text-amber-300 transition whitespace-nowrap" title="Çek tutarına göre sırala">
                     Tutar (₺) <span data-ochk-sort-ic="amount" class="text-[10px] opacity-60">⇅</span>
                   </th>
+                  <th data-ochk-sort="receipt" class="py-3 px-3 text-center cursor-pointer hover:text-amber-300 transition whitespace-nowrap text-emerald-300" title="Makbuz durumuna göre sırala">
+                    🧾 Makbuz <span data-ochk-sort-ic="receipt" class="text-[10px] opacity-60">⇅</span>
+                  </th>
                   <th data-ochk-sort="status" class="py-3 px-3 text-center cursor-pointer hover:text-amber-300 transition whitespace-nowrap" title="Çek durumuna göre sırala">
                     Durum <span data-ochk-sort-ic="status" class="text-[10px] opacity-60">⇅</span>
-                  </th>
-                  <th data-ochk-sort="receipt" class="py-3 px-3 text-center cursor-pointer hover:text-amber-300 transition whitespace-nowrap" title="Makbuz durumuna göre sırala">
-                    Makbuz <span data-ochk-sort-ic="receipt" class="text-[10px] opacity-60">⇅</span>
                   </th>
                   <th class="py-3 px-3 text-center whitespace-nowrap">İşlem</th>
                 </tr>
@@ -3536,19 +3556,19 @@
                     <input id="ochkFilterAmount" type="number" step="any" min="0" placeholder="Min ₺..." class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-[11px] text-right text-white font-normal focus:outline-none focus:border-amber-400">
                   </th>
                   <th class="py-2 px-2">
+                    <select id="ochkFilterReceipt" class="w-full bg-slate-950 border border-emerald-500/40 rounded-lg px-1.5 py-1 text-[11px] text-emerald-200 font-semibold">
+                      <option value="ALL">Tüm Makbuz</option>
+                      <option value="PENDING">☐ Alınacak</option>
+                      <option value="RECEIVED">☑ Alındı</option>
+                    </select>
+                  </th>
+                  <th class="py-2 px-2">
                     <select id="ochkFilterStatus" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-1.5 py-1 text-[11px] text-white font-normal">
                       <option value="ALL">Tüm Durumlar</option>
                       <option value="VADELI_BEKLIYOR">⏳ Vadeli Bekleyen</option>
                       <option value="ONUR_ODEDI">✅ Onur Ödedi</option>
                       <option value="SIRKET_KARSILADI">🏦 Şirket Karşıladı</option>
                       <option value="YARI_RUSTEM">🤝 Onur &amp; Rüstem</option>
-                    </select>
-                  </th>
-                  <th class="py-2 px-2">
-                    <select id="ochkFilterReceipt" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-1.5 py-1 text-[11px] text-white font-normal">
-                      <option value="ALL">Tüm Makbuz</option>
-                      <option value="PENDING">☐ Alınacak</option>
-                      <option value="RECEIVED">☑ Alındı</option>
                     </select>
                   </th>
                   <th class="py-2 px-2 text-center">
@@ -3625,21 +3645,24 @@
       </div>
 
       <div class="bg-slate-900 border border-sky-500/30 rounded-2xl overflow-hidden">
-        <div class="p-5 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 class="text-base font-bold text-sky-400">🏦 EMAS A.Ş. — Şirket Çek Karneleri &amp; Vade Takip Tablosu</h2>
-            <p class="text-xs text-slate-400">Yeni gelen çek karnelerinizi seri numara aralığıyla (örn. 0016055 → 0016064) tek seferde açabilir, önceki ve yeni çeklerinize şube bilgisi ekleyebilirsiniz.</p>
+        <div class="p-5 border-b border-slate-800 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-base font-bold text-sky-400">🏦 EMAS A.Ş. — Şirket Çek Karneleri, Vade &amp; Makbuz Takip Tablosu</h2>
+              <p class="text-xs text-slate-400">Yazdığınız çeklerin makbuzunu tek tıkla onaylayabilir, üstteki <strong>Makbuz Alınacaklar</strong> sekmesinden eksik makbuzları takip edebilirsiniz.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="companyChecksFilterBadge" class="px-3 py-1.5 rounded-xl bg-sky-500/15 text-sky-300 border border-sky-500/30 text-xs font-bold">0 Dolu Yaprak</span>
+              <select id="cchkFilterPaidMode" class="hidden"><option value="ALL">Tümü</option></select>
+              <button id="btnAddExtraCheckLeaf" type="button" class="px-3.5 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-extrabold transition shadow">
+                📒 + Yeni Çek Karnesi Ekle
+              </button>
+              <button id="btnOpenExternalCheckModal" type="button" class="px-3.5 py-2 rounded-xl bg-purple-500/20 hover:bg-purple-500/35 text-purple-200 border border-purple-500/45 text-xs font-bold transition">
+                🔄 + Dışarıdan Gelen / Cirolu Çek Ekle
+              </button>
+            </div>
           </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <span id="companyChecksFilterBadge" class="px-3 py-1.5 rounded-xl bg-sky-500/15 text-sky-300 border border-sky-500/30 text-xs font-bold">0 Dolu Yaprak</span>
-            <select id="cchkFilterPaidMode" class="hidden"><option value="ALL">Tümü</option></select>
-            <button id="btnAddExtraCheckLeaf" type="button" class="px-3.5 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-extrabold transition shadow">
-              📒 + Yeni Çek Karnesi Ekle
-            </button>
-            <button id="btnOpenExternalCheckModal" type="button" class="px-3.5 py-2 rounded-xl bg-purple-500/20 hover:bg-purple-500/35 text-purple-200 border border-purple-500/45 text-xs font-bold transition">
-              🔄 + Dışarıdan Gelen / Cirolu Çek Ekle
-            </button>
-          </div>
+          <div id="companyChecksMakbuzTabs" class="flex flex-wrap items-center gap-2 pt-1 no-print"></div>
         </div>
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse text-xs">
@@ -3663,11 +3686,11 @@
                 <th data-cchk-sort="amount" class="py-3 px-3 text-right cursor-pointer hover:text-sky-300 transition whitespace-nowrap" title="Çek tutarına göre sırala">
                   Çek Tutarı <span data-cchk-sort-ic="amount" class="text-[10px] opacity-60">⇅</span>
                 </th>
+                <th data-cchk-sort="receipt" class="py-3 px-3 text-center cursor-pointer hover:text-sky-300 transition whitespace-nowrap text-emerald-300" title="Makbuz alınıp alınmadığına göre sırala">
+                  🧾 Makbuz <span data-cchk-sort-ic="receipt" class="text-[10px] opacity-60">⇅</span>
+                </th>
                 <th data-cchk-sort="status" class="py-3 px-3 text-center cursor-pointer hover:text-sky-300 transition whitespace-nowrap" title="Çek durumuna göre sırala">
                   Durumu <span data-cchk-sort-ic="status" class="text-[10px] opacity-60">⇅</span>
-                </th>
-                <th data-cchk-sort="receipt" class="py-3 px-3 text-center cursor-pointer hover:text-sky-300 transition whitespace-nowrap" title="Makbuz alınıp alınmadığına göre sırala">
-                  Makbuz <span data-cchk-sort-ic="receipt" class="text-[10px] opacity-60">⇅</span>
                 </th>
                 <th class="py-3 px-3 text-center whitespace-nowrap">İşlem</th>
               </tr>
@@ -3691,19 +3714,19 @@
                   <input id="cchkFilterAmount" type="number" step="any" min="0" placeholder="Min ₺..." class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-[11px] text-right text-white font-normal focus:outline-none focus:border-sky-400">
                 </th>
                 <th class="py-2 px-2">
+                  <select id="cchkFilterReceipt" class="w-full bg-slate-950 border border-emerald-500/40 rounded-lg px-1.5 py-1 text-[11px] text-emerald-200 font-semibold">
+                    <option value="ALL">Tüm Makbuz</option>
+                    <option value="PENDING">☐ Alınacak</option>
+                    <option value="RECEIVED">☑ Alındı</option>
+                  </select>
+                </th>
+                <th class="py-2 px-2">
                   <select id="cchkFilterStatus" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-1.5 py-1 text-[11px] text-white font-normal">
                     <option value="ALL">Tüm Yapraklar</option>
                     <option value="NON_EMPTY">📋 Tüm Dolu Çekler</option>
                     <option value="VADELI">⏳ Vadeli Bekleyen</option>
                     <option value="ODENDI">✓ Ödenen / Kapanan</option>
                     <option value="BOS">⚪ Boş Yapraklar</option>
-                  </select>
-                </th>
-                <th class="py-2 px-2">
-                  <select id="cchkFilterReceipt" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-1.5 py-1 text-[11px] text-white font-normal">
-                    <option value="ALL">Tüm Makbuz</option>
-                    <option value="PENDING">☐ Alınacak</option>
-                    <option value="RECEIVED">☑ Alındı</option>
                   </select>
                 </th>
                 <th class="py-2 px-2 text-center">
@@ -3719,10 +3742,11 @@
 
       <!-- DIŞARIDAN GELEN (BİZE AİT OLMAYAN) VE CİRO EDİLEN ÇEKLER PORTFÖYÜ -->
       <div id="externalChecksPanel" class="bg-slate-900 border border-purple-500/35 rounded-2xl overflow-hidden">
-        <div class="p-4 sm:p-5 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
+        <div class="p-4 sm:p-5 border-b border-slate-800 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h3 class="text-sm sm:text-base font-bold text-purple-300">🔄 Dışarıdan Gelen &amp; Ciro Edilen Çekler (Çek Sahibi Bizim Olmadığımız Çekler)</h3>
-            <p class="text-xs text-slate-400">Dışarıdan alınan çekleri portföye kaydedebilir, başka bir tedarikçiye ciro ettiğinizde tek tıkla o carinin borcundan düşebilirsiniz.</p>
+            <p class="text-xs text-slate-400">Dışarıdan alınan çekleri portföye kaydedebilir, başka bir tedarikçiye ciro ettiğinizde cari borçtan düşüp makbuzunu takip edebilirsiniz.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <input type="text" id="exchkSearchInput" placeholder="Keşideci, banka, seri, ciro yeri ara..." class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none focus:border-purple-400">
@@ -3739,6 +3763,8 @@
               + Dış Çek / Cirolu Çek Ekle
             </button>
           </div>
+          </div>
+          <div id="externalChecksMakbuzTabs" class="flex flex-wrap items-center gap-2 pt-1 no-print"></div>
         </div>
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse text-xs">
@@ -3749,8 +3775,8 @@
                 <th class="py-2.5 px-3">Alış / Vade Tarihi</th>
                 <th class="py-2.5 px-3">Nereye / Ne İçin Ciro Edildi</th>
                 <th class="py-2.5 px-3 text-right">Çek Tutarı</th>
+                <th class="py-2.5 px-3 text-center text-emerald-300">🧾 Makbuz</th>
                 <th class="py-2.5 px-3 text-center">Durumu</th>
-                <th class="py-2.5 px-3 text-center">Makbuz</th>
                 <th class="py-2.5 px-3 text-center no-print">İşlem</th>
               </tr>
             </thead>
@@ -9125,7 +9151,24 @@
             <td class="py-2.5 px-3.5 max-w-[440px]">
               <div class="emas-clamp-2" title="${escapeAttrText(item.desc)}">${cPill}<span class="font-semibold text-white">${item.desc}</span></div>
             </td>
-            <td class="py-3 px-4">${badgeMap[item.source] || item.source}</td>
+            <td class="py-3 px-4">
+              <div class="flex flex-wrap items-center gap-1.5">
+                ${badgeMap[item.source] || item.source}
+                ${(() => {
+                  if (item.source === 'COMPANY_CHECK') {
+                    const mc = (state.companyChecks || []).find(c => c.linkedKasaId === item.id || (item.companyCheckLeaf && c.leafNo === item.companyCheckLeaf));
+                    if (mc && mc.status !== 'BOS') return buildCheckReceiptPillHtml('COMPANY', mc.leafNo, Boolean(mc.receiptReceived), false);
+                  } else if (item.source === 'ONUR_PERSONAL_CHECK') {
+                    const moc = (state.onurChecks || []).find(o => o.linkedKasaId === item.id || (item.onurCheckId && o.id === item.onurCheckId));
+                    if (moc) return buildCheckReceiptPillHtml('ONUR', moc.id, Boolean(moc.receiptReceived), false);
+                  } else if (item.source === 'ENDORSED_CHECK') {
+                    const mec = (state.externalChecks || []).find(e => e.linkedKasaId === item.id);
+                    if (mec) return buildCheckReceiptPillHtml('EXT', mec.id, Boolean(mec.receiptReceived), false);
+                  }
+                  return '';
+                })()}
+              </div>
+            </td>
             <td class="py-3 px-4 text-center">
               <span class="px-2 py-0.5 rounded text-[10px] font-semibold ${isKdvli ? 'bg-emerald-500/10 text-emerald-300' : 'bg-rose-500/15 text-rose-300'}">
                 ${isKdvli ? 'Resmi / Faturalı' : 'KDV\'siz / Elden'}
@@ -9517,6 +9560,21 @@
 
       updateSortHeaderIcons('ochk', ochkSortState, 'text-amber-400');
 
+      const ochkTabsEl = document.getElementById('onurChecksMakbuzTabs');
+      const curOchkRecF = document.getElementById('ochkFilterReceipt')?.value || 'ALL';
+      const allOchkList = state.onurChecks || [];
+      const ochkPendCnt = allOchkList.filter(x => !x.receiptReceived).length;
+      const ochkDoneCnt = allOchkList.filter(x => Boolean(x.receiptReceived)).length;
+      if (ochkTabsEl) {
+        const mkBtn = (val, lbl, toneAct, toneIdle) =>
+          `<button type="button" data-ochk-rec-tab="${val}" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition ${curOchkRecF === val ? toneAct : toneIdle}">${lbl}</button>`;
+        ochkTabsEl.innerHTML = [
+          mkBtn('ALL', `📋 Tüm Şahsi Çekler (${allOchkList.length})`, 'bg-amber-500 text-slate-950 border-amber-400 shadow', 'bg-slate-950 hover:bg-slate-800 text-slate-300 border-slate-800'),
+          mkBtn('PENDING', `🧾 ☐ Makbuz Alınacaklar (${ochkPendCnt})`, 'bg-amber-500 text-slate-950 border-amber-400 shadow', 'bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border-amber-500/35'),
+          mkBtn('RECEIVED', `✅ ☑ Makbuzu Alınanlar (${ochkDoneCnt})`, 'bg-emerald-500 text-slate-950 border-emerald-400 shadow', 'bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 border-emerald-500/35')
+        ].join('');
+      }
+
       if (!state.onurChecks || state.onurChecks.length === 0) {
         if (badgeEl) badgeEl.textContent = `Toplam Verilen Şahsi Çek: ${fmt(0)}`;
         tbody.innerHTML = `<tr><td colspan="8" class="py-10 text-center text-slate-400">Henüz kayıtlı Onur Doğan şahsi çeki bulunmuyor (<strong>0,00 ₺</strong>). Soldaki formdan, Kasa Defterinden veya Tedarikçi Cari sekmesinden şahsi çek çıkışı yapabilirsiniz.</td></tr>`;
@@ -9595,8 +9653,8 @@
             <div class="text-[11px] text-emerald-400 emas-clamp-1" title="${escapeAttrText(getContractorShort(oc.contractorId) + ' • ' + (oc.note || ''))}">${getContractorShort(oc.contractorId)}${oc.note ? ' • ' + escapeAttrText(oc.note) : ''}</div>
           </td>
           <td class="py-2.5 px-3 text-right font-bold text-white whitespace-nowrap">${fmt(oc.amount)}</td>
-          <td class="py-2.5 px-3 text-center whitespace-nowrap">${statusLabels[oc.status] || oc.status}</td>
           <td class="py-2.5 px-3 text-center whitespace-nowrap no-print">${buildCheckReceiptPillHtml('ONUR', oc.id, Boolean(oc.receiptReceived), false)}</td>
+          <td class="py-2.5 px-3 text-center whitespace-nowrap">${statusLabels[oc.status] || oc.status}</td>
           <td class="py-2.5 px-3 text-center whitespace-nowrap space-x-1">
             ${oc.status === 'VADELI_BEKLIYOR' ? `
               <button data-open-onurchk="${oc.id}" class="px-2.5 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-[11px]">Ödendi Kapat</button>
@@ -9643,6 +9701,19 @@
       const q = (document.getElementById('exchkSearchInput')?.value || '').trim().toLowerCase();
       const fSt = document.getElementById('exchkFilterStatus')?.value || 'ALL';
       const allExt = state.externalChecks || [];
+      const exTabsEl = document.getElementById('externalChecksMakbuzTabs');
+      if (exTabsEl) {
+        const endExt = allExt.filter(e => e.status === 'CIRO_EDILDI' || e.status === 'CIRO_KAPANDI');
+        const exPend = endExt.filter(e => !e.receiptReceived).length;
+        const exDone = allExt.filter(e => Boolean(e.receiptReceived)).length;
+        const mkExBtn = (val, lbl, toneAct, toneIdle) =>
+          `<button type="button" data-exchk-rec-tab="${val}" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition ${fSt === val ? toneAct : toneIdle}">${lbl}</button>`;
+        exTabsEl.innerHTML = [
+          mkExBtn('ALL', `📋 Tüm Dış Çekler (${allExt.length})`, 'bg-purple-500 text-slate-950 border-purple-400 shadow', 'bg-slate-950 hover:bg-slate-800 text-slate-300 border-slate-800'),
+          mkExBtn('MAKBUZ_BEKLEYEN', `🧾 ☐ Makbuz Alınacak Cirolular (${exPend})`, 'bg-amber-500 text-slate-950 border-amber-400 shadow', 'bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border-amber-500/35'),
+          mkExBtn('MAKBUZ_ALINDI', `✅ ☑ Makbuzu Alınanlar (${exDone})`, 'bg-emerald-500 text-slate-950 border-emerald-400 shadow', 'bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 border-emerald-500/35')
+        ].join('');
+      }
 
       const filtered = allExt.filter(ec => {
         const needsRec = ec.status === 'CIRO_EDILDI' || ec.status === 'CIRO_KAPANDI';
@@ -9704,8 +9775,8 @@
             </td>
             <td class="py-2.5 px-3 max-w-[260px]">${endorseCell}</td>
             <td class="py-2.5 px-3 text-right font-extrabold text-white whitespace-nowrap">${fmt(amt)}</td>
-            <td class="py-2.5 px-3 text-center whitespace-nowrap">${stBadgeMap[ec.status] || ec.status}</td>
             <td class="py-2.5 px-3 text-center whitespace-nowrap no-print">${buildCheckReceiptPillHtml('EXT', ec.id, Boolean(ec.receiptReceived), !(ec.status === 'CIRO_EDILDI' || ec.status === 'CIRO_KAPANDI'))}</td>
+            <td class="py-2.5 px-3 text-center whitespace-nowrap">${stBadgeMap[ec.status] || ec.status}</td>
             <td class="py-2.5 px-3 text-center whitespace-nowrap no-print space-x-1">
               ${ec.status === 'PORTFOYDE' ? `<button type="button" data-endorse-exchk="${ec.id}" class="px-2.5 py-1 rounded-lg bg-purple-500 hover:bg-purple-400 text-slate-950 font-bold text-[11px]">🔄 Ciro Et</button>` : ''}
               ${ec.status === 'CIRO_EDILDI' ? `<button type="button" data-close-exchk="${ec.id}" class="px-2 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-[11px]" title="Çek vadesinde ödendi olarak kapat">✓ Ödendi</button>` : ''}
@@ -9750,6 +9821,27 @@
       const fMinAmt = parseFloat(document.getElementById('cchkFilterAmount')?.value);
       const fStat = document.getElementById('cchkFilterStatus')?.value || 'ALL';
       const fRec = document.getElementById('cchkFilterReceipt')?.value || 'ALL';
+      const cchkTabsEl = document.getElementById('companyChecksMakbuzTabs');
+      if (cchkTabsEl) {
+        const allC = state.companyChecks || [];
+        const filledC = allC.filter(c => c.status !== 'BOS');
+        const pendC = filledC.filter(c => !c.receiptReceived).length;
+        const doneC = filledC.filter(c => Boolean(c.receiptReceived)).length;
+        const bosC = allC.length - filledC.length;
+        const activeTabKey = fRec === 'PENDING' ? 'REC_PENDING'
+          : (fRec === 'RECEIVED' ? 'REC_DONE'
+          : (fStat === 'NON_EMPTY' ? 'NON_EMPTY'
+          : (fStat === 'BOS' ? 'BOS_ONLY' : 'ALL')));
+        const mkCBtn = (key, lbl, toneAct, toneIdle) =>
+          `<button type="button" data-cchk-rec-tab="${key}" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition ${activeTabKey === key ? toneAct : toneIdle}">${lbl}</button>`;
+        cchkTabsEl.innerHTML = [
+          mkCBtn('ALL', `📚 Tüm Karne Yaprakları (${allC.length})`, 'bg-sky-500 text-slate-950 border-sky-400 shadow', 'bg-slate-950 hover:bg-slate-800 text-slate-300 border-slate-800'),
+          mkCBtn('NON_EMPTY', `📋 Yazılan Dolu Çekler (${filledC.length})`, 'bg-sky-500 text-slate-950 border-sky-400 shadow', 'bg-slate-950 hover:bg-slate-800 text-sky-300 border-sky-500/30'),
+          mkCBtn('REC_PENDING', `🧾 ☐ Makbuz Alınacaklar (${pendC})`, 'bg-amber-500 text-slate-950 border-amber-400 shadow', 'bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border-amber-500/40'),
+          mkCBtn('REC_DONE', `✅ ☑ Makbuzu Alınanlar (${doneC})`, 'bg-emerald-500 text-slate-950 border-emerald-400 shadow', 'bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border-emerald-500/40'),
+          mkCBtn('BOS_ONLY', `⚪ Boş Yapraklar (${bosC})`, 'bg-slate-300 text-slate-950 border-white shadow', 'bg-slate-950 hover:bg-slate-800 text-slate-400 border-slate-800')
+        ].join('');
+      }
 
       const filtered = (state.companyChecks || []).filter(c => {
         const isBos = c.status === 'BOS';
@@ -9844,6 +9936,7 @@
               `}
             </td>
             <td class="py-2.5 px-3 text-right font-bold whitespace-nowrap ${isBos ? 'text-slate-500' : 'text-white'}">${fmt(c.amount)}</td>
+            <td class="py-2.5 px-3 text-center whitespace-nowrap no-print">${buildCheckReceiptPillHtml('COMPANY', c.leafNo, Boolean(c.receiptReceived), isBos)}</td>
             <td class="py-2.5 px-3 text-center whitespace-nowrap">
               ${isBos
                 ? '<span class="px-2 py-0.5 rounded bg-slate-800 text-slate-400 text-[11px]">Boş Yaprak</span>'
@@ -9851,7 +9944,6 @@
                   ? `<span class="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 font-semibold text-[11px]">✓ Ödendi</span><div class="text-[10px] text-slate-400 mt-0.5">${modeMap[c.paidMode] || ''}</div>`
                   : '<span class="px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 font-semibold text-[11px]">⏳ Vadeli Bekliyor</span>'}
             </td>
-            <td class="py-2.5 px-3 text-center whitespace-nowrap no-print">${buildCheckReceiptPillHtml('COMPANY', c.leafNo, Boolean(c.receiptReceived), isBos)}</td>
             <td class="py-2.5 px-3 text-center whitespace-nowrap space-x-1">
               ${!isBos ? (!isPaid ? `
                 <button data-open-compchk="${c.leafNo}" class="px-2.5 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-[11px]">💳 Çeki Öde</button>
@@ -11821,8 +11913,13 @@
           companyCardId: document.getElementById('kdCompanyCardId')?.value || '',
           linkedInvoiceId: linkedInvId,
           vendorName: linkedInvObj && !linkedInvObj.contractorId ? (linkedInvObj.vendorName || '') : '',
-          partnerBucket: document.getElementById('kdPartnerBucket')?.value || 'AUTO'
+          partnerBucket: document.getElementById('kdPartnerBucket')?.value || 'AUTO',
+          receiptReceived: pickedSrc === 'COMPANY_CHECK'
+            ? Boolean(document.getElementById('kdCompCheckReceipt')?.checked)
+            : (pickedSrc === 'ONUR_PERSONAL_CHECK' ? Boolean(document.getElementById('kdOnurCheckReceipt')?.checked) : false)
         });
+        if (document.getElementById('kdCompCheckReceipt')) document.getElementById('kdCompCheckReceipt').checked = false;
+        if (document.getElementById('kdOnurCheckReceipt')) document.getElementById('kdOnurCheckReceipt').checked = false;
         if (document.getElementById('kdLinkedInvoiceId')) document.getElementById('kdLinkedInvoiceId').value = '';
         if (document.getElementById('kdPartnerBucket')) document.getElementById('kdPartnerBucket').value = 'AUTO';
         saveState();
@@ -11942,8 +12039,13 @@
           onurDueDate: document.getElementById('scpOnurDue').value,
           onurPayee: '',
           companyCardId: document.getElementById('scpCompanyCardId')?.value || '',
-          linkedInvoiceId: linkedInvId
+          linkedInvoiceId: linkedInvId,
+          receiptReceived: document.getElementById('scpSource').value === 'COMPANY_CHECK'
+            ? Boolean(document.getElementById('scpCompReceipt')?.checked)
+            : (document.getElementById('scpSource').value === 'ONUR_PERSONAL_CHECK' ? Boolean(document.getElementById('scpOnurReceipt')?.checked) : false)
         });
+        if (document.getElementById('scpCompReceipt')) document.getElementById('scpCompReceipt').checked = false;
+        if (document.getElementById('scpOnurReceipt')) document.getElementById('scpOnurReceipt').checked = false;
         if (document.getElementById('scpLinkedInvoiceId')) document.getElementById('scpLinkedInvoiceId').value = '';
         saveState();
         populateSelects();
@@ -22402,6 +22504,74 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
       });
 
       document.body.addEventListener('click', (ev) => {
+        // Üst Bardaki Sürüm & Önbellek Yenileme Tuşu (Verileri koruyarak PWA önbelleğini temizler)
+        if (ev.target.closest('#btnForceAppRefresh')) {
+          showToast('🔄 Tarayıcı uygulama önbelleği yenileniyor (verileriniz korunur)...');
+          (async () => {
+            try {
+              if ('serviceWorker' in navigator) {
+                const regs = await navigator.serviceWorker.getRegistrations();
+                for (const r of regs) { try { await r.update(); await r.unregister(); } catch (e) {} }
+              }
+              if ('caches' in window) {
+                const keys = await caches.keys();
+                for (const k of keys) {
+                  if (k.startsWith('emas-finans-pwa')) { try { await caches.delete(k); } catch (e) {} }
+                }
+              }
+            } catch (err) {}
+            const cleanBase = window.location.href.split('?')[0].split('#')[0];
+            window.location.replace(cleanBase + '?v=' + Date.now());
+          })();
+          return;
+        }
+
+        // Şirket Çekleri Üst Makbuz Sekmeleri
+        const cRecTab = ev.target.closest('[data-cchk-rec-tab]');
+        if (cRecTab) {
+          const key = cRecTab.getAttribute('data-cchk-rec-tab');
+          const stSel = document.getElementById('cchkFilterStatus');
+          const rcSel = document.getElementById('cchkFilterReceipt');
+          if (key === 'ALL') {
+            if (stSel) stSel.value = 'ALL';
+            if (rcSel) rcSel.value = 'ALL';
+          } else if (key === 'NON_EMPTY') {
+            if (stSel) stSel.value = 'NON_EMPTY';
+            if (rcSel) rcSel.value = 'ALL';
+          } else if (key === 'REC_PENDING') {
+            if (stSel) stSel.value = 'NON_EMPTY';
+            if (rcSel) rcSel.value = 'PENDING';
+          } else if (key === 'REC_DONE') {
+            if (stSel) stSel.value = 'NON_EMPTY';
+            if (rcSel) rcSel.value = 'RECEIVED';
+          } else if (key === 'BOS_ONLY') {
+            if (stSel) stSel.value = 'BOS';
+            if (rcSel) rcSel.value = 'ALL';
+          }
+          renderCompanyChecksSection();
+          return;
+        }
+
+        // Onur Şahsi Çekleri Üst Makbuz Sekmeleri
+        const oRecTab = ev.target.closest('[data-ochk-rec-tab]');
+        if (oRecTab) {
+          const val = oRecTab.getAttribute('data-ochk-rec-tab') || 'ALL';
+          const rcSel = document.getElementById('ochkFilterReceipt');
+          if (rcSel) rcSel.value = val;
+          renderOnurChecksSection();
+          return;
+        }
+
+        // Dış / Cirolu Çekler Üst Makbuz Sekmeleri
+        const exRecTab = ev.target.closest('[data-exchk-rec-tab]');
+        if (exRecTab) {
+          const val = exRecTab.getAttribute('data-exchk-rec-tab') || 'ALL';
+          const stSel = document.getElementById('exchkFilterStatus');
+          if (stSel) stSel.value = val;
+          renderExternalChecksSection();
+          return;
+        }
+
         // Çek Teslim / Tahsilat Makbuzu Tek Tık İşaretleme (Alınacak <-> Alındı)
         const recToggleBtn = ev.target.closest('[data-toggle-chk-receipt]');
         if (recToggleBtn) {
@@ -22618,8 +22788,16 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
   </script>
   <script>
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+      let swRefreshing = false;
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (swRefreshing) return;
+        swRefreshing = true;
+        window.location.reload();
+      });
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').then(reg => { reg.update(); }).catch(() => {});
+        navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then(reg => {
+          reg.update();
+        }).catch(() => {});
       });
     }
   </script>
