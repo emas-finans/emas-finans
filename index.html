@@ -1614,6 +1614,10 @@
                 <input type="text" id="exchkEndorsedNote" placeholder="Örn: Havalandırma hakedişine ciro..." class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white">
               </div>
             </div>
+            <label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-emerald-500/10 border border-emerald-500/30 cursor-pointer select-none">
+              <input type="checkbox" id="exchkReceiptReceived" class="rounded accent-emerald-500 w-4 h-4">
+              <span class="text-xs text-emerald-200 font-semibold">🧾 Ciro / çek teslim makbuzu alındı <span class="text-slate-400 font-normal">(İşaretlenmezse "Makbuz Alınacak" olarak takip edilir)</span></span>
+            </label>
           </div>
         </div>
 
@@ -1698,9 +1702,15 @@
           </div>
         </div>
 
-        <div>
-          <label class="block text-slate-300 mb-1">Açıklama / Detay Notu</label>
-          <input type="text" id="ecmNote" placeholder="Hangi iş veya fatura karşılığı verildi..." class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white">
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+          <div class="sm:col-span-8">
+            <label class="block text-slate-300 mb-1">Açıklama / Detay Notu</label>
+            <input type="text" id="ecmNote" placeholder="Hangi iş veya fatura karşılığı verildi..." class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white">
+          </div>
+          <label class="sm:col-span-4 inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-emerald-500/10 border border-emerald-500/30 cursor-pointer select-none">
+            <input type="checkbox" id="ecmReceiptReceived" class="rounded accent-emerald-500 w-4 h-4">
+            <span class="text-xs text-emerald-200 font-bold">🧾 Makbuzu Alındı</span>
+          </label>
         </div>
 
         <div class="flex justify-end gap-2 pt-2 border-t border-slate-800">
@@ -3461,6 +3471,10 @@
                 <input type="text" id="ocNote" placeholder="Örn: Klima cihaz ödemesi" required class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-white">
               </div>
             </div>
+            <label class="flex items-center gap-2 px-3 py-2 rounded-lg bg-slate-950 border border-emerald-500/30 cursor-pointer select-none">
+              <input type="checkbox" id="ocReceiptReceived" class="rounded accent-emerald-500 w-4 h-4">
+              <span class="text-[11px] text-emerald-200 font-semibold">🧾 Teslim / tahsilat makbuzu alındı <span class="text-slate-400 font-normal">(Boş bırakılırsa Makbuz Alınacak görünür)</span></span>
+            </label>
             <button type="submit" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition">
               💾 Onur Şahsi Çekini Kaydet (Cariye &amp; Kasaya İşle)
             </button>
@@ -3500,6 +3514,9 @@
                   <th data-ochk-sort="status" class="py-3 px-3 text-center cursor-pointer hover:text-amber-300 transition whitespace-nowrap" title="Çek durumuna göre sırala">
                     Durum <span data-ochk-sort-ic="status" class="text-[10px] opacity-60">⇅</span>
                   </th>
+                  <th data-ochk-sort="receipt" class="py-3 px-3 text-center cursor-pointer hover:text-amber-300 transition whitespace-nowrap" title="Makbuz durumuna göre sırala">
+                    Makbuz <span data-ochk-sort-ic="receipt" class="text-[10px] opacity-60">⇅</span>
+                  </th>
                   <th class="py-3 px-3 text-center whitespace-nowrap">İşlem</th>
                 </tr>
                 <tr class="bg-slate-900/90 border-b border-slate-800 text-[11px] no-print">
@@ -3525,6 +3542,13 @@
                       <option value="ONUR_ODEDI">✅ Onur Ödedi</option>
                       <option value="SIRKET_KARSILADI">🏦 Şirket Karşıladı</option>
                       <option value="YARI_RUSTEM">🤝 Onur &amp; Rüstem</option>
+                    </select>
+                  </th>
+                  <th class="py-2 px-2">
+                    <select id="ochkFilterReceipt" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-1.5 py-1 text-[11px] text-white font-normal">
+                      <option value="ALL">Tüm Makbuz</option>
+                      <option value="PENDING">☐ Alınacak</option>
+                      <option value="RECEIVED">☑ Alındı</option>
                     </select>
                   </th>
                   <th class="py-2 px-2 text-center">
@@ -3589,7 +3613,11 @@
               <label class="block text-slate-300 mb-1">Ne İçin Verildi / Açıklama</label>
               <input type="text" id="dccNote" required placeholder="Örn: Mutfak cihazları 2. çek" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-white">
             </div>
-            <div class="flex items-end">
+            <div class="flex flex-col justify-end gap-1.5">
+              <label class="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-slate-950 border border-emerald-500/30 cursor-pointer select-none">
+                <input type="checkbox" id="dccReceiptReceived" class="rounded accent-emerald-500 w-3.5 h-3.5">
+                <span class="text-[11px] text-emerald-200 font-semibold">🧾 Teslim makbuzu alındı</span>
+              </label>
               <button type="submit" class="w-full py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold">💾 Şirket Çekini Kaydet</button>
             </div>
           </form>
@@ -3638,6 +3666,9 @@
                 <th data-cchk-sort="status" class="py-3 px-3 text-center cursor-pointer hover:text-sky-300 transition whitespace-nowrap" title="Çek durumuna göre sırala">
                   Durumu <span data-cchk-sort-ic="status" class="text-[10px] opacity-60">⇅</span>
                 </th>
+                <th data-cchk-sort="receipt" class="py-3 px-3 text-center cursor-pointer hover:text-sky-300 transition whitespace-nowrap" title="Makbuz alınıp alınmadığına göre sırala">
+                  Makbuz <span data-cchk-sort-ic="receipt" class="text-[10px] opacity-60">⇅</span>
+                </th>
                 <th class="py-3 px-3 text-center whitespace-nowrap">İşlem</th>
               </tr>
               <tr class="bg-slate-900/90 border-b border-slate-800 text-[11px] no-print">
@@ -3668,6 +3699,13 @@
                     <option value="BOS">⚪ Boş Yapraklar</option>
                   </select>
                 </th>
+                <th class="py-2 px-2">
+                  <select id="cchkFilterReceipt" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-1.5 py-1 text-[11px] text-white font-normal">
+                    <option value="ALL">Tüm Makbuz</option>
+                    <option value="PENDING">☐ Alınacak</option>
+                    <option value="RECEIVED">☑ Alındı</option>
+                  </select>
+                </th>
                 <th class="py-2 px-2 text-center">
                   <button id="btnResetCchkFilters" type="button" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 text-[10px] font-bold whitespace-nowrap transition" title="Tüm filtreleri ve sıralamayı sıfırla">↺ Temizle</button>
                 </th>
@@ -3694,6 +3732,8 @@
               <option value="CIRO_EDILDI">🔄 Ciro Edildi (Vadeli)</option>
               <option value="CIRO_KAPANDI">✅ Ciro Vadesinde Ödendi</option>
               <option value="BANKAYA_TAHSIL">🏦 Bankamıza Tahsil Oldu</option>
+              <option value="MAKBUZ_BEKLEYEN">☐ Makbuz Alınacaklar</option>
+              <option value="MAKBUZ_ALINDI">☑ Makbuzu Alınanlar</option>
             </select>
             <button type="button" id="btnAddExternalCheckInline" class="px-3.5 py-1.5 rounded-xl bg-purple-500 hover:bg-purple-400 text-slate-950 text-xs font-extrabold transition">
               + Dış Çek / Cirolu Çek Ekle
@@ -3710,6 +3750,7 @@
                 <th class="py-2.5 px-3">Nereye / Ne İçin Ciro Edildi</th>
                 <th class="py-2.5 px-3 text-right">Çek Tutarı</th>
                 <th class="py-2.5 px-3 text-center">Durumu</th>
+                <th class="py-2.5 px-3 text-center">Makbuz</th>
                 <th class="py-2.5 px-3 text-center no-print">İşlem</th>
               </tr>
             </thead>
@@ -6674,6 +6715,7 @@
           amount: 0,
           note: '',
           paidMode: '',
+          receiptReceived: false,
           linkedKasaId: '',
           payTagId: ''
         });
@@ -7165,9 +7207,14 @@
       p.companyChecks.forEach(c => {
         if (typeof c.branchName !== 'string') c.branchName = '';
         if (typeof c.bookName !== 'string') c.bookName = '';
+        if (typeof c.receiptReceived !== 'boolean') c.receiptReceived = Boolean(c.receiptReceived);
       });
       p.onurChecks.forEach(oc => {
         if (typeof oc.branchName !== 'string') oc.branchName = '';
+        if (typeof oc.receiptReceived !== 'boolean') oc.receiptReceived = Boolean(oc.receiptReceived);
+      });
+      p.externalChecks.forEach(ec => {
+        if (typeof ec.receiptReceived !== 'boolean') ec.receiptReceived = Boolean(ec.receiptReceived);
       });
       if (!Array.isArray(p.partnerAdjustments)) p.partnerAdjustments = [];
       if (!Array.isArray(p.partnerEarningsLedger)) p.partnerEarningsLedger = [];
@@ -8609,7 +8656,7 @@
         date, direction, source, amount, contractorId, taxStatus, desc,
         compLeafNo, compBank, compBranch, compSerial, compDueDate, compPayee,
         onurBank, onurBranch, onurSerial, onurDueDate, onurPayee, companyCardId,
-        linkedInvoiceId, vendorName, partnerBucket
+        linkedInvoiceId, vendorName, partnerBucket, receiptReceived
       } = opts;
 
       const kdId = 'KD_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
@@ -8638,6 +8685,7 @@
         leaf.payee = compPayee || defaultPayee;
         leaf.amount = amount;
         leaf.note = desc;
+        leaf.receiptReceived = Boolean(receiptReceived);
         leaf.linkedKasaId = kdId;
       }
 
@@ -8656,6 +8704,7 @@
           taxStatus: taxStatus || 'KDVLI',
           note: desc,
           status: 'VADELI_BEKLIYOR',
+          receiptReceived: Boolean(receiptReceived),
           linkedKasaId: kdId,
           payTagId: ''
         });
@@ -9448,6 +9497,16 @@
       return d.includes(q) || trDate.includes(q);
     }
 
+    function buildCheckReceiptPillHtml(kind, targetId, isReceived, isInactive) {
+      if (isInactive) {
+        return '<span class="text-slate-600 text-[11px]">-</span>';
+      }
+      if (isReceived) {
+        return `<button type="button" data-toggle-chk-receipt="${kind}:${escapeAttrText(String(targetId))}" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 font-bold text-[11px] transition select-none" title="Makbuz alındı olarak işaretli. Geri 'Alınacak' yapmak için tıklayın"><span>☑</span><span>Alındı</span></button>`;
+      }
+      return `<button type="button" data-toggle-chk-receipt="${kind}:${escapeAttrText(String(targetId))}" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/30 text-amber-300 border border-amber-500/45 font-bold text-[11px] transition select-none" title="Makbuzu aldığınızda tiklemek için tıklayın"><span>☐</span><span>Alınacak</span></button>`;
+    }
+
     // --- SEKME 3 RENDER: ONUR ŞAHSİ ÇEKLERİ (TÜM SÜTUNLARDA SIRALAMA & FİLTRE) ---
     function renderOnurChecksSection(totalOnurChkAll) {
       const tbody = document.getElementById('onurChecksTableBody');
@@ -9460,7 +9519,7 @@
 
       if (!state.onurChecks || state.onurChecks.length === 0) {
         if (badgeEl) badgeEl.textContent = `Toplam Verilen Şahsi Çek: ${fmt(0)}`;
-        tbody.innerHTML = `<tr><td colspan="7" class="py-10 text-center text-slate-400">Henüz kayıtlı Onur Doğan şahsi çeki bulunmuyor (<strong>0,00 ₺</strong>). Soldaki formdan, Kasa Defterinden veya Tedarikçi Cari sekmesinden şahsi çek çıkışı yapabilirsiniz.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="8" class="py-10 text-center text-slate-400">Henüz kayıtlı Onur Doğan şahsi çeki bulunmuyor (<strong>0,00 ₺</strong>). Soldaki formdan, Kasa Defterinden veya Tedarikçi Cari sekmesinden şahsi çek çıkışı yapabilirsiniz.</td></tr>`;
         if (tfoot) tfoot.innerHTML = '';
         return;
       }
@@ -9471,6 +9530,7 @@
       const fPayee = (document.getElementById('ochkFilterPayee')?.value || '').trim().toLowerCase();
       const fMinAmt = parseFloat(document.getElementById('ochkFilterAmount')?.value);
       const fStatus = document.getElementById('ochkFilterStatus')?.value || 'ALL';
+      const fReceipt = document.getElementById('ochkFilterReceipt')?.value || 'ALL';
 
       const filtered = state.onurChecks.filter(oc => {
         if (fBank && !(`${oc.bankName || ''} ${oc.branchName || ''} ${oc.serialNo || ''}`.toLowerCase().includes(fBank))) return false;
@@ -9482,6 +9542,8 @@
         }
         if (isFinite(fMinAmt) && fMinAmt > 0 && (Number(oc.amount) || 0) < fMinAmt) return false;
         if (fStatus !== 'ALL' && (oc.status || 'VADELI_BEKLIYOR') !== fStatus) return false;
+        if (fReceipt === 'PENDING' && Boolean(oc.receiptReceived)) return false;
+        if (fReceipt === 'RECEIVED' && !oc.receiptReceived) return false;
         return true;
       });
 
@@ -9494,14 +9556,17 @@
         if (k === 'bankSerial') return `${a.bankName || ''} ${a.serialNo || ''}`.localeCompare(`${b.bankName || ''} ${b.serialNo || ''}`, 'tr') * dirMul;
         if (k === 'payee') return `${a.payee || ''} ${getContractorShort(a.contractorId)}`.localeCompare(`${b.payee || ''} ${getContractorShort(b.contractorId)}`, 'tr') * dirMul;
         if (k === 'status') return String(a.status || '').localeCompare(String(b.status || '')) * dirMul;
+        if (k === 'receipt') return ((a.receiptReceived ? 1 : 0) - (b.receiptReceived ? 1 : 0)) * dirMul;
         return 0;
       });
 
       const filteredSum = sorted.reduce((s, x) => s + (Number(x.amount) || 0), 0);
+      const pendRecOchk = (state.onurChecks || []).filter(x => !x.receiptReceived).length;
+      const recTagOchk = pendRecOchk > 0 ? ` • 🧾 Makbuz Alınacak: ${pendRecOchk}` : ' • 🧾 Tüm Makbuzlar Alındı';
       if (badgeEl) {
-        badgeEl.textContent = sorted.length !== state.onurChecks.length
+        badgeEl.textContent = (sorted.length !== state.onurChecks.length
           ? `Filtre: ${sorted.length}/${state.onurChecks.length} Çek (${fmt(filteredSum)}) • Toplam: ${fmt(totalAll)}`
-          : `Toplam Verilen Şahsi Çek (${sorted.length} Adet): ${fmt(totalAll)}`;
+          : `Toplam Verilen Şahsi Çek (${sorted.length} Adet): ${fmt(totalAll)}`) + recTagOchk;
       }
 
       const statusLabels = {
@@ -9512,7 +9577,7 @@
       };
 
       if (sorted.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-slate-400">Seçili sütun filtrelerine uyan şahsi çek bulunamadı. Sağ üstteki <strong>↺ Temizle</strong> tuşuyla filtreleri sıfırlayabilirsiniz.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="8" class="py-8 text-center text-slate-400">Seçili sütun filtrelerine uyan şahsi çek bulunamadı. Sağ üstteki <strong>↺ Temizle</strong> tuşuyla filtreleri sıfırlayabilirsiniz.</td></tr>`;
         if (tfoot) tfoot.innerHTML = '';
         return;
       }
@@ -9531,6 +9596,7 @@
           </td>
           <td class="py-2.5 px-3 text-right font-bold text-white whitespace-nowrap">${fmt(oc.amount)}</td>
           <td class="py-2.5 px-3 text-center whitespace-nowrap">${statusLabels[oc.status] || oc.status}</td>
+          <td class="py-2.5 px-3 text-center whitespace-nowrap no-print">${buildCheckReceiptPillHtml('ONUR', oc.id, Boolean(oc.receiptReceived), false)}</td>
           <td class="py-2.5 px-3 text-center whitespace-nowrap space-x-1">
             ${oc.status === 'VADELI_BEKLIYOR' ? `
               <button data-open-onurchk="${oc.id}" class="px-2.5 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-[11px]">Ödendi Kapat</button>
@@ -9549,7 +9615,7 @@
           <tr>
             <td colspan="4" class="py-2.5 px-3 text-right text-slate-300">LİSTELENEN TOPLAM (${sorted.length} Çek • Bekleyen: <span class="text-amber-300">${fmt(pendSum)}</span>):</td>
             <td class="py-2.5 px-3 text-right text-amber-300 font-extrabold whitespace-nowrap">${fmt(filteredSum)}</td>
-            <td colspan="2"></td>
+            <td colspan="3"></td>
           </tr>
         `;
       }
@@ -9579,7 +9645,14 @@
       const allExt = state.externalChecks || [];
 
       const filtered = allExt.filter(ec => {
-        if (fSt !== 'ALL' && ec.status !== fSt) return false;
+        const needsRec = ec.status === 'CIRO_EDILDI' || ec.status === 'CIRO_KAPANDI';
+        if (fSt === 'MAKBUZ_BEKLEYEN') {
+          if (!needsRec || ec.receiptReceived) return false;
+        } else if (fSt === 'MAKBUZ_ALINDI') {
+          if (!ec.receiptReceived) return false;
+        } else if (fSt !== 'ALL' && ec.status !== fSt) {
+          return false;
+        }
         if (q) {
           const hay = `${ec.drawerName || ''} ${ec.receivedFrom || ''} ${ec.bankName || ''} ${ec.branchName || ''} ${ec.serial || ''} ${ec.endorsedPayee || ''} ${getContractorShort(ec.endorsedContractorId)} ${ec.inNote || ''} ${ec.endorsedNote || ''}`.toLowerCase();
           if (!hay.includes(q)) return false;
@@ -9588,7 +9661,7 @@
       }).sort((a, b) => (a.dueDate || '').localeCompare(b.dueDate || ''));
 
       if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="7" class="py-7 text-center text-slate-400">Kayıtlı dışarıdan gelen veya ciro edilen çek bulunmuyor. Sağ üstteki <strong>"+ Dış Çek / Cirolu Çek Ekle"</strong> tuşuyla ekleyebilirsiniz.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="8" class="py-7 text-center text-slate-400">Kayıtlı dışarıdan gelen veya ciro edilen çek bulunmuyor. Sağ üstteki <strong>"+ Dış Çek / Cirolu Çek Ekle"</strong> tuşuyla ekleyebilirsiniz.</td></tr>`;
         if (tfoot) tfoot.innerHTML = '';
         return;
       }
@@ -9632,6 +9705,7 @@
             <td class="py-2.5 px-3 max-w-[260px]">${endorseCell}</td>
             <td class="py-2.5 px-3 text-right font-extrabold text-white whitespace-nowrap">${fmt(amt)}</td>
             <td class="py-2.5 px-3 text-center whitespace-nowrap">${stBadgeMap[ec.status] || ec.status}</td>
+            <td class="py-2.5 px-3 text-center whitespace-nowrap no-print">${buildCheckReceiptPillHtml('EXT', ec.id, Boolean(ec.receiptReceived), !(ec.status === 'CIRO_EDILDI' || ec.status === 'CIRO_KAPANDI'))}</td>
             <td class="py-2.5 px-3 text-center whitespace-nowrap no-print space-x-1">
               ${ec.status === 'PORTFOYDE' ? `<button type="button" data-endorse-exchk="${ec.id}" class="px-2.5 py-1 rounded-lg bg-purple-500 hover:bg-purple-400 text-slate-950 font-bold text-[11px]">🔄 Ciro Et</button>` : ''}
               ${ec.status === 'CIRO_EDILDI' ? `<button type="button" data-close-exchk="${ec.id}" class="px-2 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-[11px]" title="Çek vadesinde ödendi olarak kapat">✓ Ödendi</button>` : ''}
@@ -9647,7 +9721,7 @@
           <tr>
             <td colspan="4" class="py-2.5 px-3.5 text-right text-slate-300">DIŞ ÇEK TOPLAMI (${filtered.length} Çek • Portföyde: <span class="text-sky-300">${fmt(sumPortfoy)}</span> • Cirolu Vadeli: <span class="text-purple-300">${fmt(sumEndorsedPending)}</span>):</td>
             <td class="py-2.5 px-3 text-right text-purple-300 font-extrabold whitespace-nowrap">${fmt(sumAll)}</td>
-            <td colspan="2"></td>
+            <td colspan="3"></td>
           </tr>
         `;
       }
@@ -9675,6 +9749,7 @@
       const fPayee = (document.getElementById('cchkFilterPayee')?.value || '').trim().toLowerCase();
       const fMinAmt = parseFloat(document.getElementById('cchkFilterAmount')?.value);
       const fStat = document.getElementById('cchkFilterStatus')?.value || 'ALL';
+      const fRec = document.getElementById('cchkFilterReceipt')?.value || 'ALL';
 
       const filtered = (state.companyChecks || []).filter(c => {
         const isBos = c.status === 'BOS';
@@ -9697,6 +9772,8 @@
         if (fStat === 'VADELI' && c.status !== 'VADELI') return false;
         if (fStat === 'ODENDI' && c.status !== 'ODENDI') return false;
         if (fStat === 'BOS' && !isBos) return false;
+        if (fRec === 'PENDING' && (isBos || Boolean(c.receiptReceived))) return false;
+        if (fRec === 'RECEIVED' && (isBos || !c.receiptReceived)) return false;
         return true;
       });
 
@@ -9719,6 +9796,9 @@
           const rank = { VADELI: 1, ODENDI: 2, BOS: 3 };
           return ((rank[a.status] || 9) - (rank[b.status] || 9)) * dirMul;
         }
+        if (k === 'receipt') {
+          return ((a.receiptReceived ? 1 : 0) - (b.receiptReceived ? 1 : 0)) * dirMul;
+        }
         return 0;
       });
 
@@ -9726,12 +9806,14 @@
       const sumAmt = usedInSorted.reduce((s, c) => s + (Number(c.amount) || 0), 0);
       const totalLeavesAll = (state.companyChecks || []).length;
       const freeLeavesAll = (state.companyChecks || []).filter(c => c.status === 'BOS').length;
+      const pendReceiptsAll = (state.companyChecks || []).filter(c => c.status !== 'BOS' && !c.receiptReceived).length;
       if (fBadge) {
-        fBadge.textContent = `${usedInSorted.length} Dolu / ${freeLeavesAll} Boş (Toplam ${totalLeavesAll} Yaprak • ${fmt(sumAmt)})`;
+        const recInfo = pendReceiptsAll > 0 ? ` • 🧾 Makbuz Alınacak: ${pendReceiptsAll}` : (usedInSorted.length > 0 ? ' • 🧾 Makbuzlar Tamam' : '');
+        fBadge.textContent = `${usedInSorted.length} Dolu / ${freeLeavesAll} Boş (Toplam ${totalLeavesAll} Yaprak • ${fmt(sumAmt)})${recInfo}`;
       }
 
       if (sorted.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="8" class="py-8 text-center text-slate-400">Seçili sütun filtrelerine uyan şirket çeki yaprağı bulunamadı. Sağ üstteki <strong>↺ Temizle</strong> tuşuyla sıfırlayabilirsiniz.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="9" class="py-8 text-center text-slate-400">Seçili sütun filtrelerine uyan şirket çeki yaprağı bulunamadı. Sağ üstteki <strong>↺ Temizle</strong> tuşuyla sıfırlayabilirsiniz.</td></tr>`;
         if (tfoot) tfoot.innerHTML = '';
         return;
       }
@@ -9769,6 +9851,7 @@
                   ? `<span class="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 font-semibold text-[11px]">✓ Ödendi</span><div class="text-[10px] text-slate-400 mt-0.5">${modeMap[c.paidMode] || ''}</div>`
                   : '<span class="px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 font-semibold text-[11px]">⏳ Vadeli Bekliyor</span>'}
             </td>
+            <td class="py-2.5 px-3 text-center whitespace-nowrap no-print">${buildCheckReceiptPillHtml('COMPANY', c.leafNo, Boolean(c.receiptReceived), isBos)}</td>
             <td class="py-2.5 px-3 text-center whitespace-nowrap space-x-1">
               ${!isBos ? (!isPaid ? `
                 <button data-open-compchk="${c.leafNo}" class="px-2.5 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-[11px]">💳 Çeki Öde</button>
@@ -9789,7 +9872,7 @@
           <tr>
             <td colspan="5" class="py-2.5 px-3.5 text-right text-slate-300">FİLTRE TOPLAMI (${usedInSorted.length} Dolu Çek • Vadeli Bekleyen: <span class="text-amber-300">${fmt(pendAmt)}</span> • Ödenen: <span class="text-emerald-400">${fmt(paidAmt)}</span>):</td>
             <td class="py-2.5 px-3 text-right text-sky-400 font-extrabold whitespace-nowrap">${fmt(sumAmt)}</td>
-            <td colspan="2"></td>
+            <td colspan="3"></td>
           </tr>
         `;
       }
@@ -11958,10 +12041,12 @@
           onurBranch: document.getElementById('ocBranch')?.value.trim() || '',
           onurSerial: document.getElementById('ocSerial').value.trim(),
           onurDueDate: document.getElementById('ocDueDate').value,
-          onurPayee: document.getElementById('ocPayee').value.trim()
+          onurPayee: document.getElementById('ocPayee').value.trim(),
+          receiptReceived: Boolean(document.getElementById('ocReceiptReceived')?.checked)
         });
         saveState();
         renderAll();
+        if (document.getElementById('ocReceiptReceived')) document.getElementById('ocReceiptReceived').checked = false;
         document.getElementById('ocSerial').value = '';
         document.getElementById('ocAmount').value = '';
         document.getElementById('ocNote').value = '';
@@ -12279,6 +12364,7 @@
         const taxStatus = document.getElementById('ecmTaxStatus').value;
         const status = document.getElementById('ecmStatus').value;
         const note = document.getElementById('ecmNote').value.trim();
+        const receiptReceived = Boolean(document.getElementById('ecmReceiptReceived')?.checked);
 
         if (kind === 'COMPANY') {
           const chk = state.companyChecks.find(x => String(x.leafNo) === String(targetId));
@@ -12303,6 +12389,7 @@
             chk.taxStatus = taxStatus;
             chk.status = status;
             chk.note = note;
+            chk.receiptReceived = status === 'BOS' ? false : receiptReceived;
 
             // Bağlı Kasa Defteri kaydını senkronize et
             if (status === 'BOS') {
@@ -12357,6 +12444,7 @@
             oc.taxStatus = taxStatus;
             oc.status = status;
             oc.note = note;
+            oc.receiptReceived = receiptReceived;
 
             const kEntry = oc.linkedKasaId ? state.kasaEntries.find(k => k.id === oc.linkedKasaId) : null;
             if (kEntry) {
@@ -12523,6 +12611,7 @@
             `;
             document.getElementById('ecmStatus').value = chk.status || 'BOS';
             document.getElementById('ecmNote').value = chk.note || '';
+            if (document.getElementById('ecmReceiptReceived')) document.getElementById('ecmReceiptReceived').checked = Boolean(chk.receiptReceived);
             document.getElementById('editCheckModal').classList.remove('hidden');
           }
           return;
@@ -12542,7 +12631,7 @@
             if (chk.status !== 'BOS') {
               if (chk.linkedKasaId) state.kasaEntries = state.kasaEntries.filter(k => k.id !== chk.linkedKasaId);
               if (chk.payTagId) state.kasaEntries = state.kasaEntries.filter(k => k.payTagId !== chk.payTagId);
-              chk.status = 'BOS'; chk.issueDate = ''; chk.dueDate = ''; chk.payee = ''; chk.contractorId = ''; chk.amount = 0; chk.note = ''; chk.linkedKasaId = ''; chk.payTagId = '';
+              chk.status = 'BOS'; chk.issueDate = ''; chk.dueDate = ''; chk.payee = ''; chk.contractorId = ''; chk.amount = 0; chk.note = ''; chk.receiptReceived = false; chk.linkedKasaId = ''; chk.payTagId = '';
               showToast(`Yaprak #${leafNo} içi boşaltıldı.`);
             } else if (state.companyChecks.length > 1) {
               state.companyChecks = state.companyChecks.filter(x => x.leafNo !== leafNo);
@@ -12583,6 +12672,7 @@
             `;
             document.getElementById('ecmStatus').value = oc.status || 'VADELI_BEKLIYOR';
             document.getElementById('ecmNote').value = oc.note || '';
+            if (document.getElementById('ecmReceiptReceived')) document.getElementById('ecmReceiptReceived').checked = Boolean(oc.receiptReceived);
             document.getElementById('editCheckModal').classList.remove('hidden');
           }
           return;
@@ -13167,8 +13257,10 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
             compBranch: document.getElementById('dccBranch')?.value.trim() || '',
             compSerial: document.getElementById('dccSerial').value.trim(),
             compDueDate: document.getElementById('dccDueDate').value,
-            compPayee: document.getElementById('dccPayee').value.trim()
+            compPayee: document.getElementById('dccPayee').value.trim(),
+            receiptReceived: Boolean(document.getElementById('dccReceiptReceived')?.checked)
           });
+          if (document.getElementById('dccReceiptReceived')) document.getElementById('dccReceiptReceived').checked = false;
           document.getElementById('dccAmount').value = '';
           document.getElementById('dccNote').value = '';
           document.getElementById('dccPayee').value = '';
@@ -14673,11 +14765,11 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
       document.getElementById('btnExportCsv').addEventListener('click', () => {
         const checksSheet = {
           name: 'Sirket_Sahsi_Cirolu_Cekler',
-          headers: ['Çek Türü', 'Banka', 'Şubesi', 'Seri / Yaprak No', 'Asıl Keşideci', 'Yazıldığı / Alış Tarihi', 'Vade Tarihi', 'Kime Verildi / Ciro Yeri', 'Bağlı Cari', 'Tutar (TL)', 'Durum'],
+          headers: ['Çek Türü', 'Banka', 'Şubesi', 'Seri / Yaprak No', 'Asıl Keşideci', 'Yazıldığı / Alış Tarihi', 'Vade Tarihi', 'Kime Verildi / Ciro Yeri', 'Bağlı Cari', 'Tutar (TL)', 'Durum', 'Makbuz Durumu'],
           rows: [
-            ...state.companyChecks.filter(c => c.status !== 'BOS').map(c => ['Şirket Çeki', c.bankName || 'VakıfBank', c.branchName || '', `#${c.leafNo} (${c.serial})`, 'EMAS A.Ş.', c.issueDate, c.dueDate, c.payee, getContractorShort(c.contractorId), Number(c.amount) || 0, c.status]),
-            ...state.onurChecks.map(oc => ['Onur Şahsi Çeki', oc.bankName, oc.branchName || '', oc.serialNo, 'Onur Doğan', oc.issueDate, oc.dueDate, oc.payee, getContractorShort(oc.contractorId), Number(oc.amount) || 0, oc.status]),
-            ...(state.externalChecks || []).map(ec => ['Dış / Cirolu Çek', ec.bankName || '', ec.branchName || '', ec.serial || '', ec.drawerName || '', ec.receivedDate || '', ec.dueDate || '', ec.endorsedPayee || '', getContractorShort(ec.endorsedContractorId), Number(ec.amount) || 0, ec.status || ''])
+            ...state.companyChecks.filter(c => c.status !== 'BOS').map(c => ['Şirket Çeki', c.bankName || 'VakıfBank', c.branchName || '', `#${c.leafNo} (${c.serial})`, 'EMAS A.Ş.', c.issueDate, c.dueDate, c.payee, getContractorShort(c.contractorId), Number(c.amount) || 0, c.status, c.receiptReceived ? 'Alındı' : 'Alınacak']),
+            ...state.onurChecks.map(oc => ['Onur Şahsi Çeki', oc.bankName, oc.branchName || '', oc.serialNo, 'Onur Doğan', oc.issueDate, oc.dueDate, oc.payee, getContractorShort(oc.contractorId), Number(oc.amount) || 0, oc.status, oc.receiptReceived ? 'Alındı' : 'Alınacak']),
+            ...(state.externalChecks || []).map(ec => ['Dış / Cirolu Çek', ec.bankName || '', ec.branchName || '', ec.serial || '', ec.drawerName || '', ec.receivedDate || '', ec.dueDate || '', ec.endorsedPayee || '', getContractorShort(ec.endorsedContractorId), Number(ec.amount) || 0, ec.status || '', (ec.status === 'CIRO_EDILDI' || ec.status === 'CIRO_KAPANDI') ? (ec.receiptReceived ? 'Alındı' : 'Alınacak') : '-'])
           ]
         };
         exportSheetsToXlsx('EMAS_Finans_Tam_Kurumsal_Rapor', [
@@ -19271,14 +19363,14 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
           }
         });
 
-        ['ochkFilterBank', 'ochkFilterIssue', 'ochkFilterDue', 'ochkFilterPayee', 'ochkFilterAmount', 'ochkFilterStatus'].forEach(id => {
+        ['ochkFilterBank', 'ochkFilterIssue', 'ochkFilterDue', 'ochkFilterPayee', 'ochkFilterAmount', 'ochkFilterStatus', 'ochkFilterReceipt'].forEach(id => {
           const el = document.getElementById(id);
           if (!el) return;
           el.addEventListener('input', () => renderOnurChecksSection());
           el.addEventListener('change', () => renderOnurChecksSection());
         });
 
-        ['cchkFilterLeaf', 'cchkFilterBranch', 'cchkFilterIssue', 'cchkFilterDue', 'cchkFilterPayee', 'cchkFilterAmount', 'cchkFilterPaidMode', 'cchkFilterStatus'].forEach(id => {
+        ['cchkFilterLeaf', 'cchkFilterBranch', 'cchkFilterIssue', 'cchkFilterDue', 'cchkFilterPayee', 'cchkFilterAmount', 'cchkFilterPaidMode', 'cchkFilterStatus', 'cchkFilterReceipt'].forEach(id => {
           const el = document.getElementById(id);
           if (!el) return;
           el.addEventListener('input', () => renderCompanyChecksSection());
@@ -19291,6 +19383,7 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
             if (el) el.value = '';
           });
           if (document.getElementById('ochkFilterStatus')) document.getElementById('ochkFilterStatus').value = 'ALL';
+          if (document.getElementById('ochkFilterReceipt')) document.getElementById('ochkFilterReceipt').value = 'ALL';
           ochkSortState = { key: 'dueDate', dir: 'asc' };
           renderOnurChecksSection();
         });
@@ -19302,6 +19395,7 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
           });
           if (document.getElementById('cchkFilterPaidMode')) document.getElementById('cchkFilterPaidMode').value = 'ALL';
           if (document.getElementById('cchkFilterStatus')) document.getElementById('cchkFilterStatus').value = 'ALL';
+          if (document.getElementById('cchkFilterReceipt')) document.getElementById('cchkFilterReceipt').value = 'ALL';
           cchkSortState = { key: 'leafNo', dir: 'asc' };
           renderCompanyChecksSection();
         });
@@ -20249,7 +20343,8 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
               onurPart: sh.onurAmt,
               rustemPart: sh.rustemAmt,
               isPending: c.status !== 'ODENDI',
-              statusText: c.status === 'ODENDI' ? '✓ Ödendi' : '⏳ Vadeli Bekliyor'
+              statusText: c.status === 'ODENDI' ? '✓ Ödendi' : '⏳ Vadeli Bekliyor',
+              receiptText: c.receiptReceived ? '☑ Alındı' : '☐ Alınacak'
             });
           });
           (state.externalChecks || []).forEach(ec => {
@@ -20266,7 +20361,8 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
               onurPart: 0,
               rustemPart: 0,
               isPending: ec.status === 'CIRO_EDILDI' || ec.status === 'PORTFOYDE',
-              statusText: ec.status === 'PORTFOYDE' ? '📥 Portföyde' : (ec.status === 'CIRO_EDILDI' ? '🔄 Ciro Edildi' : '✓ Kapandı')
+              statusText: ec.status === 'PORTFOYDE' ? '📥 Portföyde' : (ec.status === 'CIRO_EDILDI' ? '🔄 Ciro Edildi' : '✓ Kapandı'),
+              receiptText: (ec.status === 'CIRO_EDILDI' || ec.status === 'CIRO_KAPANDI') ? (ec.receiptReceived ? '☑ Alındı' : '☐ Alınacak') : '-'
             });
           });
           (state.onurChecks || []).forEach(oc => {
@@ -20284,7 +20380,8 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
               onurPart: isHalf ? amt * 0.5 : amt,
               rustemPart: isHalf ? amt * 0.5 : 0,
               isPending: oc.status === 'VADELI_BEKLIYOR',
-              statusText: oc.status === 'VADELI_BEKLIYOR' ? '⏳ Vadeli Bekliyor' : '✓ Kapandı'
+              statusText: oc.status === 'VADELI_BEKLIYOR' ? '⏳ Vadeli Bekliyor' : '✓ Kapandı',
+              receiptText: oc.receiptReceived ? '☑ Alındı' : '☐ Alınacak'
             });
           });
           allChecks.sort((a, b) => (a.dueDate || '').localeCompare(b.dueDate || ''));
@@ -20356,6 +20453,7 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
                     <th class="py-2.5 px-3">Lehdar / Cari</th>
                     <th class="py-2.5 px-3 text-right">Tutar</th>
                     <th class="py-2.5 px-3 text-center">Durum</th>
+                    <th class="py-2.5 px-3 text-center">Makbuz</th>
                   </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-800/60">
@@ -20368,6 +20466,7 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
                       <td class="py-2 px-3 font-medium text-white">${escapeAttrText(ch.payee)}</td>
                       <td class="py-2 px-3 text-right font-bold text-white whitespace-nowrap">${fmt(ch.amount)}</td>
                       <td class="py-2 px-3 text-center whitespace-nowrap">${ch.statusText}</td>
+                      <td class="py-2 px-3 text-center whitespace-nowrap ${ch.receiptText.includes('Alındı') ? 'text-emerald-400' : 'text-amber-300'} font-semibold">${ch.receiptText}</td>
                     </tr>
                   `).join('')}
                 </tbody>
@@ -20376,10 +20475,10 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
           `;
           const sheet = {
             name: '2_Cek_Vade_Projeksiyonu',
-            headers: ['Vade Tarihi', 'Yazıldığı Tarih', 'Çek Türü', 'Banka / Yaprak / Seri', 'Lehdar / Cari', 'Tutar (TL)', 'Onur Payı (TL)', 'Rüstem Payı (TL)', 'Durum'],
+            headers: ['Vade Tarihi', 'Yazıldığı Tarih', 'Çek Türü', 'Banka / Yaprak / Seri', 'Lehdar / Cari', 'Tutar (TL)', 'Onur Payı (TL)', 'Rüstem Payı (TL)', 'Durum', 'Makbuz Durumu'],
             rows: allChecks.map(ch => [
               ch.dueDate, ch.issueDate, ch.kind, ch.bankSerial, ch.payee,
-              Number(ch.amount.toFixed(2)), Number(ch.onurPart.toFixed(2)), Number(ch.rustemPart.toFixed(2)), ch.statusText
+              Number(ch.amount.toFixed(2)), Number(ch.onurPart.toFixed(2)), Number(ch.rustemPart.toFixed(2)), ch.statusText, ch.receiptText
             ])
           };
           return { html, sheet };
@@ -21339,6 +21438,7 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
             amount: 0,
             note: '',
             paidMode: '',
+            receiptReceived: false,
             linkedKasaId: '',
             payTagId: ''
           });
@@ -21432,6 +21532,7 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
         document.getElementById('exchkEndorsedPayee').value = rec ? (rec.endorsedPayee || '') : '';
         document.getElementById('exchkTaxStatus').value = rec ? (rec.taxStatus || 'KDVLI') : 'KDVLI';
         document.getElementById('exchkEndorsedNote').value = rec ? (rec.endorsedNote || '') : '';
+        if (document.getElementById('exchkReceiptReceived')) document.getElementById('exchkReceiptReceived').checked = Boolean(rec && rec.receiptReceived);
         populateExchkOpenInvoices(rec ? rec.endorsedContractorId : '', rec ? rec.linkedInvoiceId : '');
         syncExternalCheckEndorseVisibility();
         document.getElementById('externalCheckModal')?.classList.remove('hidden');
@@ -21533,6 +21634,9 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
         target.linkedInvoiceId = (status === 'CIRO_EDILDI' || status === 'CIRO_KAPANDI') ? (document.getElementById('exchkLinkedInvoiceId').value || '') : '';
         target.taxStatus = document.getElementById('exchkTaxStatus').value || 'KDVLI';
         target.endorsedNote = document.getElementById('exchkEndorsedNote').value.trim();
+        target.receiptReceived = (status === 'CIRO_EDILDI' || status === 'CIRO_KAPANDI')
+          ? Boolean(document.getElementById('exchkReceiptReceived')?.checked)
+          : false;
 
         syncExternalCheckLinkedKasa(target);
         closeExchk();
@@ -22298,6 +22402,40 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
       });
 
       document.body.addEventListener('click', (ev) => {
+        // Çek Teslim / Tahsilat Makbuzu Tek Tık İşaretleme (Alınacak <-> Alındı)
+        const recToggleBtn = ev.target.closest('[data-toggle-chk-receipt]');
+        if (recToggleBtn) {
+          const spec = recToggleBtn.getAttribute('data-toggle-chk-receipt') || '';
+          const colonIdx = spec.indexOf(':');
+          if (colonIdx > 0) {
+            const kind = spec.slice(0, colonIdx);
+            const targetId = spec.slice(colonIdx + 1);
+            let targetObj = null;
+            let labelStr = '';
+            if (kind === 'COMPANY') {
+              targetObj = (state.companyChecks || []).find(c => String(c.leafNo) === String(targetId));
+              if (targetObj && targetObj.status === 'BOS') targetObj = null;
+              if (targetObj) labelStr = `Şirket Çeki #${targetObj.leafNo} (${targetObj.payee || targetObj.serial || ''})`;
+            } else if (kind === 'ONUR') {
+              targetObj = (state.onurChecks || []).find(oc => String(oc.id) === String(targetId));
+              if (targetObj) labelStr = `Şahsi Çek (${targetObj.payee || targetObj.serialNo || ''})`;
+            } else if (kind === 'EXT') {
+              targetObj = (state.externalChecks || []).find(ec => String(ec.id) === String(targetId));
+              if (targetObj) labelStr = `Cirolu Çek (${targetObj.endorsedPayee || targetObj.serial || ''})`;
+            }
+            if (targetObj) {
+              recordUndoSnapshot(`Çek Makbuz Durumu (${labelStr})`);
+              targetObj.receiptReceived = !targetObj.receiptReceived;
+              saveState();
+              renderAll();
+              showToast(targetObj.receiptReceived
+                ? `☑ ${labelStr} makbuzu "Alındı" olarak işaretlendi.`
+                : `☐ ${labelStr} makbuzu "Alınacak" olarak işaretlendi.`);
+            }
+          }
+          return;
+        }
+
         // Rapor 1'den veya herhangi bir yerden belirli raporu aç
         const openRptBtn = ev.target.closest('[data-open-rpt-key]');
         if (openRptBtn) {
