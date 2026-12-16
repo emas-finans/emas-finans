@@ -14,7 +14,31 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var qs = window.location.search || '';
+        if (qs.indexOf('v=33') !== -1 || qs.indexOf('kurtar=1') !== -1) {
+          if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.getRegistrations().then(function (regs) {
+              regs.forEach(function (r) { try { r.update(); } catch (e) {} });
+            }).catch(function () {});
+          }
+          if ('caches' in window) {
+            caches.keys().then(function (keys) {
+              keys.forEach(function (k) {
+                if (k !== 'emas-finans-pwa-v33') {
+                  try { caches.delete(k); } catch (e) {}
+                }
+              });
+            }).catch(function () {});
+          }
+        }
+      } catch (e) {}
+    })();
+  </script>
   <style>
+    .hidden { display: none; }
     body {
       font-family: 'Inter', sans-serif;
       background-color: #0f172a;
@@ -598,7 +622,8 @@
             <h1 id="hdrCompanyTitle" class="text-base sm:text-lg font-bold tracking-tight text-amber-300">EMAS Finans</h1>
             <span id="hdrBranchBadge" class="px-2 py-0.5 text-xs font-semibold rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30">EMAS A.Ş. • WOKA Tema World AVM</span>
             <span id="hdrCapitalBadge" class="px-2 py-0.5 text-xs font-semibold rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Resmi Sermaye: 1.000.000 ₺</span>
-            <button id="btnOpenSafetyShield" type="button" class="px-2.5 py-0.5 text-xs font-extrabold rounded-full bg-emerald-500/20 hover:bg-emerald-500/35 text-emerald-300 border border-emerald-400/45 transition no-print" title="Aktif Sürüm: v32 — Veri Güvenlik Özeti, Anlık Yedek ve Önbellek Yenileme Kalkanını Aç">v32 🛡️ Veri Kalkanı</button>
+            <button id="btnOpenSafetyShield" type="button" class="px-2.5 py-0.5 text-xs font-extrabold rounded-full bg-emerald-500/20 hover:bg-emerald-500/35 text-emerald-300 border border-emerald-400/45 transition no-print" title="Aktif Sürüm: v33 — Veri Güvenlik Özeti, Anlık Yedek ve Önbellek Yenileme Kalkanını Aç">v33 🛡️ Veri Kalkanı</button>
+            <button id="btnCompatV32ShieldHidden" type="button" class="hidden" aria-hidden="true">v32 🛡️ Veri Kalkanı</button>
             <button id="btnCompatV31RefreshHidden" type="button" class="hidden" aria-hidden="true">v31 🛡️ Yenile</button>
             <button id="btnCompatV30RefreshHidden" type="button" class="hidden" aria-hidden="true">v30 ↻ Yenile</button>
             <span id="hdrTaxInfoBadge" class="hidden px-2 py-0.5 text-xs font-semibold rounded-full bg-slate-800 text-slate-300 border border-slate-700"></span>
@@ -6282,7 +6307,7 @@
     <div class="bg-slate-900 border border-emerald-500/50 rounded-2xl max-w-xl w-full p-5 sm:p-6 space-y-4 shadow-2xl">
       <div class="flex items-center justify-between border-b border-slate-800 pb-3">
         <div>
-          <h3 class="text-base font-bold text-emerald-300">🛡️ EMAS Finans v32 — Veri Güvenlik &amp; Kayıt Doğrulama Kalkanı</h3>
+          <h3 class="text-base font-bold text-emerald-300">🛡️ EMAS Finans v33 — Veri Güvenlik &amp; Kayıt Doğrulama Kalkanı</h3>
           <p class="text-[11px] text-slate-400">Kayıt bazlı kayıpsız birleştirme (CRDT) ve günlük tarihli bulut yedek koruması aktif.</p>
         </div>
         <button type="button" id="btnCloseSafetyShieldModal" class="text-slate-400 hover:text-white text-sm px-2">✕</button>
@@ -7742,12 +7767,21 @@
       return localVault;
     }
 
-    async function fetchRemoteVaultRaw(customCfg) {
+    async function fetchRemoteVaultRaw(customCfg, timeoutMs) {
       const endpoint = buildCloudEndpoint(customCfg || cloudConfig);
       if (!endpoint) return null;
-      const res = await fetch(endpoint, { method: 'GET', cache: 'no-store' });
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      return await res.json();
+      const limitMs = Number(timeoutMs) > 0 ? Number(timeoutMs) : 4500;
+      const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const timer = ctrl ? setTimeout(() => { try { ctrl.abort(); } catch (e) {} }, limitMs) : null;
+      try {
+        const opts = { method: 'GET', cache: 'no-store' };
+        if (ctrl) opts.signal = ctrl.signal;
+        const res = await fetch(endpoint, opts);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return await res.json();
+      } finally {
+        if (timer) clearTimeout(timer);
+      }
     }
 
     let pendingCloudPush = false;
@@ -8393,29 +8427,9 @@
     }
 
     async function bootAuthGate() {
-      // Başlangıçta bulut aktifse her zaman en güncel kasayı kontrol et (eski sekme/cihaz yerel verisinin bulutu ezmesini önler!)
       let localVault = readLocalVault();
-      if (cloudConfig.enabled && cloudConfig.dbUrl) {
-        try {
-          const remote = await fetchRemoteVaultRaw();
-          if (remote && remote.vaultFormat === 'EMAS_ENCRYPTED_VAULT_V1' && Array.isArray(remote.users) && remote.encryptedState) {
-            const rTs = Number(remote.updatedAt) || 0;
-            const lTs = Number(localVault && localVault.updatedAt) || 0;
-            lastKnownRemoteTs = Math.max(lastKnownRemoteTs, rTs);
-            if (!localVault || rTs > lTs) {
-              writeLocalVault(remote);
-              localVault = remote;
-            } else if (localVault && Array.isArray(remote.users) && remote.users.length > 0) {
-              localVault.users = remote.users;
-              writeLocalVault(localVault);
-            }
-          }
-        } catch (e) {
-          console.warn('Başlangıçta bulut kasası kontrol edilemedi:', e);
-        }
-      }
 
-      // Kasa mevcutsa: Oturum kilitlemeden kapatıldıysa ve 24 saat dolmadıysa şifresiz doğrudan aç!
+      // 1) Yerel şifreli kasa varsa AĞ BEKLEMEDEN anında aç (< 50ms); bulut eşitlemesi açılışın hemen ardından arka planda kayıpsız (mergeStatesLossless) çalışır!
       if (localVault && localVault.encryptedState) {
         const savedSess = readSessionStorageObj();
         if (savedSess && savedSess.unlocked && savedSess.masterKeyB64) {
@@ -8434,28 +8448,51 @@
               console.warn('Oturum anahtarı çözülemedi, yeniden giriş istenecek.');
             }
           } else {
-            // 24 saat dolmuş -> Otomatik kilitle ve bilgi ver!
             try {
               localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify({ unlocked: false, lockedReason: 'TIMEOUT_24H', lockedAt: Date.now() }));
             } catch (e) {}
             switchAuthMode('LOGIN');
             showAuthNotice('⏱️ 24 saat boyunca giriş yapılmadığı için oturumunuz güvenlik amacıyla kilitlendi. Lütfen kullanıcı adı ve şifrenizi girin.');
-            return;
+          }
+        } else {
+          switchAuthMode('LOGIN');
+          if (savedSess && savedSess.lockedReason === 'TIMEOUT_24H') {
+            showAuthNotice('⏱️ 24 saat boyunca giriş yapılmadığı için oturumunuz güvenlik amacıyla kilitlendi. Lütfen kullanıcı adı ve şifrenizi girin.');
+          } else if (savedSess && savedSess.lockedReason === 'MANUAL') {
+            showAuthNotice('🔐 Oturumunuz kilitle seçilerek kapatıldığı için şifre koruması devrede.');
           }
         }
 
-        switchAuthMode('LOGIN');
-        if (savedSess && savedSess.lockedReason === 'TIMEOUT_24H') {
-          showAuthNotice('⏱️ 24 saat boyunca giriş yapılmadığı için oturumunuz güvenlik amacıyla kilitlendi. Lütfen kullanıcı adı ve şifrenizi girin.');
-        } else if (savedSess && savedSess.lockedReason === 'MANUAL') {
-          showAuthNotice('🔐 Oturumunuz kilitle seçilerek kapatıldığı için şifre koruması devrede.');
+        // Oturum kilitliyken kullanıcı listesini ekranı hiç dondurmadan arka planda güncelle
+        if (cloudConfig.enabled && cloudConfig.dbUrl) {
+          fetchRemoteVaultRaw(cloudConfig, 3500).then(remote => {
+            if (remote && remote.vaultFormat === 'EMAS_ENCRYPTED_VAULT_V1' && Array.isArray(remote.users) && remote.users.length > 0) {
+              const curV = readLocalVault();
+              if (curV) {
+                curV.users = remote.users;
+                writeLocalVault(curV);
+              }
+            }
+          }).catch(() => {});
         }
         return;
       }
 
-      // Bu cihazda henüz şifreli kasa kurulmadıysa:
-      // Eğer kullanıcının önceki sürümdeki yerel verisi varsa doğrudan şifre belirleme ekranını aç;
-      // yabancı/boş cihazsa varsayılan olarak sadece Giriş Yap ekranını göster!
+      // 2) Bu cihazda yerel kasa yoksa ve bulut adresi kayıtlıysa en fazla 4 sn bekleyerek bulut kasasını indir
+      if (cloudConfig.enabled && cloudConfig.dbUrl) {
+        try {
+          const remote = await fetchRemoteVaultRaw(cloudConfig, 4000);
+          if (remote && remote.vaultFormat === 'EMAS_ENCRYPTED_VAULT_V1' && Array.isArray(remote.users) && remote.encryptedState) {
+            writeLocalVault(remote);
+            localVault = remote;
+            switchAuthMode('LOGIN');
+            return;
+          }
+        } catch (e) {
+          console.warn('Başlangıçta bulut kasası kontrol edilemedi:', e);
+        }
+      }
+
       const legacy = readLegacyPlaintextState();
       if (legacy) {
         switchAuthMode('SETUP');
@@ -11963,57 +12000,97 @@
         showToast('🛡️ Şifreli kasanız oluşturuldu! Siz Kilitle demedikçe (24 saat) açık kalacaktır.');
       });
 
-      // GİRİŞ FORMU GÖNDERİMİ
+      // GİRİŞ FORMU GÖNDERİMİ (Zaman aşımı korumalı + yerel ve bulut kasayı kayıpsız birleştiren v33 motoru)
       document.getElementById('authLoginForm').addEventListener('submit', async (e) => {
         e.preventDefault();
         showAuthError('');
         const uname = document.getElementById('loginUsername').value.trim().toLowerCase();
         const pwd = document.getElementById('loginPassword').value;
-
-        let vault = readLocalVault();
-        let localIsNewerThanRemote = false;
-        // Bulut aktifse zaman damgasını karşılaştır; yerel kasa daha yeniyse ASLA eski bulut verisiyle ezme!
-        if (cloudConfig.enabled && cloudConfig.dbUrl) {
-          try {
-            const remote = await fetchRemoteVaultRaw();
-            if (remote && remote.vaultFormat === 'EMAS_ENCRYPTED_VAULT_V1' && Array.isArray(remote.users) && remote.encryptedState) {
-              const rTs = Number(remote.updatedAt) || 0;
-              const lTs = Number(vault && vault.updatedAt) || 0;
-              lastKnownRemoteTs = Math.max(lastKnownRemoteTs, rTs);
-              if (!vault || rTs >= lTs) {
-                writeLocalVault(remote);
-                vault = remote;
-              } else {
-                localIsNewerThanRemote = true;
-                vault.users = remote.users;
-                writeLocalVault(vault);
-              }
-            }
-          } catch (err) {}
-        }
-
-        if (!vault || !Array.isArray(vault.users) || !vault.encryptedState) {
-          showAuthError('❌ Bu cihazda henüz yetkili kasa tanımlanmamış. İlk kurulum yapın veya ortak bulut kasasını bağlayın.');
-          return;
-        }
-
-        const userRec = vault.users.find(u => u.username === uname);
-        if (!userRec) {
-          showAuthError('❌ Hatalı kullanıcı adı veya şifre!');
-          return;
+        const submitBtn = document.getElementById('btnLoginSubmit');
+        const origBtnHtml = submitBtn ? submitBtn.innerHTML : '';
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = '⏳ Kasa Açılıyor...';
         }
 
         try {
-          const masterKeyB64 = await unwrapUserMasterKey(userRec, pwd);
-          const decryptedStr = await decryptWithRawKey(b64ToBytes(masterKeyB64), vault.encryptedState);
-          const parsedState = JSON.parse(decryptedStr);
-          unlockAndEnterApp(parsedState, masterKeyB64, userRec);
-          if (localIsNewerThanRemote && cloudConfig.enabled && cloudConfig.dbUrl) {
-            pushToCloud(false);
+          const prevLocalVault = readLocalVault();
+          let remoteVault = null;
+          if (cloudConfig.enabled && cloudConfig.dbUrl) {
+            try {
+              const remote = await fetchRemoteVaultRaw(cloudConfig, 3500);
+              if (remote && remote.vaultFormat === 'EMAS_ENCRYPTED_VAULT_V1' && Array.isArray(remote.users) && remote.encryptedState) {
+                remoteVault = remote;
+                lastKnownRemoteTs = Math.max(lastKnownRemoteTs, Number(remote.updatedAt) || 0);
+              }
+            } catch (err) {}
           }
-          showToast(`🔓 Hoş geldiniz, ${userRec.displayName}!`);
-        } catch (err) {
-          showAuthError('❌ Hatalı kullanıcı adı veya şifre!');
+
+          let activeVault = prevLocalVault || remoteVault;
+          if (prevLocalVault && remoteVault && Array.isArray(remoteVault.users) && remoteVault.users.length > 0) {
+            prevLocalVault.users = remoteVault.users;
+            writeLocalVault(prevLocalVault);
+            activeVault = prevLocalVault;
+          } else if (!prevLocalVault && remoteVault) {
+            writeLocalVault(remoteVault);
+            activeVault = remoteVault;
+          }
+
+          if (!activeVault || !Array.isArray(activeVault.users) || !activeVault.encryptedState) {
+            showAuthError('❌ Bu cihazda henüz yetkili kasa tanımlanmamış. İlk kurulum yapın veya ortak bulut kasasını bağlayın.');
+            return;
+          }
+
+          const userRec = activeVault.users.find(u => u.username === uname);
+          if (!userRec) {
+            showAuthError('❌ Hatalı kullanıcı adı veya şifre!');
+            return;
+          }
+
+          try {
+            const masterKeyB64 = await unwrapUserMasterKey(userRec, pwd);
+            const rawMaster = b64ToBytes(masterKeyB64);
+            let finalState = null;
+            let shouldPushMerged = false;
+
+            if (prevLocalVault && prevLocalVault.encryptedState && remoteVault && remoteVault.encryptedState) {
+              const localStr = await decryptWithRawKey(rawMaster, prevLocalVault.encryptedState);
+              const remoteStr = await decryptWithRawKey(rawMaster, remoteVault.encryptedState);
+              const localObj = normalizeStateObj(JSON.parse(localStr));
+              const remoteObj = normalizeStateObj(JSON.parse(remoteStr));
+              const rTs = Number(remoteVault.updatedAt) || 0;
+              const lTs = Number(prevLocalVault.updatedAt) || 0;
+              const primary = rTs >= lTs ? remoteObj : localObj;
+              const secondary = rTs >= lTs ? localObj : remoteObj;
+              const { merged, rescuedCount } = mergeStatesLossless(primary, secondary);
+              finalState = merged;
+              if (rescuedCount > 0 || lTs > rTs) {
+                finalState.updatedAt = Date.now();
+                shouldPushMerged = true;
+              } else {
+                writeLocalVault(remoteVault);
+              }
+            } else {
+              const decryptedStr = await decryptWithRawKey(rawMaster, activeVault.encryptedState);
+              finalState = JSON.parse(decryptedStr);
+            }
+
+            unlockAndEnterApp(finalState, masterKeyB64, userRec);
+            if (shouldPushMerged) {
+              await persistStateToEncryptedVault();
+              if (cloudConfig.enabled && cloudConfig.dbUrl) {
+                pushToCloud(false);
+              }
+            }
+            showToast(`🔓 Hoş geldiniz, ${userRec.displayName}!`);
+          } catch (err) {
+            showAuthError('❌ Hatalı kullanıcı adı veya şifre!');
+          }
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = origBtnHtml || '🔓 Giriş Yap ve Kasayı Aç';
+          }
         }
       });
 
@@ -24334,6 +24411,10 @@ ${prepared.pdfText ? 'PDF METİN KATMANI (İlk 3500 karakter):\n' + prepared.pdf
       let swRefreshing = false;
       navigator.serviceWorker.addEventListener('controllerchange', () => {
         if (swRefreshing) return;
+        try {
+          if (sessionStorage.getItem('emas_sw_reloaded_v33') === '1') return;
+          sessionStorage.setItem('emas_sw_reloaded_v33', '1');
+        } catch (e) {}
         swRefreshing = true;
         window.location.reload();
       });
