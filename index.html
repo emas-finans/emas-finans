@@ -18,7 +18,7 @@
     (function () {
       try {
         var qs = window.location.search || '';
-        if (qs.indexOf('v=33') !== -1 || qs.indexOf('kurtar=1') !== -1) {
+        if (qs.indexOf('v=34') !== -1 || qs.indexOf('v=33') !== -1 || qs.indexOf('kurtar=1') !== -1) {
           if ('serviceWorker' in navigator) {
             navigator.serviceWorker.getRegistrations().then(function (regs) {
               regs.forEach(function (r) { try { r.update(); } catch (e) {} });
@@ -27,7 +27,7 @@
           if ('caches' in window) {
             caches.keys().then(function (keys) {
               keys.forEach(function (k) {
-                if (k !== 'emas-finans-pwa-v33') {
+                if (k !== 'emas-finans-pwa-v34') {
                   try { caches.delete(k); } catch (e) {}
                 }
               });
@@ -60,6 +60,24 @@
       }
       .print-text-dark {
         color: #0f172a !important;
+      }
+      body.printing-single-invoice {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      body.printing-single-invoice > *:not(#singleInvoicePrintSheet) {
+        display: none !important;
+      }
+      body.printing-single-invoice #singleInvoicePrintSheet {
+        display: block !important;
+        position: static !important;
+        width: 100% !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        padding: 12px 16px !important;
+        margin: 0 !important;
       }
     }
     .custom-scrollbar::-webkit-scrollbar {
@@ -622,7 +640,8 @@
             <h1 id="hdrCompanyTitle" class="text-base sm:text-lg font-bold tracking-tight text-amber-300">EMAS Finans</h1>
             <span id="hdrBranchBadge" class="px-2 py-0.5 text-xs font-semibold rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30">EMAS A.Ş. • WOKA Tema World AVM</span>
             <span id="hdrCapitalBadge" class="px-2 py-0.5 text-xs font-semibold rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Resmi Sermaye: 1.000.000 ₺</span>
-            <button id="btnOpenSafetyShield" type="button" class="px-2.5 py-0.5 text-xs font-extrabold rounded-full bg-emerald-500/20 hover:bg-emerald-500/35 text-emerald-300 border border-emerald-400/45 transition no-print" title="Aktif Sürüm: v33 — Veri Güvenlik Özeti, Anlık Yedek ve Önbellek Yenileme Kalkanını Aç">v33 🛡️ Veri Kalkanı</button>
+            <button id="btnOpenSafetyShield" type="button" class="px-2.5 py-0.5 text-xs font-extrabold rounded-full bg-emerald-500/20 hover:bg-emerald-500/35 text-emerald-300 border border-emerald-400/45 transition no-print" title="Aktif Sürüm: v34 — Veri Güvenlik Özeti, Anlık Yedek ve Önbellek Yenileme Kalkanını Aç">v34 🛡️ Veri Kalkanı</button>
+            <button id="btnCompatV33ShieldHidden" type="button" class="hidden" aria-hidden="true">v33 🛡️ Veri Kalkanı</button>
             <button id="btnCompatV32ShieldHidden" type="button" class="hidden" aria-hidden="true">v32 🛡️ Veri Kalkanı</button>
             <button id="btnCompatV31RefreshHidden" type="button" class="hidden" aria-hidden="true">v31 🛡️ Yenile</button>
             <button id="btnCompatV30RefreshHidden" type="button" class="hidden" aria-hidden="true">v30 ↻ Yenile</button>
@@ -3442,8 +3461,9 @@
 
         <!-- Alt: Seçili Firmanın Tüm Cari Hesap Ekstresi (Faturalar + Ödemeler + Çekler Kronolojik) -->
         <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
-          <div class="p-4 border-b border-slate-800">
+          <div class="p-4 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
             <h4 class="text-sm font-bold text-white">📑 Bu Firmanın Tüm Cari Hareket Ekstresi (Kesilen Faturalar &amp; Yapılan Ödeme/Çek Çıkışları)</h4>
+            <span class="px-2.5 py-1 rounded-lg bg-sky-500/15 border border-sky-500/35 text-sky-300 text-[11px] font-semibold no-print">💡 Fatura satırına çift tıklayarak (veya 👁️ ile) faturayı görüntüleyip yazdırabilirsiniz</span>
           </div>
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs">
@@ -6307,7 +6327,7 @@
     <div class="bg-slate-900 border border-emerald-500/50 rounded-2xl max-w-xl w-full p-5 sm:p-6 space-y-4 shadow-2xl">
       <div class="flex items-center justify-between border-b border-slate-800 pb-3">
         <div>
-          <h3 class="text-base font-bold text-emerald-300">🛡️ EMAS Finans v33 — Veri Güvenlik &amp; Kayıt Doğrulama Kalkanı</h3>
+          <h3 class="text-base font-bold text-emerald-300">🛡️ EMAS Finans v34 — Veri Güvenlik &amp; Kayıt Doğrulama Kalkanı</h3>
           <p class="text-[11px] text-slate-400">Kayıt bazlı kayıpsız birleştirme (CRDT) ve günlük tarihli bulut yedek koruması aktif.</p>
         </div>
         <button type="button" id="btnCloseSafetyShieldModal" class="text-slate-400 hover:text-white text-sm px-2">✕</button>
@@ -6380,22 +6400,38 @@
     </div>
   </div>
 
-  <!-- TAM FATURA FİŞ ÖNİZLEME PENCERESİ (Uzun açıklamaları tabloyu şişirmeden tam detay gösterir) -->
-  <div id="invoiceFullPreviewModal" class="fixed inset-0 z-[72] hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto no-print">
-    <div class="w-full max-w-4xl my-auto bg-slate-900 border border-sky-500/40 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
-      <div class="px-5 py-3.5 bg-slate-950 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
+  <!-- SALT-OKUNUR FATURA BELGE ÖN İZLEME & YAZDIRMA PENCERESİ (Çift Tıklama ile Açılır — Düzenlemeye Kapalı) -->
+  <div id="invoiceFullPreviewModal" class="fixed inset-0 z-[72] hidden bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto no-print">
+    <div class="w-full max-w-4xl my-auto bg-slate-900 border border-sky-500/45 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+      <div class="px-5 py-3.5 bg-slate-950 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2.5">
         <div>
-          <h3 id="ifpmTitle" class="text-sm sm:text-base font-bold text-sky-300">🧾 Fatura Detay &amp; Kalemler Önizlemesi</h3>
-          <p id="ifpmSubtitle" class="text-[11px] text-slate-400"></p>
+          <div class="flex flex-wrap items-center gap-2">
+            <h3 id="ifpmTitle" class="text-sm sm:text-base font-bold text-sky-300">🧾 Fatura Belge Ön İzlemesi</h3>
+            <span class="px-2 py-0.5 rounded-full bg-slate-800 border border-slate-700 text-slate-300 text-[10px] font-bold">🔒 Salt Görüntüleme</span>
+          </div>
+          <p id="ifpmSubtitle" class="text-[11px] text-slate-400 mt-0.5"></p>
         </div>
-        <div class="flex items-center gap-2">
-          <button id="btnIfpmEdit" type="button" class="px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/35 text-amber-300 border border-amber-500/40 text-xs font-bold transition">✏️ Düzenle</button>
-          <button id="btnCloseIfpmModal" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition">Kapat ✕</button>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btnIfpmEdit" type="button" class="hidden" aria-hidden="true">✏️ Düzenle</button>
+          <button id="btnIfpmPrint" type="button" class="px-3.5 py-1.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-extrabold transition shadow flex items-center gap-1.5">
+            <span>🖨️</span> <span>Yazdır / PDF Kaydet</span>
+          </button>
+          <button id="btnCloseIfpmModal" type="button" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition">Kapat ✕</button>
         </div>
       </div>
       <div id="ifpmBody" class="p-5 overflow-y-auto space-y-4 text-xs custom-scrollbar"></div>
+      <div class="px-5 py-3 bg-slate-950 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+        <span class="text-slate-400">🔒 Bu ekran salt görüntüleme amaçlıdır; kayıtlarda hiçbir değişiklik yapılmaz.</span>
+        <div class="flex items-center gap-2">
+          <button id="btnIfpmPrintFooter" type="button" class="px-3.5 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/35 text-emerald-300 border border-emerald-500/40 font-bold text-xs transition">🖨️ Bu Faturayı Yazdır</button>
+          <button id="btnCloseIfpmFooter" type="button" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs transition">Kapat</button>
+        </div>
+      </div>
     </div>
   </div>
+
+  <!-- YALNIZCA SEÇİLİ FATURAYI TEMİZ A4 KAĞIDA YAZDIRMA KATMANI -->
+  <div id="singleInvoicePrintSheet" class="hidden"></div>
 
   <!-- ALT SABİT CANLI PİYASA BANDI (Döviz, Altın, Kg Külçe, BIST 100, BTC) -->
   <footer id="liveMarketStickyFooter" class="fixed bottom-0 inset-x-0 z-30 bg-slate-950/95 border-t border-amber-500/30 backdrop-blur-md shadow-[0_-6px_24px_rgba(0,0,0,0.55)] no-print select-none">
@@ -9883,7 +9919,7 @@
           lBody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-slate-400">Bu firmaya ait henüz fatura veya ödeme/çek kaydı girilmedi (<strong>0,00 ₺</strong>).</td></tr>`;
         } else {
           lBody.innerHTML = combined.map(r => `
-            <tr class="hover:bg-slate-800/40">
+            <tr ${r.rowType === 'INVOICE' ? `data-dbl-preview-inv="${r.id}" title="Fatura ön izlemesi ve yazdırma için satıra çift tıklayın"` : ''} class="${r.rowType === 'INVOICE' ? 'hover:bg-sky-950/35 cursor-pointer transition' : 'hover:bg-slate-800/40'}">
               <td class="py-3 px-4 text-slate-300 whitespace-nowrap">${r.date}</td>
               <td class="py-3 px-4 font-semibold ${r.rowType === 'INVOICE' ? 'text-sky-300' : 'text-emerald-300'}">${r.badge}</td>
               <td class="py-3 px-4 text-slate-200">${r.detail}</td>
@@ -9896,7 +9932,7 @@
               <td class="py-3 px-4 text-right font-bold ${r.isRefundIn ? 'text-amber-300' : 'text-emerald-400'}">${r.isRefundIn ? ('İade/Giriş: +' + fmt(Math.abs(r.payAmt))) : (r.payAmt > 0 ? fmt(r.payAmt) : '-')}</td>
               <td class="py-3 px-4 text-center no-print whitespace-nowrap space-x-1">
                 ${r.rowType === 'INVOICE' && r.canClose ? `<button type="button" data-open-payinv="${r.id}" class="px-2 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-[10px]">💳 Kapat</button>` : ''}
-                ${r.rowType === 'INVOICE' ? `<button type="button" data-preview-inv="${r.id}" class="text-sky-400 hover:text-sky-300 px-1" title="Tam Fatura Önizlemesini Aç">🔍</button>` : ''}
+                ${r.rowType === 'INVOICE' ? `<button type="button" data-preview-inv="${r.id}" class="px-2 py-0.5 rounded-lg bg-sky-500/15 hover:bg-sky-500/30 text-sky-300 border border-sky-500/35 text-[10px] font-bold" title="Fatura Ön İzleme ve Yazdırma (Salt Görüntüleme)">👁️ Görüntüle</button>` : ''}
                 <button type="button" ${r.rowType === 'INVOICE' ? `data-edit-inv="${r.id}"` : `data-edit-kasa="${r.id}"`} class="${state.editUnlocked ? 'text-amber-400 hover:text-amber-300' : 'text-slate-600'} px-1.5">✏️</button>
                 <button type="button" ${r.rowType === 'INVOICE' ? `data-del-inv="${r.id}"` : `data-del-kasa="${r.id}"`} class="${state.editUnlocked ? 'text-rose-400 hover:text-rose-300' : 'text-slate-600'} px-1.5">✕</button>
               </td>
@@ -10446,7 +10482,7 @@
         const foldHtml = buildCompactInvoiceLinesFoldHtml(inv, calc);
         const fullHoverTip = escapeAttrText((calc.effLines || []).map((l, i) => `${i + 1}) ${l.desc} (${fmt(l.calc.net)})`).join('\n'));
         return `
-          <tr class="hover:bg-slate-800/40 align-middle">
+          <tr data-dbl-preview-inv="${inv.id}" title="Fatura ön izlemesi ve yazdırma için satıra çift tıklayın" class="hover:bg-sky-950/30 cursor-pointer transition align-middle">
             <td class="py-2.5 px-3 whitespace-nowrap">
               <div class="font-semibold text-white">${inv.date}</div>
               <div class="text-[10px] text-slate-400 font-mono truncate max-w-[125px]" title="${escapeAttrText(inv.invoiceNo || 'Belgesiz')}">${inv.invoiceNo || 'Belgesiz'}</div>
@@ -19644,17 +19680,255 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
       window.triggerLatestUndo = triggerLatestUndo;
       window.triggerLatestRedo = triggerLatestRedo;
 
-      function openInvoiceFullPreviewModal(invId) {
-        const inv = (state.invoices || []).find(i => i.id === invId);
-        if (!inv) return;
+      let currentPreviewInvoiceId = '';
+
+      function fmtIsoDateTR(isoStr) {
+        const s = String(isoStr || '').trim();
+        const m = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+        return m ? `${m[3]}.${m[2]}.${m[1]}` : (s || '-');
+      }
+
+      function describeInvPnlEffectLabel(eff) {
+        const map = {
+          CAPEX_ONLY: '🏗️ Şube Kurulum / Yatırım (CAPEX)',
+          PNL_COGS: '🥩 2. SMM / Gıda & Ambalaj',
+          PNL_LABOR: '👥 3. Personel & İşçilik',
+          PNL_RENT: '🏢 4. AVM Kira & Ortak Alan',
+          PNL_UTILITIES: '⚡ 5. Elektrik / Su / Doğalgaz',
+          PNL_COMMISSIONS: '🛵 6. POS & Komisyon',
+          PNL_MARKETING: '📢 7. Reklam, PR & Ajans',
+          PNL_OPEX: '🛠️ 8. Genel İşletme (OPEX)',
+          PNL_TAXES: '🏛️ 9. Vergi & Harç',
+          NONE: '⚪ P&L Dışı'
+        };
+        return map[eff] || eff || '-';
+      }
+
+      function describeInvVatModeLabel(vm) {
+        const map = {
+          KDVLI_DAHIL: 'KDV Dahil Resmi Fatura',
+          KDVLI_HARIC: 'KDV Hariç Girilen Resmi Fatura',
+          KDVLI_TEVKIFAT_DAHIL: 'Tevkifatlı Resmi Fatura',
+          KDVSIZ: 'KDV\'siz Belge / Fiş'
+        };
+        return map[vm || 'KDVLI_DAHIL'] || 'Resmi Fatura';
+      }
+
+      function buildSingleInvoiceA4PrintHtml(inv) {
         const sttl = getInvoiceSettlementStats(inv);
         const calc = sttl.calc;
         const vInfo = getInvoiceVendorInfo(inv);
+        const cObj = (inv.contractorId && inv.contractorId !== '__ONEOFF__')
+          ? (state.contractors || []).find(c => c.id === inv.contractorId)
+          : null;
 
-        document.getElementById('ifpmTitle').textContent = `🧾 Fatura Önizlemesi ${inv.invoiceNo ? '(#' + inv.invoiceNo + ')' : ''}`;
-        document.getElementById('ifpmSubtitle').textContent = `${vInfo.exportLabel} • Tarih: ${inv.date}${inv.dueDate ? ' • Vade: ' + inv.dueDate : ''}`;
-        const editBtn = document.getElementById('btnIfpmEdit');
-        if (editBtn) editBtn.setAttribute('data-ifpm-edit-id', inv.id);
+        const sellerTitle = cObj ? (cObj.companyTitle || cObj.tabName) : (inv.vendorName || vInfo.exportLabel);
+        const sellerGroup = cObj ? getContractorShort(cObj.id) : 'Tek Seferlik Tedarikçi (Cari Kartsız)';
+        const sellerExtra = cObj
+          ? (cObj.contact ? `İletişim / IBAN: ${cObj.contact}` : '')
+          : (inv.vendorTaxNo ? `VKN / TCKN: ${inv.vendorTaxNo}` : '');
+
+        const vatBuckets = {};
+        (calc.effLines || []).forEach(ln => {
+          if (ln.calc.vat > 0.004 || ln.vatRate > 0) {
+            const k = String(ln.vatRate);
+            vatBuckets[k] = (vatBuckets[k] || 0) + ln.calc.vat;
+          }
+        });
+        const vatBreakdownRows = Object.keys(vatBuckets).sort((a, b) => Number(a) - Number(b)).map(rk => `
+          <tr>
+            <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;color:#475569;">Hesaplanan KDV (%${escapeAttrText(rk)})</td>
+            <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:right;font-weight:700;color:#0f172a;">${fmt(vatBuckets[rk])}</td>
+          </tr>
+        `).join('');
+
+        const statusText = sttl.status === 'KAPALI'
+          ? `ÖDENDİ / KAPANDI (${sttl.sourcesLabel || 'Ödendi'})`
+          : (sttl.status === 'KISMI'
+            ? `KISMİ ÖDENDİ (Ödenen: ${fmt(sttl.totalPaid)} • Kalan: ${fmt(sttl.remaining)})`
+            : `AÇIK FATURA (Ödenecek Kalan: ${fmt(sttl.remaining)})`);
+
+        const paymentsRowsHtml = (sttl.linkedPayments && sttl.linkedPayments.length > 0)
+          ? sttl.linkedPayments.map(k => {
+              const srcLbl = k.source === 'COMPANY_CARD'
+                ? getCompanyCardLabel(k.companyCardId)
+                : (PAYMENT_SOURCE_SHORT[k.source] || k.source);
+              return `
+                <tr>
+                  <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;">${fmtIsoDateTR(k.date)}</td>
+                  <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;">${escapeAttrText(srcLbl)}</td>
+                  <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;">${escapeAttrText(k.desc || '-')}</td>
+                  <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:right;font-weight:700;">${fmt(k.amount)}</td>
+                </tr>`;
+            }).join('')
+          : '';
+
+        const printedAt = new Date().toLocaleString('tr-TR');
+
+        return `
+          <div style="font-family:'Inter',Arial,sans-serif;color:#0f172a;background:#ffffff;max-width:980px;margin:0 auto;font-size:11.5px;line-height:1.45;">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #0f172a;padding-bottom:10px;margin-bottom:14px;">
+              <div>
+                <div style="font-size:17px;font-weight:800;letter-spacing:-0.01em;color:#0f172a;">FATURA DETAY &amp; CARİ KAYIT BELGESİ</div>
+                <div style="font-size:11px;color:#475569;margin-top:2px;">EMAS Finans Kurumsal Arşiv • Salt Görüntüleme ve Yazdırma Çıktısı</div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:13px;font-weight:800;color:#0f172a;">Belge No: ${escapeAttrText(inv.invoiceNo || 'Belge No Girilmedi')}</div>
+                <div style="font-size:11px;color:#334155;margin-top:2px;">Fatura Tarihi: <strong>${fmtIsoDateTR(inv.date)}</strong>${inv.dueDate ? ` • Vade: <strong>${fmtIsoDateTR(inv.dueDate)}</strong>` : ''}</div>
+              </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;">
+              <div style="border:1px solid #cbd5e1;border-radius:8px;padding:10px 12px;background:#f8fafc;">
+                <div style="font-size:10px;font-weight:800;text-transform:uppercase;color:#64748b;margin-bottom:4px;">SATICI (TEDARİKÇİ / CARİ HESAP)</div>
+                <div style="font-size:13px;font-weight:800;color:#0f172a;">${escapeAttrText(sellerTitle)}</div>
+                <div style="font-size:11px;color:#334155;margin-top:2px;">Cari Sekmesi: ${escapeAttrText(sellerGroup)}</div>
+                ${sellerExtra ? `<div style="font-size:11px;color:#475569;margin-top:2px;">${escapeAttrText(sellerExtra)}</div>` : ''}
+              </div>
+              <div style="border:1px solid #cbd5e1;border-radius:8px;padding:10px 12px;background:#f8fafc;">
+                <div style="font-size:10px;font-weight:800;text-transform:uppercase;color:#64748b;margin-bottom:4px;">ALICI ŞİRKET &amp; MUHASEBE KÜNYESİ</div>
+                <div style="font-size:13px;font-weight:800;color:#0f172a;">EMAS Lokanta İşletmeciliği A.Ş.</div>
+                <div style="font-size:11px;color:#334155;margin-top:2px;">WOKA Tema World AVM Şubesi • Küçükçekmece V.D. • VKN: 3341270878</div>
+                <div style="font-size:11px;color:#334155;margin-top:3px;">Belge Tipi: <strong>${describeInvVatModeLabel(inv.vatMode)}</strong> • Durum: <strong>${escapeAttrText(statusText)}</strong></div>
+              </div>
+            </div>
+
+            <table style="width:100%;border-collapse:collapse;border:1px solid #cbd5e1;margin-bottom:14px;font-size:11px;">
+              <thead>
+                <tr style="background:#f1f5f9;color:#0f172a;border-bottom:1.5px solid #94a3b8;text-transform:uppercase;font-size:10px;">
+                  <th style="padding:7px 6px;border-right:1px solid #cbd5e1;text-align:center;width:30px;">#</th>
+                  <th style="padding:7px 6px;border-right:1px solid #cbd5e1;text-align:left;width:78px;">Stok Kodu</th>
+                  <th style="padding:7px 8px;border-right:1px solid #cbd5e1;text-align:left;">Mal / Hizmet Açıklaması</th>
+                  <th style="padding:7px 6px;border-right:1px solid #cbd5e1;text-align:left;width:135px;">Masraf / Grup</th>
+                  <th style="padding:7px 6px;border-right:1px solid #cbd5e1;text-align:right;width:54px;">Miktar</th>
+                  <th style="padding:7px 6px;border-right:1px solid #cbd5e1;text-align:right;width:82px;">Birim Fiyat</th>
+                  <th style="padding:7px 6px;border-right:1px solid #cbd5e1;text-align:right;width:86px;">KDV</th>
+                  <th style="padding:7px 6px;border-right:1px solid #cbd5e1;text-align:right;width:88px;">Matrah</th>
+                  <th style="padding:7px 8px;text-align:right;width:96px;">Satır Toplamı</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${(calc.effLines || []).map((ln, idx) => `
+                  <tr style="border-bottom:1px solid #e2e8f0;">
+                    <td style="padding:6px;border-right:1px solid #e2e8f0;text-align:center;font-weight:700;">${idx + 1}</td>
+                    <td style="padding:6px;border-right:1px solid #e2e8f0;font-family:monospace;">${escapeAttrText(ln.stockCode || '-')}</td>
+                    <td style="padding:6px 8px;border-right:1px solid #e2e8f0;font-weight:600;">${escapeAttrText(ln.desc)}</td>
+                    <td style="padding:6px;border-right:1px solid #e2e8f0;font-size:10px;color:#334155;">${ln.codeObj ? `${escapeAttrText(ln.codeObj.code)} — ${escapeAttrText(ln.codeObj.title)}` : escapeAttrText(describeInvPnlEffectLabel(ln.pnlEffect))}</td>
+                    <td style="padding:6px;border-right:1px solid #e2e8f0;text-align:right;">${ln.qty}</td>
+                    <td style="padding:6px;border-right:1px solid #e2e8f0;text-align:right;">${fmt(ln.unitPrice)}</td>
+                    <td style="padding:6px;border-right:1px solid #e2e8f0;text-align:right;">%${ln.vatRate} (${fmt(ln.calc.vat)})</td>
+                    <td style="padding:6px;border-right:1px solid #e2e8f0;text-align:right;font-weight:600;">${fmt(ln.calc.net)}</td>
+                    <td style="padding:6px 8px;text-align:right;font-weight:800;">${fmt(ln.calc.gross)}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+
+            ${inv.desc ? `
+              <div style="border:1px solid #cbd5e1;border-radius:8px;padding:8px 10px;margin-bottom:14px;background:#f8fafc;font-size:11px;">
+                <strong>Fatura Genel Açıklaması / Not:</strong> ${escapeAttrText(inv.desc)}
+              </div>
+            ` : ''}
+
+            <div style="display:grid;grid-template-columns:1.15fr 0.85fr;gap:14px;align-items:start;page-break-inside:avoid;">
+              <div style="border:1px solid #cbd5e1;border-radius:8px;padding:10px 12px;">
+                <div style="font-size:10px;font-weight:800;text-transform:uppercase;color:#64748b;margin-bottom:6px;">BU FATURAYA BAĞLI ÖDEME / KAPAMA HAREKETLERİ</div>
+                ${paymentsRowsHtml ? `
+                  <table style="width:100%;border-collapse:collapse;font-size:10.5px;">
+                    <thead>
+                      <tr style="border-bottom:1px solid #cbd5e1;color:#475569;text-align:left;">
+                        <th style="padding:4px 6px;">Tarih</th>
+                        <th style="padding:4px 6px;">Ödeme Kaynağı</th>
+                        <th style="padding:4px 6px;">Açıklama</th>
+                        <th style="padding:4px 6px;text-align:right;">Tutar</th>
+                      </tr>
+                    </thead>
+                    <tbody>${paymentsRowsHtml}</tbody>
+                  </table>
+                ` : (sttl.manualClosed > 0.01
+                  ? `<div style="font-size:11px;color:#334155;">Cari Mahsup ile Kapatılan: <strong>${fmt(sttl.manualClosed)}</strong> (${escapeAttrText(inv.manualClosedNote || 'Cari Mahsup')})</div>`
+                  : `<div style="font-size:11px;color:#64748b;">Bu faturaya doğrudan eşleştirilmiş ödeme kaydı bulunmuyor (${escapeAttrText(statusText)}).</div>`)}
+              </div>
+
+              <div style="border:1.5px solid #0f172a;border-radius:8px;overflow:hidden;">
+                <table style="width:100%;border-collapse:collapse;font-size:11.5px;">
+                  <tbody>
+                    <tr>
+                      <td style="padding:6px 10px;border-bottom:1px solid #e2e8f0;color:#334155;">Mal / Hizmet Toplamı (Matrah)</td>
+                      <td style="padding:6px 10px;border-bottom:1px solid #e2e8f0;text-align:right;font-weight:700;">${fmt(calc.net)}</td>
+                    </tr>
+                    ${vatBreakdownRows}
+                    <tr>
+                      <td style="padding:6px 10px;border-bottom:1px solid #e2e8f0;color:#334155;">Toplam KDV</td>
+                      <td style="padding:6px 10px;border-bottom:1px solid #e2e8f0;text-align:right;font-weight:700;">${fmt(calc.vat)}</td>
+                    </tr>
+                    ${calc.isTevkifat ? `
+                      <tr>
+                        <td style="padding:6px 10px;border-bottom:1px solid #e2e8f0;color:#581c87;">KDV-2 Tevkifat Kesintisi</td>
+                        <td style="padding:6px 10px;border-bottom:1px solid #e2e8f0;text-align:right;font-weight:700;color:#581c87;">-${fmt(calc.tevkifat)}</td>
+                      </tr>
+                    ` : ''}
+                    <tr style="background:#f1f5f9;">
+                      <td style="padding:8px 10px;border-bottom:1px solid #cbd5e1;font-weight:800;font-size:12.5px;color:#0f172a;">ÖDENECEK FATURA TOPLAMI</td>
+                      <td style="padding:8px 10px;border-bottom:1px solid #cbd5e1;text-align:right;font-weight:900;font-size:13.5px;color:#0f172a;">${fmt(calc.payableToSupplier)}</td>
+                    </tr>
+                    <tr>
+                      <td style="padding:5px 10px;border-bottom:1px solid #e2e8f0;color:#15803d;font-size:11px;">Ödenen / Kapanan Tutar</td>
+                      <td style="padding:5px 10px;border-bottom:1px solid #e2e8f0;text-align:right;font-weight:700;color:#15803d;font-size:11px;">${fmt(sttl.totalPaid)}</td>
+                    </tr>
+                    <tr>
+                      <td style="padding:5px 10px;color:#0f172a;font-size:11px;font-weight:700;">Kalan Açık Fatura Bakiyesi</td>
+                      <td style="padding:5px 10px;text-align:right;font-weight:800;color:${sttl.remaining > 0.01 ? '#b45309' : '#15803d'};font-size:11px;">${fmt(sttl.remaining)}</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div style="margin-top:16px;padding-top:8px;border-top:1px dashed #cbd5e1;display:flex;justify-content:space-between;font-size:10px;color:#64748b;">
+              <span>EMAS Lokanta İşletmeciliği A.Ş. • WOKA Tema World AVM</span>
+              <span>Çıktı Tarihi: ${escapeAttrText(printedAt)}</span>
+            </div>
+          </div>
+        `;
+      }
+
+      function printCurrentPreviewInvoice() {
+        if (!currentPreviewInvoiceId) return;
+        const inv = (state.invoices || []).find(i => i.id === currentPreviewInvoiceId);
+        if (!inv) return;
+        const sheet = document.getElementById('singleInvoicePrintSheet');
+        if (!sheet) return;
+        sheet.innerHTML = buildSingleInvoiceA4PrintHtml(inv);
+        document.body.classList.add('printing-single-invoice');
+        setTimeout(() => {
+          try {
+            window.print();
+          } finally {
+            setTimeout(() => {
+              document.body.classList.remove('printing-single-invoice');
+            }, 600);
+          }
+        }, 40);
+      }
+
+      function openInvoiceFullPreviewModal(invId) {
+        const inv = (state.invoices || []).find(i => i.id === invId);
+        if (!inv) return;
+        currentPreviewInvoiceId = inv.id;
+        const sttl = getInvoiceSettlementStats(inv);
+        const calc = sttl.calc;
+        const vInfo = getInvoiceVendorInfo(inv);
+        const cObj = (inv.contractorId && inv.contractorId !== '__ONEOFF__')
+          ? (state.contractors || []).find(c => c.id === inv.contractorId)
+          : null;
+        const sellerOfficial = cObj ? (cObj.companyTitle || cObj.tabName) : (inv.vendorName || vInfo.exportLabel);
+
+        document.getElementById('ifpmTitle').textContent = `🧾 Fatura Belge Ön İzlemesi ${inv.invoiceNo ? '(#' + inv.invoiceNo + ')' : ''}`;
+        document.getElementById('ifpmSubtitle').textContent = `${sellerOfficial} • Fatura Tarihi: ${fmtIsoDateTR(inv.date)}${inv.dueDate ? ' • Vade: ' + fmtIsoDateTR(inv.dueDate) : ''}`;
+
+        const sheet = document.getElementById('singleInvoicePrintSheet');
+        if (sheet) sheet.innerHTML = buildSingleInvoiceA4PrintHtml(inv);
 
         const vatBuckets = {};
         (calc.effLines || []).forEach(ln => {
@@ -19670,18 +19944,46 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
           </div>
         `).join('');
 
+        const linkedPayHtml = (sttl.linkedPayments && sttl.linkedPayments.length > 0)
+          ? `<div class="space-y-1.5">
+              ${sttl.linkedPayments.map(k => {
+                const srcLbl = k.source === 'COMPANY_CARD'
+                  ? `💳 ${getCompanyCardLabel(k.companyCardId)}`
+                  : (PAYMENT_SOURCE_SHORT[k.source] || k.source);
+                return `<div class="flex flex-wrap items-center justify-between gap-2 py-1.5 px-2.5 rounded-lg bg-slate-900 border border-slate-800">
+                  <div>
+                    <span class="font-semibold text-slate-200">${fmtIsoDateTR(k.date)}</span>
+                    <span class="text-emerald-300 font-bold ml-1.5">${escapeAttrText(srcLbl)}</span>
+                    ${k.desc ? `<span class="text-slate-400 ml-1.5">• ${escapeAttrText(k.desc)}</span>` : ''}
+                  </div>
+                  <strong class="text-emerald-400">${fmt(k.amount)}</strong>
+                </div>`;
+              }).join('')}
+            </div>`
+          : (sttl.manualClosed > 0.01
+            ? `<div class="text-slate-300">🔄 Cari Mahsup ile Kapatılan: <strong class="text-emerald-300">${fmt(sttl.manualClosed)}</strong> (${escapeAttrText(inv.manualClosedNote || 'Cari Mahsup')})</div>`
+            : `<div class="text-slate-400">Bu faturaya doğrudan eşleştirilmiş ödeme kaydı bulunmuyor.</div>`);
+
         document.getElementById('ifpmBody').innerHTML = `
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 rounded-xl bg-slate-950 border border-slate-800">
-            <div>
-              <div class="text-[10px] uppercase text-slate-400 font-bold">Faturayı Kesen Tedarikçi / Cari</div>
-              <div class="font-bold text-amber-300 text-sm mt-0.5">${escapeAttrText(vInfo.shortLabel)}</div>
-              <div class="text-[11px] text-slate-300 mt-0.5">${escapeAttrText(vInfo.subTitle)}</div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+            <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
+              <div class="text-[10px] uppercase text-slate-400 font-bold tracking-wide">SATICI (FATURAYI KESEN TEDARİKÇİ / CARİ)</div>
+              <div class="font-extrabold text-amber-300 text-sm">${escapeAttrText(sellerOfficial)}</div>
+              <div class="text-[11px] text-slate-300">Cari Sekmesi: <strong>${escapeAttrText(vInfo.shortLabel)}</strong></div>
+              ${cObj && cObj.contact ? `<div class="text-[11px] text-slate-400">İletişim / IBAN: ${escapeAttrText(cObj.contact)}</div>` : ''}
+              ${inv.vendorTaxNo ? `<div class="text-[11px] text-slate-400">VKN / TCKN: ${escapeAttrText(inv.vendorTaxNo)}</div>` : ''}
             </div>
-            <div class="sm:text-right">
-              <div class="text-[10px] uppercase text-slate-400 font-bold">Belge &amp; Ödeme Durumu</div>
-              <div class="font-bold text-white text-sm mt-0.5">${escapeAttrText(inv.invoiceNo || 'Belge No Girilmedi')} • ${inv.date}</div>
-              <div class="text-[11px] ${sttl.status === 'KAPALI' ? 'text-emerald-400' : 'text-amber-300'} font-semibold mt-0.5">
-                ${sttl.status === 'KAPALI' ? `✅ Kapandı (${sttl.sourcesLabel || 'Ödendi'})` : `⏳ Açık Bakiye: ${fmt(sttl.remaining)}`}
+            <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
+              <div class="text-[10px] uppercase text-slate-400 font-bold tracking-wide">ALICI ŞİRKET &amp; BELGE KÜNYESİ</div>
+              <div class="font-extrabold text-white text-sm">EMAS Lokanta İşletmeciliği A.Ş. <span class="text-xs font-semibold text-slate-400">(WOKA Tema World AVM)</span></div>
+              <div class="text-[11px] text-slate-300">Belge No: <strong class="font-mono text-sky-300">${escapeAttrText(inv.invoiceNo || 'Belge No Girilmedi')}</strong> • Tarih: <strong>${fmtIsoDateTR(inv.date)}</strong>${inv.dueDate ? ` • Vade: <strong class="text-amber-300">${fmtIsoDateTR(inv.dueDate)}</strong>` : ''}</div>
+              <div class="text-[11px] text-slate-400">${describeInvVatModeLabel(inv.vatMode)} • ${escapeAttrText(describeInvPnlEffectLabel(inv.pnlEffect))}</div>
+              <div class="text-[11px] ${sttl.status === 'KAPALI' ? 'text-emerald-400' : 'text-amber-300'} font-bold pt-0.5">
+                ${sttl.status === 'KAPALI'
+                  ? `✅ Kapandı (${escapeAttrText(sttl.sourcesLabel || 'Ödendi')})`
+                  : (sttl.status === 'KISMI'
+                    ? `🌗 Kısmi Ödendi • Ödenen: ${fmt(sttl.totalPaid)} • Kalan: ${fmt(sttl.remaining)}`
+                    : `⏳ Açık Fatura • Kalan Bakiye: ${fmt(sttl.remaining)}`)}
               </div>
             </div>
           </div>
@@ -19692,8 +19994,8 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
                 <tr class="bg-slate-900 text-slate-400 border-b border-slate-800 text-[10px] uppercase">
                   <th class="py-2.5 px-3 w-8 text-center">#</th>
                   <th class="py-2.5 px-3">Stok Kodu</th>
-                  <th class="py-2.5 px-3">Ürün / Hizmet Açıklaması (Tam Metin)</th>
-                  <th class="py-2.5 px-3">Masraf Kodu</th>
+                  <th class="py-2.5 px-3">Mal / Hizmet Açıklaması</th>
+                  <th class="py-2.5 px-3">Masraf Kodu &amp; Grup</th>
                   <th class="py-2.5 px-3 text-right">Miktar</th>
                   <th class="py-2.5 px-3 text-right">Birim Fiyat</th>
                   <th class="py-2.5 px-3 text-right">KDV</th>
@@ -19707,7 +20009,7 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
                     <td class="py-2.5 px-3 text-center text-slate-400 font-bold">${idx + 1}</td>
                     <td class="py-2.5 px-3 font-mono text-amber-300 whitespace-nowrap">${escapeAttrText(ln.stockCode || '-')}</td>
                     <td class="py-2.5 px-3 text-white font-medium leading-relaxed">${escapeAttrText(ln.desc)}</td>
-                    <td class="py-2.5 px-3 whitespace-nowrap">${ln.codeObj ? `<span class="px-2 py-0.5 rounded bg-teal-500/15 text-teal-300 font-bold text-[10px]">🏷️ ${ln.codeObj.code} — ${escapeAttrText(ln.codeObj.title)}</span>` : '<span class="text-slate-500">-</span>'}</td>
+                    <td class="py-2.5 px-3 whitespace-nowrap">${ln.codeObj ? `<span class="px-2 py-0.5 rounded bg-teal-500/15 text-teal-300 font-bold text-[10px]">🏷️ ${ln.codeObj.code} — ${escapeAttrText(ln.codeObj.title)}</span>` : `<span class="text-[11px] text-slate-400">${escapeAttrText(describeInvPnlEffectLabel(ln.pnlEffect))}</span>`}</td>
                     <td class="py-2.5 px-3 text-right text-slate-200 whitespace-nowrap">${ln.qty}</td>
                     <td class="py-2.5 px-3 text-right text-slate-200 whitespace-nowrap">${fmt(ln.unitPrice)}</td>
                     <td class="py-2.5 px-3 text-right text-sky-400 whitespace-nowrap">%${ln.vatRate} (${fmt(ln.calc.vat)})</td>
@@ -19719,10 +20021,20 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
             </table>
           </div>
 
-          <div class="flex justify-end">
-            <div class="w-full sm:w-96 rounded-xl bg-slate-950 border border-slate-800 p-3.5 space-y-1">
+          ${inv.desc ? `
+            <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 text-slate-300">
+              <span class="text-slate-400 font-bold">📝 Fatura Genel Açıklaması / Not:</span> ${escapeAttrText(inv.desc)}
+            </div>
+          ` : ''}
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+            <div class="lg:col-span-7 p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
+              <div class="text-[10px] uppercase text-slate-400 font-bold tracking-wide">💳 BU FATURAYA BAĞLI ÖDEME &amp; KAPAMA HAREKETLERİ</div>
+              ${linkedPayHtml}
+            </div>
+            <div class="lg:col-span-5 rounded-xl bg-slate-950 border border-sky-500/35 p-3.5 space-y-1">
               <div class="flex justify-between py-1 border-b border-slate-800/60">
-                <span class="text-slate-300">Mal / Hizmet Toplam Tutarı (Matrah)</span>
+                <span class="text-slate-300">Mal / Hizmet Toplamı (Matrah)</span>
                 <strong class="text-white">${fmt(calc.net)}</strong>
               </div>
               ${vatRowsHtml}
@@ -19732,13 +20044,17 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
               </div>
               ${calc.isTevkifat ? `
                 <div class="flex justify-between py-1 border-b border-slate-800/60">
-                  <span class="text-purple-300">KDV-2 Tevkifatı</span>
+                  <span class="text-purple-300">KDV-2 Tevkifat Kesintisi</span>
                   <strong class="text-purple-300">-${fmt(calc.tevkifat)}</strong>
                 </div>
               ` : ''}
-              <div class="flex justify-between pt-2 text-sm">
+              <div class="flex justify-between pt-2 pb-1 border-b border-slate-800 text-sm">
                 <span class="font-extrabold text-emerald-400">ÖDENECEK DİP TOPLAM</span>
                 <span class="font-extrabold text-base text-emerald-400">${fmt(calc.payableToSupplier)}</span>
+              </div>
+              <div class="flex justify-between pt-1 text-[11px]">
+                <span class="text-slate-400">Ödenen / Kapanan: <strong class="text-emerald-300">${fmt(sttl.totalPaid)}</strong></span>
+                <span class="text-slate-400">Kalan Açık: <strong class="${sttl.remaining > 0.01 ? 'text-amber-300' : 'text-emerald-300'}">${fmt(sttl.remaining)}</strong></span>
               </div>
             </div>
           </div>
@@ -19856,22 +20172,52 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
           else executeVerifiedUndoSnapshot(id);
         });
 
-        // 4. Fatura Fiş Önizleme Modalı Etkileşimleri
-        const closePrev = () => document.getElementById('invoiceFullPreviewModal')?.classList.add('hidden');
+        // 4. Salt-Okunur Fatura Ön İzleme & Yazdırma Modalı Etkileşimleri (Çift Tıklama + Yazdır + Esc)
+        const closePrev = () => {
+          document.getElementById('invoiceFullPreviewModal')?.classList.add('hidden');
+          document.body.classList.remove('printing-single-invoice');
+        };
         document.getElementById('btnCloseIfpmModal')?.addEventListener('click', closePrev);
+        document.getElementById('btnCloseIfpmFooter')?.addEventListener('click', closePrev);
+        document.getElementById('btnIfpmPrint')?.addEventListener('click', () => printCurrentPreviewInvoice());
+        document.getElementById('btnIfpmPrintFooter')?.addEventListener('click', () => printCurrentPreviewInvoice());
         document.getElementById('invoiceFullPreviewModal')?.addEventListener('click', (ev) => {
           if (ev.target.id === 'invoiceFullPreviewModal') closePrev();
         });
-        document.getElementById('btnIfpmEdit')?.addEventListener('click', (ev) => {
-          const iid = ev.currentTarget.getAttribute('data-ifpm-edit-id');
-          closePrev();
-          if (iid) window.openEditInvoiceModalById(iid);
+        document.addEventListener('keydown', (ev) => {
+          if (ev.key === 'Escape') {
+            const m = document.getElementById('invoiceFullPreviewModal');
+            if (m && !m.classList.contains('hidden')) closePrev();
+          }
+        });
+        window.addEventListener('beforeprint', () => {
+          const m = document.getElementById('invoiceFullPreviewModal');
+          if (m && !m.classList.contains('hidden') && currentPreviewInvoiceId) {
+            const inv = (state.invoices || []).find(i => i.id === currentPreviewInvoiceId);
+            const sheet = document.getElementById('singleInvoicePrintSheet');
+            if (inv && sheet) {
+              sheet.innerHTML = buildSingleInvoiceA4PrintHtml(inv);
+              document.body.classList.add('printing-single-invoice');
+            }
+          }
+        });
+        window.addEventListener('afterprint', () => {
+          document.body.classList.remove('printing-single-invoice');
         });
 
         document.body.addEventListener('click', (ev) => {
           const prevBtn = ev.target.closest('[data-preview-inv]');
           if (prevBtn) {
             openInvoiceFullPreviewModal(prevBtn.getAttribute('data-preview-inv'));
+          }
+        });
+
+        document.body.addEventListener('dblclick', (ev) => {
+          if (ev.target.closest('button, a, input, select, textarea, summary')) return;
+          const dblRow = ev.target.closest('[data-dbl-preview-inv]');
+          if (dblRow) {
+            try { window.getSelection()?.removeAllRanges(); } catch (e) {}
+            openInvoiceFullPreviewModal(dblRow.getAttribute('data-dbl-preview-inv'));
           }
         });
 
@@ -24412,8 +24758,8 @@ ${prepared.pdfText ? 'PDF METİN KATMANI (İlk 3500 karakter):\n' + prepared.pdf
       navigator.serviceWorker.addEventListener('controllerchange', () => {
         if (swRefreshing) return;
         try {
-          if (sessionStorage.getItem('emas_sw_reloaded_v33') === '1') return;
-          sessionStorage.setItem('emas_sw_reloaded_v33', '1');
+          if (sessionStorage.getItem('emas_sw_reloaded_v34') === '1') return;
+          sessionStorage.setItem('emas_sw_reloaded_v34', '1');
         } catch (e) {}
         swRefreshing = true;
         window.location.reload();
