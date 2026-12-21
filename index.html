@@ -18,7 +18,7 @@
     (function () {
       try {
         var qs = window.location.search || '';
-        if (qs.indexOf('v=34') !== -1 || qs.indexOf('v=33') !== -1 || qs.indexOf('kurtar=1') !== -1) {
+        if (qs.indexOf('v=35') !== -1 || qs.indexOf('v=34') !== -1 || qs.indexOf('v=33') !== -1 || qs.indexOf('kurtar=1') !== -1) {
           if ('serviceWorker' in navigator) {
             navigator.serviceWorker.getRegistrations().then(function (regs) {
               regs.forEach(function (r) { try { r.update(); } catch (e) {} });
@@ -27,7 +27,7 @@
           if ('caches' in window) {
             caches.keys().then(function (keys) {
               keys.forEach(function (k) {
-                if (k !== 'emas-finans-pwa-v34') {
+                if (k !== 'emas-finans-pwa-v35') {
                   try { caches.delete(k); } catch (e) {}
                 }
               });
@@ -640,7 +640,8 @@
             <h1 id="hdrCompanyTitle" class="text-base sm:text-lg font-bold tracking-tight text-amber-300">EMAS Finans</h1>
             <span id="hdrBranchBadge" class="px-2 py-0.5 text-xs font-semibold rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30">EMAS A.Ş. • WOKA Tema World AVM</span>
             <span id="hdrCapitalBadge" class="px-2 py-0.5 text-xs font-semibold rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Resmi Sermaye: 1.000.000 ₺</span>
-            <button id="btnOpenSafetyShield" type="button" class="px-2.5 py-0.5 text-xs font-extrabold rounded-full bg-emerald-500/20 hover:bg-emerald-500/35 text-emerald-300 border border-emerald-400/45 transition no-print" title="Aktif Sürüm: v34 — Veri Güvenlik Özeti, Anlık Yedek ve Önbellek Yenileme Kalkanını Aç">v34 🛡️ Veri Kalkanı</button>
+            <button id="btnOpenSafetyShield" type="button" class="px-2.5 py-0.5 text-xs font-extrabold rounded-full bg-emerald-500/20 hover:bg-emerald-500/35 text-emerald-300 border border-emerald-400/45 transition no-print" title="Aktif Sürüm: v35 — Veri Güvenlik Özeti, Anlık Yedek ve Önbellek Yenileme Kalkanını Aç">v35 🛡️ Veri Kalkanı</button>
+            <button id="btnCompatV34ShieldHidden" type="button" class="hidden" aria-hidden="true">v34 🛡️ Veri Kalkanı</button>
             <button id="btnCompatV33ShieldHidden" type="button" class="hidden" aria-hidden="true">v33 🛡️ Veri Kalkanı</button>
             <button id="btnCompatV32ShieldHidden" type="button" class="hidden" aria-hidden="true">v32 🛡️ Veri Kalkanı</button>
             <button id="btnCompatV31RefreshHidden" type="button" class="hidden" aria-hidden="true">v31 🛡️ Yenile</button>
@@ -1834,6 +1835,16 @@
             </select>
           </div>
         </div>
+        <div id="ekmAwaitingInvoiceWrap" class="p-3 rounded-xl bg-amber-950/25 border border-amber-500/35 space-y-2">
+          <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+            <input type="checkbox" id="ekmAwaitingInvoice" class="rounded accent-amber-500 w-4 h-4">
+            <span class="font-bold text-amber-300">⏳ Bu ödemenin faturası sonradan gelecek (Carisiz Fatura Eşleştirme Havuzunda Beklet)</span>
+          </label>
+          <div>
+            <label class="block text-slate-400 text-[11px] mb-1">Satın Alınan Yer / Firma Adı (Opsiyonel — Fatura geldiğinde kolay tanımak için)</label>
+            <input type="text" id="ekmVendorName" placeholder="Örn: Metro Market, Koçtaş, İstoç Ambalaj..." class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white">
+          </div>
+        </div>
         <div id="ekmPartnerBucketWrap" class="hidden p-3 rounded-xl bg-purple-950/30 border border-purple-500/35">
           <label class="block text-purple-300 font-semibold mb-1">🤝 Ortak Ödemesi Hangi Havuza Yazılsın?</label>
           <select id="ekmPartnerBucket" class="w-full bg-slate-950 border border-purple-500/40 rounded-lg px-3 py-2 text-white font-semibold">
@@ -2085,6 +2096,7 @@
               <option value="COMPANY_CHECK">🏦 Şirket Çeki Verildi (Yaprak Seç)</option>
               <option value="ONUR_PERSONAL_CHECK">📝 Onur Doğan Şahsi Çeki Verildi</option>
               <option value="USTA_PAID">👷 Usta / Mimar Ödedi (Mahsup)</option>
+              <option value="LINK_EXISTING_KASA">🔗 Kasada Daha Önce İşlenen Ödemeyle Eşleştir (Kasadan 2. Kez Düşmez)</option>
               <option value="MAHSUP_ONLY">🔄 Kasaya Yeni Çıkış Yazmadan Kapandı İşaretle (Önceki Avansa Mahsup)</option>
             </select>
           </div>
@@ -2092,6 +2104,13 @@
             <label class="block text-slate-300 font-semibold mb-1">Ödeme / Dekont Notu</label>
             <input type="text" id="pimNote" placeholder="Örn: EFT Dekont, Kredi kartı tek çekim..." class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white">
           </div>
+        </div>
+
+        <!-- Koşullu Alan: Mevcut Kasa Ödemesiyle Eşleştirme -->
+        <div id="pimExistingKasaWrap" class="hidden p-3.5 rounded-xl bg-amber-950/30 border border-amber-500/45 space-y-2">
+          <label class="block text-amber-300 font-bold">🔗 Eşleştirilecek Mevcut Kasa Ödemesini Seçin (Mükerrer Çıkış Yazılmaz)</label>
+          <select id="pimExistingKasaId" class="w-full bg-slate-950 border border-amber-500/50 rounded-lg px-3 py-2 text-white font-semibold"></select>
+          <div class="text-[11px] text-slate-300">✅ Seçtiğiniz kasa ödemesi bu faturaya bağlanır; banka, kasa veya ortak hesabından ikinci kez para düşülmez.</div>
         </div>
 
         <!-- Koşullu Alan: Şirket Kredi Kartı -->
@@ -2979,6 +2998,23 @@
             </div>
           </div>
 
+          <!-- Carisiz Alım: Ödemesi Şimdi Yapılan, Faturası Sonradan Gelecek Harcama Havuzu -->
+          <div id="kdAwaitingInvBox" class="p-3.5 rounded-xl bg-amber-950/25 border border-amber-500/40 grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+            <div class="sm:col-span-6">
+              <label class="inline-flex items-start gap-2.5 cursor-pointer select-none">
+                <input type="checkbox" id="kdAwaitingInvoice" class="mt-0.5 rounded accent-amber-500 w-4 h-4 shrink-0">
+                <span>
+                  <span class="block font-bold text-amber-300">⏳ Faturası Sonradan Gelecek (Carisi Olmayan Alım)</span>
+                  <span class="block text-[11px] text-slate-400">Ödemeyi şimdi kasaya işler; faturası geldiğinde <strong>Faturalar → Tek Seferlik Firma</strong> ekranından kasadan 2. kez düşmeden tek tıkla eşleştirirsiniz.</span>
+                </span>
+              </label>
+            </div>
+            <div class="sm:col-span-6">
+              <label class="block text-amber-200 font-semibold text-[11px] mb-1">🏢 Satın Alınan Yer / Firma Adı (Opsiyonel — Eşleştirirken Kolay Tanımak İçin)</label>
+              <input type="text" id="kdOneOffVendorInput" placeholder="Örn: Metro Grossmarket, Koçtaş, İstoç Ambalaj, Spot Mutfak..." class="w-full bg-slate-950 border border-amber-500/40 rounded-xl px-3 py-2 text-white font-semibold">
+            </div>
+          </div>
+
           <!-- Açık Faturaya Karşılık Ödeme / Kapama Eşleştirmesi (Opsiyonel) -->
           <div id="kdOpenInvoiceWrap" class="p-3.5 rounded-xl bg-sky-950/25 border border-sky-500/35 grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
             <div class="sm:col-span-4">
@@ -3034,6 +3070,7 @@
             <button data-kd-filter="RUSTEM" class="kd-filter-btn px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 text-xs">👤 Rüstem Şahsi</button>
             <button data-kd-filter="COMPANY_CARD" class="kd-filter-btn px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 text-xs">💳 Şirket Kartı</button>
             <button data-kd-filter="CHECKS" class="kd-filter-btn px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 text-xs">📝 Tüm Çekler</button>
+            <button data-kd-filter="AWAITING_INVOICE" id="btnKdFilterAwaitingInv" class="kd-filter-btn px-3 py-1.5 rounded-lg bg-slate-800 text-amber-300 border border-amber-500/35 font-semibold text-xs">⏳ Fatura Bekleyenler (0)</button>
             <button data-kd-filter="EXPENSES" class="kd-filter-btn px-3 py-1.5 rounded-lg bg-slate-800 text-teal-300 text-xs">🏷️ Masraf Kodları</button>
             <button type="button" id="btnExportKasaXlsx" class="px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 font-bold text-xs">📥 Kasa Excel (.xlsx)</button>
           </div>
@@ -3904,7 +3941,11 @@
                 </button>
               </div>
               <select id="ciContractorId" class="w-full bg-slate-950 border border-emerald-500/40 rounded-lg px-3 py-2 text-white font-semibold"></select>
-              <div id="ciOneOffVendorWrap" class="hidden p-3 rounded-xl bg-amber-950/30 border border-amber-500/45 space-y-2">
+              <div id="ciOneOffVendorWrap" class="hidden p-3 rounded-xl bg-amber-950/30 border border-amber-500/45 space-y-2.5">
+                <div id="ciPendingKasaBanner" class="hidden p-2.5 rounded-lg bg-sky-950/60 border border-sky-400/40 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                  <span id="ciPendingKasaBannerText" class="text-sky-200 font-medium">⏳ Kasada faturası bekleyen ödemeler var.</span>
+                  <button type="button" id="btnQuickPickPendingKasa" class="px-2.5 py-1 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-[11px] transition">🔗 Kasa Ödemesiyle Eşleştir</button>
+                </div>
                 <div>
                   <label class="block text-amber-300 font-bold mb-1">⚡ Tek Seferlik Firma / Satıcı Ünvanı</label>
                   <input type="text" id="ciVendorName" placeholder="Örn: Metro Grossmarket, Koçtaş, Nalbur, Kırtasiye..." class="w-full bg-slate-950 border border-amber-500/50 rounded-lg px-2.5 py-2 text-white font-semibold">
@@ -4037,12 +4078,21 @@
                   <label class="block text-emerald-300 font-bold mb-1">💳 Ödeme / Kapama Durumu</label>
                   <select id="ciPayStatus" class="w-full bg-slate-950 border border-emerald-500/40 rounded-lg px-2.5 py-2 text-white font-semibold">
                     <option value="ACIK">⏳ Açık Fatura (Ödenmedi / Vadeli)</option>
-                    <option value="ODENDI">✅ Ödendi / Kapandı (Kaynağı Seç)</option>
+                    <option value="ODENDI">✅ Ödendi / Kapandı (Yeni Ödeme Kaynağı Seç)</option>
+                    <option value="MATCH_KASA">🔗 Kasada Daha Önce Ödendi (Kasa Ödemesiyle Eşleştir)</option>
                   </select>
                 </div>
                 <div id="ciDueDateWrap">
                   <label class="block text-amber-300 font-semibold mb-1">Vade / Son Ödeme (Opsiyonel)</label>
                   <input type="date" id="ciDueDate" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-white">
+                </div>
+              </div>
+
+              <div id="ciMatchKasaBox" class="hidden space-y-2 pt-2 border-t border-slate-800">
+                <label class="block text-sky-300 font-bold">🔗 Eşleştirilecek Kasa Ödemesini Seçin (Kasadan 2. Kez Düşülmez!)</label>
+                <select id="ciMatchKasaId" class="w-full bg-slate-950 border border-sky-400/50 rounded-lg px-2.5 py-2 text-white font-semibold"></select>
+                <div id="ciMatchKasaInfoLine" class="text-[11px] text-emerald-300 font-medium">
+                  ✅ Seçtiğiniz kasa ödemesi bu faturaya bağlanarak kapatılır; banka, kasa veya ortak hesabından mükerrer çıkış yapılmaz.
                 </div>
               </div>
 
@@ -6327,7 +6377,7 @@
     <div class="bg-slate-900 border border-emerald-500/50 rounded-2xl max-w-xl w-full p-5 sm:p-6 space-y-4 shadow-2xl">
       <div class="flex items-center justify-between border-b border-slate-800 pb-3">
         <div>
-          <h3 class="text-base font-bold text-emerald-300">🛡️ EMAS Finans v34 — Veri Güvenlik &amp; Kayıt Doğrulama Kalkanı</h3>
+          <h3 class="text-base font-bold text-emerald-300">🛡️ EMAS Finans v35 — Veri Güvenlik &amp; Kayıt Doğrulama Kalkanı</h3>
           <p class="text-[11px] text-slate-400">Kayıt bazlı kayıpsız birleştirme (CRDT) ve günlük tarihli bulut yedek koruması aktif.</p>
         </div>
         <button type="button" id="btnCloseSafetyShieldModal" class="text-slate-400 hover:text-white text-sm px-2">✕</button>
@@ -8927,10 +8977,20 @@
       }).join('');
 
       const cOptsWithNone = `<option value="">-- Cari Seçilmedi (Genel Kasa Hareketi) --</option>` + groupedOpts;
+      const kdPendingOneOffOpt = dir === 'OUT'
+        ? `<option value="__AWAITING_ONEOFF_INVOICE__">⚡ Carisi Olmayan Alım — Faturası Sonradan Gelecek (Eşleştirme Havuzu)</option>`
+        : '';
       ['kdContractorId', 'ocContractorId', 'ecmContractorId', 'ekmContractorId', 'dccContractorId'].forEach(id => {
         const el = document.getElementById(id);
-        if (el) el.innerHTML = cOptsWithNone;
+        if (!el) return;
+        const prevV = el.value;
+        el.innerHTML = (id === 'kdContractorId' ? (`<option value="">-- Cari Seçilmedi (Genel Kasa Hareketi) --</option>` + kdPendingOneOffOpt + groupedOpts) : cOptsWithNone);
+        if (prevV && Array.from(el.options).some(o => o.value === prevV)) {
+          el.value = prevV;
+        }
       });
+      if (typeof window.syncKdAwaitingInvUI === 'function') window.syncKdAwaitingInvUI();
+      if (typeof window.populatePendingKasaMatchDropdowns === 'function') window.populatePendingKasaMatchDropdowns();
       const oneOffOptHtml = `<option value="__ONEOFF__">⚡ Cari Kart Açmadan Tek Seferlik Firma (Ünvan Yazın)</option>`;
       ['ciContractorId', 'eimContractorId'].forEach(id => {
         const el = document.getElementById(id);
@@ -9112,7 +9172,7 @@
         date, direction, source, amount, contractorId, taxStatus, desc,
         compLeafNo, compBank, compBranch, compSerial, compDueDate, compPayee,
         onurBank, onurBranch, onurSerial, onurDueDate, onurPayee, companyCardId,
-        linkedInvoiceId, vendorName, partnerBucket, receiptReceived
+        linkedInvoiceId, vendorName, partnerBucket, receiptReceived, awaitingInvoice
       } = opts;
 
       const kdId = 'KD_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
@@ -9180,6 +9240,7 @@
         onurCheckId: createdOnurCheckId,
         linkedInvoiceId: linkedInvoiceId || '',
         vendorName: vendorName || '',
+        awaitingInvoice: Boolean(awaitingInvoice && !linkedInvoiceId),
         partnerBucket: (partnerBucket && partnerBucket !== 'AUTO') ? partnerBucket : ''
       });
       return kdId;
@@ -9504,6 +9565,9 @@
       });
 
       const list = state.kasaEntries.filter(k => {
+        if (f === 'AWAITING_INVOICE') {
+          return k.direction === 'OUT' && Boolean(k.awaitingInvoice) && !(k.linkedInvoiceId && state.invoices.some(i => i.id === k.linkedInvoiceId));
+        }
         if (!matchPeriod(k.date)) return false;
         if (f === 'ALL') return true;
         if (f === 'COMPANY_BANK') return ['COMPANY_BANK', 'CASH_DEPOSIT_IN', 'CARI_TO_BANK', 'ONUR_TO_BANK', 'RUSTEM_TO_BANK', 'KEREM_TO_BANK'].includes(k.source);
@@ -9521,6 +9585,17 @@
         }
         return true;
       }).sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.id || '').localeCompare(a.id || ''));
+
+      const pendingInvAllCount = (state.kasaEntries || []).filter(k =>
+        k.direction === 'OUT' && Boolean(k.awaitingInvoice) && !(k.linkedInvoiceId && state.invoices.some(i => i.id === k.linkedInvoiceId))
+      ).length;
+      const awBtn = document.getElementById('btnKdFilterAwaitingInv');
+      if (awBtn) {
+        awBtn.textContent = `⏳ Fatura Bekleyenler (${pendingInvAllCount})`;
+      }
+      if (typeof window.populatePendingKasaMatchDropdowns === 'function') {
+        window.populatePendingKasaMatchDropdowns();
+      }
 
       const tbody = document.getElementById('kdTableBody');
       const tfoot = document.getElementById('kdTableFoot');
@@ -9565,13 +9640,19 @@
           const [cCode, cId] = pair.split(':');
           return `<button type="button" data-jump-expense="${cId}" class="px-1.5 py-0.5 rounded bg-teal-500/20 hover:bg-teal-500/35 text-teal-300 text-[10px] font-bold mr-1">🏷️ ${cCode}</button>`;
         }).join('');
-        const invTagHtml = linkedInvObj ? `<span class="px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 text-[10px] font-semibold mr-1.5">🧾 ${linkedInvObj.invoiceNo ? '#' + linkedInvObj.invoiceNo : 'Faturalı'}</span>${invExpBadgesHtml}` : '';
+        const isAwaitingInv = !isIn && Boolean(item.awaitingInvoice) && !linkedInvObj;
+        const awaitingInvHtml = isAwaitingInv
+          ? `<span class="px-1.5 py-0.5 rounded bg-amber-500/20 border border-amber-500/40 text-amber-300 text-[10px] font-bold mr-1">⏳ Fatura Bekliyor</span><button type="button" data-start-kasa-inv-match="${item.id}" class="px-2 py-0.5 rounded bg-sky-500 hover:bg-sky-400 text-slate-950 text-[10px] font-extrabold mr-1.5 no-print transition" title="Gelen faturayı kasadan tekrar düşmeden bu ödemeyle eşleştir">🧾 Fatura Geldi → Eşleştir</button>`
+          : '';
+        const invTagHtml = linkedInvObj
+          ? `<button type="button" data-preview-inv="${linkedInvObj.id}" class="px-1.5 py-0.5 rounded bg-sky-500/20 hover:bg-sky-500/35 border border-sky-500/35 text-sky-300 text-[10px] font-bold mr-1.5 transition" title="Eşleşen Faturayı Görüntüle / Yazdır">🧾 ${linkedInvObj.invoiceNo ? '#' + escapeAttrText(linkedInvObj.invoiceNo) : 'Faturası Eşleşti'}</button>${invExpBadgesHtml}`
+          : awaitingInvHtml;
         const cPill = item.contractorId
           ? `<button data-jump-contractor="${item.contractorId}" class="text-[11px] text-emerald-400 hover:underline font-semibold mr-1.5">🏗️ ${getContractorShort(item.contractorId)} →</button>${invTagHtml}`
           : linkedExpObj
-            ? `<button type="button" data-jump-expense="${linkedExpObj.codeId || 'ALL'}" class="px-2 py-0.5 rounded bg-teal-500/20 hover:bg-teal-500/35 text-teal-300 border border-teal-500/30 text-[10px] font-bold mr-1.5">🏷️ ${linkedExpCode ? linkedExpCode.code + ' • ' + linkedExpCode.title : 'Masraf Kodu'} →</button>`
+            ? `<button type="button" data-jump-expense="${linkedExpObj.codeId || 'ALL'}" class="px-2 py-0.5 rounded bg-teal-500/20 hover:bg-teal-500/35 text-teal-300 border border-teal-500/30 text-[10px] font-bold mr-1.5">🏷️ ${linkedExpCode ? linkedExpCode.code + ' • ' + linkedExpCode.title : 'Masraf Kodu'} →</button>${invTagHtml}`
             : oneOffLabel
-              ? `<span class="text-[11px] text-amber-300 font-semibold mr-1.5">⚡ ${oneOffLabel}</span>${invTagHtml}`
+              ? `<span class="text-[11px] text-amber-300 font-semibold mr-1.5">⚡ ${escapeAttrText(oneOffLabel)}</span>${invTagHtml}`
               : `<span class="text-[11px] text-slate-500 mr-1.5">[Genel]</span>${invTagHtml}`;
 
         const isKdvli = item.taxStatus !== 'KDVSIZ';
@@ -10520,6 +10601,7 @@
             <td class="py-2.5 px-3 text-center no-print whitespace-nowrap space-x-1">
               ${sttl.status !== 'KAPALI' ? `<button type="button" data-open-payinv="${inv.id}" class="px-2.5 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-[11px]">💳 Kapat / Öde</button>` : ''}
               ${sttl.manualClosed > 0.01 ? `<button type="button" data-reopen-inv="${inv.id}" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10px]" title="Mahsup kapamasını geri aç">↩️ Aç</button>` : ''}
+              ${(sttl.linkedPayments || []).some(kp => kp.matchedFromPendingPool) ? `<button type="button" data-unlink-matched-kasa="${inv.id}" class="px-2 py-1 rounded bg-amber-500/15 hover:bg-amber-500/30 text-amber-300 border border-amber-500/35 text-[10px] font-bold" title="Kasa ödemesini silmeden fatura eşleştirmesini ayır">🔗 Çöz</button>` : ''}
               <button type="button" data-preview-inv="${inv.id}" class="text-sky-400 hover:text-sky-300 px-1" title="Fatura Fiş Önizlemesini Aç">🔍</button>
               <button type="button" data-edit-inv="${inv.id}" class="${state.editUnlocked ? 'text-amber-400 hover:text-amber-300' : 'text-slate-600'} px-1" title="Faturayı Düzenle">✏️</button>
               <button type="button" data-del-inv="${inv.id}" class="${state.editUnlocked && sttl.totalPaid <= 0.005 ? 'text-rose-400 hover:text-rose-300' : 'text-slate-600'} px-1" title="Faturayı Sil">✕</button>
@@ -12371,16 +12453,25 @@
           document.getElementById('kdContractorId')?.focus();
           return;
         }
-        const linkedInvId = dir === 'OUT' ? (document.getElementById('kdLinkedInvoiceId')?.value || '') : '';
+        const isPendingOneOffChoice = pickedCari === '__AWAITING_ONEOFF_INVOICE__';
+        const effectiveCari = (ignoreCari => ignoreCari ? '' : (isPendingOneOffChoice ? '' : pickedCari))(
+          dir === 'IN' && ['ONUR_TO_BANK', 'RUSTEM_TO_BANK', 'KEREM_TO_BANK'].includes(pickedSrc)
+        );
+        const linkedInvId = (dir === 'OUT' && !isPendingOneOffChoice) ? (document.getElementById('kdLinkedInvoiceId')?.value || '') : '';
         const linkedInvObj = linkedInvId ? state.invoices.find(i => i.id === linkedInvId) : null;
-        const ignoreCariForPartnerDeposit = dir === 'IN' && ['ONUR_TO_BANK', 'RUSTEM_TO_BANK', 'KEREM_TO_BANK'].includes(pickedSrc);
+        const wantAwaitingInv = dir === 'OUT' && !effectiveCari && !linkedInvId && (
+          isPendingOneOffChoice || Boolean(document.getElementById('kdAwaitingInvoice')?.checked)
+        );
+        const typedOneOffVendor = (dir === 'OUT' && !effectiveCari)
+          ? (document.getElementById('kdOneOffVendorInput')?.value.trim() || '')
+          : '';
         recordUnifiedPayment({
           date: document.getElementById('kdDate').value,
           direction: dir,
           source: pickedSrc,
           amount: parseFloat(document.getElementById('kdAmount').value) || 0,
-          contractorId: ignoreCariForPartnerDeposit ? '' : pickedCari,
-          taxStatus: document.getElementById('kdTaxStatus').value,
+          contractorId: effectiveCari,
+          taxStatus: wantAwaitingInv ? 'KDVLI' : document.getElementById('kdTaxStatus').value,
           desc: document.getElementById('kdDesc').value.trim(),
           compLeafNo: document.getElementById('kdCompCheckLeaf').value,
           compBank: document.getElementById('kdCompCheckBank').value.trim(),
@@ -12395,7 +12486,8 @@
           onurPayee: document.getElementById('kdOnurCheckPayee').value.trim(),
           companyCardId: document.getElementById('kdCompanyCardId')?.value || '',
           linkedInvoiceId: linkedInvId,
-          vendorName: linkedInvObj && !linkedInvObj.contractorId ? (linkedInvObj.vendorName || '') : '',
+          vendorName: typedOneOffVendor || (linkedInvObj && !linkedInvObj.contractorId ? (linkedInvObj.vendorName || '') : ''),
+          awaitingInvoice: wantAwaitingInv,
           partnerBucket: document.getElementById('kdPartnerBucket')?.value || 'AUTO',
           receiptReceived: pickedSrc === 'COMPANY_CHECK'
             ? Boolean(document.getElementById('kdCompCheckReceipt')?.checked)
@@ -12405,6 +12497,9 @@
         if (document.getElementById('kdOnurCheckReceipt')) document.getElementById('kdOnurCheckReceipt').checked = false;
         if (document.getElementById('kdLinkedInvoiceId')) document.getElementById('kdLinkedInvoiceId').value = '';
         if (document.getElementById('kdPartnerBucket')) document.getElementById('kdPartnerBucket').value = 'AUTO';
+        if (document.getElementById('kdAwaitingInvoice')) document.getElementById('kdAwaitingInvoice').checked = false;
+        if (document.getElementById('kdOneOffVendorInput')) document.getElementById('kdOneOffVendorInput').value = '';
+        if (isPendingOneOffChoice && document.getElementById('kdContractorId')) document.getElementById('kdContractorId').value = '';
         saveState();
         populateSelects();
         renderAll();
@@ -12667,6 +12762,17 @@
         const vatRate = parseFloat(document.getElementById('ciVatRate').value) || 0;
         const tevkifatRate = parseFloat(document.getElementById('ciTevkifatRate').value) || 0;
         const payStatus = document.getElementById('ciPayStatus').value;
+        const selectedMatchKasaId = payStatus === 'MATCH_KASA'
+          ? (document.getElementById('ciMatchKasaId')?.value || '')
+          : '';
+        const matchedKasaObj = selectedMatchKasaId
+          ? (state.kasaEntries || []).find(k => k.id === selectedMatchKasaId)
+          : null;
+        if (payStatus === 'MATCH_KASA' && !matchedKasaObj) {
+          showToast('⚠️ Lütfen eşleştirmek istediğiniz mevcut kasa ödemesini listeden seçin.');
+          document.getElementById('ciMatchKasaId')?.focus();
+          return;
+        }
 
         const newInv = {
           id: 'INV_' + newInvTs,
@@ -12690,7 +12796,14 @@
         };
         state.invoices.push(newInv);
 
-        if (payStatus === 'ODENDI') {
+        if (payStatus === 'MATCH_KASA' && matchedKasaObj) {
+          matchedKasaObj.linkedInvoiceId = newInvId;
+          matchedKasaObj.matchedFromPendingPool = true;
+          matchedKasaObj.awaitingInvoice = false;
+          if (isOneOff && vendorName && !matchedKasaObj.vendorName) {
+            matchedKasaObj.vendorName = vendorName;
+          }
+        } else if (payStatus === 'ODENDI') {
           const calc = getInvoiceCalc(newInv);
           const paySrc = document.getElementById('ciPaySource').value;
           const paidDate = document.getElementById('ciPaidDate').value || invDate;
@@ -12736,11 +12849,14 @@
         }
         document.getElementById('ciPayStatus').value = 'ACIK';
         document.getElementById('ciPayDetailsBox').classList.add('hidden');
+        document.getElementById('ciMatchKasaBox')?.classList.add('hidden');
         document.getElementById('ciDueDateWrap').classList.remove('hidden');
         const hasExpCode = built.lines.some(l => !!l.expenseCodeId);
-        showToast(payStatus === 'ODENDI'
-          ? `✅ ${built.lines.length} kalemli fatura kaydedildi, ödendi olarak kapatıldı${hasExpCode ? ' ve Masraf Kodları/P&L ile entegre edildi' : ''}!`
-          : `🧾 ${built.lines.length} kalemli fatura açık fatura olarak${hasExpCode ? ' Cari, Masraf Kodları ve P&L tablosuna' : ''} kaydedildi.`);
+        showToast(payStatus === 'MATCH_KASA'
+          ? `🔗 ${built.lines.length} kalemli fatura kaydedildi ve kasadan ikinci kez düşülmeden önceki kasa ödemesiyle eşleştirildi!`
+          : (payStatus === 'ODENDI'
+            ? `✅ ${built.lines.length} kalemli fatura kaydedildi, ödendi olarak kapatıldı${hasExpCode ? ' ve Masraf Kodları/P&L ile entegre edildi' : ''}!`
+            : `🧾 ${built.lines.length} kalemli fatura açık fatura olarak${hasExpCode ? ' Cari, Masraf Kodları ve P&L tablosuna' : ''} kaydedildi.`));
       });
 
       // 6. Ortak Emanet İadesi / Kâr Payı Çekişi / Doğrudan Emanet-Kurulum Formu
@@ -13064,6 +13180,10 @@
           k.contractorId = document.getElementById('ekmContractorId').value;
           k.taxStatus = document.getElementById('ekmTaxStatus').value;
           k.desc = document.getElementById('ekmDesc').value.trim();
+          const ekmAw = Boolean(document.getElementById('ekmAwaitingInvoice')?.checked);
+          k.awaitingInvoice = (k.direction === 'OUT' && !k.contractorId && !k.linkedInvoiceId) ? ekmAw : false;
+          const ekmVn = document.getElementById('ekmVendorName')?.value.trim() || '';
+          if (!k.contractorId) k.vendorName = ekmVn;
           const ekmPb = document.getElementById('ekmPartnerBucket')?.value || 'AUTO';
           k.partnerBucket = ekmPb === 'AUTO' ? '' : ekmPb;
           if (state.partnerBucketOverrides && state.partnerBucketOverrides[k.id]) {
@@ -13287,6 +13407,13 @@
           const isPers = ['ONUR_PERSONAL', 'ONUR_PERSONAL_CHECK', 'RUSTEM_PERSONAL', 'KEREM_PERSONAL', 'ONUR_TO_BANK', 'RUSTEM_TO_BANK', 'KEREM_TO_BANK'].includes(k.source);
           if (ekmPbWrap) ekmPbWrap.classList.toggle('hidden', !isPers);
           if (ekmPbSel) ekmPbSel.value = (state.partnerBucketOverrides && state.partnerBucketOverrides[k.id]) || k.partnerBucket || 'AUTO';
+          const ekmAwWrap = document.getElementById('ekmAwaitingInvoiceWrap');
+          const ekmAwChk = document.getElementById('ekmAwaitingInvoice');
+          const ekmVnInp = document.getElementById('ekmVendorName');
+          const canAwait = k.direction === 'OUT' && !k.contractorId && !k.linkedInvoiceId;
+          if (ekmAwWrap) ekmAwWrap.classList.toggle('hidden', !canAwait);
+          if (ekmAwChk) ekmAwChk.checked = Boolean(k.awaitingInvoice);
+          if (ekmVnInp) ekmVnInp.value = k.vendorName || '';
           document.getElementById('editKasaModal').classList.remove('hidden');
           }
           return;
@@ -16813,12 +16940,133 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
         document.getElementById('eimVendorName')?.focus();
       });
 
+      function getUnlinkedCandidateKasaPayments(forContractorId) {
+        const cid = forContractorId || '';
+        return (state.kasaEntries || []).filter(k => {
+          if (!k || k.direction !== 'OUT') return false;
+          if (k.linkedInvoiceId && (state.invoices || []).some(i => i.id === k.linkedInvoiceId)) return false;
+          const kid = String(k.id || '');
+          if (kid.startsWith('TAX_') || kid.startsWith('EMP_') || kid.startsWith('CARD_')) return false;
+          if (cid) return k.contractorId === cid;
+          return !k.contractorId;
+        }).sort((a, b) => (Number(Boolean(b.awaitingInvoice)) - Number(Boolean(a.awaitingInvoice))) || (b.date || '').localeCompare(a.date || ''));
+      }
+
+      function formatKasaMatchOptionLabel(k) {
+        const srcLbl = k.source === 'COMPANY_CARD'
+          ? `💳 ${getCompanyCardLabel(k.companyCardId)}`
+          : (PAYMENT_SOURCE_SHORT[k.source] || k.source);
+        const vPart = k.vendorName ? `⚡ ${k.vendorName} — ` : '';
+        const dStr = (typeof fmtIsoDateTR === 'function') ? fmtIsoDateTR(k.date) : k.date;
+        return `${k.awaitingInvoice ? '⏳ ' : ''}[${dStr}] ${vPart}${(k.desc || '').slice(0, 42)} • ${srcLbl} — ${fmt(k.amount)}`;
+      }
+
+      function populatePendingKasaMatchDropdowns(preferredKasaId) {
+        const candidates = getUnlinkedCandidateKasaPayments('');
+        const awaitingList = candidates.filter(k => Boolean(k.awaitingInvoice));
+        const otherList = candidates.filter(k => !k.awaitingInvoice);
+
+        const banner = document.getElementById('ciPendingKasaBanner');
+        const bannerTxt = document.getElementById('ciPendingKasaBannerText');
+        if (banner && bannerTxt) {
+          if (awaitingList.length > 0) {
+            const sumAw = awaitingList.reduce((s, k) => s + (Number(k.amount) || 0), 0);
+            bannerTxt.innerHTML = `⏳ Kasada faturası bekleyen <strong>${awaitingList.length} adet (${fmt(sumAw)})</strong> carisiz ödeme var.`;
+            banner.classList.remove('hidden');
+          } else {
+            banner.classList.add('hidden');
+          }
+        }
+
+        const sel = document.getElementById('ciMatchKasaId');
+        if (sel) {
+          const keepVal = preferredKasaId || sel.value;
+          let optsHtml = '';
+          if (candidates.length === 0) {
+            optsHtml = `<option value="">-- Eşleştirilecek açık carisiz kasa ödemesi bulunamadı --</option>`;
+          } else {
+            optsHtml = `<option value="">-- Eşleştirilecek Kasa Ödemesini Seçin (${candidates.length} Adet Uygun) --</option>`;
+            if (awaitingList.length > 0) {
+              optsHtml += `<optgroup label="⏳ Faturası Sonradan Gelecek İşaretli Kasa Ödemeleri">` +
+                awaitingList.map(k => `<option value="${k.id}">${escapeAttrText(formatKasaMatchOptionLabel(k))}</option>`).join('') +
+                `</optgroup>`;
+            }
+            if (otherList.length > 0) {
+              optsHtml += `<optgroup label="📒 Diğer Eşleşmemiş Carisiz Kasa Çıkışları">` +
+                otherList.map(k => `<option value="${k.id}">${escapeAttrText(formatKasaMatchOptionLabel(k))}</option>`).join('') +
+                `</optgroup>`;
+            }
+          }
+          sel.innerHTML = optsHtml;
+          if (keepVal && Array.from(sel.options).some(o => o.value === keepVal)) {
+            sel.value = keepVal;
+          } else if (awaitingList.length === 1) {
+            sel.value = awaitingList[0].id;
+          }
+        }
+      }
+      window.populatePendingKasaMatchDropdowns = populatePendingKasaMatchDropdowns;
+
+      function syncKdAwaitingInvUI() {
+        const dir = document.getElementById('kdDirection')?.value || 'OUT';
+        const cVal = document.getElementById('kdContractorId')?.value || '';
+        const lInv = document.getElementById('kdLinkedInvoiceId')?.value || '';
+        const box = document.getElementById('kdAwaitingInvBox');
+        const chk = document.getElementById('kdAwaitingInvoice');
+        const openWrap = document.getElementById('kdOpenInvoiceWrap');
+        if (!box) return;
+        const isPendingChoice = cVal === '__AWAITING_ONEOFF_INVOICE__';
+        if (isPendingChoice && chk) {
+          chk.checked = true;
+        }
+        const showBox = dir === 'OUT' && (!cVal || isPendingChoice) && !lInv;
+        box.classList.toggle('hidden', !showBox);
+        if (openWrap && dir === 'OUT') {
+          openWrap.classList.toggle('hidden', isPendingChoice);
+        }
+      }
+      window.syncKdAwaitingInvUI = syncKdAwaitingInvUI;
+
+      document.getElementById('kdContractorId')?.addEventListener('change', syncKdAwaitingInvUI);
+      document.getElementById('kdDirection')?.addEventListener('change', syncKdAwaitingInvUI);
+      document.getElementById('kdLinkedInvoiceId')?.addEventListener('change', syncKdAwaitingInvUI);
+
+      document.getElementById('btnQuickPickPendingKasa')?.addEventListener('click', () => {
+        const ps = document.getElementById('ciPayStatus');
+        if (ps) {
+          ps.value = 'MATCH_KASA';
+          populatePendingKasaMatchDropdowns();
+          syncCentralInvPayBoxes();
+          document.getElementById('ciMatchKasaId')?.focus();
+        }
+      });
+
+      document.getElementById('ciMatchKasaId')?.addEventListener('change', (ev) => {
+        const kid = ev.target.value;
+        if (!kid) return;
+        const kObj = (state.kasaEntries || []).find(x => x.id === kid);
+        if (!kObj) return;
+        const vnEl = document.getElementById('ciVendorName');
+        if (vnEl && !vnEl.value.trim() && kObj.vendorName) {
+          vnEl.value = kObj.vendorName;
+        }
+        const infoEl = document.getElementById('ciMatchKasaInfoLine');
+        if (infoEl) {
+          infoEl.textContent = `✅ Seçilen Kasa Ödemesi: ${fmt(kObj.amount)} (${kObj.date}) — Kaydettiğinizde kasadan 2. kez düşülmeden bu faturaya bağlanacaktır.`;
+        }
+      });
+
       // Merkezi Fatura Formunda Ödeme Durumu & Kaynağı Görünürlüğü
       function syncCentralInvPayBoxes() {
         const st = document.getElementById('ciPayStatus')?.value || 'ACIK';
         const isPaid = st === 'ODENDI';
+        const isMatchKasa = st === 'MATCH_KASA';
         document.getElementById('ciPayDetailsBox')?.classList.toggle('hidden', !isPaid);
-        document.getElementById('ciDueDateWrap')?.classList.toggle('hidden', isPaid);
+        document.getElementById('ciMatchKasaBox')?.classList.toggle('hidden', !isMatchKasa);
+        document.getElementById('ciDueDateWrap')?.classList.toggle('hidden', isPaid || isMatchKasa);
+        if (isMatchKasa) {
+          populatePendingKasaMatchDropdowns();
+        }
         if (isPaid) {
           const pd = document.getElementById('ciPaidDate');
           const idate = document.getElementById('ciDate')?.value;
@@ -16918,11 +17166,29 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
       });
 
       // Açık Fatura Kapama Penceresi (#payInvoiceModal) Etkileşimleri
+      function populatePimExistingKasaDropdown(inv) {
+        const sel = document.getElementById('pimExistingKasaId');
+        if (!sel) return;
+        const cid = (inv && inv.contractorId) ? inv.contractorId : '';
+        const list = getUnlinkedCandidateKasaPayments(cid);
+        if (list.length === 0) {
+          sel.innerHTML = `<option value="">-- Eşleştirilecek uygun açık kasa ödemesi bulunamadı --</option>`;
+        } else {
+          sel.innerHTML = list.map(k => `<option value="${k.id}">${escapeAttrText(formatKasaMatchOptionLabel(k))}</option>`).join('');
+        }
+      }
+
       function syncPimSourceBoxes() {
         const src = document.getElementById('pimSource')?.value || 'COMPANY_BANK';
+        document.getElementById('pimExistingKasaWrap')?.classList.toggle('hidden', src !== 'LINK_EXISTING_KASA');
         document.getElementById('pimCardWrap')?.classList.toggle('hidden', src !== 'COMPANY_CARD');
         document.getElementById('pimCompCheckWrap')?.classList.toggle('hidden', src !== 'COMPANY_CHECK');
         document.getElementById('pimOnurCheckWrap')?.classList.toggle('hidden', src !== 'ONUR_PERSONAL_CHECK');
+        if (src === 'LINK_EXISTING_KASA') {
+          const invId = document.getElementById('pimInvoiceId')?.value || '';
+          const inv = (state.invoices || []).find(i => i.id === invId);
+          populatePimExistingKasaDropdown(inv);
+        }
       }
       document.getElementById('pimSource')?.addEventListener('change', syncPimSourceBoxes);
       document.getElementById('btnClosePayInvoiceModal')?.addEventListener('click', () => document.getElementById('payInvoiceModal').classList.add('hidden'));
@@ -16966,6 +17232,28 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
         const paySrc = document.getElementById('pimSource').value;
         const extraNote = document.getElementById('pimNote').value.trim();
         const vInfo = getInvoiceVendorInfo(inv);
+
+        if (paySrc === 'LINK_EXISTING_KASA') {
+          const targetKid = document.getElementById('pimExistingKasaId')?.value || '';
+          const targetKasa = (state.kasaEntries || []).find(k => k.id === targetKid);
+          if (!targetKasa) {
+            showToast('⚠️ Lütfen eşleştirilecek mevcut kasa ödemesini seçin.');
+            return;
+          }
+          recordUndoSnapshot(`Fatura-Kasa Eşleştirme: ${inv.invoiceNo || inv.desc}`);
+          targetKasa.linkedInvoiceId = inv.id;
+          targetKasa.matchedFromPendingPool = true;
+          targetKasa.awaitingInvoice = false;
+          if (vInfo.isOneOff && inv.vendorName && !targetKasa.vendorName) {
+            targetKasa.vendorName = inv.vendorName;
+          }
+          document.getElementById('payInvoiceModal').classList.add('hidden');
+          saveState();
+          populateSelects();
+          renderAll();
+          showToast(`🔗 Fatura, kasadan ikinci kez para düşülmeden mevcut kasa ödemesiyle (${fmt(targetKasa.amount)}) eşleştirildi!`);
+          return;
+        }
 
         if (paySrc === 'MAHSUP_ONLY') {
           inv.manualClosedAmount = (Number(inv.manualClosedAmount) || 0) + payAmt;
@@ -17026,6 +17314,84 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
           openPayInvoiceModal(openPayInvBtn.getAttribute('data-open-payinv'));
           return;
         }
+        const startKasaMatchBtn = e.target.closest('[data-start-kasa-inv-match]');
+        if (startKasaMatchBtn) {
+          const kid = startKasaMatchBtn.getAttribute('data-start-kasa-inv-match');
+          const kObj = (state.kasaEntries || []).find(k => k.id === kid);
+          if (kObj) {
+            switchTab('invoices');
+            const foldBody = document.getElementById('fold-central-inv');
+            if (foldBody && foldBody.classList.contains('hidden')) {
+              document.querySelector('[data-fold-btn="fold-central-inv"]')?.click();
+            }
+            const ciSel = document.getElementById('ciContractorId');
+            if (ciSel) {
+              ciSel.value = '__ONEOFF__';
+              syncOneOffVendorFields();
+            }
+            const vnEl = document.getElementById('ciVendorName');
+            if (vnEl) vnEl.value = kObj.vendorName || '';
+            const vmEl = document.getElementById('ciVatMode');
+            if (vmEl) vmEl.value = 'KDVLI_DAHIL';
+            if (typeof window.loadInvoiceLinesIntoBuilder === 'function') {
+              const defVr = parseFloat(document.getElementById('ciVatRate')?.value) || 20;
+              window.loadInvoiceLinesIntoBuilder('ci', {
+                vatMode: 'KDVLI_DAHIL',
+                vatRate: defVr,
+                lines: [{
+                  stockCode: '',
+                  desc: kObj.desc || 'Satın Alınan Ürün / Hizmet',
+                  qty: 1,
+                  unitPrice: Number(kObj.amount) || 0,
+                  amount: Number(kObj.amount) || 0,
+                  vatRate: defVr,
+                  expenseCodeId: ''
+                }]
+              });
+            }
+            const psEl = document.getElementById('ciPayStatus');
+            if (psEl) {
+              psEl.value = 'MATCH_KASA';
+              populatePendingKasaMatchDropdowns(kObj.id);
+              syncCentralInvPayBoxes();
+              const mkSel = document.getElementById('ciMatchKasaId');
+              if (mkSel) {
+                mkSel.value = kObj.id;
+                mkSel.dispatchEvent(new Event('change'));
+              }
+            }
+            if (vnEl && !vnEl.value) vnEl.focus();
+            else document.getElementById('ciNo')?.focus();
+            showToast('🔗 Kasa ödemesi eşleştirmeye hazır! Fatura fotoğrafını/PDF\'ini okutabilir veya bilgileri tamamlayıp kaydedebilirsiniz.');
+          }
+          return;
+        }
+
+        const unlinkKasaBtn = e.target.closest('[data-unlink-matched-kasa]');
+        if (unlinkKasaBtn) {
+          if (!requireUnlock('Kasa-Fatura eşleştirmesini çözmek')) return;
+          const iid = unlinkKasaBtn.getAttribute('data-unlink-matched-kasa');
+          const inv = (state.invoices || []).find(i => i.id === iid);
+          if (inv) {
+            recordUndoSnapshot(`Eşleştirme Çöz: ${inv.invoiceNo || inv.desc}`);
+            let unlinkedCnt = 0;
+            (state.kasaEntries || []).forEach(k => {
+              if (k.linkedInvoiceId === inv.id && k.matchedFromPendingPool) {
+                k.linkedInvoiceId = '';
+                k.awaitingInvoice = true;
+                unlinkedCnt++;
+              }
+            });
+            if (unlinkedCnt > 0) {
+              saveState();
+              populateSelects();
+              renderAll();
+              showToast('↩️ Kasa ödemesi ve fatura hiçbir kayıt silinmeden birbirinden ayrıldı; kasa kaydı tekrar Fatura Bekleyenler havuzuna alındı.');
+            }
+          }
+          return;
+        }
+
         const reopenInvBtn = e.target.closest('[data-reopen-inv]');
         if (reopenInvBtn) {
           if (!requireUnlock('Fatura mahsup kapamasını geri açmak')) return;
@@ -24758,8 +25124,8 @@ ${prepared.pdfText ? 'PDF METİN KATMANI (İlk 3500 karakter):\n' + prepared.pdf
       navigator.serviceWorker.addEventListener('controllerchange', () => {
         if (swRefreshing) return;
         try {
-          if (sessionStorage.getItem('emas_sw_reloaded_v34') === '1') return;
-          sessionStorage.setItem('emas_sw_reloaded_v34', '1');
+          if (sessionStorage.getItem('emas_sw_reloaded_v35') === '1') return;
+          sessionStorage.setItem('emas_sw_reloaded_v35', '1');
         } catch (e) {}
         swRefreshing = true;
         window.location.reload();
