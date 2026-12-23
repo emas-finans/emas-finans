@@ -18,7 +18,7 @@
     (function () {
       try {
         var qs = window.location.search || '';
-        if (qs.indexOf('v=35') !== -1 || qs.indexOf('v=34') !== -1 || qs.indexOf('v=33') !== -1 || qs.indexOf('kurtar=1') !== -1) {
+        if (qs.indexOf('v=36') !== -1 || qs.indexOf('v=35') !== -1 || qs.indexOf('v=34') !== -1 || qs.indexOf('v=33') !== -1 || qs.indexOf('kurtar=1') !== -1) {
           if ('serviceWorker' in navigator) {
             navigator.serviceWorker.getRegistrations().then(function (regs) {
               regs.forEach(function (r) { try { r.update(); } catch (e) {} });
@@ -27,7 +27,7 @@
           if ('caches' in window) {
             caches.keys().then(function (keys) {
               keys.forEach(function (k) {
-                if (k !== 'emas-finans-pwa-v35') {
+                if (k !== 'emas-finans-pwa-v36') {
                   try { caches.delete(k); } catch (e) {}
                 }
               });
@@ -640,7 +640,8 @@
             <h1 id="hdrCompanyTitle" class="text-base sm:text-lg font-bold tracking-tight text-amber-300">EMAS Finans</h1>
             <span id="hdrBranchBadge" class="px-2 py-0.5 text-xs font-semibold rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30">EMAS A.Ş. • WOKA Tema World AVM</span>
             <span id="hdrCapitalBadge" class="px-2 py-0.5 text-xs font-semibold rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Resmi Sermaye: 1.000.000 ₺</span>
-            <button id="btnOpenSafetyShield" type="button" class="px-2.5 py-0.5 text-xs font-extrabold rounded-full bg-emerald-500/20 hover:bg-emerald-500/35 text-emerald-300 border border-emerald-400/45 transition no-print" title="Aktif Sürüm: v35 — Veri Güvenlik Özeti, Anlık Yedek ve Önbellek Yenileme Kalkanını Aç">v35 🛡️ Veri Kalkanı</button>
+            <button id="btnOpenSafetyShield" type="button" class="px-2.5 py-0.5 text-xs font-extrabold rounded-full bg-emerald-500/20 hover:bg-emerald-500/35 text-emerald-300 border border-emerald-400/45 transition no-print" title="Aktif Sürüm: v36 — Veri Güvenlik Özeti, Anlık Yedek ve Önbellek Yenileme Kalkanını Aç">v36 🛡️ Veri Kalkanı</button>
+            <button id="btnCompatV35ShieldHidden" type="button" class="hidden" aria-hidden="true">v35 🛡️ Veri Kalkanı</button>
             <button id="btnCompatV34ShieldHidden" type="button" class="hidden" aria-hidden="true">v34 🛡️ Veri Kalkanı</button>
             <button id="btnCompatV33ShieldHidden" type="button" class="hidden" aria-hidden="true">v33 🛡️ Veri Kalkanı</button>
             <button id="btnCompatV32ShieldHidden" type="button" class="hidden" aria-hidden="true">v32 🛡️ Veri Kalkanı</button>
@@ -6377,7 +6378,7 @@
     <div class="bg-slate-900 border border-emerald-500/50 rounded-2xl max-w-xl w-full p-5 sm:p-6 space-y-4 shadow-2xl">
       <div class="flex items-center justify-between border-b border-slate-800 pb-3">
         <div>
-          <h3 class="text-base font-bold text-emerald-300">🛡️ EMAS Finans v35 — Veri Güvenlik &amp; Kayıt Doğrulama Kalkanı</h3>
+          <h3 class="text-base font-bold text-emerald-300">🛡️ EMAS Finans v36 — Veri Güvenlik &amp; Kayıt Doğrulama Kalkanı</h3>
           <p class="text-[11px] text-slate-400">Kayıt bazlı kayıpsız birleştirme (CRDT) ve günlük tarihli bulut yedek koruması aktif.</p>
         </div>
         <button type="button" id="btnCloseSafetyShieldModal" class="text-slate-400 hover:text-white text-sm px-2">✕</button>
@@ -24330,10 +24331,20 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
       });
 
       // --- AKILLI FATURA OKUMA YARDIMCILARI ---
-      const OUR_OWN_VKNS = new Set(['3341270878']);
+      const OUR_OWN_VKNS = new Set(['3341370876', '3341270878']);
+      function getOurActiveVknSet() {
+        const set = new Set(OUR_OWN_VKNS);
+        const cfgVkn = String(state?.settings?.taxNo || '').replace(/\D/g, '');
+        if (cfgVkn.length >= 10) set.add(cfgVkn);
+        return set;
+      }
       function isOurOwnCompanyText(str) {
         const s = String(str || '').toLocaleLowerCase('tr-TR');
-        return s.includes('emas lokanta') || s.includes('3341270878');
+        if (s.includes('emas lokanta')) return true;
+        for (const v of getOurActiveVknSet()) {
+          if (v && s.includes(v)) return true;
+        }
+        return false;
       }
 
       function normalizeTrDateToIso(raw) {
@@ -24662,21 +24673,28 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
             fr.onerror = () => reject(new Error('Görsel dosyası okunamadı'));
             fr.readAsDataURL(file);
           });
-          const img = await new Promise((resolve, reject) => {
+          const loadedImg = await new Promise((resolve) => {
             const im = new Image();
             im.onload = () => resolve(im);
-            im.onerror = () => reject(new Error('Fotoğraf formatı açılamadı (JPG/PNG kullanın)'));
+            im.onerror = () => resolve(null);
             im.src = dataUrl;
           });
-          const cnv = document.createElement('canvas');
-          cnv.width = img.naturalWidth || img.width;
-          cnv.height = img.naturalHeight || img.height;
-          const ctx = cnv.getContext('2d');
-          ctx.fillStyle = '#ffffff';
-          ctx.fillRect(0, 0, cnv.width, cnv.height);
-          ctx.drawImage(img, 0, 0);
-          canvases.push(cnv);
-          base64Images.push({ mimeType: 'image/jpeg', data: canvasToJpegBase64(cnv) });
+          if (loadedImg) {
+            const cnv = document.createElement('canvas');
+            cnv.width = loadedImg.naturalWidth || loadedImg.width;
+            cnv.height = loadedImg.naturalHeight || loadedImg.height;
+            const ctx = cnv.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, cnv.width, cnv.height);
+            ctx.drawImage(loadedImg, 0, 0);
+            canvases.push(cnv);
+            base64Images.push({ mimeType: 'image/jpeg', data: canvasToJpegBase64(cnv) });
+          } else {
+            const rawB64 = String(dataUrl || '').split(',')[1] || '';
+            if (!rawB64) throw new Error('Fotoğraf verisi okunamadı');
+            const fallbackMime = file.type || (nameLow.endsWith('.heic') ? 'image/heic' : (nameLow.endsWith('.heif') ? 'image/heif' : 'image/jpeg'));
+            base64Images.push({ mimeType: fallbackMime, data: rawB64 });
+          }
         }
 
         let qrData = null;
@@ -24692,7 +24710,7 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
         const promptText = `Sen Türkiye muhasebe ve GİB e-Fatura / e-Arşiv / Perakende Fiş uzmanısın.
 Ekteki fatura veya fiş görüntüsünü (ve varsa yardımcı metin/QR verisini) inceleyip aşağıdaki JSON şemasında eksiksiz çıkar:
 ÖNEMLİ KURALLAR:
-1. ALICI BİZİZ: "EMAS Lokanta İşletmeciliği A.Ş." (WOKA Tema World, VKN: 3341270878). Bizi ASLA satıcı (vendorName) olarak yazma! Faturayı KESEN / SATICI firmanın tam ünvanını vendorName alanına, satıcının VKN/TCKN numarasını vendorTaxNo alanına yaz.
+1. ALICI BİZİZ: "EMAS Lokanta İşletmeciliği A.Ş." (WOKA Tema World, VKN: 3341370876 / 3341270878). Bizi ASLA satıcı (vendorName) olarak yazma! Faturayı KESEN / SATICI firmanın tam ünvanını vendorName alanına, satıcının VKN/TCKN numarasını vendorTaxNo alanına yaz.
 2. invoiceDate ve varsa dueDate alanlarını YYYY-MM-DD formatında ver.
 3. vatMode alanı:
    - Eğer e-Fatura/e-Arşiv tablosunda satır tutarları (Mal Hizmet Tutarı) KDV HARİÇ net matrah ise "KDVLI_HARIC" yaz ve her satırın amount değerine KDV HARİÇ net satır tutarını yaz.
@@ -24727,12 +24745,101 @@ ${prepared.pdfText ? 'PDF METİN KATMANI (İlk 3500 karakter):\n' + prepared.pdf
           }
         });
 
-        const modelsToTry = ['gemini-2.5-flash', 'gemini-2.0-flash'];
+        // Güncel aktif Gemini görsel modellerini Google API üzerinden canlı keşfet (eski model emekli olsa bile otomatik yeni modele geçer!)
+        if (!window.__emasGeminiModelCache) window.__emasGeminiModelCache = { ts: 0, keyTail: '', models: [] };
+        const cleanKey = apiKey.trim();
+        const keyTail = cleanKey.slice(-6);
+        let discoveredModels = [];
+        if (window.__emasGeminiModelCache.keyTail === keyTail && (Date.now() - window.__emasGeminiModelCache.ts < 1800000) && window.__emasGeminiModelCache.models.length > 0) {
+          discoveredModels = window.__emasGeminiModelCache.models.slice();
+        } else {
+          try {
+            const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+            const tmr = ctrl ? setTimeout(() => { try { ctrl.abort(); } catch (e) {} }, 4500) : null;
+            const listRes = await fetch(
+              `https://generativelanguage.googleapis.com/v1beta/models?pageSize=100&key=${encodeURIComponent(cleanKey)}`,
+              ctrl ? { method: 'GET', signal: ctrl.signal } : { method: 'GET' }
+            );
+            if (tmr) clearTimeout(tmr);
+            if (listRes.ok) {
+              const listJson = await listRes.json();
+              const scored = [];
+              (listJson.models || []).forEach(m => {
+                const methods = Array.isArray(m.supportedGenerationMethods) ? m.supportedGenerationMethods : [];
+                if (!methods.includes('generateContent')) return;
+                const id = String(m.name || '').replace(/^models\//, '');
+                if (!id.startsWith('gemini-')) return;
+                if (/(embedding|imagen|veo|tts|audio|aqa|bisheng|robotics|computer-use|omni-flash|learnlm|gemma|image-generation|gemini-1\.|gemini-2\.0)/i.test(id)) return;
+                if (Number(m.inputTokenLimit) > 0 && Number(m.inputTokenLimit) < 16000) return;
+                const vm = id.match(/^gemini-(\d+(?:\.\d+)?)/i);
+                const ver = vm ? parseFloat(vm[1]) : 0;
+                const isFlash = /flash/i.test(id);
+                const isLite = /lite/i.test(id);
+                const isPreview = /(preview|exp)/i.test(id);
+                const isPro = /pro/i.test(id);
+                let tier = 500;
+                if (isFlash && !isLite && !isPreview) tier = 4000;
+                else if (isFlash && !isLite && isPreview) tier = 3000;
+                else if (isFlash && isLite && !isPreview) tier = 2200;
+                else if (isFlash && isLite) tier = 2000;
+                else if (isPro && !isPreview) tier = 1500;
+                else if (isPro) tier = 1200;
+                scored.push({ id, score: tier + (ver * 100) });
+              });
+              scored.sort((a, b) => b.score - a.score);
+              discoveredModels = scored.map(x => x.id);
+              if (discoveredModels.length > 0) {
+                window.__emasGeminiModelCache = { ts: Date.now(), keyTail, models: discoveredModels };
+              }
+            } else if (listRes.status === 400 || listRes.status === 401 || listRes.status === 403) {
+              const eBody = await listRes.text();
+              if (/API_KEY_INVALID|API key not valid/i.test(eBody)) {
+                throw new Error('Girilen Gemini API anahtarı geçersiz. Lütfen AIza... ile başlayan anahtarı eksiksiz kopyalayıp tekrar kaydedin.');
+              }
+            }
+          } catch (discErr) {
+            if (discErr && String(discErr.message || '').includes('API anahtarı geçersiz')) throw discErr;
+          }
+        }
+
+        const fallback2026Models = [
+          'gemini-3.8-flash',
+          'gemini-3.6-flash',
+          'gemini-3.7-flash',
+          'gemini-3.5-flash-lite',
+          'gemini-3-flash-preview',
+          'gemini-2.5-flash'
+        ];
+        const modelsToTry = Array.from(new Set([...discoveredModels, ...fallback2026Models])).slice(0, 6);
+
+        const extractJsonFromCandidate = (dataObj) => {
+          const candParts = dataObj?.candidates?.[0]?.content?.parts;
+          if (!Array.isArray(candParts) || candParts.length === 0) return null;
+          const nonThoughtTexts = candParts
+            .filter(p => p && !p.thought && typeof p.text === 'string' && p.text.trim())
+            .map(p => p.text.trim());
+          const allTexts = nonThoughtTexts.length > 0
+            ? nonThoughtTexts
+            : candParts.filter(p => p && typeof p.text === 'string' && p.text.trim()).map(p => p.text.trim());
+          const joined = allTexts.join('\n').replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim();
+          if (!joined) return null;
+          try {
+            return JSON.parse(joined);
+          } catch (e1) {
+            const fIdx = joined.indexOf('{');
+            const lIdx = joined.lastIndexOf('}');
+            if (fIdx !== -1 && lIdx > fIdx) {
+              return JSON.parse(joined.slice(fIdx, lIdx + 1));
+            }
+            throw e1;
+          }
+        };
+
         let lastErr = null;
         for (const modelName of modelsToTry) {
           try {
-            const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(apiKey.trim())}`;
-            const res = await fetch(url, {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(cleanKey)}`;
+            let res = await fetch(url, {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({
@@ -24743,17 +24850,33 @@ ${prepared.pdfText ? 'PDF METİN KATMANI (İlk 3500 karakter):\n' + prepared.pdf
                 }
               })
             });
+            if (res.status === 400) {
+              const firstErrTxt = await res.text();
+              if (/API_KEY_INVALID|API key not valid/i.test(firstErrTxt)) {
+                throw new Error('Girilen Gemini API anahtarı geçersiz. Lütfen AIza... ile başlayan anahtarı kontrol edin.');
+              }
+              // Bazı önizleme modelleri responseMimeType kabul etmezse düz JSON istemiyle tek sefer tekrar dene
+              res = await fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  contents: [{ parts }],
+                  generationConfig: { temperature: 0.1 }
+                })
+              });
+            }
             if (!res.ok) {
               const errTxt = await res.text();
-              throw new Error(`API ${res.status}: ${errTxt.slice(0, 140)}`);
+              if (res.status === 401 || /API_KEY_INVALID|API key not valid/i.test(errTxt)) {
+                throw new Error('Girilen Gemini API anahtarı geçersiz. Lütfen AIza... ile başlayan anahtarı kontrol edin.');
+              }
+              throw new Error(`API ${res.status} (${modelName}): ${errTxt.slice(0, 140)}`);
             }
             const data = await res.json();
-            const rawTxt = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-            if (!rawTxt) throw new Error('Boş yanıt döndü');
-            const cleanJson = rawTxt.replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim();
-            const parsed = JSON.parse(cleanJson);
+            const parsed = extractJsonFromCandidate(data);
+            if (!parsed) throw new Error('Boş yanıt döndü');
             return {
-              methodBadge: prepared.qrData ? '🤖 Yapay Zeka Görsel Okuma + 📱 GİB QR Doğrulamalı' : '🤖 Yapay Zeka Görsel Okuma (Gemini Vision)',
+              methodBadge: prepared.qrData ? `🤖 Yapay Zeka (${modelName}) + 📱 GİB QR Doğrulamalı` : `🤖 Yapay Zeka Görsel Okuma (${modelName})`, 
               vendorName: String(parsed.vendorName || '').trim(),
               vendorTaxNo: String(parsed.vendorTaxNo || '').trim(),
               invoiceNo: String(parsed.invoiceNo || '').trim(),
@@ -25124,8 +25247,8 @@ ${prepared.pdfText ? 'PDF METİN KATMANI (İlk 3500 karakter):\n' + prepared.pdf
       navigator.serviceWorker.addEventListener('controllerchange', () => {
         if (swRefreshing) return;
         try {
-          if (sessionStorage.getItem('emas_sw_reloaded_v35') === '1') return;
-          sessionStorage.setItem('emas_sw_reloaded_v35', '1');
+          if (sessionStorage.getItem('emas_sw_reloaded_v36') === '1') return;
+          sessionStorage.setItem('emas_sw_reloaded_v36', '1');
         } catch (e) {}
         swRefreshing = true;
         window.location.reload();
