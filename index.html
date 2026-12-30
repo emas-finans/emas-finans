@@ -18,7 +18,7 @@
     (function () {
       try {
         var qs = window.location.search || '';
-        if (qs.indexOf('v=36') !== -1 || qs.indexOf('v=35') !== -1 || qs.indexOf('v=34') !== -1 || qs.indexOf('v=33') !== -1 || qs.indexOf('kurtar=1') !== -1) {
+        if (qs.indexOf('v=38') !== -1 || qs.indexOf('v=37') !== -1 || qs.indexOf('v=36') !== -1 || qs.indexOf('v=35') !== -1 || qs.indexOf('v=34') !== -1 || qs.indexOf('v=33') !== -1 || qs.indexOf('kurtar=1') !== -1) {
           if ('serviceWorker' in navigator) {
             navigator.serviceWorker.getRegistrations().then(function (regs) {
               regs.forEach(function (r) { try { r.update(); } catch (e) {} });
@@ -27,7 +27,7 @@
           if ('caches' in window) {
             caches.keys().then(function (keys) {
               keys.forEach(function (k) {
-                if (k !== 'emas-finans-pwa-v36') {
+                if (k !== 'emas-finans-pwa-v38') {
                   try { caches.delete(k); } catch (e) {}
                 }
               });
@@ -640,7 +640,9 @@
             <h1 id="hdrCompanyTitle" class="text-base sm:text-lg font-bold tracking-tight text-amber-300">EMAS Finans</h1>
             <span id="hdrBranchBadge" class="px-2 py-0.5 text-xs font-semibold rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30">EMAS A.Ş. • WOKA Tema World AVM</span>
             <span id="hdrCapitalBadge" class="px-2 py-0.5 text-xs font-semibold rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Resmi Sermaye: 1.000.000 ₺</span>
-            <button id="btnOpenSafetyShield" type="button" class="px-2.5 py-0.5 text-xs font-extrabold rounded-full bg-emerald-500/20 hover:bg-emerald-500/35 text-emerald-300 border border-emerald-400/45 transition no-print" title="Aktif Sürüm: v36 — Veri Güvenlik Özeti, Anlık Yedek ve Önbellek Yenileme Kalkanını Aç">v36 🛡️ Veri Kalkanı</button>
+            <button id="btnOpenSafetyShield" type="button" class="px-2.5 py-0.5 text-xs font-extrabold rounded-full bg-emerald-500/20 hover:bg-emerald-500/35 text-emerald-300 border border-emerald-400/45 transition no-print" title="Aktif Sürüm: v38 — Veri Güvenlik Özeti, Anlık Yedek ve Önbellek Yenileme Kalkanını Aç">v38 🛡️ Veri Kalkanı</button>
+            <button id="btnCompatV37ShieldHidden" type="button" class="hidden" aria-hidden="true">v37 🛡️ Veri Kalkanı</button>
+            <button id="btnCompatV36ShieldHidden" type="button" class="hidden" aria-hidden="true">v36 🛡️ Veri Kalkanı</button>
             <button id="btnCompatV35ShieldHidden" type="button" class="hidden" aria-hidden="true">v35 🛡️ Veri Kalkanı</button>
             <button id="btnCompatV34ShieldHidden" type="button" class="hidden" aria-hidden="true">v34 🛡️ Veri Kalkanı</button>
             <button id="btnCompatV33ShieldHidden" type="button" class="hidden" aria-hidden="true">v33 🛡️ Veri Kalkanı</button>
@@ -1466,13 +1468,25 @@
           <label class="block text-slate-300 font-medium mb-1">Firma Resmi Ünvanı / Usta Adı</label>
           <input type="text" id="ncCompanyTitle" placeholder="Örn: Öztiryakiler Madeni Eşya San. ve Tic. A.Ş." required class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white">
         </div>
+        <div class="p-3 rounded-xl bg-sky-950/25 border border-sky-500/35 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label class="block text-sky-300 font-bold">💱 Cari Hesap Para Birimi (TL veya Günlük Kura Çevrilen Döviz Hesabı)</label>
+            <span id="ncFxRateBadge" class="hidden px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-200 text-[11px] font-bold"></span>
+          </div>
+          <select id="ncCurrency" class="w-full bg-slate-950 border border-sky-500/45 rounded-lg px-3 py-2 text-white font-bold">
+            <option value="TRY">🇹🇷 TRY — Türk Lirası Hesabı (₺)</option>
+            <option value="USD">💵 USD — Amerikan Doları Hesabı ($ — Günlük Canlı Kura Çevrilir)</option>
+            <option value="EUR">💶 EUR — Euro Hesabı (€ — Günlük Canlı Kura Çevrilir)</option>
+            <option value="GBP">💷 GBP — İngiliz Sterlini Hesabı (£ — Günlük Canlı Kura Çevrilir)</option>
+          </select>
+        </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-emerald-400 font-medium mb-1">Anlaşılan KDV'li Resmi Tutar (₺)</label>
+            <label id="ncAgreedVatLbl" class="block text-emerald-400 font-medium mb-1">Anlaşılan KDV'li Resmi Tutar (₺)</label>
             <input type="number" step="0.01" min="0" id="ncAgreedVat" value="0" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white font-semibold">
           </div>
           <div>
-            <label class="block text-rose-300 font-medium mb-1">Anlaşılan KDV'siz / Faturasız Tutar (₺)</label>
+            <label id="ncAgreedNoVatLbl" class="block text-rose-300 font-medium mb-1">Anlaşılan KDV'siz / Faturasız Tutar (₺)</label>
             <input type="number" step="0.01" min="0" id="ncAgreedNoVat" value="0" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white font-semibold">
           </div>
         </div>
@@ -1834,6 +1848,16 @@
               <option value="KDVLI">Resmi / Faturalı</option>
               <option value="KDVSIZ">KDV'siz / Elden</option>
             </select>
+          </div>
+        </div>
+        <div id="ekmFxWrap" class="hidden p-3 rounded-xl bg-sky-950/30 border border-sky-500/40 grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label id="ekmFxAmountLbl" class="block text-sky-300 font-bold mb-1">💵 Cariden Düşen Döviz Tutarı ($)</label>
+            <input type="number" step="0.01" min="0" id="ekmFxAmount" placeholder="Örn: 2990.70" class="w-full bg-slate-950 border border-sky-500/50 rounded-lg px-2.5 py-1.5 text-sky-200 font-bold">
+          </div>
+          <div>
+            <label class="block text-slate-300 font-semibold mb-1">Ödeme Günü Kuru (₺)</label>
+            <input type="number" step="0.0001" min="0" id="ekmFxRate" placeholder="Örn: 51.4663" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white font-mono">
           </div>
         </div>
         <div id="ekmAwaitingInvoiceWrap" class="p-3 rounded-xl bg-amber-950/25 border border-amber-500/35 space-y-2">
@@ -2448,7 +2472,8 @@
     <option value="0003">0003 - Gelir Vergisi Stopajı (Muhtasar)</option>
     <option value="0033">0033 - Kurum Geçici Vergi</option>
     <option value="0015">0015 - Gerçek Usulde Katma Değer Vergisi (KDV-1)</option>
-    <option value="9015">9015 - Sorumlu Sıfatıyla KDV Tevkifatı (KDV-2)</option>
+    <option value="4017">4017 - Katma Değer Vergisi Tevkifatı (KDV-2 e-Beyan)</option>
+    <option value="9015">9015 - Sorumlu Sıfatıyla KDV Tevkifatı (Eski KDV-2)</option>
     <option value="0010">0010 - Kurumlar Vergisi</option>
     <option value="0011">0011 - Kurumlar Vergisi Stopajı</option>
     <option value="0040">0040 - Beyannameli Damga Vergisi</option>
@@ -2999,6 +3024,21 @@
             </div>
           </div>
 
+          <!-- Dövizli Cari Seçildiyse: Döviz Tutarı ($) <-> Ödeme Günü Kuru (₺) Otomatik Çevirici -->
+          <div id="kdFxPaymentBox" class="hidden p-3.5 rounded-xl bg-sky-950/35 border border-sky-500/45 grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+            <div class="sm:col-span-4">
+              <label id="kdFxAmountLbl" class="block text-sky-300 font-bold mb-1">💵 Ödenen Döviz Tutarı ($)</label>
+              <input type="number" step="0.01" min="0" id="kdFxAmount" placeholder="Örn: 2990.70" class="w-full bg-slate-950 border border-sky-400/50 rounded-xl px-3 py-2 text-sky-200 font-extrabold">
+            </div>
+            <div class="sm:col-span-4">
+              <label id="kdFxRateLbl" class="block text-amber-300 font-semibold mb-1">💱 Ödeme Günü Kuru (₺)</label>
+              <input type="number" step="0.0001" min="0" id="kdFxRate" placeholder="Canlı kur" class="w-full bg-slate-950 border border-amber-500/40 rounded-xl px-3 py-2 text-white font-mono font-bold">
+            </div>
+            <div class="sm:col-span-4 text-[11px] text-slate-300 pb-1">
+              ✅ Carinin döviz borcundan tam döviz tutarı düşülür; üstteki <strong>4. Tutar (₺)</strong> kutusuna ise karttan/bankadan çıkan gerçek TL yansır.
+            </div>
+          </div>
+
           <!-- Carisiz Alım: Ödemesi Şimdi Yapılan, Faturası Sonradan Gelecek Harcama Havuzu -->
           <div id="kdAwaitingInvBox" class="p-3.5 rounded-xl bg-amber-950/25 border border-amber-500/40 grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
             <div class="sm:col-span-6">
@@ -3186,13 +3226,25 @@
                 <label class="block text-slate-300 font-medium mb-1">Firma Resmi Ünvanı / Usta Adı</label>
                 <input type="text" id="ecCompanyTitle" placeholder="Örn: ABC Elektrik San. ve Tic. A.Ş." required class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white font-semibold">
               </div>
+              <div class="p-2.5 rounded-xl bg-sky-950/30 border border-sky-500/40 space-y-1.5">
+                <div class="flex flex-wrap items-center justify-between gap-1">
+                  <label class="block text-sky-300 font-bold">💱 Cari Para Birimi (TL / Dolar / Euro)</label>
+                  <span id="ecFxLivePreview" class="text-[11px] font-bold text-amber-300"></span>
+                </div>
+                <select id="ecCurrency" class="w-full bg-slate-950 border border-sky-500/45 rounded-lg px-2.5 py-1.5 text-white font-bold">
+                  <option value="TRY">🇹🇷 TRY — Türk Lirası Hesabı (₺)</option>
+                  <option value="USD">💵 USD — Amerikan Doları Hesabı ($ — Günlük Kura Çevrilir)</option>
+                  <option value="EUR">💶 EUR — Euro Hesabı (€ — Günlük Kura Çevrilir)</option>
+                  <option value="GBP">💷 GBP — İngiliz Sterlini Hesabı (£ — Günlük Kura Çevrilir)</option>
+                </select>
+              </div>
               <div class="grid grid-cols-2 gap-2.5">
                 <div>
-                  <label class="block text-emerald-400 font-medium mb-1">KDV'li Resmi Anlaşma (₺)</label>
+                  <label id="ecAgreedVatLbl" class="block text-emerald-400 font-medium mb-1">KDV'li Resmi Anlaşma (₺)</label>
                   <input type="number" step="0.01" min="0" id="ecAgreedVat" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white font-bold">
                 </div>
                 <div>
-                  <label class="block text-rose-300 font-medium mb-1">KDV'siz / Faturasız Anlaşma (₺)</label>
+                  <label id="ecAgreedNoVatLbl" class="block text-rose-300 font-medium mb-1">KDV'siz / Faturasız Anlaşma (₺)</label>
                   <input type="number" step="0.01" min="0" id="ecAgreedNoVat" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white font-bold">
                 </div>
               </div>
@@ -3224,13 +3276,32 @@
                   <option value="">-- Fatura Seçilmedi (Genel Cari / Avans Ödemesi) --</option>
                 </select>
               </div>
+              <div id="scpFxBox" class="hidden p-3 rounded-xl bg-sky-950/35 border border-sky-400/45 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-1">
+                  <span id="scpFxBoxTitle" class="font-bold text-sky-300">💵 Dövizli Cari Ödeme / Peşinat Girişi</span>
+                  <button type="button" id="btnScpUseLiveRate" class="px-2 py-0.5 rounded bg-sky-500/20 hover:bg-sky-500/35 text-sky-200 border border-sky-400/35 text-[10px] font-bold">↻ Güncel Kuru Al</button>
+                </div>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <div>
+                    <label id="scpFxAmountLbl" class="block text-sky-200 font-semibold mb-1">Ödenen Döviz Tutarı ($)</label>
+                    <input type="number" step="0.01" min="0" id="scpFxAmount" placeholder="Örn: 2990.70" class="w-full bg-slate-950 border border-sky-400/55 rounded-lg px-2.5 py-2 text-sky-200 font-extrabold">
+                  </div>
+                  <div>
+                    <label id="scpFxRateLbl" class="block text-amber-300 font-semibold mb-1">Ödeme Günü Kuru (₺)</label>
+                    <input type="number" step="0.0001" min="0" id="scpFxRate" placeholder="Örn: 51.4663" class="w-full bg-slate-950 border border-amber-500/45 rounded-lg px-2.5 py-2 text-white font-mono font-bold">
+                  </div>
+                </div>
+                <div class="text-[11px] text-slate-300">
+                  💡 Döviz tutarını yazdığınızda alttaki <strong>Karttan / Bankadan Çıkan TL Tutarı</strong> otomatik hesaplanır; kart ekstrenizdeki kur farkına göre TL kutusunu da doğrudan düzeltebilirsiniz.
+                </div>
+              </div>
               <div class="grid grid-cols-2 gap-3">
                 <div>
                   <label class="block text-slate-400 mb-1">Tarih</label>
                   <input type="date" id="scpDate" required class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white">
                 </div>
                 <div>
-                  <label class="block text-slate-400 mb-1">Ödeme / Çek Tutarı (₺)</label>
+                  <label id="scpAmountLbl" class="block text-slate-400 mb-1">Ödeme / Çek Tutarı (₺)</label>
                   <input type="number" step="0.01" min="0.01" id="scpAmount" placeholder="0.00" required class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white font-bold">
                 </div>
               </div>
@@ -3494,6 +3565,114 @@
               </button>
             </form>
             </div>
+          </div>
+        </div>
+
+        <!-- Orta: Seçili Firmanın Taksit & Senet Ödeme Planı (Dolar / Euro / TL Senet ve Taksit Takvimi) -->
+        <div id="scInstallmentPlanPanel" class="bg-slate-900 border border-indigo-500/35 rounded-2xl overflow-hidden shadow-lg">
+          <div class="p-4 sm:p-5 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3 bg-slate-950/45">
+            <div class="space-y-0.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <h4 id="scInstPlanHeading" class="text-sm sm:text-base font-bold text-indigo-300">📜 Senet &amp; Taksitli Ödeme Planı (Vadeli Senet / Sözleşme Taksitleri)</h4>
+                <span id="scInstPlanSummaryBadge" class="px-2.5 py-0.5 rounded-full bg-indigo-500/20 border border-indigo-400/35 text-indigo-200 text-[11px] font-bold">0 Bekleyen</span>
+              </div>
+              <p id="scInstPlanSubtext" class="text-xs text-slate-400">
+                İmzaladığınız dolar/döviz veya TL senetlerini ve sözleşme taksitlerini burada vadeleriyle takip edin; vadesi gelen senedi tek tıkla günün kurundan ödeyip kapatın.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 no-print">
+              <button type="button" id="btnToggleAutoInstBuilder" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs transition shadow">
+                ⚡ Kalan Borcu Taksit / Senetlere Böl
+              </button>
+              <button type="button" id="btnToggleSingleInstAdd" class="px-3 py-2 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/35 text-indigo-200 border border-indigo-400/40 font-bold text-xs transition">
+                ➕ Tek Senet / Taksit Ekle
+              </button>
+            </div>
+          </div>
+
+          <!-- A) Otomatik Çoklu Senet / Taksit Planı Oluşturucu -->
+          <div id="scAutoInstBuilderBox" class="hidden p-4 sm:p-5 border-b border-slate-800 bg-indigo-950/20 space-y-3 no-print text-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="font-bold text-amber-300">⚡ Otomatik Taksit / Senet Dizici (Örn: Peşinat sonrası kalan 11.962,83 $ tutarı 4 senede eşit böl)</div>
+              <button type="button" id="btnFillRemainingToInstGen" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 text-[11px] font-bold">↻ Kalan Borcu Kutuya Getir</button>
+            </div>
+            <form id="scAutoInstGenForm" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 items-end">
+              <div>
+                <label id="instGenTotalLbl" class="block text-sky-300 font-bold mb-1">Bölünecek Toplam Tutar</label>
+                <input type="number" step="0.01" min="0.01" id="instGenTotal" required placeholder="Örn: 11962.83" class="w-full bg-slate-950 border border-sky-500/50 rounded-lg px-2.5 py-2 text-white font-extrabold">
+              </div>
+              <div>
+                <label class="block text-amber-300 font-bold mb-1">Senet / Taksit Adedi</label>
+                <input type="number" step="1" min="1" max="60" id="instGenCount" value="4" required class="w-full bg-slate-950 border border-amber-500/45 rounded-lg px-2.5 py-2 text-white font-bold">
+              </div>
+              <div>
+                <label class="block text-slate-300 font-semibold mb-1">1. Senet Vade Tarihi</label>
+                <input type="date" id="instGenFirstDate" required class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-white">
+              </div>
+              <div>
+                <label class="block text-slate-300 font-semibold mb-1">Vade Aralığı</label>
+                <select id="instGenInterval" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-white font-semibold">
+                  <option value="MONTHLY">Her Ay Aynı Gün (Aylık)</option>
+                  <option value="DAYS_30">30 Günde Bir</option>
+                  <option value="DAYS_15">15 Günde Bir</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-slate-300 font-semibold mb-1">Belge Türü &amp; Not Başlığı</label>
+                <input type="text" id="instGenNotePrefix" placeholder="Örn: Dolar Senedi" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-white">
+              </div>
+              <div class="flex gap-1.5">
+                <button type="submit" class="flex-1 py-2 px-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs transition shadow">
+                  ⚡ Planı Oluştur
+                </button>
+              </div>
+            </form>
+            <div class="text-[11px] text-slate-400">
+              İpucu: Oluşturulan senetlerin vade tarihlerini veya tutarlarını tablodan tek tek değiştirebilirsiniz; son senet kuruş/cent farkını otomatik tamamlar.
+            </div>
+          </div>
+
+          <!-- B) Tekil Senet / Taksit Ekleme Formu -->
+          <div id="scSingleInstAddBox" class="hidden p-4 border-b border-slate-800 bg-slate-950/65 no-print text-xs">
+            <form id="scSingleInstForm" class="grid grid-cols-1 sm:grid-cols-5 gap-3 items-end">
+              <div>
+                <label class="block text-amber-300 font-semibold mb-1">Vade Tarihi</label>
+                <input type="date" id="sinstDueDate" required class="w-full bg-slate-950 border border-amber-500/40 rounded-lg px-2.5 py-2 text-white">
+              </div>
+              <div>
+                <label id="sinstAmountLbl" class="block text-sky-300 font-bold mb-1">Senet / Taksit Tutarı</label>
+                <input type="number" step="0.01" min="0.01" id="sinstAmount" required placeholder="Örn: 2990.71" class="w-full bg-slate-950 border border-sky-500/45 rounded-lg px-2.5 py-2 text-white font-bold">
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-slate-300 font-semibold mb-1">Senet No / Açıklama</label>
+                <input type="text" id="sinstTitle" required placeholder="Örn: 1/4 Dolar Senedi — Proter Bilgisayar" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-white">
+              </div>
+              <div>
+                <button type="submit" class="w-full py-2 px-3 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-slate-950 font-extrabold text-xs transition">
+                  ➕ Senedi Ekle
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- C) Senet & Taksit Listesi Tablosu -->
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-slate-950 text-slate-400 border-b border-slate-800 uppercase text-[11px]">
+                  <th class="py-2.5 px-3.5 w-16">#</th>
+                  <th class="py-2.5 px-3">Vade Tarihi</th>
+                  <th class="py-2.5 px-3">Senet / Taksit Açıklaması</th>
+                  <th class="py-2.5 px-3 text-right">Senet Tutarı</th>
+                  <th class="py-2.5 px-3 text-right">Günlük Kurdan / Ödenen TL</th>
+                  <th class="py-2.5 px-3 text-center">🧾 Senet Aslı / Makbuz</th>
+                  <th class="py-2.5 px-3 text-center">Durumu</th>
+                  <th class="py-2.5 px-3 text-center no-print">İşlem</th>
+                </tr>
+              </thead>
+              <tbody id="scInstallmentsBody" class="divide-y divide-slate-800/60"></tbody>
+              <tfoot id="scInstallmentsFoot" class="bg-slate-950 border-t border-slate-800 font-bold text-xs"></tfoot>
+            </table>
           </div>
         </div>
 
@@ -4817,11 +4996,35 @@
       <div class="bg-slate-900 border border-indigo-500/30 rounded-2xl p-5 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 class="text-base font-bold text-indigo-300">🏛️ Resmi Vergi &amp; SGK Tahakkuk / Ödeme Takip Merkezi</h2>
-          <p class="text-xs text-slate-400">KDV-1, Tevkifatlı Faturalardan doğan KDV-2, Muhtasar (Kira/Maaş Stopajı), Kurum Geçici Vergi ve SGK primlerini geçmişe dönük raporlayın.</p>
+          <p class="text-xs text-slate-400">KDV-1 (0015), KDV-2 Tevkifat (4017 + 1048 Damga), Muhtasar (0003), Kurum Geçici (0033) ve SGK (5510) tahakkuklarını fotoğrafla veya PDF ile otomatik okutup raporlayın.</p>
         </div>
         <button type="button" id="btnExportTaxesXlsx" class="px-3.5 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 text-xs font-bold transition">
           📥 Vergi &amp; SGK Geçmişini Excel (.xlsx) İndir
         </button>
+      </div>
+
+      <!-- AKILLI GİB e-BEYAN TAHAKKUK FİŞİ & SGK BİLDİRGESİ OKUYUCU (FOTOĞRAF + PDF) -->
+      <div id="smartTaxScannerHero" class="bg-gradient-to-r from-slate-900 via-indigo-950/45 to-slate-900 border border-indigo-500/45 rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4 shadow-lg no-print">
+        <div class="space-y-1 max-w-2xl">
+          <div class="flex flex-wrap items-center gap-2">
+            <h3 class="text-sm sm:text-base font-bold text-indigo-200">📸 Akıllı GİB Tahakkuk Fişi &amp; SGK Okuyucu (4017 • 1048 • 0003 • 0015 • 0033 • 5510)</h3>
+            <button type="button" id="btnOpenAiKeyFromTaxes" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border transition bg-emerald-500/15 text-emerald-300 border-emerald-500/40">🔑 AI Anahtarı</button>
+          </div>
+          <p class="text-xs text-slate-300">
+            GİB <strong>e-Beyan Tahakkuk Fişi</strong> veya <strong>SGK Tahakkuk</strong> kağıdının <strong>fotoğrafını çekin</strong> ya da <strong>PDF</strong> dosyasını yükleyin; ana vergi kodunu (örn. <code>4017</code>), barkod fiş numarasını, vergilendirme dönemini, vade tarihini ve <code>1048</code> damga vergisi dahil tüm satırları otomatik doldurup onayınıza sunar.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <input type="file" id="taxScanCameraInput" accept="image/*" capture="environment" class="hidden">
+          <input type="file" id="taxScanFileInput" accept="image/*,.heic,.heif,.pdf,application/pdf" class="hidden">
+          <button type="button" id="btnTriggerTaxCamera" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs transition shadow flex items-center gap-1.5">
+            <span>📸</span> <span>Tahakkuk Fotoğrafı Çek</span>
+          </button>
+          <button type="button" id="btnTriggerTaxFile" class="px-4 py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-slate-950 font-extrabold text-xs transition shadow flex items-center gap-1.5">
+            <span>📄</span> <span>Fotoğraf / PDF Yükle</span>
+          </button>
+        </div>
+        <div id="taxScanStatusBox" class="hidden w-full p-3 rounded-xl border text-xs"></div>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
@@ -4887,7 +5090,7 @@
                       <option value="STOPAJ">Muhtasar ve Prim Hizmet (Stopaj - 0003)</option>
                       <option value="GECICI_VERGI">Kurum Geçici Vergi Beyannamesi (0033)</option>
                       <option value="KDV1">Katma Değer Vergisi Beyannamesi (KDV-1 - 0015)</option>
-                      <option value="KDV2">Sorumlu Sıfatıyla KDV Tevkifatı (KDV-2 - 9015)</option>
+                      <option value="KDV2">Katma Değer Vergisi Tevkifatı (KDV-2 - 4017)</option>
                       <option value="SGK">SGK 4A Sigorta &amp; İşsizlik Tahakkuku (5510)</option>
                       <option value="KURUMLAR">Yıllık Kurumlar Vergisi Beyannamesi (0010)</option>
                       <option value="DAMGA_HARC">Damga Vergisi / Belediye / Resmi Harç (0040)</option>
@@ -5017,7 +5220,7 @@
                       <option value="TAXES">8. Vergi, Stopaj &amp; Damga (P&amp;L)</option>
                       <option value="LABOR">3. Personel SGK Gideri (P&amp;L)</option>
                       <option value="RENT">4. Kira Stopajı (P&amp;L Kira)</option>
-                      <option value="NONE">P&amp;L Dışı (KDV1/KDV2/Geçici Mahsubu)</option>
+                      <option value="NONE">Ana Vergi P&amp;L Dışı (1047/1048 Damga Otomatik Giderleşir)</option>
                     </select>
                   </div>
                   <div>
@@ -6378,7 +6581,7 @@
     <div class="bg-slate-900 border border-emerald-500/50 rounded-2xl max-w-xl w-full p-5 sm:p-6 space-y-4 shadow-2xl">
       <div class="flex items-center justify-between border-b border-slate-800 pb-3">
         <div>
-          <h3 class="text-base font-bold text-emerald-300">🛡️ EMAS Finans v36 — Veri Güvenlik &amp; Kayıt Doğrulama Kalkanı</h3>
+          <h3 class="text-base font-bold text-emerald-300">🛡️ EMAS Finans v38 — Veri Güvenlik &amp; Kayıt Doğrulama Kalkanı</h3>
           <p class="text-[11px] text-slate-400">Kayıt bazlı kayıpsız birleştirme (CRDT) ve günlük tarihli bulut yedek koruması aktif.</p>
         </div>
         <button type="button" id="btnCloseSafetyShieldModal" class="text-slate-400 hover:text-white text-sm px-2">✕</button>
@@ -6478,6 +6681,106 @@
           <button id="btnCloseIfpmFooter" type="button" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs transition">Kapat</button>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- VADESİ GELEN CARİ SENET / TAKSİT ÖDEME & GÜNLÜK KUR KAPAMA MODALI -->
+  <div id="payCariInstallmentModal" class="fixed inset-0 z-[74] hidden bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="bg-slate-900 border border-emerald-500/50 rounded-2xl max-w-xl w-full p-6 space-y-4 shadow-2xl max-h-[92vh] overflow-y-auto custom-scrollbar">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <div>
+          <h3 class="text-base font-bold text-emerald-300">💳 Senet / Taksit Ödemesini İşle &amp; Kapat</h3>
+          <p class="text-[11px] text-slate-400">Döviz senediyse ödeme günündeki kurdan TL karşılığını kasadan/karttan düşer, carinin döviz borcunu kapatır.</p>
+        </div>
+        <button type="button" id="btnClosePayCariInstModal" class="text-slate-400 hover:text-white text-sm px-2">✕</button>
+      </div>
+      <form id="payCariInstallmentForm" class="space-y-3.5 text-xs">
+        <input type="hidden" id="pciInstId" value="">
+        <div id="pciSummaryBanner" class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-1 text-slate-200"></div>
+
+        <div id="pciFxRow" class="hidden p-3 rounded-xl bg-sky-950/35 border border-sky-400/45 grid grid-cols-2 gap-3">
+          <div>
+            <label id="pciFxAmtLbl" class="block text-sky-300 font-bold mb-1">Kapanacak Senet Döviz Tutarı</label>
+            <input type="number" step="0.01" min="0.01" id="pciFxAmount" readonly class="w-full bg-slate-900 border border-sky-500/40 rounded-lg px-3 py-2 text-sky-200 font-extrabold">
+          </div>
+          <div>
+            <label class="block text-amber-300 font-bold mb-1">Ödeme Günü Kuru (₺)</label>
+            <input type="number" step="0.0001" min="0.0001" id="pciFxRate" class="w-full bg-slate-950 border border-amber-500/50 rounded-lg px-3 py-2 text-white font-mono font-bold">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-slate-300 font-semibold mb-1">Fiili Ödeme Tarihi</label>
+            <input type="date" id="pciPaidDate" required class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white">
+          </div>
+          <div>
+            <label class="block text-emerald-300 font-bold mb-1">Kasadan / Karttan Çıkan Gerçek TL (₺)</label>
+            <input type="number" step="0.01" min="0.01" id="pciTryAmount" required class="w-full bg-slate-950 border border-emerald-500/50 rounded-lg px-3 py-2 text-emerald-300 font-extrabold text-sm">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-amber-300 font-semibold mb-1">Hangi Hesaptan / Karttan Ödendi?</label>
+            <select id="pciSource" class="w-full bg-slate-950 border border-amber-500/40 rounded-lg px-3 py-2 text-white font-semibold">
+              <option value="COMPANY_BANK">🏦 Şirket Banka / Nakit Kasası</option>
+              <option value="COMPANY_CARD">💳 Şirket Kredi Kartıyla Ödendi</option>
+              <option value="ONUR_PERSONAL">👤 Onur Doğan — Şahsi (+331)</option>
+              <option value="RUSTEM_PERSONAL">👤 Rüstem Çiftçi — Şahsi (+331)</option>
+              <option value="KEREM_PERSONAL">👤 Kerem Karpuz — Şahsi (+331)</option>
+            </select>
+          </div>
+          <div id="pciCardWrap" class="hidden">
+            <label class="block text-purple-300 font-semibold mb-1">💳 Hangi Şirket Kartı?</label>
+            <select id="pciCompanyCardId" class="w-full bg-slate-950 border border-purple-500/40 rounded-lg px-3 py-2 text-white font-semibold"></select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-slate-300 font-semibold mb-1">Dekont / Ek Açıklama (Opsiyonel)</label>
+          <input type="text" id="pciExtraNote" placeholder="Örn: VakıfBank gişe senet tahsili / EFT dekontu..." class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white">
+        </div>
+
+        <label class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-950 border border-emerald-500/35 cursor-pointer select-none w-full">
+          <input type="checkbox" id="pciNotePaperReturned" class="rounded accent-emerald-500 w-4 h-4">
+          <span class="text-emerald-200 font-semibold">🧾 Ödenen senedin ıslak imzalı aslı / ödeme makbuzu teslim alındı</span>
+        </label>
+
+        <div class="flex justify-end gap-2 pt-2 border-t border-slate-800">
+          <button type="button" id="btnCancelPayCariInst" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 font-semibold">Vazgeç</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold">✅ Ödemeyi İşle ve Senedi Kapat</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- CARİ SENET / TAKSİT SATIRI DÜZENLEME MODALI -->
+  <div id="editCariInstallmentModal" class="fixed inset-0 z-[74] hidden bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="bg-slate-900 border border-indigo-500/50 rounded-2xl max-w-md w-full p-5 space-y-3.5 shadow-2xl text-xs">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+        <h3 class="text-sm font-bold text-indigo-300">✏️ Senet / Taksit Vadesini veya Tutarını Düzenle</h3>
+        <button type="button" id="btnCloseEditCariInst" class="text-slate-400 hover:text-white">✕</button>
+      </div>
+      <form id="editCariInstallmentForm" class="space-y-3">
+        <input type="hidden" id="eciId" value="">
+        <div>
+          <label class="block text-amber-300 font-semibold mb-1">Vade Tarihi</label>
+          <input type="date" id="eciDueDate" required class="w-full bg-slate-950 border border-amber-500/40 rounded-lg px-3 py-2 text-white">
+        </div>
+        <div>
+          <label id="eciAmountLbl" class="block text-sky-300 font-bold mb-1">Senet / Taksit Tutarı</label>
+          <input type="number" step="0.01" min="0.01" id="eciAmount" required class="w-full bg-slate-950 border border-sky-500/45 rounded-lg px-3 py-2 text-white font-bold">
+        </div>
+        <div>
+          <label class="block text-slate-300 font-semibold mb-1">Senet No / Açıklama</label>
+          <input type="text" id="eciTitle" required class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white">
+        </div>
+        <div class="flex justify-end gap-2 pt-2 border-t border-slate-800">
+          <button type="button" id="btnCancelEditCariInst" class="px-3.5 py-1.5 rounded-xl bg-slate-800 text-slate-300">Vazgeç</button>
+          <button type="submit" class="px-4 py-1.5 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-slate-950 font-extrabold">💾 Güncelle</button>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -7411,6 +7714,7 @@
       partnerEarningsLedger: [],
       pnlEntries: [],
       obligations: [],
+      cariInstallments: [],
       expenseCodes: JSON.parse(JSON.stringify(DEFAULT_EXPENSE_CODES)),
       expenseEntries: [],
       taxEntries: [],
@@ -7493,6 +7797,7 @@
       });
       if (!Array.isArray(p.pnlEntries)) p.pnlEntries = [];
       if (!Array.isArray(p.obligations)) p.obligations = [];
+      if (!Array.isArray(p.cariInstallments)) p.cariInstallments = [];
       if (!Array.isArray(p.pnlGroups) || p.pnlGroups.length === 0) {
         p.pnlGroups = JSON.parse(JSON.stringify(DEFAULT_PNL_GROUPS));
       } else if (!p.pnlGroups.some(g => g && g.id === 'MARKETING')) {
@@ -7564,7 +7869,7 @@
         }
       });
       if (!Array.isArray(p.taxEntries)) p.taxEntries = [];
-      const defMainTaxMap = { 'STOPAJ': '0003', 'GECICI_VERGI': '0033', 'KDV1': '0015', 'KDV2': '9015', 'SGK': '5510', 'KURUMLAR': '0010', 'DAMGA_HARC': '0040' };
+      const defMainTaxMap = { 'STOPAJ': '0003', 'GECICI_VERGI': '0033', 'KDV1': '0015', 'KDV2': '4017', 'SGK': '5510', 'KURUMLAR': '0010', 'DAMGA_HARC': '0040' };
       p.taxEntries.forEach(t => {
         if (!t.mainTaxCode) t.mainTaxCode = defMainTaxMap[t.taxType] || '0003';
         if (typeof t.lateFee !== 'number') t.lateFee = Number(t.lateFee) || 0;
@@ -7681,6 +7986,7 @@
       (state.pnlEntries || []).forEach(x => collectDate(x.date));
       (state.partnerAdjustments || []).forEach(x => collectDate(x.date));
       (state.obligations || []).forEach(x => collectDate(x.dueDate));
+      (state.cariInstallments || []).forEach(x => { collectDate(x.dueDate); collectDate(x.paidDate); });
       (state.expenseEntries || []).forEach(x => collectDate(x.date));
       (state.taxEntries || []).forEach(x => { collectDate(x.dueDate); collectDate(x.paidDate); });
       (state.employeeTransactions || []).forEach(x => collectDate(x.date));
@@ -7881,7 +8187,7 @@
       'expenseCodes', 'expenseEntries', 'taxEntries', 'employees',
       'employeeTransactions', 'employeeLeaves', 'salesChannels',
       'commissionEntries', 'companyCards', 'cardTransactions', 'bankLoans',
-      'bankFeeEntries', 'kmhAccounts', 'kmhUsageLogs'
+      'bankFeeEntries', 'kmhAccounts', 'kmhUsageLogs', 'cariInstallments'
     ];
 
     function normCheckSerialKey(chk) {
@@ -8603,9 +8909,54 @@
       toastHideTimer = setTimeout(() => box.classList.add('hidden'), 3600);
     }
 
+    const FX_CURRENCY_META = {
+      TRY: { code: 'TRY', symbol: '₺', flag: '🇹🇷', shortName: 'TL' },
+      USD: { code: 'USD', symbol: '$', flag: '💵', shortName: 'USD' },
+      EUR: { code: 'EUR', symbol: '€', flag: '💶', shortName: 'EUR' },
+      GBP: { code: 'GBP', symbol: '£', flag: '💷', shortName: 'GBP' }
+    };
+
+    function getContractorCurrency(c) {
+      const cur = String((c && c.currency) || 'TRY').toUpperCase();
+      return ['USD', 'EUR', 'GBP'].includes(cur) ? cur : 'TRY';
+    }
+
+    function getLiveFxRate(currCode) {
+      const c = String(currCode || 'TRY').toUpperCase();
+      if (c === 'TRY') return 1;
+      const fallbackSeeds = { USD: 50.9859, EUR: 55.2491, GBP: 66.2694, CHF: 59.8491 };
+      try {
+        const liveP = Number(window.__emasLiveMarketRef?.items?.[c]?.price);
+        if (liveP > 0 && isFinite(liveP)) return liveP;
+      } catch (e) {}
+      try {
+        const raw = localStorage.getItem('emas_finans_live_market_cache_v1');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          const cp = Number(parsed?.items?.[c]?.price);
+          if (cp > 0 && isFinite(cp)) return cp;
+        }
+      } catch (e) {}
+      return fallbackSeeds[c] || 50.9859;
+    }
+    window.getLiveFxRate = getLiveFxRate;
+
     function fmt(val) {
       const n = Number(val) || 0;
       return n.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ₺';
+    }
+
+    function fmtCur(val, currCode) {
+      const c = String(currCode || 'TRY').toUpperCase();
+      if (c === 'TRY') return fmt(val);
+      const sym = (FX_CURRENCY_META[c] && FX_CURRENCY_META[c].symbol) || c;
+      const n = Number(val) || 0;
+      return n.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ' + sym;
+    }
+
+    function fmtRateTR(rateVal) {
+      const n = Number(rateVal) || 0;
+      return n.toLocaleString('tr-TR', { minimumFractionDigits: 4, maximumFractionDigits: 4 }) + ' ₺';
     }
 
     function matchPeriod(dateStr) {
@@ -9173,7 +9524,8 @@
         date, direction, source, amount, contractorId, taxStatus, desc,
         compLeafNo, compBank, compBranch, compSerial, compDueDate, compPayee,
         onurBank, onurBranch, onurSerial, onurDueDate, onurPayee, companyCardId,
-        linkedInvoiceId, vendorName, partnerBucket, receiptReceived, awaitingInvoice
+        linkedInvoiceId, vendorName, partnerBucket, receiptReceived, awaitingInvoice,
+        fxCurrency, fxAmount, fxRate, linkedInstallmentId
       } = opts;
 
       const kdId = 'KD_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
@@ -9240,7 +9592,11 @@
         companyCheckLeaf: usedCompLeaf,
         onurCheckId: createdOnurCheckId,
         linkedInvoiceId: linkedInvoiceId || '',
+        linkedInstallmentId: linkedInstallmentId || '',
         vendorName: vendorName || '',
+        fxCurrency: (fxCurrency && fxCurrency !== 'TRY') ? fxCurrency : '',
+        fxAmount: (Number(fxAmount) > 0) ? Number(Number(fxAmount).toFixed(2)) : 0,
+        fxRate: (Number(fxRate) > 0) ? Number(Number(fxRate).toFixed(4)) : 0,
         awaitingInvoice: Boolean(awaitingInvoice && !linkedInvoiceId),
         partnerBucket: (partnerBucket && partnerBucket !== 'AUTO') ? partnerBucket : ''
       });
@@ -9706,14 +10062,27 @@
       `;
     }
 
-    // --- SEKME 2 RENDER: İŞ KALEMLERİ & ALT TEDARİKÇİ CARİLERİ ---
+    // --- SEKME 2 RENDER: İŞ KALEMLERİ & ALT TEDARİKÇİ CARİLERİ (TL + GÜNLÜK KUR DÖVİZLİ CARİ DESTEKLİ) ---
+    function resolveEntryFxAmount(entryAmountTry, entryObj, currencyCode, liveRate) {
+      if (!currencyCode || currencyCode === 'TRY') return Number(entryAmountTry) || 0;
+      if (entryObj && Number(entryObj.fxAmount) > 0 && (!entryObj.fxCurrency || entryObj.fxCurrency === currencyCode)) {
+        return Number(entryObj.fxAmount);
+      }
+      const effRate = (entryObj && Number(entryObj.fxRate) > 0) ? Number(entryObj.fxRate) : (liveRate > 0 ? liveRate : 1);
+      return effRate > 0 ? ((Number(entryAmountTry) || 0) / effRate) : 0;
+    }
+
     function getContractorStats(c) {
-      const agreedVat = Number(c.agreedVat) || 0;
-      const agreedNoVat = Number(c.agreedNoVat) || 0;
-      const agreedTotal = agreedVat + agreedNoVat;
+      const currency = getContractorCurrency(c);
+      const isFx = currency !== 'TRY';
+      const liveRate = isFx ? getLiveFxRate(currency) : 1;
+
+      const rawAgreedVat = Number(c.agreedVat) || 0;
+      const rawAgreedNoVat = Number(c.agreedNoVat) || 0;
+      const rawAgreedSum = rawAgreedVat + rawAgreedNoVat;
 
       const cInvoices = state.invoices.filter(i => i.contractorId === c.id);
-      let invNet = 0, invVat = 0, invTevkifat = 0, invPayableVat = 0, invGrossVat = 0, invNoVat = 0;
+      let invNet = 0, invVat = 0, invTevkifat = 0, invPayableVat = 0, invGrossVat = 0, invNoVat = 0, invFxTotal = 0;
       cInvoices.forEach(inv => {
         const calc = getInvoiceCalc(inv);
         if (calc.isVat) {
@@ -9725,34 +10094,87 @@
         } else {
           invNoVat += calc.gross;
         }
+        if (isFx) {
+          invFxTotal += resolveEntryFxAmount(calc.payableToSupplier, inv, currency, liveRate);
+        }
       });
       const invTotalAll = invPayableVat + invNoVat;
 
       const cPayments = state.kasaEntries.filter(k => k.direction === 'OUT' && k.contractorId === c.id);
       const cInflows = state.kasaEntries.filter(k => k.direction === 'IN' && k.source === 'CARI_TO_BANK' && k.contractorId === c.id);
-      let paidResmi = 0, paidKdvsiz = 0;
+      let paidResmi = 0, paidKdvsiz = 0, paidFxResmi = 0, paidFxKdvsiz = 0;
       cPayments.forEach(p => {
         const a = Number(p.amount) || 0;
-        if (p.taxStatus === 'KDVSIZ') paidKdvsiz += a;
-        else paidResmi += a;
+        const fxA = isFx ? resolveEntryFxAmount(a, p, currency, liveRate) : a;
+        if (p.taxStatus === 'KDVSIZ') {
+          paidKdvsiz += a;
+          paidFxKdvsiz += fxA;
+        } else {
+          paidResmi += a;
+          paidFxResmi += fxA;
+        }
       });
       cInflows.forEach(inp => {
         const a = Number(inp.amount) || 0;
-        if (inp.taxStatus === 'KDVSIZ') paidKdvsiz -= a;
-        else paidResmi -= a;
+        const fxA = isFx ? resolveEntryFxAmount(a, inp, currency, liveRate) : a;
+        if (inp.taxStatus === 'KDVSIZ') {
+          paidKdvsiz -= a;
+          paidFxKdvsiz -= fxA;
+        } else {
+          paidResmi -= a;
+          paidFxResmi -= fxA;
+        }
       });
+      // paidTotal (TL) HER ZAMAN Kasa Defterinden çıkan gerçek TL toplamıdır (Rapor 10 sıfır fark mutabakatını %100 korur!)
       const paidTotal = paidResmi + paidKdvsiz;
+      const paidFxTotal = Number((paidFxResmi + paidFxKdvsiz).toFixed(2));
 
-      const remByAgreement = Math.max(0, agreedTotal - paidTotal);
+      const cInstallments = (state.cariInstallments || [])
+        .filter(ins => ins && ins.contractorId === c.id)
+        .sort((a, b) => (a.dueDate || '').localeCompare(b.dueDate || '') || (Number(a.seqNo) || 0) - (Number(b.seqNo) || 0));
+      const pendingInstallments = cInstallments.filter(ins => ins.status !== 'ODENDI');
+      const pendingInstNativeSum = pendingInstallments.reduce((s, ins) => s + (Number(ins.amount) || 0), 0);
+
+      if (!isFx) {
+        const agreedVat = rawAgreedVat;
+        const agreedNoVat = rawAgreedNoVat;
+        const agreedTotal = rawAgreedSum;
+        const remByAgreement = Math.max(0, agreedTotal - paidTotal);
+        const remInvoiceToCut = Math.max(0, agreedVat - invGrossVat);
+        const invoiceBalance = invTotalAll - paidTotal;
+        return {
+          currency, isFx: false, liveRate: 1,
+          agreedVat, agreedNoVat, agreedTotal,
+          agreedFxVat: agreedVat, agreedFxNoVat: agreedNoVat, agreedFxTotal: agreedTotal, agreedLiveTry: agreedTotal,
+          invNet, invVat, invTevkifat, invPayableVat, invGrossVat, invNoVat, invTotalAll, invFxTotal: invTotalAll,
+          paidResmi, paidKdvsiz, paidTotal, paidFxResmi: paidResmi, paidFxKdvsiz: paidKdvsiz, paidFxTotal: paidTotal,
+          remByAgreement, remByAgreementFx: remByAgreement, remInvoiceToCut, invoiceBalance, invoiceBalanceFx: invoiceBalance,
+          cInvoices, cPayments, cInflows, cInstallments, pendingInstallments, pendingInstNativeSum
+        };
+      }
+
+      // Dövizli Cari (USD / EUR / GBP): Kalan döviz borcu her an güncel canlı kur ile TL'ye çevrilir!
+      const agreedFxVat = rawAgreedVat;
+      const agreedFxNoVat = rawAgreedNoVat;
+      const agreedFxTotal = Number(rawAgreedSum.toFixed(2));
+      const agreedLiveTry = agreedFxTotal * liveRate;
+      const remByAgreementFx = Math.max(0, Number((agreedFxTotal - paidFxTotal).toFixed(2)));
+      const remByAgreement = remByAgreementFx * liveRate;
+      const agreedVat = agreedFxVat * liveRate;
+      const agreedNoVat = agreedFxNoVat * liveRate;
+      const agreedTotal = paidTotal + remByAgreement;
       const remInvoiceToCut = Math.max(0, agreedVat - invGrossVat);
-      const invoiceBalance = invTotalAll - paidTotal;
+      const invoiceBalanceFx = Number((invFxTotal - paidFxTotal).toFixed(2));
+      const invoiceBalance = invoiceBalanceFx > 0 ? (invoiceBalanceFx * liveRate) : 0;
 
       return {
+        currency, isFx: true, liveRate,
         agreedVat, agreedNoVat, agreedTotal,
-        invNet, invVat, invTevkifat, invPayableVat, invGrossVat, invNoVat, invTotalAll,
-        paidResmi, paidKdvsiz, paidTotal,
-        remByAgreement, remInvoiceToCut, invoiceBalance,
-        cInvoices, cPayments, cInflows
+        agreedFxVat, agreedFxNoVat, agreedFxTotal, agreedLiveTry,
+        invNet, invVat, invTevkifat, invPayableVat, invGrossVat, invNoVat, invTotalAll, invFxTotal,
+        paidResmi, paidKdvsiz, paidTotal, paidFxResmi, paidFxKdvsiz, paidFxTotal,
+        remByAgreement, remByAgreementFx, remInvoiceToCut, invoiceBalance, invoiceBalanceFx,
+        cInvoices, cPayments, cInflows, cInstallments, pendingInstallments, pendingInstNativeSum
       };
     }
 
@@ -9809,19 +10231,34 @@
                 ${c.tabName !== catLabel ? `<div class="text-[11px] text-emerald-300">↳ ${c.tabName}</div>` : ''}
               </td>
               <td class="py-3 px-4">
-                <div class="font-semibold text-white">${c.companyTitle}</div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="font-semibold text-white">${c.companyTitle}</span>
+                  ${st.isFx ? `<span class="px-2 py-0.5 rounded-full bg-sky-500/20 border border-sky-400/40 text-sky-200 text-[10px] font-extrabold">${FX_CURRENCY_META[st.currency].flag} ${st.currency} Cari • Kur: ${fmtRateTR(st.liveRate)}</span>` : ''}
+                  ${st.pendingInstallments.length > 0 ? `<span class="px-2 py-0.5 rounded-full bg-indigo-500/20 border border-indigo-400/35 text-indigo-200 text-[10px] font-bold">📜 ${st.pendingInstallments.length} Senet/Taksit</span>` : ''}
+                </div>
                 <div class="text-[11px] text-slate-400">${c.contact || ''}</div>
               </td>
               <td class="py-3 px-4 text-right">
-                <div class="font-bold text-white">${fmt(st.agreedTotal)}</div>
-                <div class="text-[10px] text-slate-400">KDV'li: ${fmt(st.agreedVat)} | KDV'siz: ${fmt(st.agreedNoVat)}</div>
+                ${st.isFx
+                  ? `<div class="font-extrabold text-sky-300">${fmtCur(st.agreedFxTotal, st.currency)}</div>
+                     <div class="text-[10px] text-slate-300">Canlı Kur Karşılığı: ≈ ${fmt(st.agreedLiveTry)}</div>`
+                  : `<div class="font-bold text-white">${fmt(st.agreedTotal)}</div>
+                     <div class="text-[10px] text-slate-400">KDV'li: ${fmt(st.agreedVat)} | KDV'siz: ${fmt(st.agreedNoVat)}</div>`}
               </td>
               <td class="py-3 px-4 text-right">
                 <div class="font-semibold text-sky-400">${fmt(st.invTotalAll)}</div>
-                <div class="text-[10px] text-slate-400">KDV: ${fmt(st.invVat)}${st.invTevkifat > 0 ? ` • KDV2: ${fmt(st.invTevkifat)}` : ''}</div>
+                <div class="text-[10px] text-slate-400">${st.isFx && st.invFxTotal > 0 ? `${fmtCur(st.invFxTotal, st.currency)} • ` : ''}KDV: ${fmt(st.invVat)}${st.invTevkifat > 0 ? ` • KDV2: ${fmt(st.invTevkifat)}` : ''}</div>
               </td>
-              <td class="py-3 px-4 text-right font-bold text-emerald-400">${fmt(st.paidTotal)}</td>
-              <td class="py-3 px-4 text-right font-bold ${st.remByAgreement > 0 ? 'text-rose-400' : 'text-slate-400'}">${fmt(st.remByAgreement)}</td>
+              <td class="py-3 px-4 text-right font-bold text-emerald-400">
+                ${st.isFx
+                  ? `<div>${fmtCur(st.paidFxTotal, st.currency)}</div><div class="text-[10px] text-emerald-300/80 font-semibold">Ödenen TL: ${fmt(st.paidTotal)}</div>`
+                  : fmt(st.paidTotal)}
+              </td>
+              <td class="py-3 px-4 text-right font-bold ${st.remByAgreement > 0.01 ? 'text-rose-400' : 'text-slate-400'}">
+                ${st.isFx
+                  ? `<div>${fmtCur(st.remByAgreementFx, st.currency)}</div><div class="text-[10px] text-amber-300 font-semibold">Bugün: ≈ ${fmt(st.remByAgreement)}</div>`
+                  : fmt(st.remByAgreement)}
+              </td>
               <td class="py-3 px-4 text-center whitespace-nowrap space-x-1">
                 <button type="button" data-ctab="${c.id}" class="px-2.5 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 font-semibold text-xs">
                   Cariyi Aç →
@@ -9879,7 +10316,8 @@
         if (delContrBtn) {
           const hasAnyMove = (st.cInvoices.length + st.cPayments.length) > 0 ||
             state.onurChecks.some(o => o.contractorId === c.id) ||
-            state.companyChecks.some(ch => ch.contractorId === c.id && ch.status !== 'BOS');
+            state.companyChecks.some(ch => ch.contractorId === c.id && ch.status !== 'BOS') ||
+            (state.cariInstallments || []).some(ins => ins.contractorId === c.id);
           delContrBtn.textContent = hasAnyMove ? '🛡️ Hareket Var (Silinemez)' : 'Sekmeyi Sil';
           delContrBtn.className = hasAnyMove
             ? 'text-[11px] text-amber-400/80 cursor-not-allowed font-semibold'
@@ -9892,11 +10330,51 @@
         document.getElementById('ecTabName').value = c.tabName;
         document.getElementById('ecScope').value = c.scope || 'YATIRIM';
         document.getElementById('ecCompanyTitle').value = c.companyTitle;
+        if (document.getElementById('ecCurrency')) document.getElementById('ecCurrency').value = st.currency;
         document.getElementById('ecAgreedVat').value = c.agreedVat || 0;
         document.getElementById('ecAgreedNoVat').value = c.agreedNoVat || 0;
         document.getElementById('ecContact').value = c.contact || '';
+        if (typeof window.syncEditContractorCurrencyUI === 'function') window.syncEditContractorCurrencyUI();
+        if (typeof window.syncScPaymentFxUI === 'function') window.syncScPaymentFxUI();
+        if (typeof window.renderSelectedContractorInstallments === 'function') window.renderSelectedContractorInstallments(c, st);
 
-        document.getElementById('scSummaryCards').innerHTML = `
+        document.getElementById('scSummaryCards').innerHTML = st.isFx ? `
+          <div class="bg-slate-900 border border-sky-500/40 rounded-2xl p-4 flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-xs text-sky-300 font-bold">1. Anlaşılan Döviz Bedeli</span>
+              <span class="px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-200 text-[10px] font-extrabold">${FX_CURRENCY_META[st.currency].flag} 1 ${FX_CURRENCY_META[st.currency].symbol} = ${fmtRateTR(st.liveRate)}</span>
+            </div>
+            <div class="text-2xl font-extrabold text-white mt-1">${fmtCur(st.agreedFxTotal, st.currency)}</div>
+            <div class="text-[11px] text-slate-300 mt-2 space-y-0.5 border-t border-slate-800 pt-2">
+              <div class="flex justify-between"><span>Bugünkü Kurdan Tamamı:</span> <strong class="text-amber-300">≈ ${fmt(st.agreedLiveTry)}</strong></div>
+              <div class="flex justify-between text-slate-400"><span>KDV'li: ${fmtCur(st.agreedFxVat, st.currency)}</span> <span>KDV'siz: ${fmtCur(st.agreedFxNoVat, st.currency)}</span></div>
+            </div>
+          </div>
+          <div class="bg-slate-900 border border-emerald-500/35 rounded-2xl p-4 flex flex-col justify-between">
+            <div class="text-xs text-emerald-300 font-bold">2. Ödenen Peşinat / Kart / Senet</div>
+            <div class="text-2xl font-extrabold text-emerald-400 mt-1">${fmtCur(st.paidFxTotal, st.currency)}</div>
+            <div class="text-[11px] text-slate-300 mt-2 space-y-0.5 border-t border-slate-800 pt-2">
+              <div class="flex justify-between"><span>Kasadan Çıkan Gerçek TL:</span> <strong class="text-white">${fmt(st.paidTotal)}</strong></div>
+              <div class="flex justify-between text-slate-400"><span>Ödeme Günü Ort. Kur:</span> <strong>${st.paidFxTotal > 0.01 ? fmtRateTR(st.paidTotal / st.paidFxTotal) : '-'}</strong></div>
+            </div>
+          </div>
+          <div class="bg-slate-900 border border-indigo-500/35 rounded-2xl p-4 flex flex-col justify-between">
+            <div class="text-xs text-indigo-300 font-bold">3. Bekleyen Senetler &amp; Faturalar</div>
+            <div class="text-xl font-extrabold text-indigo-200 mt-1">${st.pendingInstallments.length} Senet (${fmtCur(st.pendingInstNativeSum, st.currency)})</div>
+            <div class="text-[11px] text-slate-300 mt-2 space-y-0.5 border-t border-slate-800 pt-2">
+              <div class="flex justify-between"><span>Senetler Bugünkü Kurdan:</span> <strong class="text-amber-300">≈ ${fmt(st.pendingInstNativeSum * st.liveRate)}</strong></div>
+              <div class="flex justify-between text-slate-400"><span>Kesilen TL Fatura:</span> <strong class="text-sky-300">${fmt(st.invTotalAll)}</strong></div>
+            </div>
+          </div>
+          <div class="bg-slate-900 border border-rose-500/40 rounded-2xl p-4 flex flex-col justify-between">
+            <div class="text-xs text-rose-300 font-bold">4. Kalan Döviz Borcu (Günlük Kur)</div>
+            <div class="text-2xl font-extrabold ${st.remByAgreementFx > 0.01 ? 'text-rose-400' : 'text-emerald-400'} mt-1">${fmtCur(st.remByAgreementFx, st.currency)}</div>
+            <div class="text-[11px] text-slate-200 mt-2 border-t border-slate-800 pt-2 flex justify-between items-center">
+              <span>Bugünkü Canlı Kurdan TL:</span>
+              <strong class="text-sm text-amber-300">≈ ${fmt(st.remByAgreement)}</strong>
+            </div>
+          </div>
+        ` : `
           <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 flex flex-col justify-between">
             <div class="text-xs text-slate-400 font-medium">1. Bu Firmayla Anlaşılan Fiyat</div>
             <div class="text-xl font-bold text-white mt-1">${fmt(st.agreedTotal)}</div>
@@ -9969,15 +10447,22 @@
           'USTA_PAID': '👷 Usta/Mimar Ödedi'
         };
         st.cPayments.forEach(p => {
+          const tryA = Number(p.amount) || 0;
+          const fxA = st.isFx ? resolveEntryFxAmount(tryA, p, st.currency, st.liveRate) : 0;
+          const fxUsedRate = (Number(p.fxRate) > 0) ? Number(p.fxRate) : (fxA > 0 ? (tryA / fxA) : st.liveRate);
+          const fxPill = st.isFx
+            ? `<div class="text-[11px] text-emerald-300 font-bold mt-0.5">💵 Cariden Düşen Döviz: ${fmtCur(fxA, st.currency)} <span class="text-slate-400 font-normal">(İşlem Kuru: ${fmtRateTR(fxUsedRate)} • Gerçekleşen: ${fmt(tryA)})</span></div>`
+            : '';
           combined.push({
             date: p.date,
             rowType: 'PAYMENT',
             id: p.id,
             badge: p.source === 'COMPANY_CARD' ? `💳 ${getCompanyCardLabel(p.companyCardId)}` : (srcNames[p.source] || p.source),
-            detail: p.desc,
+            detail: `${escapeAttrText(p.desc || '')}${fxPill}`,
             isVat: p.taxStatus !== 'KDVSIZ',
             invAmt: 0,
-            payAmt: Number(p.amount) || 0,
+            payAmt: tryA,
+            fxPayLabel: st.isFx ? `${fmtCur(fxA, st.currency)}<div class="text-[10px] text-slate-400 font-normal">${fmt(tryA)}</div>` : '',
             isRefundIn: false
           });
         });
@@ -10011,7 +10496,7 @@
                 </span>
               </td>
               <td class="py-3 px-4 text-right font-bold text-sky-400">${r.invAmt > 0 ? fmt(r.invAmt) : '-'}</td>
-              <td class="py-3 px-4 text-right font-bold ${r.isRefundIn ? 'text-amber-300' : 'text-emerald-400'}">${r.isRefundIn ? ('İade/Giriş: +' + fmt(Math.abs(r.payAmt))) : (r.payAmt > 0 ? fmt(r.payAmt) : '-')}</td>
+              <td class="py-3 px-4 text-right font-bold ${r.isRefundIn ? 'text-amber-300' : 'text-emerald-400'}">${r.isRefundIn ? ('İade/Giriş: +' + fmt(Math.abs(r.payAmt))) : (r.fxPayLabel ? r.fxPayLabel : (r.payAmt > 0 ? fmt(r.payAmt) : '-'))}</td>
               <td class="py-3 px-4 text-center no-print whitespace-nowrap space-x-1">
                 ${r.rowType === 'INVOICE' && r.canClose ? `<button type="button" data-open-payinv="${r.id}" class="px-2 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-[10px]">💳 Kapat</button>` : ''}
                 ${r.rowType === 'INVOICE' ? `<button type="button" data-preview-inv="${r.id}" class="px-2 py-0.5 rounded-lg bg-sky-500/15 hover:bg-sky-500/30 text-sky-300 border border-sky-500/35 text-[10px] font-bold" title="Fatura Ön İzleme ve Yazdırma (Salt Görüntüleme)">👁️ Görüntüle</button>` : ''}
@@ -12466,12 +12951,19 @@
         const typedOneOffVendor = (dir === 'OUT' && !effectiveCari)
           ? (document.getElementById('kdOneOffVendorInput')?.value.trim() || '')
           : '';
+        const kdCariObj = effectiveCari ? (state.contractors || []).find(x => x.id === effectiveCari) : null;
+        const kdCur = getContractorCurrency(kdCariObj);
+        const kdFxAmt = (dir === 'OUT' && kdCur !== 'TRY') ? (parseFloat(document.getElementById('kdFxAmount')?.value) || 0) : 0;
+        const kdFxRt = (dir === 'OUT' && kdCur !== 'TRY') ? (parseFloat(document.getElementById('kdFxRate')?.value) || getLiveFxRate(kdCur)) : 0;
         recordUnifiedPayment({
           date: document.getElementById('kdDate').value,
           direction: dir,
           source: pickedSrc,
           amount: parseFloat(document.getElementById('kdAmount').value) || 0,
           contractorId: effectiveCari,
+          fxCurrency: kdCur !== 'TRY' ? kdCur : '',
+          fxAmount: kdFxAmt,
+          fxRate: kdFxRt,
           taxStatus: wantAwaitingInv ? 'KDVLI' : document.getElementById('kdTaxStatus').value,
           desc: document.getElementById('kdDesc').value.trim(),
           compLeafNo: document.getElementById('kdCompCheckLeaf').value,
@@ -12500,6 +12992,7 @@
         if (document.getElementById('kdPartnerBucket')) document.getElementById('kdPartnerBucket').value = 'AUTO';
         if (document.getElementById('kdAwaitingInvoice')) document.getElementById('kdAwaitingInvoice').checked = false;
         if (document.getElementById('kdOneOffVendorInput')) document.getElementById('kdOneOffVendorInput').value = '';
+        if (document.getElementById('kdFxAmount')) document.getElementById('kdFxAmount').value = '';
         if (isPendingOneOffChoice && document.getElementById('kdContractorId')) document.getElementById('kdContractorId').value = '';
         saveState();
         populateSelects();
@@ -12535,10 +13028,12 @@
           tabName: document.getElementById('ncTabName').value.trim(),
           scope: document.getElementById('ncScope').value,
           companyTitle: document.getElementById('ncCompanyTitle').value.trim(),
+          currency: document.getElementById('ncCurrency')?.value || 'TRY',
           agreedVat: parseFloat(document.getElementById('ncAgreedVat').value) || 0,
           agreedNoVat: parseFloat(document.getElementById('ncAgreedNoVat').value) || 0,
           contact: document.getElementById('ncContact').value.trim()
         });
+        if (document.getElementById('ncCurrency')) document.getElementById('ncCurrency').value = 'TRY';
         state.activeContractorTab = newId;
         document.getElementById('newContractorModal').classList.add('hidden');
         document.getElementById('ncTabName').value = '';
@@ -12562,6 +13057,7 @@
           c.tabName = document.getElementById('ecTabName').value.trim();
           c.scope = document.getElementById('ecScope').value;
           c.companyTitle = document.getElementById('ecCompanyTitle').value.trim();
+          c.currency = document.getElementById('ecCurrency')?.value || 'TRY';
           c.agreedVat = parseFloat(document.getElementById('ecAgreedVat').value) || 0;
           c.agreedNoVat = parseFloat(document.getElementById('ecAgreedNoVat').value) || 0;
           c.contact = document.getElementById('ecContact').value.trim();
@@ -12599,8 +13095,15 @@
       document.getElementById('scPaymentForm').addEventListener('submit', (e) => {
         e.preventDefault();
         const cid = state.activeContractorTab;
+        const activeCObj = (state.contractors || []).find(x => x.id === cid);
+        const cCur = getContractorCurrency(activeCObj);
         const linkedInvId = document.getElementById('scpLinkedInvoiceId')?.value || '';
+        const scpFxAmt = cCur !== 'TRY' ? (parseFloat(document.getElementById('scpFxAmount')?.value) || 0) : 0;
+        const scpFxRt = cCur !== 'TRY' ? (parseFloat(document.getElementById('scpFxRate')?.value) || getLiveFxRate(cCur)) : 0;
         recordUnifiedPayment({
+          fxCurrency: cCur !== 'TRY' ? cCur : '',
+          fxAmount: scpFxAmt,
+          fxRate: scpFxRt,
           date: document.getElementById('scpDate').value,
           direction: 'OUT',
           source: document.getElementById('scpSource').value,
@@ -12625,6 +13128,7 @@
         });
         if (document.getElementById('scpCompReceipt')) document.getElementById('scpCompReceipt').checked = false;
         if (document.getElementById('scpOnurReceipt')) document.getElementById('scpOnurReceipt').checked = false;
+        if (document.getElementById('scpFxAmount')) document.getElementById('scpFxAmount').value = '';
         if (document.getElementById('scpLinkedInvoiceId')) document.getElementById('scpLinkedInvoiceId').value = '';
         saveState();
         populateSelects();
@@ -13181,6 +13685,19 @@
           k.contractorId = document.getElementById('ekmContractorId').value;
           k.taxStatus = document.getElementById('ekmTaxStatus').value;
           k.desc = document.getElementById('ekmDesc').value.trim();
+          const ekmCObj = k.contractorId ? (state.contractors || []).find(x => x.id === k.contractorId) : null;
+          const ekmCur = getContractorCurrency(ekmCObj);
+          if (ekmCur !== 'TRY') {
+            const fxa = parseFloat(document.getElementById('ekmFxAmount')?.value) || 0;
+            const fxr = parseFloat(document.getElementById('ekmFxRate')?.value) || getLiveFxRate(ekmCur);
+            k.fxCurrency = ekmCur;
+            k.fxAmount = fxa > 0 ? Number(fxa.toFixed(2)) : 0;
+            k.fxRate = fxr > 0 ? Number(fxr.toFixed(4)) : 0;
+          } else {
+            k.fxCurrency = '';
+            k.fxAmount = 0;
+            k.fxRate = 0;
+          }
           const ekmAw = Boolean(document.getElementById('ekmAwaitingInvoice')?.checked);
           k.awaitingInvoice = (k.direction === 'OUT' && !k.contractorId && !k.linkedInvoiceId) ? ekmAw : false;
           const ekmVn = document.getElementById('ekmVendorName')?.value.trim() || '';
@@ -13415,6 +13932,7 @@
           if (ekmAwWrap) ekmAwWrap.classList.toggle('hidden', !canAwait);
           if (ekmAwChk) ekmAwChk.checked = Boolean(k.awaitingInvoice);
           if (ekmVnInp) ekmVnInp.value = k.vendorName || '';
+          if (typeof window.syncEditKasaFxFields === 'function') window.syncEditKasaFxFields(k);
           document.getElementById('editKasaModal').classList.remove('hidden');
           }
           return;
@@ -13516,6 +14034,15 @@
           recordUndoSnapshot(`Kasa Kaydı: ${_delK ? (_delK.desc || fmt(_delK.amount)) : kid}`);
           state.kasaEntries = state.kasaEntries.filter(x => x.id !== kid);
           state.onurChecks = state.onurChecks.filter(x => x.linkedKasaId !== kid);
+          (state.cariInstallments || []).forEach(inst => {
+            if (inst && inst.linkedKasaId === kid) {
+              inst.status = 'BEKLIYOR';
+              inst.linkedKasaId = '';
+              inst.paidDate = '';
+              inst.paidTryAmount = 0;
+              inst.paidFxRate = 0;
+            }
+          });
           state.companyChecks.forEach(c => {
             if (c.linkedKasaId === kid) {
               c.status = 'BOS'; c.issueDate = ''; c.dueDate = ''; c.payee = ''; c.contractorId = ''; c.amount = 0; c.note = ''; c.linkedKasaId = '';
@@ -13997,6 +14524,7 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
         '0003': 'Gelir Vergisi Stopajı (Muhtasar)',
         '0033': 'Kurum Geçici Vergi',
         '0015': 'Gerçek Usulde Katma Değer Vergisi (KDV-1)',
+        '4017': 'Katma Değer Vergisi Tevkifatı (KDV-2)',
         '9015': 'Sorumlu Sıfatıyla KDV Tevkifatı (KDV-2)',
         '0010': 'Kurumlar Vergisi',
         '0011': 'Kurumlar Vergisi Stopajı',
@@ -14040,11 +14568,11 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
           ]
         },
         'KDV2': {
-          mainCode: '9015',
+          mainCode: '4017',
           pnl: 'NONE',
           lines: [
-            { code: '9015', name: 'Sorumlu Sıfatıyla KDV Tevkifatı (KDV-2)', matrah: 0, amount: 0 },
-            { code: '1047', name: 'Damga Vergisi (KDV-2 Beyannamesi)', matrah: 0, amount: 0 }
+            { code: '4017', name: 'Katma Değer Vergisi Tevkifatı (KDV2)', matrah: 0, amount: 0 },
+            { code: '1048', name: '5035 Sayılı Kanuna Göre Damga Vergisi', matrah: 0, amount: 0 }
           ]
         },
         'SGK': {
@@ -14256,24 +14784,31 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
       document.getElementById('txFilterType').addEventListener('change', () => renderAll());
       document.getElementById('txFilterStatus').addEventListener('change', () => renderAll());
 
-      function postTaxPnlAndKasa({ taxType, mainTaxCode, period, dueDate, paidDate, pnlGroup, status, paidSource, paidCardId, principal, lateFee, note }) {
+      function postTaxPnlAndKasa({ taxType, mainTaxCode, period, dueDate, paidDate, pnlGroup, status, paidSource, paidCardId, principal, stampTax, lateFee, note }) {
         let linkedPnlId = '';
         let linkedKasaId = '';
-        const grandTotal = principal + lateFee;
+        const stmp = Math.max(0, Number(stampTax) || 0);
+        const lf = Math.max(0, Number(lateFee) || 0);
+        const grandTotal = (Number(principal) || 0) + lf;
         const effDate = (status === 'ODENDI' && paidDate) ? paidDate : dueDate;
 
         if (pnlGroup !== 'NONE' && grandTotal > 0) {
           linkedPnlId = 'PT_TX_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
           state.pnlEntries.push({
             id: linkedPnlId, type: 'EXPENSE', date: dueDate, group: pnlGroup, amount: grandTotal, vatRate: 0,
-            desc: `[${mainTaxCode} ${taxType} • ${period}] ${note}${lateFee > 0 ? ' (Gecikme Faizi Dahil)' : ''}`
+            desc: `[${mainTaxCode} ${taxType} • ${period}] ${note}${lf > 0 ? ' (Gecikme Faizi Dahil)' : ''}`
           });
-        } else if (pnlGroup === 'NONE' && lateFee > 0) {
-          // Ana vergi KDV mahsubu olsa bile gecikme zammı/faizi doğrudan giderdir!
-          linkedPnlId = 'PT_TXLF_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
+        } else if (pnlGroup === 'NONE' && (stmp + lf) > 0) {
+          // KDV-1 (0015) veya KDV-2 Tevkifat (4017/9015) ana vergisi P&L dışı kalırken,
+          // 1047/1048 Beyanname Damga Vergisi (örn: 791 TL) ve varsa 1086 Gecikme Zammı doğrudan P&L Vergi gideridir!
+          const expAmt = stmp + lf;
+          const tagParts = [];
+          if (stmp > 0) tagParts.push('1047/1048 Beyanname Damga Vergisi');
+          if (lf > 0) tagParts.push('1086 Gecikme Zammı');
+          linkedPnlId = 'PT_TXST_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
           state.pnlEntries.push({
-            id: linkedPnlId, type: 'EXPENSE', date: effDate, group: 'TAXES', amount: lateFee, vatRate: 0,
-            desc: `[1086 Gecikme Zammı/Faizi • ${mainTaxCode} ${period}] ${note}`
+            id: linkedPnlId, type: 'EXPENSE', date: dueDate || effDate, group: 'TAXES', amount: expAmt, vatRate: 0,
+            desc: `[${tagParts.join(' + ')} • ${mainTaxCode} ${period}] ${note}`
           });
         }
 
@@ -14282,7 +14817,7 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
             date: effDate, direction: 'OUT', source: paidSource,
             companyCardId: paidCardId || state.companyCards[0]?.id || '',
             amount: grandTotal, contractorId: '', taxStatus: 'KDVLI',
-            desc: `[Vergi/SGK Ödemesi - ${mainTaxCode} ${period}] ${note}${lateFee > 0 ? ' (+' + fmt(lateFee) + ' Gecikme Faizi)' : ''}`
+            desc: `[Vergi/SGK Ödemesi - ${mainTaxCode} ${period}] ${note}${lf > 0 ? ' (+' + fmt(lf) + ' Gecikme Faizi)' : ''}`
           });
         }
         return { linkedPnlId, linkedKasaId };
@@ -14328,7 +14863,7 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
             if (existing.linkedKasaId) state.kasaEntries = state.kasaEntries.filter(k => k.id !== existing.linkedKasaId);
 
             const { linkedPnlId, linkedKasaId } = postTaxPnlAndKasa({
-              taxType, mainTaxCode, period, dueDate, paidDate, pnlGroup, status, paidSource, paidCardId, principal, lateFee, note
+              taxType, mainTaxCode, period, dueDate, paidDate, pnlGroup, status, paidSource, paidCardId, principal, stampTax, lateFee, note
             });
 
             Object.assign(existing, {
@@ -14347,7 +14882,7 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
         }
 
         const { linkedPnlId, linkedKasaId } = postTaxPnlAndKasa({
-          taxType, mainTaxCode, period, dueDate, paidDate, pnlGroup, status, paidSource, paidCardId, principal, lateFee, note
+          taxType, mainTaxCode, period, dueDate, paidDate, pnlGroup, status, paidSource, paidCardId, principal, stampTax, lateFee, note
         });
 
         state.taxEntries.push({
@@ -14396,10 +14931,13 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
         const paidSource = document.getElementById('ptmSource').value;
         const paidCardId = document.getElementById('ptmCompanyCardId')?.value || state.companyCards[0]?.id || '';
 
+        const computedStamp = Number(tx.stampTax) || (tx.taxLines || [])
+          .filter(l => ['1047', '1048', '0040'].includes(String(l.code || '').trim()))
+          .reduce((s, l) => s + (Number(l.amount) || 0), 0);
         const { linkedPnlId, linkedKasaId } = postTaxPnlAndKasa({
           taxType: tx.taxType, mainTaxCode: tx.mainTaxCode || '0003', period: tx.period,
           dueDate: tx.dueDate, paidDate, pnlGroup: tx.pnlGroup || 'TAXES',
-          status: 'ODENDI', paidSource, paidCardId, principal, lateFee, note: tx.note || ''
+          status: 'ODENDI', paidSource, paidCardId, principal, stampTax: computedStamp, lateFee, note: tx.note || ''
         });
 
         tx.lateFee = lateFee;
@@ -15570,11 +16108,12 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
         'contractors', 'kasaEntries', 'invoices', 'onurChecks', 'companyChecks', 'externalChecks', 'partnerAdjustments', 'partnerEarningsLedger',
         'pnlEntries', 'obligations', 'expenseCodes', 'expenseEntries', 'taxEntries',
         'employees', 'employeeTransactions', 'employeeLeaves', 'salesChannels', 'commissionEntries',
-        'companyCards', 'cardTransactions', 'bankLoans', 'bankFeeEntries', 'kmhAccounts', 'kmhUsageLogs'
+        'companyCards', 'cardTransactions', 'bankLoans', 'bankFeeEntries', 'kmhAccounts', 'kmhUsageLogs', 'cariInstallments'
       ];
 
       const UNDO_KEY_LABELS = {
         contractors: '🏗️ Tedarikçi Carileri',
+        cariInstallments: '📜 Cari Senet & Taksit Planları',
         kasaEntries: '📒 Kasa Defteri Hareketleri',
         invoices: '🧾 Faturalar',
         onurChecks: '📝 Onur Şahsi Çekleri',
@@ -16262,6 +16801,27 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
               }
             }
           });
+        });
+
+        // 5B. Cari Vadeli Senetler & Sözleşme Taksitleri (Dolar/Euro senetleri güncel canlı kurdan hesaplanır)
+        (state.cariInstallments || []).forEach(inst => {
+          if (inst && inst.status !== 'ODENDI' && inst.dueDate && (Number(inst.amount) || 0) > 0) {
+            const diff = dayDiffFromToday(inst.dueDate);
+            if (diff !== null && diff <= taxCardDays) {
+              const cObj = (state.contractors || []).find(x => x.id === inst.contractorId);
+              const cur = getContractorCurrency(cObj || { currency: inst.currency });
+              const rate = getLiveFxRate(cur);
+              const tryEq = (Number(inst.amount) || 0) * rate;
+              items.push({
+                kind: cur !== 'TRY' ? `📜 ${cur} Senedi` : '📜 Cari Senet/Taksit',
+                title: `${cObj ? cObj.tabName + ' — ' : ''}${inst.title || 'Senet'}${cur !== 'TRY' ? ' (' + fmtCur(inst.amount, cur) + ')' : ''}`,
+                dueDate: inst.dueDate,
+                daysLeft: diff,
+                amount: tryEq,
+                tab: 'contractors'
+              });
+            }
+          }
         });
 
         // 6. Sabit Vergi / Kira Ödeme Takvimi
@@ -18684,6 +19244,7 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
       }
 
       function renderLiveMarketBarAndModal() {
+        window.__emasLiveMarketRef = liveMarketState;
         const strip = document.getElementById('liveMarketTickerStrip');
         const dot = document.getElementById('liveMarketPulseDot');
         const srcLbl = document.getElementById('liveMarketSourceLabel');
@@ -21780,6 +22341,18 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
               obItems.push({ dueDate: ins.dueDate || todayIso, cat: '🏦 Kredi Taksiti', title: `${ln.bankName} — ${ln.loanTitle} (${ins.no}. Taksit)`, amount: Number(ins.totalPayment) || 0 });
             });
           });
+          // 5B) Cari Senet & Taksit Ödeme Planları (Döviz senetleri güncel canlı kurla TL likiditeye yansır)
+          (state.cariInstallments || []).filter(ins => ins && ins.status !== 'ODENDI' && (Number(ins.amount) || 0) > 0).forEach(ins => {
+            const cObj = (state.contractors || []).find(x => x.id === ins.contractorId);
+            const cur = getContractorCurrency(cObj || { currency: ins.currency });
+            const tryEq = (Number(ins.amount) || 0) * getLiveFxRate(cur);
+            obItems.push({
+              dueDate: ins.dueDate || todayIso,
+              cat: cur !== 'TRY' ? `📜 ${cur} Senedi` : '📜 Cari Senet/Taksit',
+              title: `${cObj ? cObj.companyTitle + ' — ' : ''}${ins.title || 'Taksit'}${cur !== 'TRY' ? ' (' + fmtCur(ins.amount, cur) + ')' : ''}`,
+              amount: tryEq
+            });
+          });
           // 6) P&L Sabit Ödeme Takvimi
           (state.obligations || []).filter(ob => !ob.paid && (Number(ob.amount) || 0) > 0).forEach(ob => {
             obItems.push({ dueDate: ob.dueDate || todayIso, cat: '🗓️ Sabit Ödeme', title: ob.title || 'Planlı Ödeme', amount: Number(ob.amount) || 0 });
@@ -24271,7 +24844,7 @@ document.getElementById('btnToggleFullscreen').addEventListener('click', async (
         const cards = [
           { lbl: '🧾 Kayıtlı Faturalar', val: `${(state.invoices || []).length} Adet`, sub: fmt(invSum) },
           { lbl: '📒 Kasa Hareketleri', val: `${(state.kasaEntries || []).length} Kayıt`, sub: `Çıkış: ${fmt(kasaOutSum)}` },
-          { lbl: '🏗️ Tedarikçi Carileri', val: `${(state.contractors || []).length} Cari`, sub: `${(state.expenseEntries || []).length} Masraf Kaydı` },
+          { lbl: '🏗️ Tedarikçi Carileri', val: `${(state.contractors || []).length} Cari`, sub: `${(state.cariInstallments || []).length} Senet/Taksit • ${(state.expenseEntries || []).length} Masraf` },
           { lbl: '🏦 Şirket Çek Karnesi', val: `${usedComp.length} Dolu / ${(state.companyChecks || []).length} Yaprak`, sub: fmt(compSum) },
           { lbl: '📝 Şahsi & Dış Çekler', val: `${(state.onurChecks || []).length} Şahsi / ${(state.externalChecks || []).length} Dış`, sub: fmt(onurSum) },
           { lbl: '🕒 Son Kayıt Zamanı', val: lastSaved.split(' ')[0] || '-', sub: `${lastSaved.split(' ')[1] || ''} • ${state.updatedBy || 'Onur'}` }
@@ -25236,6 +25809,1020 @@ ${prepared.pdfText ? 'PDF METİN KATMANI (İlk 3500 karakter):\n' + prepared.pdf
         });
       }
 
+      // =====================================================================
+      // v37: AKILLI GİB e-BEYAN TAHAKKUK FİŞİ & SGK OKUYUCU (FOTOĞRAF + PDF)
+      // =====================================================================
+      function syncTaxAiBadgeUI() {
+        const taxKeyBtn = document.getElementById('btnOpenAiKeyFromTaxes');
+        if (!taxKeyBtn) return;
+        const hasKey = Boolean((state?.settings?.geminiApiKey || '').trim());
+        taxKeyBtn.textContent = hasKey ? '✅ Fotoğraf AI Aktif' : '🔑 Fotoğraf AI Anahtarı Ayarla';
+        taxKeyBtn.className = hasKey
+          ? 'px-2.5 py-0.5 rounded-full text-[11px] font-bold border transition bg-emerald-500/15 text-emerald-300 border-emerald-500/40'
+          : 'px-2.5 py-0.5 rounded-full text-[11px] font-bold border transition bg-amber-500/15 text-amber-300 border-amber-500/40';
+      }
+      const _origRefreshAiBadge = refreshAiKeyBadgeUI;
+      refreshAiKeyBadgeUI = function () {
+        _origRefreshAiBadge();
+        syncTaxAiBadgeUI();
+      };
+
+      document.getElementById('btnOpenAiKeyFromTaxes')?.addEventListener('click', () => {
+        const inp = document.getElementById('aiGeminiApiKeyInput');
+        if (inp) inp.value = (state?.settings?.geminiApiKey || '').trim();
+        document.getElementById('aiKeySetupModal')?.classList.remove('hidden');
+      });
+
+      function inferTaxTypeFromMainCode(codeStr, nameHint) {
+        const c = String(codeStr || '').trim();
+        const nh = String(nameHint || '').toLocaleLowerCase('tr-TR');
+        if (c === '4017' || c === '9015' || nh.includes('tevkifat') || nh.includes('kdv2') || nh.includes('kdv-2')) return 'KDV2';
+        if (c === '0015' || nh.includes('kdv1') || (nh.includes('katma değer') && !nh.includes('tevkifat'))) return 'KDV1';
+        if (c === '0003' || nh.includes('muhtasar') || nh.includes('stopaj')) return 'STOPAJ';
+        if (c === '0033' || nh.includes('geçici')) return 'GECICI_VERGI';
+        if (c === '0010' || c === '0011' || nh.includes('kurumlar')) return 'KURUMLAR';
+        if (c === '5510' || c === '4447' || nh.includes('sgk') || nh.includes('sigorta')) return 'SGK';
+        if (c === '0040' || c === '1047' || c === '1048') return 'DAMGA_HARC';
+        return 'STOPAJ';
+      }
+
+      function parseGibTaxPdfTextFallback(pdfText) {
+        const text = String(pdfText || '');
+        if (!text.trim()) return null;
+
+        let mainTaxCode = '';
+        const mainCodeM = text.match(/ANA\s*VERG[İI]\s*KODU\s*[:.]?\s*(\d{4})/i);
+        if (mainCodeM) mainTaxCode = mainCodeM[1];
+
+        let mainTaxName = '';
+        const mainNameM = text.match(/ANA\s*VERG[İI]\s*ADI\s*[:.]?\s*([^\r\n]+)/i);
+        if (mainNameM) mainTaxName = mainNameM[1].trim();
+
+        let taxOffice = '';
+        const vdM = text.match(/([^\r\n]*Vergi\s*Dairesi\s*Müdürlüğü)/i);
+        if (vdM) taxOffice = vdM[1].replace(/^\d+\s*-\s*/, '').trim();
+
+        let receiptNo = '';
+        const bcM = text.match(/\b(202\d{5}[0-9A-Za-z]{10,16})\b/);
+        if (bcM) receiptNo = bcM[1];
+
+        let startYear = 2026, startMonth = '11', endYear = 2026, endMonth = '11';
+        const perM = text.match(/(20\d{2})\s*\/\s*(\d{1,2})\s*-\s*(20\d{2})\s*\/\s*(\d{1,2})/);
+        if (perM) {
+          startYear = parseInt(perM[1], 10);
+          startMonth = perM[2].padStart(2, '0');
+          endYear = parseInt(perM[3], 10);
+          endMonth = perM[4].padStart(2, '0');
+        }
+
+        let dueDate = '';
+        const vadeMatches = [...text.matchAll(/(\d{2}[./-]\d{2}[./-]20\d{2})/g)].map(m => normalizeTrDateToIso(m[1])).filter(Boolean);
+        if (vadeMatches.length > 0) {
+          dueDate = vadeMatches[vadeMatches.length - 1];
+        }
+
+        const lines = [];
+        const lineRegex = /\b(0003|0010|0015|0033|0040|1047|1048|1084|1086|4017|4447|5510|9015)\s*-\s*[^\r\n]*?([0-9.]+,[0-9]{2})/g;
+        const rawTextLines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+        rawTextLines.forEach(rl => {
+          const cm = rl.match(/^(\d{4})\s*-\s*([A-Za-z0-9ÇĞİÖŞÜçğıöşü\s]+?)\s+([0-9.,]+.*)$/);
+          if (cm) {
+            const code = cm[1];
+            const nums = [...cm[3].matchAll(/[0-9]{1,3}(?:\.[0-9]{3})*,[0-9]{2}|[0-9]+\.[0-9]{2}/g)].map(n => parseFlexibleNumber(n[0]));
+            if (nums.length >= 2) {
+              const matrah = nums[0] || 0;
+              const payable = nums[nums.length - 1] > 0 ? nums[nums.length - 1] : (nums[1] || 0);
+              if (payable > 0 || matrah > 0) {
+                lines.push({
+                  code,
+                  name: GIB_CODE_NAMES[code] || cm[2].trim(),
+                  matrah,
+                  amount: payable
+                });
+              }
+            }
+          }
+        });
+        if (!mainTaxCode && lines.length > 0) {
+          const nonStamp = lines.find(l => !['1047', '1048', '0040'].includes(l.code));
+          mainTaxCode = nonStamp ? nonStamp.code : lines[0].code;
+        }
+        if (!mainTaxCode && lines.length === 0) return null;
+        const taxType = inferTaxTypeFromMainCode(mainTaxCode, mainTaxName);
+        return {
+          methodBadge: '📄 Dijital e-Beyan PDF Okuyucu',
+          taxType,
+          mainTaxCode: mainTaxCode || (TAX_TYPE_TEMPLATES[taxType]?.mainCode || '4017'),
+          taxOffice,
+          receiptNo,
+          startYear,
+          startMonth,
+          endYear,
+          endMonth,
+          dueDate,
+          lines
+        };
+      }
+
+      async function extractTaxSlipViaGeminiVision(apiKey, prepared) {
+        const cleanKey = apiKey.trim();
+        const promptText = `Sen Türkiye GİB e-Beyan Vergi Tahakkuk Fişi ve SGK Tahakkuk Fişi okuma uzmanısın.
+Ekteki tahakkuk fişi görüntüsünü (ve varsa PDF metnini) inceleyip aşağıdaki JSON formatında eksiksiz çıkar:
+KURALLAR:
+1. "ANA VERGİ KODU" kutusundaki 4 haneli kodu mainTaxCode alanına yaz (örneğin KDV Tevkifatı için "4017" veya "9015", KDV-1 için "0015", Muhtasar için "0003", Geçici Vergi için "0033", Kurumlar için "0010", SGK için "5510").
+2. Barkodun hemen altındaki uzun tahakkuk fiş/barkod numarasını (örn: "2026122401HQe0000091") receiptNo alanına yaz.
+3. Vergi dairesi adını (örn: "Halkalı Vergi Dairesi") taxOffice alanına yaz.
+4. "VERGİLENDİRME DÖNEMİ" satırındaki başlangıç ve bitiş dönemini ayır (örn: "2026/11 - 2026/11" -> startYear: 2026, startMonth: "11", endYear: 2026, endMonth: "11").
+5. Tablodaki "VADESİ" sütunundaki son ödeme tarihini YYYY-MM-DD formatında dueDate alanına yaz (örn: "25/12/2026" -> "2026-12-25").
+6. Tablodaki her satırı ("TÜRÜ", "MATRAH", "ÖDENECEK OLAN") lines dizisine ekle:
+   - "TÜRÜ" sütunundaki kodun başındaki 4 haneli vergi kodunu code alanına yaz (örn: "1048 - 5035" -> code: "1048"; "4017 - KDV2" -> code: "4017").
+   - "MATRAH" sayısını matrah alanına, "ÖDENECEK OLAN" (0 ise "TAHAKKUK EDEN") sayısını amount alanına yaz.
+
+${prepared.pdfText ? 'PDF METİN KATMANI:\n' + prepared.pdfText.slice(0, 3500) : ''}
+
+Sadece geçerli JSON döndür:
+{
+  "mainTaxCode": "4017",
+  "mainTaxName": "KATMA DEĞER VERGİSİ TEVKİFATI",
+  "taxOffice": "Halkalı Vergi Dairesi",
+  "receiptNo": "2026122401HQe0000091",
+  "startYear": 2026,
+  "startMonth": "11",
+  "endYear": 2026,
+  "endMonth": "11",
+  "dueDate": "2026-12-25",
+  "lines": [
+    { "code": "4017", "name": "Katma Değer Vergisi Tevkifatı (KDV2)", "matrah": 50000.00, "amount": 3000.00 },
+    { "code": "1048", "name": "5035 Sayılı Kanuna Göre Damga Vergisi", "matrah": 0.00, "amount": 791.00 }
+  ]
+}`;
+
+        const parts = [{ text: promptText }];
+        (prepared.base64Images || []).forEach(img => {
+          if (img && img.data) {
+            parts.push({ inline_data: { mime_type: img.mimeType || 'image/jpeg', data: img.data } });
+          }
+        });
+
+        // Aynı aktif model keşfi önbelleğini (v36) kullan
+        if (!window.__emasGeminiModelCache) window.__emasGeminiModelCache = { ts: 0, keyTail: '', models: [] };
+        const keyTail = cleanKey.slice(-6);
+        let discoveredModels = [];
+        if (window.__emasGeminiModelCache.keyTail === keyTail && (Date.now() - window.__emasGeminiModelCache.ts < 1800000) && window.__emasGeminiModelCache.models.length > 0) {
+          discoveredModels = window.__emasGeminiModelCache.models.slice();
+        } else {
+          try {
+            const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+            const tmr = ctrl ? setTimeout(() => { try { ctrl.abort(); } catch (e) {} }, 4500) : null;
+            const listRes = await fetch(
+              `https://generativelanguage.googleapis.com/v1beta/models?pageSize=100&key=${encodeURIComponent(cleanKey)}`,
+              ctrl ? { method: 'GET', signal: ctrl.signal } : { method: 'GET' }
+            );
+            if (tmr) clearTimeout(tmr);
+            if (listRes.ok) {
+              const listJson = await listRes.json();
+              const scored = [];
+              (listJson.models || []).forEach(m => {
+                const methods = Array.isArray(m.supportedGenerationMethods) ? m.supportedGenerationMethods : [];
+                if (!methods.includes('generateContent')) return;
+                const id = String(m.name || '').replace(/^models\//, '');
+                if (!id.startsWith('gemini-')) return;
+                if (/(embedding|imagen|veo|tts|audio|aqa|bisheng|robotics|computer-use|omni-flash|learnlm|gemma|image-generation|gemini-1\.|gemini-2\.0)/i.test(id)) return;
+                if (Number(m.inputTokenLimit) > 0 && Number(m.inputTokenLimit) < 16000) return;
+                const vm = id.match(/^gemini-(\d+(?:\.\d+)?)/i);
+                const ver = vm ? parseFloat(vm[1]) : 0;
+                const isFlash = /flash/i.test(id);
+                const isLite = /lite/i.test(id);
+                const isPreview = /(preview|exp)/i.test(id);
+                const isPro = /pro/i.test(id);
+                let tier = 500;
+                if (isFlash && !isLite && !isPreview) tier = 4000;
+                else if (isFlash && !isLite && isPreview) tier = 3000;
+                else if (isFlash && isLite && !isPreview) tier = 2200;
+                else if (isFlash && isLite) tier = 2000;
+                else if (isPro && !isPreview) tier = 1500;
+                else if (isPro) tier = 1200;
+                scored.push({ id, score: tier + (ver * 100) });
+              });
+              scored.sort((a, b) => b.score - a.score);
+              discoveredModels = scored.map(x => x.id);
+              if (discoveredModels.length > 0) {
+                window.__emasGeminiModelCache = { ts: Date.now(), keyTail, models: discoveredModels };
+              }
+            }
+          } catch (e) {}
+        }
+
+        const fallback2026Models = ['gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3.7-flash', 'gemini-3.5-flash-lite', 'gemini-3-flash-preview', 'gemini-2.5-flash'];
+        const modelsToTry = Array.from(new Set([...discoveredModels, ...fallback2026Models])).slice(0, 6);
+
+        let lastErr = null;
+        for (const modelName of modelsToTry) {
+          try {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(cleanKey)}`;
+            let res = await fetch(url, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                contents: [{ parts }],
+                generationConfig: { temperature: 0.1, responseMimeType: 'application/json' }
+              })
+            });
+            if (res.status === 400) {
+              const eTxt = await res.text();
+              if (/API_KEY_INVALID|API key not valid/i.test(eTxt)) {
+                throw new Error('Girilen Gemini API anahtarı geçersiz. Lütfen AIza... anahtarınızı kontrol edin.');
+              }
+              res = await fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ contents: [{ parts }], generationConfig: { temperature: 0.1 } })
+              });
+            }
+            if (!res.ok) {
+              const errTxt = await res.text();
+              throw new Error(`API ${res.status} (${modelName}): ${errTxt.slice(0, 140)}`);
+            }
+            const data = await res.json();
+            const candParts = data?.candidates?.[0]?.content?.parts || [];
+            const nonThought = candParts.filter(p => p && !p.thought && typeof p.text === 'string' && p.text.trim()).map(p => p.text.trim());
+            const texts = nonThought.length > 0 ? nonThought : candParts.filter(p => p && typeof p.text === 'string').map(p => p.text.trim());
+            const joined = texts.join('\n').replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim();
+            const fIdx = joined.indexOf('{');
+            const lIdx = joined.lastIndexOf('}');
+            const parsed = JSON.parse((fIdx !== -1 && lIdx > fIdx) ? joined.slice(fIdx, lIdx + 1) : joined);
+
+            const mCode = String(parsed.mainTaxCode || '').replace(/\D/g, '').slice(0, 4) || '4017';
+            const tType = inferTaxTypeFromMainCode(mCode, parsed.mainTaxName);
+            const rawLines = Array.isArray(parsed.lines) ? parsed.lines.map(l => {
+              const lc = String(l.code || '').match(/\d{4}/)?.[0] || mCode;
+              return {
+                code: lc,
+                name: GIB_CODE_NAMES[lc] || String(l.name || 'Vergi Kalemi').trim(),
+                matrah: parseFlexibleNumber(l.matrah),
+                amount: parseFlexibleNumber(l.amount)
+              };
+            }).filter(l => l.amount > 0 || l.matrah > 0) : [];
+
+            return {
+              methodBadge: `🤖 Yapay Zeka Tahakkuk Okuyucu (${modelName})`,
+              taxType: tType,
+              mainTaxCode: mCode,
+              taxOffice: String(parsed.taxOffice || '').trim(),
+              receiptNo: String(parsed.receiptNo || '').trim(),
+              startYear: parseInt(parsed.startYear, 10) || 2026,
+              startMonth: String(parsed.startMonth || '11').padStart(2, '0'),
+              endYear: parseInt(parsed.endYear, 10) || 2026,
+              endMonth: String(parsed.endMonth || parsed.startMonth || '11').padStart(2, '0'),
+              dueDate: normalizeTrDateToIso(parsed.dueDate) || '',
+              lines: rawLines
+            };
+          } catch (err) {
+            lastErr = err;
+          }
+        }
+        throw lastErr || new Error('Tahakkuk fişi okunamadı');
+      }
+
+      function populateExtractedTaxSlipIntoForm(extracted, fileName) {
+        const foldBody = document.getElementById('fold-tax-entry');
+        if (foldBody && foldBody.classList.contains('hidden')) {
+          document.querySelector('[data-fold-btn="fold-tax-entry"]')?.click();
+        }
+        resetTaxEditMode();
+
+        const tType = extracted.taxType || 'KDV2';
+        const tpl = TAX_TYPE_TEMPLATES[tType] || TAX_TYPE_TEMPLATES.KDV2;
+        if (document.getElementById('txTaxType')) document.getElementById('txTaxType').value = tType;
+        if (document.getElementById('txMainTaxCode')) document.getElementById('txMainTaxCode').value = extracted.mainTaxCode || tpl.mainCode;
+        if (document.getElementById('txReceiptNo')) document.getElementById('txReceiptNo').value = extracted.receiptNo || '';
+        if (document.getElementById('txPnlGroup')) document.getElementById('txPnlGroup').value = tpl.pnl;
+
+        if (extracted.startMonth && document.getElementById('txStartMonth')) document.getElementById('txStartMonth').value = extracted.startMonth;
+        if (extracted.startYear && document.getElementById('txStartYear')) document.getElementById('txStartYear').value = String(extracted.startYear);
+        if (extracted.endMonth && document.getElementById('txEndMonth')) document.getElementById('txEndMonth').value = extracted.endMonth;
+        if (extracted.endYear && document.getElementById('txEndYear')) document.getElementById('txEndYear').value = String(extracted.endYear);
+        buildTaxPeriodRangeInfo();
+
+        if (extracted.dueDate && document.getElementById('txDueDate')) {
+          document.getElementById('txDueDate').value = extracted.dueDate;
+        }
+
+        if (Array.isArray(extracted.lines) && extracted.lines.length > 0) {
+          // Ana vergi satırını üste, 1047/1048 damga vergisini alta sırala
+          const sortedLines = extracted.lines.slice().sort((a, b) => {
+            const aSt = ['1047', '1048', '0040'].includes(a.code) ? 1 : 0;
+            const bSt = ['1047', '1048', '0040'].includes(b.code) ? 1 : 0;
+            return aSt - bSt;
+          });
+          currentTaxDraftLines = sortedLines;
+        } else {
+          currentTaxDraftLines = JSON.parse(JSON.stringify(tpl.lines));
+        }
+        renderTaxDraftLinesTable();
+
+        const perTxt = `${extracted.startYear || 2026}/${extracted.startMonth || '11'}` +
+          ((extracted.endMonth && extracted.endMonth !== extracted.startMonth) ? `-${extracted.endYear}/${extracted.endMonth}` : '');
+        const typeNames = {
+          KDV2: 'KDV-2 Tevkifat Tahakkuku',
+          KDV1: 'KDV-1 Beyanname Tahakkuku',
+          STOPAJ: 'Muhtasar & Stopaj Tahakkuku',
+          GECICI_VERGI: 'Kurum Geçici Vergi Tahakkuku',
+          KURUMLAR: 'Kurumlar Vergisi Tahakkuku',
+          SGK: 'SGK 4A Prim Tahakkuku',
+          DAMGA_HARC: 'Damga Vergisi Tahakkuku'
+        };
+        const vdNote = extracted.taxOffice ? ` (${extracted.taxOffice.replace(/\s*Müdürlüğü$/i, '')})` : '';
+        if (document.getElementById('txNote')) {
+          document.getElementById('txNote').value = `${perTxt} Dönemi ${typeNames[tType] || 'Vergi Tahakkuku'}${vdNote}`;
+        }
+
+        const dupSlip = extracted.receiptNo
+          ? (state.taxEntries || []).find(t => String(t.receiptNo || '').trim().toLowerCase() === extracted.receiptNo.toLowerCase())
+          : null;
+        const sumAmt = currentTaxDraftLines.reduce((s, l) => s + (Number(l.amount) || 0), 0);
+        const statusBox = document.getElementById('taxScanStatusBox');
+        if (statusBox) {
+          statusBox.className = dupSlip
+            ? 'w-full p-3 rounded-xl border border-amber-400/60 bg-amber-950/50 text-amber-100 text-xs space-y-1'
+            : 'w-full p-3 rounded-xl border border-emerald-400/50 bg-emerald-950/45 text-emerald-100 text-xs space-y-1';
+          statusBox.innerHTML = `
+            <div class="font-bold">${dupSlip ? '⚠️ Dikkat: Bu barkod numaralı tahakkuk daha önce kaydedilmiş görünüyor!' : '✅ Tahakkuk Fişi Okundu ve Aşağıdaki Forma Otomatik Dolduruldu'} <span class="text-[11px] font-semibold opacity-85">(${escapeAttrText(extracted.methodBadge)})</span> <span class="text-[11px] opacity-75">${escapeAttrText(fileName || '')}</span></div>
+            <div>Ana Kod: <strong>${escapeAttrText(extracted.mainTaxCode)}</strong> • Dönem: <strong>${escapeAttrText(perTxt)}</strong> • Vade: <strong>${escapeAttrText(extracted.dueDate || '-')}</strong> • Toplam: <strong>${fmt(sumAmt)}</strong></div>
+            <div class="text-[11px] text-slate-300">🔒 Verileriniz otomatik kaydedilmedi; aşağıdan <strong>Ödeme Durumu</strong>nu kontrol edip <strong>🏛️ Tahakkuku Kaydet</strong> butonuna basarak onaylayın.</div>
+          `;
+          statusBox.classList.remove('hidden');
+        }
+        showToast(`✅ Tahakkuk fişi (${fmt(sumAmt)}) forma dolduruldu! Kontrol edip kaydedebilirsiniz.`);
+      }
+
+      async function handleTaxSlipFileScan(file) {
+        if (!file) return;
+        const statusBox = document.getElementById('taxScanStatusBox');
+        const setTaxScanMsg = (cls, msg) => {
+          if (!statusBox) return;
+          statusBox.className = 'w-full p-3 rounded-xl border text-xs ' + cls;
+          statusBox.innerHTML = msg;
+          statusBox.classList.remove('hidden');
+        };
+        try {
+          setTaxScanMsg('border-indigo-400/50 bg-indigo-950/45 text-indigo-100', '⏳ Tahakkuk fişi okunuyor, vergi kodları ve tutarlar ayrıştırılıyor...');
+          const prepared = await prepareFileForInvoiceScan(file);
+          const apiKey = (state?.settings?.geminiApiKey || '').trim();
+          let extracted = null;
+          if (apiKey) {
+            extracted = await extractTaxSlipViaGeminiVision(apiKey, prepared);
+          } else if (prepared.isPdf && prepared.pdfText && prepared.pdfText.trim().length > 25) {
+            extracted = parseGibTaxPdfTextFallback(prepared.pdfText);
+          }
+          if (!extracted) {
+            document.getElementById('aiKeySetupModal')?.classList.remove('hidden');
+            setTaxScanMsg('border-amber-400/50 bg-amber-950/45 text-amber-200', '🔑 Kamera fotoğraflarını okumak için lütfen bir kerelik ücretsiz Gemini API anahtarınızı tanımlayın.');
+            return;
+          }
+          populateExtractedTaxSlipIntoForm(extracted, file.name);
+        } catch (err) {
+          setTaxScanMsg('border-rose-500/50 bg-rose-950/50 text-rose-200', '🔴 Tahakkuk okunamadı: ' + escapeAttrText(err.message || String(err)));
+        }
+      }
+
+      document.getElementById('btnTriggerTaxCamera')?.addEventListener('click', () => {
+        const inp = document.getElementById('taxScanCameraInput');
+        if (inp) { inp.value = ''; inp.click(); }
+      });
+      document.getElementById('btnTriggerTaxFile')?.addEventListener('click', () => {
+        const inp = document.getElementById('taxScanFileInput');
+        if (inp) { inp.value = ''; inp.click(); }
+      });
+      document.getElementById('taxScanCameraInput')?.addEventListener('change', (ev) => {
+        const f = ev.target.files && ev.target.files[0];
+        if (f) handleTaxSlipFileScan(f);
+      });
+      document.getElementById('taxScanFileInput')?.addEventListener('change', (ev) => {
+        const f = ev.target.files && ev.target.files[0];
+        if (f) handleTaxSlipFileScan(f);
+      });
+
+      const taxHeroDrop = document.getElementById('smartTaxScannerHero');
+      if (taxHeroDrop) {
+        ['dragenter', 'dragover'].forEach(evName => {
+          taxHeroDrop.addEventListener(evName, (ev) => {
+            ev.preventDefault();
+            taxHeroDrop.classList.add('ring-2', 'ring-indigo-400');
+          });
+        });
+        ['dragleave', 'drop'].forEach(evName => {
+          taxHeroDrop.addEventListener(evName, (ev) => {
+            ev.preventDefault();
+            taxHeroDrop.classList.remove('ring-2', 'ring-indigo-400');
+          });
+        });
+        taxHeroDrop.addEventListener('drop', (ev) => {
+          const f = ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files[0];
+          if (f) handleTaxSlipFileScan(f);
+        });
+      }
+
+      // =====================================================================
+      // v38: DÖVİZLİ CARİ HESAP (USD / EUR / GBP GÜNLÜK CANLI KUR) &
+      //      SENET / TAKSİT ÖDEME PLANI YÖNETİCİSİ
+      // =====================================================================
+      function syncNewContractorCurrencyUI() {
+        const cur = document.getElementById('ncCurrency')?.value || 'TRY';
+        const sym = (FX_CURRENCY_META[cur] && FX_CURRENCY_META[cur].symbol) || '₺';
+        const vLbl = document.getElementById('ncAgreedVatLbl');
+        const nvLbl = document.getElementById('ncAgreedNoVatLbl');
+        const badge = document.getElementById('ncFxRateBadge');
+        if (vLbl) vLbl.textContent = `Anlaşılan KDV'li Resmi Tutar (${sym})`;
+        if (nvLbl) nvLbl.textContent = `Anlaşılan KDV'siz / Faturasız Tutar (${sym})`;
+        if (badge) {
+          if (cur === 'TRY') {
+            badge.classList.add('hidden');
+          } else {
+            badge.textContent = `Canlı Kur: 1 ${sym} = ${fmtRateTR(getLiveFxRate(cur))}`;
+            badge.classList.remove('hidden');
+          }
+        }
+      }
+      document.getElementById('ncCurrency')?.addEventListener('change', syncNewContractorCurrencyUI);
+
+      function syncEditContractorCurrencyUI() {
+        const cur = document.getElementById('ecCurrency')?.value || 'TRY';
+        const sym = (FX_CURRENCY_META[cur] && FX_CURRENCY_META[cur].symbol) || '₺';
+        const vLbl = document.getElementById('ecAgreedVatLbl');
+        const nvLbl = document.getElementById('ecAgreedNoVatLbl');
+        const prev = document.getElementById('ecFxLivePreview');
+        if (vLbl) vLbl.textContent = `KDV'li Resmi Anlaşma (${sym})`;
+        if (nvLbl) nvLbl.textContent = `KDV'siz / Faturasız Anlaşma (${sym})`;
+        if (prev) {
+          if (cur === 'TRY') {
+            prev.textContent = '';
+          } else {
+            const sumFx = (parseFloat(document.getElementById('ecAgreedVat')?.value) || 0) + (parseFloat(document.getElementById('ecAgreedNoVat')?.value) || 0);
+            const r = getLiveFxRate(cur);
+            prev.textContent = sumFx > 0
+              ? `1 ${sym} = ${fmtRateTR(r)} → Bugün ≈ ${fmt(sumFx * r)}`
+              : `Canlı Kur: 1 ${sym} = ${fmtRateTR(r)}`;
+          }
+        }
+      }
+      window.syncEditContractorCurrencyUI = syncEditContractorCurrencyUI;
+      ['ecCurrency', 'ecAgreedVat', 'ecAgreedNoVat'].forEach(id => {
+        document.getElementById(id)?.addEventListener('input', syncEditContractorCurrencyUI);
+        document.getElementById(id)?.addEventListener('change', syncEditContractorCurrencyUI);
+      });
+
+      // Cari İçi Ödeme Formu (#scPaymentForm) İki Yönlü Döviz <-> TL Hesaplayıcı
+      function syncScPaymentFxUI() {
+        const cid = state.activeContractorTab;
+        const cObj = (state.contractors || []).find(x => x.id === cid);
+        const cur = getContractorCurrency(cObj);
+        const fxBox = document.getElementById('scpFxBox');
+        const amtLbl = document.getElementById('scpAmountLbl');
+        if (!fxBox) return;
+        if (cur === 'TRY') {
+          fxBox.classList.add('hidden');
+          if (amtLbl) amtLbl.textContent = 'Ödeme / Çek Tutarı (₺)';
+          return;
+        }
+        const meta = FX_CURRENCY_META[cur];
+        fxBox.classList.remove('hidden');
+        const titleEl = document.getElementById('scpFxBoxTitle');
+        const fxAmtLbl = document.getElementById('scpFxAmountLbl');
+        const fxRateEl = document.getElementById('scpFxRate');
+        if (titleEl) titleEl.textContent = `${meta.flag} ${cur} Cari Ödeme / Peşinat Girişi`;
+        if (fxAmtLbl) fxAmtLbl.textContent = `Cariden Düşecek Döviz Tutarı (${meta.symbol})`;
+        if (amtLbl) amtLbl.textContent = 'Karttan / Bankadan Çekilen Gerçek TL (₺)';
+        if (fxRateEl && !(parseFloat(fxRateEl.value) > 0)) {
+          fxRateEl.value = getLiveFxRate(cur).toFixed(4);
+        }
+      }
+      window.syncScPaymentFxUI = syncScPaymentFxUI;
+
+      function recalcScpTryFromFx() {
+        const fxA = parseFloat(document.getElementById('scpFxAmount')?.value) || 0;
+        const fxR = parseFloat(document.getElementById('scpFxRate')?.value) || 0;
+        const tryEl = document.getElementById('scpAmount');
+        if (tryEl && fxA > 0 && fxR > 0) {
+          tryEl.value = (fxA * fxR).toFixed(2);
+        }
+      }
+      document.getElementById('scpFxAmount')?.addEventListener('input', recalcScpTryFromFx);
+      document.getElementById('scpFxRate')?.addEventListener('input', recalcScpTryFromFx);
+      document.getElementById('scpAmount')?.addEventListener('input', () => {
+        const fxA = parseFloat(document.getElementById('scpFxAmount')?.value) || 0;
+        const tryA = parseFloat(document.getElementById('scpAmount')?.value) || 0;
+        const fxRateEl = document.getElementById('scpFxRate');
+        if (fxRateEl && fxA > 0 && tryA > 0) {
+          fxRateEl.value = (tryA / fxA).toFixed(4);
+        }
+      });
+      document.getElementById('btnScpUseLiveRate')?.addEventListener('click', () => {
+        const cObj = (state.contractors || []).find(x => x.id === state.activeContractorTab);
+        const cur = getContractorCurrency(cObj);
+        const fxRateEl = document.getElementById('scpFxRate');
+        if (fxRateEl && cur !== 'TRY') {
+          fxRateEl.value = getLiveFxRate(cur).toFixed(4);
+          recalcScpTryFromFx();
+        }
+      });
+
+      // Kasa Defteri (#kasaForm) Dövizli Cari Seçildiğinde İki Yönlü Döviz <-> TL Çevirici
+      function syncKdFxPaymentUI() {
+        const dir = document.getElementById('kdDirection')?.value || 'OUT';
+        const cid = document.getElementById('kdContractorId')?.value || '';
+        const cObj = (cid && cid !== '__AWAITING_ONEOFF_INVOICE__') ? (state.contractors || []).find(x => x.id === cid) : null;
+        const cur = getContractorCurrency(cObj);
+        const box = document.getElementById('kdFxPaymentBox');
+        if (!box) return;
+        if (dir !== 'OUT' || cur === 'TRY') {
+          box.classList.add('hidden');
+          return;
+        }
+        const meta = FX_CURRENCY_META[cur];
+        box.classList.remove('hidden');
+        const lbl = document.getElementById('kdFxAmountLbl');
+        const rEl = document.getElementById('kdFxRate');
+        if (lbl) lbl.textContent = `${meta.flag} Cariden Düşecek Döviz (${meta.symbol})`;
+        if (rEl && !(parseFloat(rEl.value) > 0)) rEl.value = getLiveFxRate(cur).toFixed(4);
+      }
+      document.getElementById('kdContractorId')?.addEventListener('change', syncKdFxPaymentUI);
+      document.getElementById('kdDirection')?.addEventListener('change', syncKdFxPaymentUI);
+      const recalcKdTryFromFx = () => {
+        const fxa = parseFloat(document.getElementById('kdFxAmount')?.value) || 0;
+        const fxr = parseFloat(document.getElementById('kdFxRate')?.value) || 0;
+        const kdAmt = document.getElementById('kdAmount');
+        if (kdAmt && fxa > 0 && fxr > 0) kdAmt.value = (fxa * fxr).toFixed(2);
+      };
+      document.getElementById('kdFxAmount')?.addEventListener('input', recalcKdTryFromFx);
+      document.getElementById('kdFxRate')?.addEventListener('input', recalcKdTryFromFx);
+      document.getElementById('kdAmount')?.addEventListener('input', () => {
+        const fxa = parseFloat(document.getElementById('kdFxAmount')?.value) || 0;
+        const tryA = parseFloat(document.getElementById('kdAmount')?.value) || 0;
+        const rEl = document.getElementById('kdFxRate');
+        if (rEl && fxa > 0 && tryA > 0) rEl.value = (tryA / fxa).toFixed(4);
+      });
+
+      // Kasa Düzenle (#editKasaModal) FX Alanları Senkronizasyonu
+      function syncEditKasaFxFields(kEntry) {
+        const cid = document.getElementById('ekmContractorId')?.value || '';
+        const cObj = cid ? (state.contractors || []).find(x => x.id === cid) : null;
+        const cur = getContractorCurrency(cObj);
+        const wrap = document.getElementById('ekmFxWrap');
+        const lbl = document.getElementById('ekmFxAmountLbl');
+        const aInp = document.getElementById('ekmFxAmount');
+        const rInp = document.getElementById('ekmFxRate');
+        if (!wrap) return;
+        if (cur === 'TRY') {
+          wrap.classList.add('hidden');
+          return;
+        }
+        const meta = FX_CURRENCY_META[cur];
+        wrap.classList.remove('hidden');
+        if (lbl) lbl.textContent = `${meta.flag} Cariden Düşen Döviz Tutarı (${meta.symbol})`;
+        if (kEntry) {
+          const liveR = getLiveFxRate(cur);
+          const effR = (Number(kEntry.fxRate) > 0) ? Number(kEntry.fxRate) : liveR;
+          const effFx = (Number(kEntry.fxAmount) > 0) ? Number(kEntry.fxAmount) : (effR > 0 ? (Number(kEntry.amount) || 0) / effR : 0);
+          if (aInp) aInp.value = effFx > 0 ? effFx.toFixed(2) : '';
+          if (rInp) rInp.value = effR.toFixed(4);
+        }
+      }
+      window.syncEditKasaFxFields = syncEditKasaFxFields;
+      document.getElementById('ekmContractorId')?.addEventListener('change', () => syncEditKasaFxFields(null));
+
+      // --- SENET & TAKSİTLİ ÖDEME PLANI TABLOSU VE OTOMATİK OLUŞTURUCU ---
+      function addIntervalToIsoDate(baseIso, stepIndex, intervalMode) {
+        const parts = String(baseIso || getLocalTodayIso()).split('-').map(Number);
+        const y = parts[0] || 2027, m = (parts[1] || 1) - 1, d = parts[2] || 1;
+        if (intervalMode === 'DAYS_30') {
+          const dt = new Date(Date.UTC(y, m, d + stepIndex * 30));
+          return dt.toISOString().slice(0, 10);
+        }
+        if (intervalMode === 'DAYS_15') {
+          const dt = new Date(Date.UTC(y, m, d + stepIndex * 15));
+          return dt.toISOString().slice(0, 10);
+        }
+        const targetM = m + stepIndex;
+        const targetY = y + Math.floor(targetM / 12);
+        const normM = ((targetM % 12) + 12) % 12;
+        const maxDay = new Date(Date.UTC(targetY, normM + 1, 0)).getUTCDate();
+        const clampedD = Math.min(d, maxDay);
+        return `${targetY}-${String(normM + 1).padStart(2, '0')}-${String(clampedD).padStart(2, '0')}`;
+      }
+
+      function renderSelectedContractorInstallments(c, st) {
+        const panel = document.getElementById('scInstallmentPlanPanel');
+        const tbody = document.getElementById('scInstallmentsBody');
+        const tfoot = document.getElementById('scInstallmentsFoot');
+        const badge = document.getElementById('scInstPlanSummaryBadge');
+        const heading = document.getElementById('scInstPlanHeading');
+        if (!panel || !tbody || !tfoot) return;
+
+        const cur = st.currency;
+        const sym = FX_CURRENCY_META[cur].symbol;
+        if (heading) {
+          heading.textContent = st.isFx
+            ? `📜 ${FX_CURRENCY_META[cur].flag} ${cur} Senet & Taksitli Ödeme Planı (Günlük Canlı Kur: ${fmtRateTR(st.liveRate)})`
+            : '📜 Senet & Taksitli Ödeme Planı (Vadeli Senet / Sözleşme Taksitleri)';
+        }
+
+        const genLbl = document.getElementById('instGenTotalLbl');
+        const sinLbl = document.getElementById('sinstAmountLbl');
+        if (genLbl) genLbl.textContent = `Bölünecek Toplam Tutar (${sym})`;
+        if (sinLbl) sinLbl.textContent = `Senet / Taksit Tutarı (${sym})`;
+
+        // Otomatik oluşturucuya varsayılan kalan borcu doldur (henüz senet planlanmamış tutar)
+        const genInput = document.getElementById('instGenTotal');
+        const remNative = st.isFx ? st.remByAgreementFx : st.remByAgreement;
+        const unscheduledRem = Math.max(0, Number((remNative - st.pendingInstNativeSum).toFixed(2)));
+        if (genInput && !genInput.dataset.userEdited) {
+          genInput.value = (unscheduledRem > 0.01 ? unscheduledRem : (remNative > 0.01 ? remNative : '')).toString();
+        }
+        const firstDateInp = document.getElementById('instGenFirstDate');
+        if (firstDateInp && !firstDateInp.value) {
+          firstDateInp.value = addIntervalToIsoDate(getLocalTodayIso(), 1, 'MONTHLY');
+        }
+        const singleDateInp = document.getElementById('sinstDueDate');
+        if (singleDateInp && !singleDateInp.value) {
+          singleDateInp.value = addIntervalToIsoDate(getLocalTodayIso(), 1, 'MONTHLY');
+        }
+        const prefInp = document.getElementById('instGenNotePrefix');
+        if (prefInp && !prefInp.dataset.userEdited) {
+          prefInp.value = `${c.tabName} ${st.isFx ? cur + ' Senedi' : 'Senedi'}`;
+        }
+
+        const list = st.cInstallments || [];
+        const pendCnt = st.pendingInstallments.length;
+        const pendSum = st.pendingInstNativeSum;
+        if (badge) {
+          badge.textContent = pendCnt > 0
+            ? `${pendCnt} Bekleyen Senet (${fmtCur(pendSum, cur)}${st.isFx ? ' ≈ ' + fmt(pendSum * st.liveRate) : ''})`
+            : (list.length > 0 ? '✅ Tüm Senetler Ödendi' : 'Henüz Senet Girilmedi');
+        }
+
+        if (list.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="8" class="py-7 px-4 text-center text-slate-400">Bu cari için henüz vadeli senet veya taksit planı eklenmedi. Üstteki <strong>⚡ Kalan Borcu Taksit / Senetlere Böl</strong> butonuyla kalan <strong>${fmtCur(remNative, cur)}</strong> borcu saniyeler içinde taksitlendirebilirsiniz.</td></tr>`;
+          tfoot.innerHTML = '';
+          return;
+        }
+
+        const todayIso = getLocalTodayIso();
+        let sumAllNative = 0, sumAllTry = 0, sumPendNative = 0;
+
+        tbody.innerHTML = list.map((inst, idx) => {
+          const isPaid = inst.status === 'ODENDI';
+          const amt = Number(inst.amount) || 0;
+          sumAllNative += amt;
+          if (!isPaid) sumPendNative += amt;
+
+          const tryDisplayVal = isPaid
+            ? (Number(inst.paidTryAmount) > 0 ? Number(inst.paidTryAmount) : amt * (Number(inst.paidFxRate) || st.liveRate))
+            : (amt * st.liveRate);
+          sumAllTry += tryDisplayVal;
+
+          let dayTag = '';
+          if (!isPaid && inst.dueDate) {
+            const diff = Math.round((new Date(inst.dueDate + 'T00:00:00') - new Date(todayIso + 'T00:00:00')) / 86400000);
+            if (diff < 0) dayTag = `<span class="ml-1.5 px-1.5 py-0.5 rounded bg-rose-500/25 text-rose-300 text-[10px] font-bold">🚨 ${Math.abs(diff)}g Geçti</span>`;
+            else if (diff === 0) dayTag = `<span class="ml-1.5 px-1.5 py-0.5 rounded bg-amber-500/30 text-amber-200 text-[10px] font-bold">⚠️ Bugün</span>`;
+            else if (diff <= 15) dayTag = `<span class="ml-1.5 px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[10px] font-semibold">⏳ ${diff}g</span>`;
+            else dayTag = `<span class="ml-1.5 text-[10px] text-slate-400">(${diff} gün)</span>`;
+          }
+
+          const paperReturned = Boolean(inst.paperReturned);
+          return `
+            <tr class="${isPaid ? 'bg-emerald-950/15 opacity-90' : 'hover:bg-slate-800/45'} transition">
+              <td class="py-2.5 px-3.5 font-bold text-slate-300 whitespace-nowrap">#${idx + 1}/${list.length}</td>
+              <td class="py-2.5 px-3 whitespace-nowrap">
+                <span class="font-semibold text-white">${fmtIsoDateTR(inst.dueDate)}</span>${dayTag}
+              </td>
+              <td class="py-2.5 px-3 font-medium text-slate-200">${escapeAttrText(inst.title || `Senet #${idx + 1}`)}</td>
+              <td class="py-2.5 px-3 text-right font-extrabold ${isPaid ? 'text-emerald-300' : 'text-sky-300'} whitespace-nowrap">${fmtCur(amt, cur)}</td>
+              <td class="py-2.5 px-3 text-right whitespace-nowrap">
+                ${isPaid
+                  ? `<div class="font-bold text-emerald-400">${fmt(tryDisplayVal)}</div>
+                     <div class="text-[10px] text-slate-400">${inst.paidDate ? fmtIsoDateTR(inst.paidDate) : ''}${st.isFx && Number(inst.paidFxRate) > 0 ? ' • Kur: ' + fmtRateTR(inst.paidFxRate) : ''}</div>`
+                  : `<div class="font-bold text-amber-300">${st.isFx ? '≈ ' : ''}${fmt(tryDisplayVal)}</div>
+                     ${st.isFx ? `<div class="text-[10px] text-slate-400">Canlı Kur: ${fmtRateTR(st.liveRate)}</div>` : ''}`}
+              </td>
+              <td class="py-2.5 px-3 text-center whitespace-nowrap">
+                <button type="button" data-toggle-inst-paper="${inst.id}" class="px-2 py-0.5 rounded-lg border text-[10px] font-bold transition ${paperReturned ? 'bg-emerald-500/20 border-emerald-500/45 text-emerald-300' : 'bg-slate-800 border-slate-700 text-amber-300 hover:border-amber-400'}" title="Senet aslı / ödeme makbuzu teslim alındı mı?">
+                  ${paperReturned ? '☑ Senet/Makbuz Alındı' : '☐ Senet/Makbuz Alınacak'}
+                </button>
+              </td>
+              <td class="py-2.5 px-3 text-center whitespace-nowrap">
+                ${isPaid
+                  ? `<span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">✅ Ödendi</span>`
+                  : `<span class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[10px] font-bold">⏳ Vadeli</span>`}
+              </td>
+              <td class="py-2.5 px-3 text-center whitespace-nowrap space-x-1 no-print">
+                ${!isPaid
+                  ? `<button type="button" data-pay-cari-inst="${inst.id}" class="px-2.5 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-[10px] transition">💳 Öde</button>
+                     <button type="button" data-edit-cari-inst="${inst.id}" class="px-1.5 py-1 text-amber-300 hover:text-amber-200" title="Vade veya tutarı düzenle">✏️</button>`
+                  : ''}
+                <button type="button" data-del-cari-inst="${inst.id}" class="px-1.5 py-1 ${state.editUnlocked && !isPaid ? 'text-rose-400 hover:text-rose-300' : 'text-slate-600'}" title="${isPaid ? 'Ödenmiş senet için önce Kasa kaydını silin' : 'Senedi listeden sil'}">✕</button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        tfoot.innerHTML = `
+          <tr>
+            <td colspan="3" class="py-2.5 px-3.5 text-right text-slate-300">TOPLAM PLAN (${list.length} Senet • Bekleyen: ${fmtCur(sumPendNative, cur)}):</td>
+            <td class="py-2.5 px-3 text-right text-sky-300 font-extrabold whitespace-nowrap">${fmtCur(sumAllNative, cur)}</td>
+            <td class="py-2.5 px-3 text-right text-amber-300 font-extrabold whitespace-nowrap">${st.isFx ? '≈ ' : ''}${fmt(sumAllTry)}</td>
+            <td colspan="3"></td>
+          </tr>
+        `;
+      }
+      window.renderSelectedContractorInstallments = renderSelectedContractorInstallments;
+
+      document.getElementById('instGenTotal')?.addEventListener('input', (e) => { e.target.dataset.userEdited = '1'; });
+      document.getElementById('instGenNotePrefix')?.addEventListener('input', (e) => { e.target.dataset.userEdited = '1'; });
+
+      document.getElementById('btnToggleAutoInstBuilder')?.addEventListener('click', () => {
+        const box = document.getElementById('scAutoInstBuilderBox');
+        document.getElementById('scSingleInstAddBox')?.classList.add('hidden');
+        box?.classList.toggle('hidden');
+      });
+      document.getElementById('btnToggleSingleInstAdd')?.addEventListener('click', () => {
+        const box = document.getElementById('scSingleInstAddBox');
+        document.getElementById('scAutoInstBuilderBox')?.classList.add('hidden');
+        box?.classList.toggle('hidden');
+      });
+      document.getElementById('btnFillRemainingToInstGen')?.addEventListener('click', () => {
+        const c = (state.contractors || []).find(x => x.id === state.activeContractorTab);
+        if (!c) return;
+        const st = getContractorStats(c);
+        const rem = st.isFx ? st.remByAgreementFx : st.remByAgreement;
+        const unsch = Math.max(0, Number((rem - st.pendingInstNativeSum).toFixed(2)));
+        const inp = document.getElementById('instGenTotal');
+        if (inp) inp.value = (unsch > 0.01 ? unsch : rem).toFixed(2);
+      });
+
+      // Otomatik Senet / Taksit Oluşturma Formu
+      document.getElementById('scAutoInstGenForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const c = (state.contractors || []).find(x => x.id === state.activeContractorTab);
+        if (!c) return;
+        const cur = getContractorCurrency(c);
+        const total = parseFloat(document.getElementById('instGenTotal')?.value) || 0;
+        const count = Math.min(60, Math.max(1, parseInt(document.getElementById('instGenCount')?.value, 10) || 1));
+        const firstDate = document.getElementById('instGenFirstDate')?.value || getLocalTodayIso();
+        const interval = document.getElementById('instGenInterval')?.value || 'MONTHLY';
+        const prefix = (document.getElementById('instGenNotePrefix')?.value || '').trim() || `${c.tabName} Senedi`;
+        if (total <= 0) return;
+
+        recordUndoSnapshot(`${c.tabName} ${count} Adet Senet Planı`);
+        if (!Array.isArray(state.cariInstallments)) state.cariInstallments = [];
+
+        const baseEach = Math.floor((total / count) * 100) / 100;
+        let running = 0;
+        const baseTs = Date.now();
+        for (let i = 0; i < count; i++) {
+          const isLast = i === count - 1;
+          const rowAmt = isLast ? Number((total - running).toFixed(2)) : baseEach;
+          running = Number((running + rowAmt).toFixed(2));
+          state.cariInstallments.push({
+            id: `CINST_${baseTs}_${i + 1}`,
+            contractorId: c.id,
+            currency: cur,
+            seqNo: i + 1,
+            dueDate: addIntervalToIsoDate(firstDate, i, interval),
+            amount: rowAmt,
+            title: `${prefix} (${i + 1}/${count})`,
+            status: 'BEKLIYOR',
+            paperReturned: false,
+            linkedKasaId: '',
+            paidDate: '',
+            paidTryAmount: 0,
+            paidFxRate: 0
+          });
+        }
+        const genInp = document.getElementById('instGenTotal');
+        if (genInp) delete genInp.dataset.userEdited;
+        document.getElementById('scAutoInstBuilderBox')?.classList.add('hidden');
+        saveState();
+        renderAll();
+        showToast(`✅ ${count} adet ${cur !== 'TRY' ? cur + ' senedi' : 'senet/taksit'} (${fmtCur(total, cur)}) ödeme planına eklendi!`);
+      });
+
+      // Tekil Senet Ekleme Formu
+      document.getElementById('scSingleInstForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const c = (state.contractors || []).find(x => x.id === state.activeContractorTab);
+        if (!c) return;
+        const cur = getContractorCurrency(c);
+        const due = document.getElementById('sinstDueDate')?.value || getLocalTodayIso();
+        const amt = parseFloat(document.getElementById('sinstAmount')?.value) || 0;
+        const ttl = (document.getElementById('sinstTitle')?.value || '').trim();
+        if (amt <= 0 || !ttl) return;
+
+        recordUndoSnapshot(`Senet Ekle: ${ttl}`);
+        if (!Array.isArray(state.cariInstallments)) state.cariInstallments = [];
+        state.cariInstallments.push({
+          id: 'CINST_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+          contractorId: c.id,
+          currency: cur,
+          seqNo: (state.cariInstallments.filter(x => x.contractorId === c.id).length) + 1,
+          dueDate: due,
+          amount: Number(amt.toFixed(2)),
+          title: ttl,
+          status: 'BEKLIYOR',
+          paperReturned: false,
+          linkedKasaId: '',
+          paidDate: '',
+          paidTryAmount: 0,
+          paidFxRate: 0
+        });
+        document.getElementById('sinstAmount').value = '';
+        document.getElementById('sinstTitle').value = '';
+        document.getElementById('scSingleInstAddBox')?.classList.add('hidden');
+        saveState();
+        renderAll();
+        showToast(`✅ ${fmtCur(amt, cur)} tutarındaki senet/taksit ödeme planına eklendi.`);
+      });
+
+      // Senet Ödeme & Düzenleme Modal Etkileşimleri
+      function populatePciCardSelect() {
+        const sel = document.getElementById('pciCompanyCardId');
+        if (!sel) return;
+        sel.innerHTML = (state.companyCards || []).map(cc =>
+          `<option value="${cc.id}">💳 ${escapeAttrText(cc.cardName)} (${escapeAttrText(cc.bankName)})</option>`
+        ).join('');
+      }
+
+      function openPayCariInstallmentModal(instId) {
+        const inst = (state.cariInstallments || []).find(x => x.id === instId);
+        if (!inst || inst.status === 'ODENDI') return;
+        const c = (state.contractors || []).find(x => x.id === inst.contractorId);
+        const cur = getContractorCurrency(c || { currency: inst.currency });
+        const isFx = cur !== 'TRY';
+        const rate = isFx ? getLiveFxRate(cur) : 1;
+        const tryEq = Number((Number(inst.amount) * rate).toFixed(2));
+
+        document.getElementById('pciInstId').value = inst.id;
+        document.getElementById('pciPaidDate').value = getLocalTodayIso();
+        document.getElementById('pciExtraNote').value = '';
+        document.getElementById('pciNotePaperReturned').checked = Boolean(inst.paperReturned);
+        document.getElementById('pciSource').value = 'COMPANY_BANK';
+        populatePciCardSelect();
+        document.getElementById('pciCardWrap')?.classList.add('hidden');
+
+        const banner = document.getElementById('pciSummaryBanner');
+        if (banner) {
+          banner.innerHTML = `
+            <div class="font-bold text-white">${escapeAttrText(c ? c.companyTitle : '')} — ${escapeAttrText(inst.title)}</div>
+            <div class="text-[11px] text-slate-300">Vade: <strong>${fmtIsoDateTR(inst.dueDate)}</strong> • Tutar: <strong class="text-sky-300">${fmtCur(inst.amount, cur)}</strong></div>
+          `;
+        }
+        const fxRow = document.getElementById('pciFxRow');
+        if (fxRow) {
+          fxRow.classList.toggle('hidden', !isFx);
+          if (isFx) {
+            document.getElementById('pciFxAmtLbl').textContent = `Kapanacak Senet (${FX_CURRENCY_META[cur].symbol})`;
+            document.getElementById('pciFxAmount').value = Number(inst.amount).toFixed(2);
+            document.getElementById('pciFxRate').value = rate.toFixed(4);
+          }
+        }
+        document.getElementById('pciTryAmount').value = tryEq.toFixed(2);
+        document.getElementById('payCariInstallmentModal')?.classList.remove('hidden');
+      }
+
+      document.getElementById('pciFxRate')?.addEventListener('input', () => {
+        const fxa = parseFloat(document.getElementById('pciFxAmount')?.value) || 0;
+        const fxr = parseFloat(document.getElementById('pciFxRate')?.value) || 0;
+        if (fxa > 0 && fxr > 0) {
+          document.getElementById('pciTryAmount').value = (fxa * fxr).toFixed(2);
+        }
+      });
+      document.getElementById('pciTryAmount')?.addEventListener('input', () => {
+        const fxa = parseFloat(document.getElementById('pciFxAmount')?.value) || 0;
+        const tryA = parseFloat(document.getElementById('pciTryAmount')?.value) || 0;
+        const rEl = document.getElementById('pciFxRate');
+        if (rEl && !document.getElementById('pciFxRow')?.classList.contains('hidden') && fxa > 0 && tryA > 0) {
+          rEl.value = (tryA / fxa).toFixed(4);
+        }
+      });
+      document.getElementById('pciSource')?.addEventListener('change', (e) => {
+        document.getElementById('pciCardWrap')?.classList.toggle('hidden', e.target.value !== 'COMPANY_CARD');
+      });
+      document.getElementById('btnClosePayCariInstModal')?.addEventListener('click', () => document.getElementById('payCariInstallmentModal')?.classList.add('hidden'));
+      document.getElementById('btnCancelPayCariInst')?.addEventListener('click', () => document.getElementById('payCariInstallmentModal')?.classList.add('hidden'));
+
+      document.getElementById('payCariInstallmentForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const instId = document.getElementById('pciInstId').value;
+        const inst = (state.cariInstallments || []).find(x => x.id === instId);
+        if (!inst || inst.status === 'ODENDI') return;
+        const c = (state.contractors || []).find(x => x.id === inst.contractorId);
+        const cur = getContractorCurrency(c || { currency: inst.currency });
+        const isFx = cur !== 'TRY';
+        const paidDate = document.getElementById('pciPaidDate').value || getLocalTodayIso();
+        const tryAmt = parseFloat(document.getElementById('pciTryAmount').value) || 0;
+        const fxRate = isFx ? (parseFloat(document.getElementById('pciFxRate').value) || getLiveFxRate(cur)) : 1;
+        const src = document.getElementById('pciSource').value;
+        const cardId = document.getElementById('pciCompanyCardId')?.value || '';
+        const extra = (document.getElementById('pciExtraNote').value || '').trim();
+        const paperRet = Boolean(document.getElementById('pciNotePaperReturned')?.checked);
+
+        recordUndoSnapshot(`Senet Ödemesi: ${inst.title}`);
+        const kdId = recordUnifiedPayment({
+          date: paidDate,
+          direction: 'OUT',
+          source: src,
+          companyCardId: cardId,
+          amount: tryAmt,
+          contractorId: inst.contractorId,
+          taxStatus: 'KDVLI',
+          fxCurrency: isFx ? cur : '',
+          fxAmount: isFx ? Number(inst.amount) : 0,
+          fxRate: isFx ? fxRate : 0,
+          linkedInstallmentId: inst.id,
+          desc: `[Senet/Taksit Ödemesi] ${inst.title}${isFx ? ' (' + fmtCur(inst.amount, cur) + ' × ' + fmtRateTR(fxRate) + ')' : ''}${extra ? ' — ' + extra : ''}`
+        });
+
+        inst.status = 'ODENDI';
+        inst.paidDate = paidDate;
+        inst.paidTryAmount = tryAmt;
+        inst.paidFxRate = isFx ? fxRate : 1;
+        inst.paperReturned = paperRet;
+        inst.linkedKasaId = kdId;
+
+        document.getElementById('payCariInstallmentModal')?.classList.add('hidden');
+        saveState();
+        populateSelects();
+        renderAll();
+        showToast(`✅ ${inst.title} (${fmtCur(inst.amount, cur)}) ödendi olarak kapatıldı ve kasaya (${fmt(tryAmt)}) işlendi!`);
+      });
+
+      // Senet Düzenleme Modalı
+      document.getElementById('btnCloseEditCariInst')?.addEventListener('click', () => document.getElementById('editCariInstallmentModal')?.classList.add('hidden'));
+      document.getElementById('btnCancelEditCariInst')?.addEventListener('click', () => document.getElementById('editCariInstallmentModal')?.classList.add('hidden'));
+      document.getElementById('editCariInstallmentForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const inst = (state.cariInstallments || []).find(x => x.id === document.getElementById('eciId').value);
+        if (!inst) return;
+        recordUndoSnapshot(`Senet Düzenle: ${inst.title}`);
+        inst.dueDate = document.getElementById('eciDueDate').value || inst.dueDate;
+        inst.amount = Number((parseFloat(document.getElementById('eciAmount').value) || inst.amount).toFixed(2));
+        inst.title = (document.getElementById('eciTitle').value || '').trim() || inst.title;
+        document.getElementById('editCariInstallmentModal')?.classList.add('hidden');
+        saveState();
+        renderAll();
+        showToast('✅ Senet / taksit satırı güncellendi.');
+      });
+
+      document.body.addEventListener('click', (ev) => {
+        const payBtn = ev.target.closest('[data-pay-cari-inst]');
+        if (payBtn) {
+          openPayCariInstallmentModal(payBtn.getAttribute('data-pay-cari-inst'));
+          return;
+        }
+        const paperBtn = ev.target.closest('[data-toggle-inst-paper]');
+        if (paperBtn) {
+          const inst = (state.cariInstallments || []).find(x => x.id === paperBtn.getAttribute('data-toggle-inst-paper'));
+          if (inst) {
+            inst.paperReturned = !inst.paperReturned;
+            saveState();
+            renderAll();
+            showToast(inst.paperReturned ? '☑ Senet aslı / makbuz teslim alındı işaretlendi.' : '☐ Senet aslı / makbuz alınacak olarak işaretlendi.');
+          }
+          return;
+        }
+        const editBtn = ev.target.closest('[data-edit-cari-inst]');
+        if (editBtn) {
+          const inst = (state.cariInstallments || []).find(x => x.id === editBtn.getAttribute('data-edit-cari-inst'));
+          if (inst && inst.status !== 'ODENDI') {
+            const c = (state.contractors || []).find(x => x.id === inst.contractorId);
+            const cur = getContractorCurrency(c || { currency: inst.currency });
+            document.getElementById('eciId').value = inst.id;
+            document.getElementById('eciDueDate').value = inst.dueDate || '';
+            document.getElementById('eciAmount').value = Number(inst.amount || 0).toFixed(2);
+            document.getElementById('eciTitle').value = inst.title || '';
+            document.getElementById('eciAmountLbl').textContent = `Senet / Taksit Tutarı (${FX_CURRENCY_META[cur].symbol})`;
+            document.getElementById('editCariInstallmentModal')?.classList.remove('hidden');
+          }
+          return;
+        }
+        const delBtn = ev.target.closest('[data-del-cari-inst]');
+        if (delBtn) {
+          const inst = (state.cariInstallments || []).find(x => x.id === delBtn.getAttribute('data-del-cari-inst'));
+          if (!inst) return;
+          if (inst.status === 'ODENDI') {
+            showToast('🛡️ Ödenmiş senedi silmek için önce Cari Hareket Ekstresinden bağlı ödeme kaydını kaldırın.');
+            return;
+          }
+          if (!requireUnlock('Senedi silmek')) return;
+          recordUndoSnapshot(`Senet Sil: ${inst.title}`);
+          state.cariInstallments = (state.cariInstallments || []).filter(x => x.id !== inst.id);
+          saveState();
+          renderAll();
+          showToast('🗑️ Senet / taksit satırı silindi.');
+        }
+      });
+
       refreshAiKeyBadgeUI();
       populateSelects();
       renderReportsCenterSection();
@@ -25247,8 +26834,8 @@ ${prepared.pdfText ? 'PDF METİN KATMANI (İlk 3500 karakter):\n' + prepared.pdf
       navigator.serviceWorker.addEventListener('controllerchange', () => {
         if (swRefreshing) return;
         try {
-          if (sessionStorage.getItem('emas_sw_reloaded_v36') === '1') return;
-          sessionStorage.setItem('emas_sw_reloaded_v36', '1');
+          if (sessionStorage.getItem('emas_sw_reloaded_v38') === '1') return;
+          sessionStorage.setItem('emas_sw_reloaded_v38', '1');
         } catch (e) {}
         swRefreshing = true;
         window.location.reload();
